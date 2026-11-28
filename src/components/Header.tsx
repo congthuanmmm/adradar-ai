@@ -32,12 +32,12 @@ export default function Header({ refreshKey = 0, tone = "light" }: { refreshKey?
           </span>
           {APP_NAME}
         </Link>
-        <nav className="flex gap-4 whitespace-nowrap">
+        <nav className="flex min-w-0 gap-4 overflow-x-auto whitespace-nowrap">
           {(session ? [["/app", "Search"], ["/app/boards", "Swipe boards"], ["/app/teardowns", "Teardowns"]] : []).map(([h, l]) => (
-            <Link key={h} href={h} className={`hidden transition-colors duration-150 sm:inline ${muted}`}>{l}</Link>
+            <Link key={h} href={h} className={`transition-colors duration-150 ${muted}`}>{l}</Link>
           ))}
           <Link href="/free-tools" className={`transition-colors duration-150 ${muted}`}>Free tools</Link>
-          <Link href="/pricing" className={`hidden transition-colors duration-150 sm:inline ${muted}`}>Pricing</Link>
+          <Link href="/pricing" className={`transition-colors duration-150 ${session ? "hidden sm:inline" : ""} ${muted}`}>Pricing</Link>
         </nav>
         <div className="ml-auto flex items-center gap-3">
           {me && (
