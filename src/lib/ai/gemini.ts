@@ -1,0 +1,160 @@
+import "server-only";
+import { GoogleGenAI, Type, type Schema, type Part } from "@google/genai";
+import { addSpend } from "@/lib/spend";
+
+const MODEL = process.env.GEMINI_MODEL ?? "gemini-3.5-flash";
+const FAST = process.env.GEMINI_FAST_MODEL ?? "gemini-3.5-flash-lite";
+// USD per 1M tokens [input, output]; estimates, adjust when pricing changes.
+const PRICE: Record<string, [number, number]> = {
+  "gemini-3.5-flash": [0.3, 2.5],
+  "gemini-3.5-flash-lite": [0.1, 0.4],
+};
+
+let client: GoogleGenAI | null = null;
+const ai = () => (client ??= new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY! }));
+
+const busy = (e: unknown) => /503|429|UNAVAILABLE|high demand|overloaded|RESOURCE_EXHAUSTED/i.test(String((e as Error)?.message ?? e));
+
+async function generate<T>(preferred: string, parts: Part[], schema: Schema, system: string) {
+  const chain: [string, number][] = preferred === FAST ? [[FAST, 90_000], [FAST, 90_000]] : [[preferred, 45_000], [FAST, 120_000]];
+  let res;
+  let model = preferred;
+  for (let i = 0; i < chain.length; i++) {
+    const [m, timeout] = chain[i];
+    model = m;
+    try {
+      res = await ai().models.generateContent({
+        model,
+        contents: [{ role: "user", parts }],
+        config: { systemInstruction: system, responseMimeType: "application/json", responseSchema: schema, temperature: 0.4, abortSignal: AbortSignal.timeout(timeout) },
+      });
+      break;
+    } catch (e) {
+      const retryable = busy(e) || (e as Error)?.name === "AbortError" || (e as Error)?.name === "TimeoutError" || /abort|timeout/i.test(String(e));
+      if (!retryable || i === chain.length - 1) throw e;
+    }
+  }
+  if (!res) throw new Error("AI unavailable");
+  const u = res.usageMetadata;
+  const [pin, pout] = PRICE[model] ?? [0.3, 2.5];
+  const cost = ((u?.promptTokenCount ?? 0) * pin + ((u?.candidatesTokenCount ?? 0) + (u?.thoughtsTokenCount ?? 0)) * pout) / 1e6;
+  await addSpend("gemini", cost, (u?.totalTokenCount ?? 0));
+  return { data: JSON.parse(res.text ?? "{}") as T, costUsd: cost };
+}
+
+export async function expandKeywords(query: string) {
+  const { data } = await generate<{ keywords: string[] }>(
+    FAST,
+    [{ text: `Product or niche: "${query}"` }],
+    { type: Type.OBJECT, properties: { keywords: { type: Type.ARRAY, items: { type: Type.STRING } } }, required: ["keywords"] },
+    "You expand an ecommerce product/niche into 5 short English search keywords that buyers and short-form creators actually use (synonyms, problem-based phrases, popular hashtag words). Order by expected search volume. 1-4 words each, lowercase, no hashtags, no duplicates of the input.",
+  );
+  return [...new Set(data.keywords.map((k) => k.trim().toLowerCase()).filter((k) => k && k !== query.toLowerCase()))].slice(0, 5);
+}
+
+export async function scoreRelevance(query: string, items: { id: string; text: string }[]) {
+  if (!items.length) return new Map<string, number>();
+  const { data } = await generate<{ scores: { id: string; score: number }[] }>(
+    FAST,
+    [{ text: `Target product/niche: "${query}". Target language: English.\n\n${items.map((i) => `[${i.id}] ${i.text.slice(0, 220).replace(/\s+/g, " ")}`).join("\n")}` }],
+    {
+      type: Type.OBJECT,
+      properties: { scores: { type: Type.ARRAY, items: { type: Type.OBJECT, properties: { id: { type: Type.STRING }, score: { type: Type.INTEGER } }, required: ["id", "score"] } } },
+      required: ["scores"],
+    },
+    "Score each item 0-100 for how relevant it is to the target product/niche for an ad researcher. Penalize (score < 30) items not in English, or that only share a keyword but are about a different product. Return every id.",
+  );
+  return new Map(data.scores.map((s) => [s.id, Math.max(0, Math.min(100, s.score))]));
+}
+
+export type Teardown = {
+  summary: string;
+  hook: { visual: string; verbal: string; text_overlay: string; why_it_works: string };
+  transcript: { t: string; text: string }[];
+  storyboard: { t: string; shot: string; dialogue: string; purpose: string }[];
+  pain_points: string[];
+  objections: string[];
+  selling_points: string[];
+  offer: string;
+  angle: string;
+  pacing: { avg_shot_seconds: number; caption_style: string; voice: string; music: string };
+  replicable_formula: string;
+};
+
+const str = { type: Type.STRING };
+const strArr = { type: Type.ARRAY, items: str };
+const teardownSchema: Schema = {
+  type: Type.OBJECT,
+  properties: {
+    summary: str,
+    hook: { type: Type.OBJECT, properties: { visual: str, verbal: str, text_overlay: str, why_it_works: str }, required: ["visual", "verbal", "text_overlay", "why_it_works"] },
+    transcript: { type: Type.ARRAY, items: { type: Type.OBJECT, properties: { t: str, text: str }, required: ["t", "text"] } },
+    storyboard: { type: Type.ARRAY, items: { type: Type.OBJECT, properties: { t: str, shot: str, dialogue: str, purpose: str }, required: ["t", "shot", "dialogue", "purpose"] } },
+    pain_points: strArr, objections: strArr, selling_points: strArr, offer: str,
+    angle: { type: Type.STRING, description: "e.g. Problem-Agitate-Solve, Before/After, Skeptic Review, Founder Story, ASMR Demo, Unboxing, Listicle" },
+    pacing: { type: Type.OBJECT, properties: { avg_shot_seconds: { type: Type.NUMBER }, caption_style: str, voice: { type: Type.STRING, description: "real creator / AI voiceover / no voice" }, music: str }, required: ["avg_shot_seconds", "caption_style", "voice", "music"] },
+    replicable_formula: str,
+  },
+  required: ["summary", "hook", "transcript", "storyboard", "pain_points", "objections", "selling_points", "offer", "angle", "pacing", "replicable_formula"],
+};
+
+export async function teardownVideo(video: { youtubeUrl?: string; bytes?: Buffer; mime?: string }, context: string) {
+  let media: Part;
+  let uploaded: string | undefined;
+  const mime = video.mime ?? "video/mp4";
+  if (video.youtubeUrl) media = { fileData: { fileUri: video.youtubeUrl, mimeType: "video/mp4" } };
+  else if (video.bytes!.length <= 15 * 1024 * 1024) media = { inlineData: { data: video.bytes!.toString("base64"), mimeType: mime } };
+  else {
+    let f = await ai().files.upload({ file: new Blob([new Uint8Array(video.bytes!)], { type: mime }), config: { mimeType: mime } });
+    uploaded = f.name;
+    for (let i = 0; i < 60 && f.state === "PROCESSING"; i++) {
+      await new Promise((r) => setTimeout(r, 2000));
+      f = await ai().files.get({ name: f.name! });
+    }
+    if (f.state !== "ACTIVE") throw new Error("Video processing failed");
+    media = { fileData: { fileUri: f.uri!, mimeType: f.mimeType ?? mime } };
+  }
+  try {
+    return await generateTeardown(media, context);
+  } finally {
+    if (uploaded) ai().files.delete({ name: uploaded }).catch(() => {});
+  }
+}
+
+function generateTeardown(media: Part, context: string) {
+  return generate<Teardown>(
+    MODEL,
+    [media, { text: `Context about this video/ad:\n${context}` }],
+    teardownSchema,
+    "You are a senior performance-marketing creative strategist. Tear down this short-form video ad/organic video so another brand can learn the winning structure. Be specific to what is actually seen and heard; timestamps as m:ss. Transcript must be the real spoken words (empty array if no speech). Write in English.",
+  );
+}
+
+export type Brief = {
+  concept: string;
+  hooks: { visual: string; spoken: string; text_overlay: string }[];
+  script: { t: string; shot: string; action: string; dialogue: string; on_screen_text: string }[];
+  cta: string;
+  ad_copy: { primary_text: string; headline: string; cta_button: string }[];
+  creator_notes: string[];
+};
+
+export async function writeBrief(t: Teardown, product: { name: string; benefits: string; price?: string; audience?: string }) {
+  return generate<Brief>(
+    MODEL,
+    [{ text: `WINNING REFERENCE TEARDOWN:\n${JSON.stringify(t)}\n\nMY PRODUCT:\n${JSON.stringify(product)}` }],
+    {
+      type: Type.OBJECT,
+      properties: {
+        concept: str,
+        hooks: { type: Type.ARRAY, items: { type: Type.OBJECT, properties: { visual: str, spoken: str, text_overlay: str }, required: ["visual", "spoken", "text_overlay"] } },
+        script: { type: Type.ARRAY, items: { type: Type.OBJECT, properties: { t: str, shot: str, action: str, dialogue: str, on_screen_text: str }, required: ["t", "shot", "action", "dialogue", "on_screen_text"] } },
+        cta: str,
+        ad_copy: { type: Type.ARRAY, items: { type: Type.OBJECT, properties: { primary_text: str, headline: str, cta_button: str }, required: ["primary_text", "headline", "cta_button"] } },
+        creator_notes: strArr,
+      },
+      required: ["concept", "hooks", "script", "cta", "ad_copy", "creator_notes"],
+    },
+    "Write a ready-to-shoot creative brief for MY PRODUCT that reuses the STRUCTURE (angle, hook mechanics, pacing, proof) of the winning reference, never its exact words or claims. Give 8 hook variations, a 20-40s shot-by-shot script for a UGC creator with the real product, and 3 ad copy variants for Meta/TikTok. No unverifiable medical or income claims. English.",
+  );
+}

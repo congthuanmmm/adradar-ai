@@ -1,0 +1,53 @@
+import { getUser, json } from "@/lib/auth";
+import { supabaseAdmin } from "@/lib/supabase/admin";
+import { overDailyCap } from "@/lib/spend";
+import { teardownVideo } from "@/lib/ai/gemini";
+import { fetchVideoBytes } from "@/lib/media";
+import type { AdData, VideoData } from "@/lib/types";
+
+export const runtime = "nodejs";
+export const maxDuration = 300;
+
+export async function GET(req: Request) {
+  const user = await getUser(req);
+  if (!user) return json({ error: "Unauthorized" }, 401);
+  const id = new URL(req.url).searchParams.get("id");
+  let q = supabaseAdmin.from("teardowns").select("id, item_id, result, created_at, items(kind, platform, data)").eq("user_id", user.id);
+  q = id ? q.eq("id", id) : q.order("created_at", { ascending: false }).limit(50);
+  const { data } = await q;
+  return json({ teardowns: data ?? [] });
+}
+
+export async function POST(req: Request) {
+  const user = await getUser(req);
+  if (!user) return json({ error: "Sign in to run a teardown" }, 401);
+  const { itemId } = await req.json().catch(() => ({}));
+  const { data: item } = await supabaseAdmin.from("items").select("id, kind, platform, data").eq("id", itemId).maybeSingle();
+  if (!item) return json({ error: "Item not found" }, 404);
+
+  const { data: existing } = await supabaseAdmin.from("teardowns").select("id").eq("user_id", user.id).eq("item_id", itemId).maybeSingle();
+  if (existing) return json({ id: existing.id, reused: true });
+
+  if (await overDailyCap()) return json({ error: "Daily AI budget reached. Please try again tomorrow." }, 429);
+  const { data: left } = await supabaseAdmin.rpc("consume_credit", { p_user: user.id, p_kind: "teardown" });
+  if (left === null) return json({ error: "You are out of teardown credits", code: "NO_CREDITS" }, 402);
+
+  try {
+    const d = item.data as AdData | VideoData;
+    const context =
+      d.platform === "meta"
+        ? `Paid Meta ad by "${d.pageName}". Running ${d.daysRunning} days, ${d.variantCount} variants. Headline: ${d.title ?? ""}. Primary text: ${d.body}. CTA: ${d.cta ?? ""}. Landing page: ${d.linkUrl ?? ""} (${d.funnel}).`
+        : `Organic ${d.platform} video by @${d.creator}: "${d.title}". ${d.views} views, ${d.likes} likes, posted ${d.publishedAt}, ${d.duration}s.`;
+    const video = d.platform === "youtube" ? { youtubeUrl: `https://www.youtube.com/watch?v=${d.externalId}` } : await fetchVideoBytes(d);
+    const { data: result, costUsd } = await Promise.race([
+      teardownVideo(video, context),
+      new Promise<never>((_, rej) => setTimeout(() => rej(new Error("AI is busy right now. Your credit was refunded, please retry.")), 250_000)),
+    ]);
+    const { data: row, error } = await supabaseAdmin.from("teardowns").insert({ user_id: user.id, item_id: itemId, result, cost_usd: costUsd }).select("id").single();
+    if (error) throw error;
+    return json({ id: row.id });
+  } catch (e) {
+    await supabaseAdmin.rpc("refund_credit", { p_user: user.id, p_kind: "teardown" });
+    return json({ error: (e as Error).message || "Teardown failed" }, 502);
+  }
+}

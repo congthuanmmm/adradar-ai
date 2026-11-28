@@ -1,36 +1,28 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AdRadar AI
 
-## Getting Started
+Spot running Meta ads and 14-day breakout TikTok / YouTube Shorts videos for any product, get an AI teardown (hook, transcript, storyboard, angle, pain points, offer) and turn it into a ready-to-shoot creative brief. Save winners to swipe boards.
 
-First, run the development server:
+Spec: v2.1 (Phase 1). Stack: Next.js 15 (App Router) · Supabase (Postgres + Auth) · Gemini · Apify · ScrapeCreators · YouTube Data API v3 · Cloudflare R2 · Vercel.
+
+## Run locally
 
 ```bash
+cp .env.example .env.local   # fill values
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Apply `supabase/migrations/*.sql` to a fresh Supabase project (SQL editor or Management API).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Data sources & cost guards
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Platform | Primary | Fallback | Guard |
+|---|---|---|---|
+| Meta ads | Apify `igolaizola~facebook-ad-library-scraper` | — | `maxTotalChargeUsd=0.1` per run |
+| TikTok | ScrapeCreators keyword search | Apify `clockworks~tiktok-scraper` | switch to fallback when remaining credits ≤ `SC_MIN_CREDITS` or on error |
+| YouTube Shorts | Data API v3 (`search.list` + `videos.list`) | — | ~200 units/search, 10k/day quota |
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- All results cached 48 h per `(platform, query, country)` and shared across users; cache hits cost no credit.
+- `DAILY_SPEND_CAP_USD` stops new paid calls once today's recorded spend reaches the cap.
+- Credits are consumed atomically (`consume_credit`) and refunded on failure (`refund_credit`).
+- `/admin` is visible only to `ADMIN_EMAILS` (others get 404).
