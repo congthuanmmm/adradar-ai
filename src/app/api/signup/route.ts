@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { json } from "@/lib/auth";
+import { isAdmin, json } from "@/lib/auth";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 
 export const runtime = "nodejs";
@@ -10,6 +10,9 @@ export async function POST(req: Request) {
   const mail = String(email ?? "").trim().toLowerCase();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail) || mail.length > 200) return json({ error: "Enter a valid email" }, 400);
   if (typeof password !== "string" || password.length < 8 || password.length > 72) return json({ error: "Password must be 8-72 characters" }, 400);
+
+  // Unverified signups must never claim an allowlisted admin address; admins set a password via reset email.
+  if (isAdmin(mail)) return json({ error: "This email already has an account. Use \"Forgot password\" to sign in." }, 409);
 
   const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || req.headers.get("x-real-ip") || "unknown";
   const ipHash = createHash("sha256").update(`${ip}:${process.env.SUPABASE_SERVICE_ROLE_KEY}`).digest("hex");
