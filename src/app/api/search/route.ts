@@ -1,0 +1,138 @@
+import { getUser, json } from "@/lib/auth";
+import { supabaseAdmin } from "@/lib/supabase/admin";
+import { addSpend, overDailyCap } from "@/lib/spend";
+import { readCache, upsertItems, writeCache } from "@/lib/store";
+import { searchMetaAds } from "@/lib/sources/meta";
+import { searchYouTubeShorts } from "@/lib/sources/youtube";
+import { searchTikTok } from "@/lib/sources/tiktok";
+import { expandKeywords, scoreRelevance } from "@/lib/ai/gemini";
+import { COUNTRIES } from "@/lib/site";
+import type { AdData, Item, Platform, VideoData } from "@/lib/types";
+
+export const runtime = "nodejs";
+export const maxDuration = 300;
+
+const PLATFORMS: Platform[] = ["youtube", "meta", "tiktok"];
+
+export async function POST(req: Request) {
+  const user = await getUser(req);
+  if (!user) return json({ error: "Sign in to search" }, 401);
+  const body = await req.json().catch(() => ({}));
+  const query = String(body.query ?? "").trim().slice(0, 80);
+  const country = String(body.country ?? "US");
+  if (query.length < 2) return json({ error: "Enter a product or niche" }, 400);
+  if (!COUNTRIES.some((c) => c.code === country)) return json({ error: "Unsupported country" }, 400);
+
+  const cached = new Map<Platform, Awaited<ReturnType<typeof readCache>>>();
+  for (const p of PLATFORMS) cached.set(p, await readCache(p, query, country));
+  const missing = PLATFORMS.filter((p) => !cached.get(p));
+
+  if (missing.length) {
+    if (await overDailyCap()) return json({ error: "Daily data budget reached. Please try again tomorrow." }, 429);
+    const { data: left } = await supabaseAdmin.rpc("consume_credit", { p_user: user.id, p_kind: "search" });
+    if (left === null) return json({ error: "You are out of search credits", code: "NO_CREDITS" }, 402);
+  }
+
+  const enc = new TextEncoder();
+  const stream = new ReadableStream({
+    async start(ctl) {
+      const send = (event: string, data: unknown) => {
+        try {
+          ctl.enqueue(enc.encode(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`));
+        } catch {}
+      };
+      let total = 0;
+      const sources: Record<string, unknown> = {};
+      let ok = 0;
+
+      for (const p of PLATFORMS) {
+        const c = cached.get(p);
+        if (c) {
+          send("items", { platform: p, items: c.items, cached: true });
+          sources[p] = { cached: true, count: c.items.length };
+        }
+      }
+
+      let keywords: string[] = [];
+      if (missing.length) {
+        try {
+          keywords = await expandKeywords(query);
+        } catch {}
+        send("keywords", { keywords });
+      }
+      const capped = missing.length > 0 && (await overDailyCap());
+      if (capped) for (const p of missing) send("error", { platform: p, error: "Daily data budget reached" });
+      const extra = keywords[0];
+
+      const score = async (p: Platform, items: Item[]) => {
+        try {
+          const scores = await scoreRelevance(query, items.map((i) => ({
+            id: i.id,
+            text: i.kind === "ad" ? `${(i.data as AdData).pageName}: ${(i.data as AdData).title ?? ""} ${(i.data as AdData).body}` : (i.data as VideoData).title,
+          })));
+          const obj = Object.fromEntries(scores);
+          send("scores", { platform: p, scores: obj });
+          return obj;
+        } catch {
+          return {};
+        }
+      };
+
+      const tasks = (capped ? [] : missing).map(async (p) => {
+        try {
+          let list: (AdData | VideoData)[] = [];
+          let cost = 0;
+          let provider = p as string;
+          const meta: Record<string, unknown> = {};
+          if (p === "meta") {
+            const r = await searchMetaAds(query, country);
+            list = r.ads; cost = r.costUsd; provider = "apify-meta";
+            await addSpend(provider, cost);
+          } else if (p === "youtube") {
+            const runs = await Promise.all([query, extra].filter(Boolean).map((k) => searchYouTubeShorts(k!, country)));
+            const seen = new Set<string>();
+            list = runs.flatMap((r) => r.videos).filter((v) => !seen.has(v.externalId) && seen.add(v.externalId)).sort((a, b) => (b as VideoData).views - (a as VideoData).views);
+            await addSpend("youtube", 0, runs.reduce((s, r) => s + r.units, 0));
+          } else {
+            const main = await searchTikTok(query, country, 2);
+            const all = [...main.videos];
+            cost = main.costUsd; provider = main.provider;
+            let credits = main.credits;
+            if (main.fallbackReason) meta.fallbackReason = main.fallbackReason;
+            if (extra && main.provider === "scrapecreators") {
+              try {
+                const more = await searchTikTok(extra, country, 1, false);
+                all.push(...more.videos); cost += more.costUsd; credits += more.credits;
+              } catch {}
+            }
+            const seen = new Set<string>();
+            list = all.filter((v) => !seen.has(v.externalId) && seen.add(v.externalId)).sort((a, b) => b.views - a.views);
+            await addSpend(provider, cost, credits);
+          }
+          total += cost;
+          const items = await upsertItems(p, list.slice(0, 40));
+          send("items", { platform: p, items, cached: false, provider });
+          const scores = await score(p, items);
+          await writeCache(p, query, country, items, cost, { ...meta, scores, provider, keywords });
+          sources[p] = { provider, count: items.length, cost };
+          ok++;
+        } catch (e) {
+          const msg = (e as Error).message;
+          sources[p] = { error: msg };
+          send("error", { platform: p, error: msg.includes("quota") ? "YouTube daily quota reached" : "Source temporarily unavailable" });
+        }
+      });
+      await Promise.all(tasks);
+
+      if (missing.length && ok === 0) await supabaseAdmin.rpc("refund_credit", { p_user: user.id, p_kind: "search" });
+      await supabaseAdmin.from("searches").insert({
+        user_id: user.id, query, country, keywords, cached: missing.length === 0, cost_usd: total, sources,
+      });
+      send("done", { cached: missing.length === 0, refunded: missing.length > 0 && ok === 0 });
+      try {
+        ctl.close();
+      } catch {}
+    },
+  });
+  return new Response(stream, { headers: { "Content-Type": "text/event-stream", "Cache-Control": "no-store", Connection: "keep-alive" } });
+}
