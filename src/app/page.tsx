@@ -52,8 +52,8 @@ export default function Home() {
       <Header />
       <main>
         <section className="relative isolate -mt-[72px] flex min-h-[100dvh] flex-col overflow-hidden">
-          <Image src="/images/hero-calm.webp" alt="" fill priority sizes="100vw" className="-z-10 object-cover opacity-80" />
-          <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,rgba(7,7,12,0.85)_0%,rgba(7,7,12,0.55)_55%,rgba(7,7,12,0.2)_100%)]" />
+          <Image src="/images/hero-grid.webp" alt="" fill priority sizes="100vw" className="-z-10 scale-105 object-cover opacity-55 blur-[3px]" />
+          <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,rgba(7,7,12,0.92)_0%,rgba(7,7,12,0.7)_45%,rgba(7,7,12,0.45)_70%,rgba(7,7,12,0.9)_100%)]" />
           <div className="absolute inset-x-0 bottom-0 -z-10 h-48 bg-gradient-to-b from-transparent to-paper" />
           <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col items-center justify-center px-4 pb-16 pt-32 text-center">
             <h1 className="max-w-5xl text-balance text-[clamp(2.5rem,6.5vw,6rem)] font-bold leading-[0.98]">
