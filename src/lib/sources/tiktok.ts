@@ -100,13 +100,14 @@ async function apifySearch(query: string) {
   return { items: vids, costUsd };
 }
 
-export async function searchTikTok(query: string, country: string, pages = 2) {
+export async function searchTikTok(query: string, country: string, pages = 2, allowFallback = true) {
   let provider = "scrapecreators";
   let res: { items: VideoData[]; costUsd: number; credits?: number };
   let fallbackReason: string | undefined;
   try {
     res = await scSearch(query, country, pages);
   } catch (e) {
+    if (!allowFallback) throw e;
     fallbackReason = (e as Error).message;
     provider = "apify-tiktok";
     res = await apifySearch(query);

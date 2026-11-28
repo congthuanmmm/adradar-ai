@@ -92,16 +92,17 @@ export async function POST(req: Request) {
             const main = await searchTikTok(query, country, 2);
             const all = [...main.videos];
             cost = main.costUsd; provider = main.provider;
+            let credits = main.credits;
             if (main.fallbackReason) meta.fallbackReason = main.fallbackReason;
             if (extra && main.provider === "scrapecreators") {
               try {
-                const more = await searchTikTok(extra, country, 1);
-                if (more.provider === "scrapecreators") { all.push(...more.videos); cost += more.costUsd; }
+                const more = await searchTikTok(extra, country, 1, false);
+                all.push(...more.videos); cost += more.costUsd; credits += more.credits;
               } catch {}
             }
             const seen = new Set<string>();
             list = all.filter((v) => !seen.has(v.externalId) && seen.add(v.externalId)).sort((a, b) => b.views - a.views);
-            await addSpend(provider, cost, main.credits);
+            await addSpend(provider, cost, credits);
           }
           total += cost;
           const items = await upsertItems(p, list.slice(0, 40));
