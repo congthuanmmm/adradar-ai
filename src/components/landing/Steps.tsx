@@ -23,7 +23,7 @@ function Card({ step, n }: { step: (typeof STEPS)[number]; n: number }) {
 
   return (
     <div className="h-full overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur transition-colors duration-300 hover:border-cyan/40">
-      <div ref={ref} className={`pan-frame relative aspect-[4/3] overflow-hidden border-b border-white/10 ${playing ? "playing" : ""}`}>
+      <div ref={ref} tabIndex={0} aria-label={`${title} preview, focus to scroll`} className={`pan-frame relative outline-none focus-visible:ring-2 focus-visible:ring-cyan aspect-[4/3] overflow-hidden border-b border-white/10 ${playing ? "playing" : ""}`}>
         <Image src={src} alt={alt} width={900} height={h} sizes="(min-width: 768px) 33vw, 100vw" className="pan-img w-full" />
         <span className="pan-hint pointer-events-none absolute bottom-3 right-3 rounded-full border border-white/15 bg-[rgba(7,7,12,0.7)] px-3 py-1 text-xs text-zinc-700 backdrop-blur transition-opacity duration-300">
           Hover to scroll

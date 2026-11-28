@@ -170,6 +170,7 @@ select option {
   }
 }
 
+.pan-frame:focus-visible .pan-img,
 .pan-frame.playing .pan-img {
   animation-play-state: running;
 }
@@ -205,6 +206,10 @@ select option {
   }
   .pan-img {
     animation: none;
+  }
+
+  .pan-frame {
+    overflow-y: auto;
   }
 
   .pan-hint {
