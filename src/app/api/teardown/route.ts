@@ -45,9 +45,10 @@ export async function POST(req: Request) {
     ]);
     const { data: row, error } = await supabaseAdmin.from("teardowns").insert({ user_id: user.id, item_id: itemId, result, cost_usd: costUsd }).select("id").single();
     if (error?.code === "23505") {
+      const { data: dup } = await supabaseAdmin.from("teardowns").select("id").eq("user_id", user.id).eq("item_id", itemId).maybeSingle();
+      if (!dup) throw error;
       await supabaseAdmin.rpc("refund_credit", { p_user: user.id, p_kind: "teardown" });
-      const { data: dup } = await supabaseAdmin.from("teardowns").select("id").eq("user_id", user.id).eq("item_id", itemId).single();
-      return json({ id: dup!.id, reused: true });
+      return json({ id: dup.id, reused: true });
     }
     if (error) throw error;
     return json({ id: row.id });
