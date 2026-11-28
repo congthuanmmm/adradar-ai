@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ErrorBox, HERO_AUTORUN, Unlock, useFreeTool } from "@/components/free/shared";
+import { ErrorBox, takeHeroAutorun, Unlock, useFreeTool } from "@/components/free/shared";
 
 type Res = { hooks: { hook: string; type: string }[]; angles: { name: string; why: string }[]; ad_copy: { primary_text: string; headline: string }[]; locked: number };
 
@@ -14,9 +14,7 @@ export default function HookGenerator() {
     if (auto.current || !ready || !p || p.length < 2) return;
     auto.current = true;
     setProduct(p);
-    if (sessionStorage.getItem(HERO_AUTORUN) !== p) return;
-    sessionStorage.removeItem(HERO_AUTORUN);
-    run({ product: p });
+    if (takeHeroAutorun(p)) run({ product: p });
   }, [run, ready]);
   return (
     <div className="space-y-6">

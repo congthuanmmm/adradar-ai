@@ -4,7 +4,23 @@ import Link from "next/link";
 import { useState } from "react";
 import { useSession } from "@/lib/hooks/useSession";
 
-export const HERO_AUTORUN = "hookgen-autorun";
+const HERO_AUTORUN = "hookgen-autorun";
+
+export function setHeroAutorun(product: string) {
+  try {
+    sessionStorage.setItem(HERO_AUTORUN, product);
+  } catch {}
+}
+
+export function takeHeroAutorun(product: string): boolean {
+  try {
+    if (sessionStorage.getItem(HERO_AUTORUN) !== product) return false;
+    sessionStorage.removeItem(HERO_AUTORUN);
+    return true;
+  } catch {
+    return false;
+  }
+}
 
 export function useFreeTool<T>(endpoint: string) {
   const { session, ready } = useSession();
