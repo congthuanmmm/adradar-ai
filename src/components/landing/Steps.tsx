@@ -52,7 +52,7 @@ export default function Steps() {
   const refs = useRef<(HTMLLIElement | null)[]>([]);
   useEffect(() => {
     const io = new IntersectionObserver(
-      (es) => es.forEach((e) => e.isIntersecting && setActive(Number((e.target as HTMLElement).dataset.step))),
+      (es) => es.forEach((e) => e.isIntersecting && e.intersectionRatio >= 0.6 && setActive(Number((e.target as HTMLElement).dataset.step))),
       { threshold: 0.6, rootMargin: "-15% 0px -15% 0px" },
     );
     refs.current.forEach((el) => el && io.observe(el));
