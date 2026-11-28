@@ -1,0 +1,27 @@
+import { createHash } from "node:crypto";
+import { json } from "@/lib/auth";
+import { supabaseAdmin } from "@/lib/supabase/admin";
+
+export const runtime = "nodejs";
+const PER_IP_PER_DAY = 2;
+
+export async function POST(req: Request) {
+  const { email, password } = await req.json().catch(() => ({}));
+  const mail = String(email ?? "").trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail) || mail.length > 200) return json({ error: "Enter a valid email" }, 400);
+  if (typeof password !== "string" || password.length < 8 || password.length > 72) return json({ error: "Password must be 8-72 characters" }, 400);
+
+  const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || req.headers.get("x-real-ip") || "unknown";
+  const ipHash = createHash("sha256").update(`${ip}:${process.env.SUPABASE_SERVICE_ROLE_KEY}`).digest("hex");
+  const since = new Date(Date.now() - 86400_000).toISOString();
+  const { count } = await supabaseAdmin.from("signups").select("id", { count: "exact", head: true }).eq("ip_hash", ipHash).gte("created_at", since);
+  if ((count ?? 0) >= PER_IP_PER_DAY) return json({ error: "Too many new accounts from this network today. Please sign in instead." }, 429);
+
+  const { error } = await supabaseAdmin.auth.admin.createUser({ email: mail, password, email_confirm: true });
+  if (error) {
+    const taken = /already|registered|exists/i.test(error.message);
+    return json({ error: taken ? "An account with this email already exists. Please sign in." : "Could not create account" }, taken ? 409 : 500);
+  }
+  await supabaseAdmin.from("signups").insert({ ip_hash: ipHash });
+  return json({ ok: true });
+}
