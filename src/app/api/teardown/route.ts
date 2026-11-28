@@ -25,7 +25,7 @@ export async function POST(req: Request) {
   const { data: item } = await supabaseAdmin.from("items").select("id, kind, platform, data").eq("id", itemId).maybeSingle();
   if (!item) return json({ error: "Item not found" }, 404);
 
-  const { data: existing } = await supabaseAdmin.from("teardowns").select("id").eq("user_id", user.id).eq("item_id", itemId).maybeSingle();
+  const { data: existing } = await supabaseAdmin.from("teardowns").select("id").eq("user_id", user.id).eq("item_id", itemId).limit(1).maybeSingle();
   if (existing) return json({ id: existing.id, reused: true });
 
   if (await overDailyCap()) return json({ error: "Daily AI budget reached. Please try again tomorrow." }, 429);
@@ -44,6 +44,11 @@ export async function POST(req: Request) {
       new Promise<never>((_, rej) => setTimeout(() => rej(new Error("AI is busy right now. Your credit was refunded, please retry.")), 250_000)),
     ]);
     const { data: row, error } = await supabaseAdmin.from("teardowns").insert({ user_id: user.id, item_id: itemId, result, cost_usd: costUsd }).select("id").single();
+    if (error?.code === "23505") {
+      await supabaseAdmin.rpc("refund_credit", { p_user: user.id, p_kind: "teardown" });
+      const { data: dup } = await supabaseAdmin.from("teardowns").select("id").eq("user_id", user.id).eq("item_id", itemId).single();
+      return json({ id: dup!.id, reused: true });
+    }
     if (error) throw error;
     return json({ id: row.id });
   } catch (e) {
