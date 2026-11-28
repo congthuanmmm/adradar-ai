@@ -10,7 +10,7 @@ export function scaleLabel(ad: Pick<AdData, "daysRunning" | "variantCount">, pag
   return "Active";
 }
 
-const creativeKey = (ad: Pick<AdData, "body" | "title">) => (ad.body || ad.title || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().slice(0, 120);
+const creativeKey = (ad: Pick<AdData, "body" | "title">) => (ad.body || ad.title || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 
 /** Number of distinct Pages in the list running the same creative copy as each ad. */
 export function pagesRunningMap(ads: Pick<AdData, "externalId" | "body" | "title" | "pageId">[]) {

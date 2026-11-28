@@ -19,7 +19,7 @@ function parse(input: string): { pageId?: string; query?: string; domain?: strin
     u = new URL(/^https?:\/\//i.test(s) ? s : `https://${s}`);
   } catch {}
   if (u && /(^|\.)(facebook|fb)\.com$/.test(u.hostname)) {
-    const id = u.searchParams.get("view_all_page_id") ?? u.searchParams.get("id") ?? u.pathname.match(/-(\d{6,20})\/?$/)?.[1];
+    const id = u.searchParams.get("view_all_page_id") ?? u.searchParams.get("id") ?? u.pathname.match(/(?:^\/|-)(\d{6,20})\/?$/)?.[1];
     if (id && /^\d+$/.test(id)) return { pageId: id };
     const name = u.pathname.split("/").filter(Boolean)[0];
     return name && !["ads", "pages", "profile.php"].includes(name) ? { query: name.replace(/[._-]+/g, " ") } : {};
@@ -37,10 +37,17 @@ export async function POST(req: Request) {
   const country = COUNTRIES.some((c) => c.code === body.country) ? (body.country as string) : "US";
   if (!q.pageId && !q.query) return json({ error: "Enter a domain, Facebook Page link or brand name" }, 400);
 
-  const r = await runFreeTool<AdData[]>("brand-ads", req, `${country}:${q.pageId ?? q.query}`, async () => {
+  const r = await runFreeTool<AdData[]>("brand-ads", req, `${country}:${q.pageId ? `page:${q.pageId}` : `q:${q.query}`}`, async () => {
     const { ads, costUsd } = await searchMetaAds(q.query ?? "", country, 40, q.pageId);
     await addSpend(`${FREE_PREFIX}apify`, costUsd, ads.length);
-    const own = q.domain ? ads.filter((a) => a.linkUrl?.toLowerCase().includes(q.domain!)) : [];
+    const host = (l?: string) => {
+      try {
+        return new URL(l!).hostname.toLowerCase();
+      } catch {
+        return "";
+      }
+    };
+    const own = q.domain ? ads.filter((a) => { const h = host(a.linkUrl); return h === q.domain || h.endsWith(`.${q.domain}`); }) : [];
     return own.length ? own : ads;
   });
   if ("error" in r) return json({ error: r.error }, r.status);
