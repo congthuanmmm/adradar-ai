@@ -1,5 +1,32 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-grotesk);
+}
+
+@theme {
+  --color-ink: #0c1a2a;
+  --color-ink-soft: #17314b;
+  --color-signal: #c9f227;
+  --color-paper: #f4f6f8;
+}
+
+body {
+  font-variant-numeric: tabular-nums;
+}
+
+h1,
+h2 {
+  font-family: var(--font-display);
+  letter-spacing: -0.03em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

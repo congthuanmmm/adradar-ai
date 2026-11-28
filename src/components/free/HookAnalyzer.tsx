@@ -22,7 +22,7 @@ export default function HookAnalyzer() {
     <div className="space-y-6">
       <form onSubmit={(e) => (e.preventDefault(), run({ url }))} className="flex gap-2">
         <input value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://www.tiktok.com/@creator/video/… or youtube.com/shorts/…" className="flex-1 rounded-md border border-zinc-300 px-3 py-2" />
-        <button disabled={loading || !url.trim()} className="rounded-md bg-indigo-600 px-5 py-2 font-medium text-white disabled:opacity-50">
+        <button disabled={loading || !url.trim()} className="rounded-md bg-ink px-5 py-2 font-medium text-white disabled:opacity-50">
           {loading ? "Watching… 🧐" : "Analyze hook"}
         </button>
       </form>
@@ -42,8 +42,8 @@ export default function HookAnalyzer() {
               {s.views != null && (
                 <div className="mt-2 flex flex-wrap gap-3 text-xs text-zinc-700">
                   <span>▶ {fmt(s.views)}</span><span>♥ {fmt(s.likes)}</span><span>💬 {fmt(s.comments)}</span>
-                  <span className="rounded bg-indigo-50 px-2 text-indigo-700">{fmt(s.viewsPerDay)} views/day</span>
-                  <span className="rounded bg-indigo-50 px-2 text-indigo-700">{((s.engagementRate ?? 0) * 100).toFixed(1)}% engagement</span>
+                  <span className="rounded bg-signal/30 px-2 text-ink">{fmt(s.viewsPerDay)} views/day</span>
+                  <span className="rounded bg-signal/30 px-2 text-ink">{((s.engagementRate ?? 0) * 100).toFixed(1)}% engagement</span>
                 </div>
               )}
             </div>

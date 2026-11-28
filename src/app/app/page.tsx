@@ -126,7 +126,7 @@ export default function SearchPage() {
           <select value={country} onChange={(e) => setCountry(e.target.value)} className="rounded-md border border-zinc-300 px-2">
             {COUNTRIES.map((c) => <option key={c.code} value={c.code}>{c.name}</option>)}
           </select>
-          <button disabled={running || query.trim().length < 2 || !ready} className="rounded-md bg-indigo-600 px-5 py-2 font-medium text-white disabled:opacity-50">
+          <button disabled={running || query.trim().length < 2 || !ready} className="rounded-md bg-ink px-5 py-2 font-medium text-white disabled:opacity-50">
             {running ? "Searching…" : "Search"}
           </button>
         </form>
@@ -136,7 +136,7 @@ export default function SearchPage() {
 
         <div className="mt-6 flex flex-wrap items-center gap-2 border-b border-zinc-200 text-sm">
           {(["viral", "ads"] as Tab[]).map((t) => (
-            <button key={t} onClick={() => setTab(t)} className={`-mb-px border-b-2 px-3 py-2 ${tab === t ? "border-indigo-600 font-medium" : "border-transparent text-zinc-500"}`}>
+            <button key={t} onClick={() => setTab(t)} className={`-mb-px border-b-2 px-3 py-2 ${tab === t ? "border-ink font-medium" : "border-transparent text-zinc-500"}`}>
               {t === "viral" ? `Viral Videos · 14 days (${viral.length})` : `Running Ads (${ads.length})`}
             </button>
           ))}

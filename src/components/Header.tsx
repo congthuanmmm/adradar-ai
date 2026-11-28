@@ -18,32 +18,38 @@ export function useMe(refreshKey = 0) {
   return { session, ready, me };
 }
 
-export default function Header({ refreshKey = 0 }: { refreshKey?: number }) {
+export default function Header({ refreshKey = 0, tone = "light" }: { refreshKey?: number; tone?: "light" | "dark" }) {
   const { session, me } = useMe(refreshKey);
+  const dark = tone === "dark";
+  const muted = dark ? "text-zinc-300 hover:text-white" : "text-zinc-600 hover:text-ink";
   return (
-    <header className="border-b border-zinc-200 bg-white">
+    <header className={dark ? "absolute inset-x-0 top-0 z-20 text-white" : "border-b border-zinc-200 bg-white"}>
       <div className="mx-auto flex max-w-7xl items-center gap-6 px-4 py-3 text-sm">
-        <Link href="/" className="text-lg font-bold tracking-tight">
-          <span className="text-indigo-600">●</span> {APP_NAME}
+        <Link href="/" className="flex items-center gap-2 font-display text-xl font-bold tracking-tight">
+          <span className="relative flex h-3 w-3 items-center justify-center">
+            <span className="absolute h-3 w-3 rounded-full border-2 border-signal" />
+            <span className="h-1 w-1 rounded-full bg-signal" />
+          </span>
+          {APP_NAME}
         </Link>
-        <nav className="flex gap-4 text-zinc-600">
-          <Link href="/app">Search</Link>
-          <Link href="/app/boards">Swipe Boards</Link>
-          <Link href="/app/teardowns">Teardowns</Link>
-          <Link href="/free-tools">Free Tools</Link>
-          <Link href="/pricing">Pricing</Link>
+        <nav className="flex min-w-0 gap-4 overflow-x-auto whitespace-nowrap">
+          {(session ? [["/app", "Search"], ["/app/boards", "Swipe boards"], ["/app/teardowns", "Teardowns"]] : []).map(([h, l]) => (
+            <Link key={h} href={h} className={`transition-colors duration-150 ${muted}`}>{l}</Link>
+          ))}
+          <Link href="/free-tools" className={`transition-colors duration-150 ${muted}`}>Free tools</Link>
+          <Link href="/pricing" className={`transition-colors duration-150 ${session ? "hidden sm:inline" : ""} ${muted}`}>Pricing</Link>
         </nav>
         <div className="ml-auto flex items-center gap-3">
           {me && (
-            <span className="rounded-full bg-zinc-100 px-3 py-1 text-xs text-zinc-700">
+            <span className={`hidden rounded-full px-3 py-1 text-xs sm:inline ${dark ? "bg-white/10 text-zinc-200" : "bg-zinc-100 text-zinc-700"}`}>
               {me.search_credits} searches · {me.teardown_credits} teardowns
             </span>
           )}
-          {me?.admin && <Link href="/admin" className="text-zinc-500">Admin</Link>}
+          {me?.admin && <Link href="/admin" className={muted}>Admin</Link>}
           {session ? (
-            <button className="text-zinc-500" onClick={() => supabase.auth.signOut().then(() => (location.href = "/"))}>Sign out</button>
+            <button className={muted} onClick={() => supabase.auth.signOut().then(() => (location.href = "/"))}>Sign out</button>
           ) : (
-            <Link href="/login" className="rounded-md bg-indigo-600 px-3 py-1.5 font-medium text-white">Sign in</Link>
+            <Link href="/login" className={`rounded-md px-3 py-1.5 font-medium transition-colors duration-150 ${dark ? "bg-signal text-ink hover:bg-white" : "bg-ink text-white hover:bg-ink-soft"}`}>Sign in</Link>
           )}
         </div>
       </div>

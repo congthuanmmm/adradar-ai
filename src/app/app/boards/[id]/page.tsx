@@ -52,8 +52,8 @@ export default function BoardPage({ params }: { params: Promise<{ id: string }> 
         </div>
         {tags.length > 0 && (
           <div className="mb-4 flex flex-wrap gap-1 text-xs">
-            <button onClick={() => setTag("")} className={`rounded px-2 py-0.5 ${!tag ? "bg-indigo-600 text-white" : "bg-zinc-100"}`}>All</button>
-            {tags.map((t) => <button key={t} onClick={() => setTag(t)} className={`rounded px-2 py-0.5 ${tag === t ? "bg-indigo-600 text-white" : "bg-zinc-100"}`}>{t}</button>)}
+            <button onClick={() => setTag("")} className={`rounded px-2 py-0.5 ${!tag ? "bg-ink text-white" : "bg-zinc-100"}`}>All</button>
+            {tags.map((t) => <button key={t} onClick={() => setTag(t)} className={`rounded px-2 py-0.5 ${tag === t ? "bg-ink text-white" : "bg-zinc-100"}`}>{t}</button>)}
           </div>
         )}
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
@@ -72,7 +72,7 @@ export default function BoardPage({ params }: { params: Promise<{ id: string }> 
                   <p className="text-xs text-zinc-500">{r.items.platform === "meta" ? `${d.daysRunning}d running` : `${fmt(d.views)} views`}</p>
                   <div className="flex flex-wrap gap-1">{r.tags.map((t) => <span key={t} className="rounded bg-zinc-100 px-1.5 text-xs">{t}</span>)}</div>
                   <div className="flex justify-between text-xs">
-                    <a href={d.libraryUrl ?? d.url} target="_blank" rel="noreferrer" className="text-indigo-600">Source</a>
+                    <a href={d.libraryUrl ?? d.url} target="_blank" rel="noreferrer" className="text-ink">Source</a>
                     <button onClick={() => remove(r.item_id)} className="text-zinc-400">Remove</button>
                   </div>
                 </div>

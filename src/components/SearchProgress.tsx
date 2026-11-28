@@ -29,7 +29,7 @@ export default function SearchProgress({ steps, started, ended, summary }: { ste
         {!ended && <span className="text-xs text-zinc-500">usually 30–60s</span>}
       </div>
       <div className="mt-2 h-2 overflow-hidden rounded-full bg-zinc-200">
-        <div className={`h-full rounded-full transition-all duration-500 ${ended ? (failed ? "bg-amber-500" : "bg-green-500") : "bg-indigo-600"}`} style={{ width: `${pct}%` }} />
+        <div className={`h-full rounded-full transition-all duration-500 ${ended ? (failed ? "bg-amber-500" : "bg-green-500") : "bg-ink"}`} style={{ width: `${pct}%` }} />
       </div>
       <ol className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-zinc-700">
         {steps.map((s) => (

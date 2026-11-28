@@ -23,7 +23,7 @@ export default function Teardowns() {
         {rows.length === 0 && <p className="text-sm text-zinc-500">No teardowns yet. Run a search and click “AI Teardown”.</p>}
         <div className="space-y-2">
           {rows.map((r) => (
-            <Link key={r.id} href={`/app/teardowns/${r.id}`} className="flex gap-3 rounded-lg border border-zinc-200 bg-white p-3 hover:border-indigo-400">
+            <Link key={r.id} href={`/app/teardowns/${r.id}`} className="flex gap-3 rounded-lg border border-zinc-200 bg-white p-3 hover:border-ink/40">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               {r.items?.data.thumbnail && <img src={r.items.data.thumbnail} alt="" className="h-20 w-14 rounded object-cover" referrerPolicy="no-referrer" />}
               <div className="text-sm">
