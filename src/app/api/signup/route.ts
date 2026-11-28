@@ -17,14 +17,17 @@ export async function POST(req: Request) {
   const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || req.headers.get("x-real-ip") || "unknown";
   const ipHash = createHash("sha256").update(`${ip}:${process.env.SUPABASE_SERVICE_ROLE_KEY}`).digest("hex");
   const since = new Date(Date.now() - 86400_000).toISOString();
-  const { count } = await supabaseAdmin.from("signups").select("id", { count: "exact", head: true }).eq("ip_hash", ipHash).gte("created_at", since);
-  if ((count ?? 0) >= PER_IP_PER_DAY) return json({ error: "Too many new accounts from this network today. Please sign in instead." }, 429);
+  const { data: slot } = await supabaseAdmin.from("signups").insert({ ip_hash: ipHash }).select("id").single();
+  const { data: recent } = await supabaseAdmin.from("signups").select("id").eq("ip_hash", ipHash).gte("created_at", since).order("id").limit(PER_IP_PER_DAY);
+  if (!slot || !(recent ?? []).some((r) => r.id === slot.id)) {
+    if (slot) await supabaseAdmin.from("signups").delete().eq("id", slot.id);
+    return json({ error: "Too many new accounts from this network today. Please sign in instead." }, 429);
+  }
 
   const { error } = await supabaseAdmin.auth.admin.createUser({ email: mail, password, email_confirm: true });
   if (error) {
     const taken = /already|registered|exists/i.test(error.message);
     return json({ error: taken ? "An account with this email already exists. Please sign in." : "Could not create account" }, taken ? 409 : 500);
   }
-  await supabaseAdmin.from("signups").insert({ ip_hash: ipHash });
   return json({ ok: true });
 }
