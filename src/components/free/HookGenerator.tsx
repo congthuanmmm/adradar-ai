@@ -1,21 +1,23 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ErrorBox, Unlock, useFreeTool } from "@/components/free/shared";
+import { ErrorBox, HERO_AUTORUN, Unlock, useFreeTool } from "@/components/free/shared";
 
 type Res = { hooks: { hook: string; type: string }[]; angles: { name: string; why: string }[]; ad_copy: { primary_text: string; headline: string }[]; locked: number };
 
 export default function HookGenerator() {
   const [product, setProduct] = useState("");
-  const { data, error, loading, run, signedIn } = useFreeTool<Res>("/api/free/hooks");
+  const { data, error, loading, run, ready, signedIn } = useFreeTool<Res>("/api/free/hooks");
   const auto = useRef(false);
   useEffect(() => {
     const p = new URLSearchParams(location.search).get("product")?.trim();
-    if (auto.current || !p || p.length < 2) return;
+    if (auto.current || !ready || !p || p.length < 2) return;
     auto.current = true;
     setProduct(p);
+    if (sessionStorage.getItem(HERO_AUTORUN) !== p) return;
+    sessionStorage.removeItem(HERO_AUTORUN);
     run({ product: p });
-  }, [run]);
+  }, [run, ready]);
   return (
     <div className="space-y-6">
       <form onSubmit={(e) => (e.preventDefault(), run({ product }))} className="flex gap-2">

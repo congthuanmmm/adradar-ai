@@ -4,8 +4,10 @@ import Link from "next/link";
 import { useState } from "react";
 import { useSession } from "@/lib/hooks/useSession";
 
+export const HERO_AUTORUN = "hookgen-autorun";
+
 export function useFreeTool<T>(endpoint: string) {
-  const { session } = useSession();
+  const { session, ready } = useSession();
   const [data, setData] = useState<T | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -28,7 +30,7 @@ export function useFreeTool<T>(endpoint: string) {
       setLoading(false);
     }
   };
-  return { data, error, loading, run, signedIn: Boolean(session) };
+  return { data, error, loading, run, ready, signedIn: Boolean(session) };
 }
 
 export function Unlock({ locked, what, signedIn }: { locked: number; what: string; signedIn: boolean }) {

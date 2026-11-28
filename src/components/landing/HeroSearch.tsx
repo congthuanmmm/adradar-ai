@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { HERO_AUTORUN } from "@/components/free/shared";
 
 export default function HeroSearch() {
   const router = useRouter();
@@ -10,7 +11,9 @@ export default function HeroSearch() {
     <form
       onSubmit={(e) => {
         e.preventDefault();
-        if (q.trim().length >= 2) router.push(`/free-tools/hook-generator?product=${encodeURIComponent(q.trim())}`);
+        if (q.trim().length < 2) return;
+        sessionStorage.setItem(HERO_AUTORUN, q.trim());
+        router.push(`/free-tools/hook-generator?product=${encodeURIComponent(q.trim())}`);
       }}
       className="mx-auto flex w-full max-w-xl items-center gap-2 rounded-xl bg-white p-2 shadow-2xl shadow-black/30"
     >
