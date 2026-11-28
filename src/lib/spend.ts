@@ -3,10 +3,19 @@ import { supabaseAdmin } from "@/lib/supabase/admin";
 
 const cap = () => Number(process.env.DAILY_SPEND_CAP_USD ?? "1");
 
-export async function todaySpend(): Promise<number> {
+async function spendRows() {
   const day = new Date().toISOString().slice(0, 10);
-  const { data } = await supabaseAdmin.from("api_spend").select("usd").eq("day", day);
-  return (data ?? []).reduce((s, r) => s + Number(r.usd), 0);
+  const { data } = await supabaseAdmin.from("api_spend").select("provider, usd").eq("day", day);
+  return data ?? [];
+}
+
+// Free (no-login) tools are tracked as "free:<provider>" and capped separately.
+export async function todaySpend(): Promise<number> {
+  return (await spendRows()).filter((r) => !r.provider.startsWith("free:")).reduce((s, r) => s + Number(r.usd), 0);
+}
+
+export async function freeSpendToday(): Promise<number> {
+  return (await spendRows()).filter((r) => r.provider.startsWith("free:")).reduce((s, r) => s + Number(r.usd), 0);
 }
 
 export async function overDailyCap() {

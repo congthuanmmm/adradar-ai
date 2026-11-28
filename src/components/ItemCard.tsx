@@ -2,8 +2,9 @@
 
 import type { AdData, Item, VideoData } from "@/lib/types";
 import { ago, fmt } from "@/components/format";
+import { SCALE_STYLE, scaleLabel } from "@/lib/scaling";
 
-export default function ItemCard({ item, onTeardown, onSave, busy }: { item: Item; onTeardown?: () => void; onSave?: () => void; busy?: boolean }) {
+export default function ItemCard({ item, onTeardown, onSave, busy, pagesRunning = 1 }: { item: Item; onTeardown?: () => void; onSave?: () => void; busy?: boolean; pagesRunning?: number }) {
   const ad = item.kind === "ad" ? (item.data as AdData) : null;
   const v = item.kind === "video" ? (item.data as VideoData) : null;
   const thumb = item.data.thumbnail;
@@ -18,6 +19,11 @@ export default function ItemCard({ item, onTeardown, onSave, busy }: { item: Ite
         <span className="absolute left-2 top-2 rounded bg-black/70 px-2 py-0.5 text-xs text-white">
           {item.platform === "meta" ? "Meta Ad" : item.platform === "tiktok" ? "TikTok" : "YT Shorts"}
         </span>
+        {ad && (
+          <span className={`absolute right-2 top-2 rounded px-2 py-0.5 text-xs font-medium ${SCALE_STYLE[scaleLabel(ad, pagesRunning)]}`} title="Signal from days running, variants and Pages using the same copy">
+            {scaleLabel(ad, pagesRunning)}
+          </span>
+        )}
         {v?.sponsored && <span className="absolute right-2 top-2 rounded bg-amber-500 px-2 py-0.5 text-xs text-white">Sponsored</span>}
         {item.relevance != null && item.relevance < 40 && <span className="absolute bottom-2 left-2 rounded bg-zinc-800/70 px-2 py-0.5 text-xs text-white">Low relevance</span>}
       </a>
@@ -29,6 +35,7 @@ export default function ItemCard({ item, onTeardown, onSave, busy }: { item: Ite
             <div className="flex flex-wrap gap-1 text-xs">
               <span className="rounded bg-indigo-50 px-2 py-0.5 text-indigo-700" title="Signal only, not proof of profitability">{ad.daysRunning}d running</span>
               <span className="rounded bg-zinc-100 px-2 py-0.5">{ad.variantCount} variants</span>
+              {pagesRunning > 1 && <span className="rounded bg-zinc-100 px-2 py-0.5">{pagesRunning} pages</span>}
               <span className="rounded bg-zinc-100 px-2 py-0.5">{ad.funnel}</span>
             </div>
           </>

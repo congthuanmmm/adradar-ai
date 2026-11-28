@@ -22,7 +22,9 @@ export default function Login() {
   const [err, setErr] = useState("");
   useEffect(() => {
     const { data } = supabase.auth.onAuthStateChange((e) => e === "PASSWORD_RECOVERY" && setMode("reset"));
-    if (new URLSearchParams(location.search).has("reset")) setMode("reset");
+    const q = new URLSearchParams(location.search);
+    if (q.has("reset")) setMode("reset");
+    else if (q.get("mode") === "signup") setMode("signup");
     return () => data.subscription.unsubscribe();
   }, []);
   useEffect(() => {

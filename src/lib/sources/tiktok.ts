@@ -125,3 +125,18 @@ export async function searchTikTok(query: string, country: string, pages = 2, al
     .sort((a, b) => b.views - a.views);
   return { videos, costUsd: res.costUsd, provider, credits: res.credits ?? 0, fallbackReason };
 }
+
+/** Looks up a single TikTok video by URL via ScrapeCreators (1 credit). */
+export async function tiktokVideoByUrl(url: string) {
+  const key = process.env.SCRAPECREATORS_API_KEY;
+  if (!key) throw new Error("SCRAPECREATORS_API_KEY missing");
+  const minCredits = Number(process.env.SC_MIN_CREDITS ?? "10");
+  const state = await getState<{ remaining: number }>("scrapecreators");
+  if (state && state.remaining <= minCredits) throw new Error("TikTok lookups are paused right now");
+  const r = await fetch(`https://api.scrapecreators.com/v2/tiktok/video?${new URLSearchParams({ url })}`, { headers: { "x-api-key": key } });
+  if (!r.ok) throw new Error(`ScrapeCreators ${r.status}`);
+  const j = await r.json();
+  if (typeof j.credits_remaining === "number") await setState("scrapecreators", { remaining: j.credits_remaining });
+  if (!j.aweme_detail?.aweme_id) throw new Error("Video not found");
+  return { video: fromSC(j.aweme_detail), costUsd: (j.credits_charged ?? 1) * SC_PRICE_PER_CREDIT, credits: j.credits_charged ?? 1 };
+}

@@ -30,6 +30,7 @@ export default function Header({ refreshKey = 0 }: { refreshKey?: number }) {
           <Link href="/app">Search</Link>
           <Link href="/app/boards">Swipe Boards</Link>
           <Link href="/app/teardowns">Teardowns</Link>
+          <Link href="/free-tools">Free Tools</Link>
           <Link href="/pricing">Pricing</Link>
         </nav>
         <div className="ml-auto flex items-center gap-3">

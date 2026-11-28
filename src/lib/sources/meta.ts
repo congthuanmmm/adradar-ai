@@ -27,10 +27,10 @@ type RawAd = {
   };
 };
 
-export async function searchMetaAds(query: string, country: string, max = 30) {
+export async function searchMetaAds(query: string, country: string, max = 30, pageId?: string) {
   const { items, costUsd } = await runActor<RawAd>(
     "igolaizola~facebook-ad-library-scraper",
-    { query, country, activeStatus: "active", mediaType: "all", sortBy: "impressions", maxItems: max },
+    { ...(pageId ? { pageId } : { query }), country, activeStatus: "active", mediaType: "all", sortBy: "impressions", maxItems: max },
     0.1,
     120,
   );
