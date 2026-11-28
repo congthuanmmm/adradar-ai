@@ -34,10 +34,10 @@ export function useFreeTool<T>(endpoint: string) {
 export function Unlock({ locked, what, signedIn }: { locked: number; what: string; signedIn: boolean }) {
   if (signedIn) return <SignedInCta />;
   return (
-    <div className="rounded-lg border border-indigo-200 bg-indigo-50 p-4 text-sm">
-      {locked > 0 && <p className="font-medium text-indigo-900">🔒 {locked} more {what} hidden.</p>}
-      <p className="mt-1 text-indigo-900">Sign up free to see everything, save to swipe boards and get 3 full searches + 2 AI teardowns. No card needed.</p>
-      <Link href="/login?mode=signup&next=/app" className="mt-3 inline-block rounded-md bg-indigo-600 px-4 py-2 font-medium text-white">Sign up free</Link>
+    <div className="rounded-lg border border-ink/15 bg-signal/30 p-4 text-sm">
+      {locked > 0 && <p className="font-medium text-ink">🔒 {locked} more {what} hidden.</p>}
+      <p className="mt-1 text-ink">Sign up free to see everything, save to swipe boards and get 3 full searches + 2 AI teardowns. No card needed.</p>
+      <Link href="/login?mode=signup&next=/app" className="mt-3 inline-block rounded-md bg-ink px-4 py-2 font-medium text-white">Sign up free</Link>
     </div>
   );
 }
@@ -45,7 +45,7 @@ export function Unlock({ locked, what, signedIn }: { locked: number; what: strin
 function SignedInCta() {
   return (
     <div className="rounded-lg border border-zinc-200 bg-zinc-50 p-4 text-sm">
-      Want the full breakdown? Search this product in <Link href="/app" className="font-medium text-indigo-700 underline">AdRadar</Link> to find running ads and viral videos, run an AI teardown and save to a board.
+      Want the full breakdown? Search this product in <Link href="/app" className="font-medium text-ink underline">AdRadar</Link> to find running ads and viral videos, run an AI teardown and save to a board.
     </div>
   );
 }
@@ -59,7 +59,7 @@ export function ToolHeader({ emoji, title, subtitle }: { emoji: string; title: s
   return (
     <div className="mb-6">
       <Link href="/free-tools" className="text-sm text-zinc-500">← All free tools</Link>
-      <h1 className="mt-2 text-3xl font-bold tracking-tight">{emoji} {title}</h1>
+      <h1 className="mt-2 text-[clamp(2.25rem,4.5vw,3.5rem)] font-bold leading-none text-ink">{emoji} {title}</h1>
       <p className="mt-2 text-zinc-600">{subtitle}</p>
     </div>
   );

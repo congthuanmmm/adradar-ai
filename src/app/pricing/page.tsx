@@ -15,17 +15,20 @@ export default function Pricing() {
     <>
       <Header />
       <main className="mx-auto max-w-6xl px-4 py-12">
-        <h1 className="text-center text-3xl font-bold">Pricing</h1>
-        <p className="mt-2 text-center text-sm text-zinc-500">Paid plans are launching soon. Start with the free trial today.</p>
-        <div className="mt-8 grid gap-4 md:grid-cols-4">
-          {plans.map((p) => (
-            <div key={p.name} className="rounded-lg border border-zinc-200 bg-white p-5">
-              <h2 className="font-semibold">{p.name}</h2>
-              <div className="mt-1 text-2xl font-bold">{p.price}</div>
-              <ul className="mt-4 space-y-1 text-sm text-zinc-600">{p.items.map((i) => <li key={i}>✓ {i}</li>)}</ul>
-              <Link href="/app" className="mt-5 block rounded-md bg-indigo-600 py-2 text-center text-sm font-medium text-white">{p.price === "$0" ? "Start free" : "Join waitlist"}</Link>
-            </div>
-          ))}
+        <h1 className="text-center text-[clamp(2.5rem,5vw,4.5rem)] font-bold leading-none text-ink">Simple plans that grow with your testing</h1>
+        <p className="mt-4 text-center text-zinc-600">Paid plans are launching soon. Start with the free trial today.</p>
+        <div className="mt-12 grid gap-4 md:grid-cols-4">
+          {plans.map((p) => {
+            const hot = p.name === "Pro";
+            return (
+              <div key={p.name} className={`flex flex-col rounded-2xl p-6 ${hot ? "bg-ink text-white" : "border border-zinc-200 bg-white"}`}>
+                <h2 className="font-semibold">{p.name}</h2>
+                <div className={`mt-2 font-display text-4xl font-bold ${hot ? "text-signal" : "text-ink"}`}>{p.price}</div>
+                <ul className={`mt-6 flex-1 space-y-2 ${hot ? "text-zinc-300" : "text-zinc-600"}`}>{p.items.map((i) => <li key={i}>✓ {i}</li>)}</ul>
+                <Link href={p.price === "$0" ? "/login?mode=signup&next=/app" : "/app"} className={`mt-6 block rounded-lg py-2.5 text-center font-medium transition-colors duration-150 ${hot ? "bg-signal text-ink hover:bg-white" : "bg-ink text-white hover:bg-ink-soft"}`}>{p.price === "$0" ? "Start free" : "Join waitlist"}</Link>
+              </div>
+            );
+          })}
         </div>
       </main>
     </>

@@ -55,8 +55,8 @@ export default function TeardownPage({ params }: { params: Promise<{ id: string 
         <aside className="space-y-2">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           {d.thumbnail && <img src={d.thumbnail} alt="" className="w-full rounded-lg" referrerPolicy="no-referrer" />}
-          <a href={src} target="_blank" rel="noreferrer" className="block text-sm text-indigo-600 underline">Open original</a>
-          <div className="rounded bg-indigo-50 p-2 text-sm"><b>Angle:</b> {t.angle}</div>
+          <a href={src} target="_blank" rel="noreferrer" className="block text-sm text-ink underline">Open original</a>
+          <div className="rounded bg-signal/30 p-2 text-sm"><b>Angle:</b> {t.angle}</div>
         </aside>
         <div className="space-y-4">
           <Section title="Summary"><p>{t.summary}</p><p className="mt-2"><b>Replicable formula:</b> {t.replicable_formula}</p></Section>
@@ -85,7 +85,7 @@ export default function TeardownPage({ params }: { params: Promise<{ id: string 
               <input placeholder="Price / offer (optional)" value={product.price} onChange={(e) => setProduct({ ...product, price: e.target.value })} className="rounded border px-2 py-1.5" />
               <textarea required placeholder="Key benefits / USP" value={product.benefits} onChange={(e) => setProduct({ ...product, benefits: e.target.value })} className="rounded border px-2 py-1.5 md:col-span-2" />
               <input placeholder="Target audience (optional)" value={product.audience} onChange={(e) => setProduct({ ...product, audience: e.target.value })} className="rounded border px-2 py-1.5 md:col-span-2" />
-              <button disabled={busy} className="rounded bg-indigo-600 py-2 font-medium text-white disabled:opacity-50 md:col-span-2">{busy ? "Writing brief…" : "Generate brief"}</button>
+              <button disabled={busy} className="rounded bg-ink py-2 font-medium text-white disabled:opacity-50 md:col-span-2">{busy ? "Writing brief…" : "Generate brief"}</button>
               {err && <p className="text-red-600">{err}</p>}
             </form>
           </Section>

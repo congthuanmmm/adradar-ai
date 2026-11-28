@@ -36,7 +36,7 @@ export default function SaveDialog({ token, itemId, onClose }: { token: string; 
         </div>
         <div className="mt-3 flex gap-2">
           <input value={name} onChange={(e) => setName(e.target.value)} placeholder="New board name" className="flex-1 rounded border px-2 py-1" />
-          <button onClick={create} disabled={!name} className="rounded bg-indigo-600 px-2 text-white disabled:opacity-50">Create</button>
+          <button onClick={create} disabled={!name} className="rounded bg-ink px-2 text-white disabled:opacity-50">Create</button>
         </div>
         {msg && <p className="mt-2 text-xs">{msg}</p>}
       </div>

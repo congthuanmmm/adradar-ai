@@ -15,7 +15,7 @@ export default async function SharePage({ params }: { params: Promise<{ slug: st
   const rows = await boardItems(board.id, false);
   return (
     <main className="mx-auto max-w-7xl px-4 py-8">
-      <p className="text-xs text-zinc-500">Shared swipe board · <Link href="/" className="text-indigo-600">{APP_NAME}</Link></p>
+      <p className="text-xs text-zinc-500">Shared swipe board · <Link href="/" className="text-ink">{APP_NAME}</Link></p>
       <h1 className="mb-6 text-2xl font-bold">{board.name}</h1>
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
         {rows.map((r) => {
