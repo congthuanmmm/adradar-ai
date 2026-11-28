@@ -34,7 +34,7 @@ export default function Login() {
     setErr("");
     try {
       if (mode === "forgot") {
-        const { error } = await supabase.auth.resetPasswordForEmail(email.trim().toLowerCase(), { redirectTo: `${location.origin}/login?reset=1` });
+        const { error } = await supabase.auth.resetPasswordForEmail(email.trim().toLowerCase(), { redirectTo: `${location.origin}/login?reset=1&next=${encodeURIComponent(safeNext())}` });
         if (error) throw new Error(error.message);
         setInfo(`If ${email} has an account, a reset link is on its way.`);
         return;
