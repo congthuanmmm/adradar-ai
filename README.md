@@ -12,7 +12,15 @@ npm install
 npm run dev
 ```
 
-Apply `supabase/migrations/*.sql` to a fresh Supabase project (SQL editor or Management API).
+Apply `supabase/migrations/*.sql` to a fresh Supabase project (SQL editor or Management API), then set Auth → `disable_signup = true` (signups go through `/api/signup`).
+
+Admin accounts (`ADMIN_EMAILS`) cannot self-register. Create each one once with the service key, then sign in via **Forgot password** on `/login`:
+
+```bash
+curl -X POST "$NEXT_PUBLIC_SUPABASE_URL/auth/v1/admin/users" -H "apikey: $SUPABASE_SERVICE_ROLE_KEY" \
+  -H "Authorization: Bearer $SUPABASE_SERVICE_ROLE_KEY" -H "Content-Type: application/json" \
+  -d '{"email":"owner@example.com","password":"'"$(openssl rand -hex 24)"'","email_confirm":true}'
+```
 
 ## Data sources & cost guards
 
