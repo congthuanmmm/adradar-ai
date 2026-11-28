@@ -31,6 +31,7 @@ export default function Home() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      <main>
       <section className="relative isolate flex min-h-[100dvh] flex-col overflow-hidden bg-ink text-white">
         <Header tone="dark" />
         <Image src="/images/hero.webp" alt="" fill priority sizes="100vw" className="-z-10 object-cover opacity-70" />
@@ -153,6 +154,7 @@ export default function Home() {
           <Link href="/login?mode=signup&next=/app" className="rounded-lg bg-ink px-6 py-3 font-medium text-white transition-colors duration-150 hover:bg-ink-soft">Start free with 3 searches</Link>
         </div>
       </section>
+      </main>
     </>
   );
 }
