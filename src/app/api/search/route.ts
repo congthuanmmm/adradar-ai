@@ -36,7 +36,11 @@ export async function POST(req: Request) {
   const enc = new TextEncoder();
   const stream = new ReadableStream({
     async start(ctl) {
-      const send = (event: string, data: unknown) => ctl.enqueue(enc.encode(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`));
+      const send = (event: string, data: unknown) => {
+        try {
+          ctl.enqueue(enc.encode(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`));
+        } catch {}
+      };
       let total = 0;
       const sources: Record<string, unknown> = {};
       let ok = 0;
@@ -46,7 +50,6 @@ export async function POST(req: Request) {
         if (c) {
           send("items", { platform: p, items: c.items, cached: true });
           sources[p] = { cached: true, count: c.items.length };
-          ok++;
         }
       }
 
@@ -57,6 +60,8 @@ export async function POST(req: Request) {
         } catch {}
         send("keywords", { keywords });
       }
+      const capped = missing.length > 0 && (await overDailyCap());
+      if (capped) for (const p of missing) send("error", { platform: p, error: "Daily data budget reached" });
       const extra = keywords[0];
 
       const score = async (p: Platform, items: Item[]) => {
@@ -73,7 +78,7 @@ export async function POST(req: Request) {
         }
       };
 
-      const tasks = missing.map(async (p) => {
+      const tasks = (capped ? [] : missing).map(async (p) => {
         try {
           let list: (AdData | VideoData)[] = [];
           let cost = 0;
@@ -124,7 +129,9 @@ export async function POST(req: Request) {
         user_id: user.id, query, country, keywords, cached: missing.length === 0, cost_usd: total, sources,
       });
       send("done", { cached: missing.length === 0, refunded: missing.length > 0 && ok === 0 });
-      ctl.close();
+      try {
+        ctl.close();
+      } catch {}
     },
   });
   return new Response(stream, { headers: { "Content-Type": "text/event-stream", "Cache-Control": "no-store", Connection: "keep-alive" } });
