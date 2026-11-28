@@ -21,8 +21,8 @@ export default function HookAnalyzer() {
   return (
     <div className="space-y-6">
       <form onSubmit={(e) => (e.preventDefault(), run({ url }))} className="flex gap-2">
-        <input value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://www.tiktok.com/@creator/video/… or youtube.com/shorts/…" className="flex-1 rounded-md border border-zinc-300 px-3 py-2" />
-        <button disabled={loading || !url.trim()} className="rounded-md btn-grad px-5 py-2 font-medium disabled:opacity-50">
+        <input value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://www.tiktok.com/@creator/video/… or youtube.com/shorts/…" className="min-w-0 flex-1 rounded-md border border-zinc-300 px-3 py-2" />
+        <button disabled={loading || !url.trim()} className="shrink-0 rounded-md btn-grad px-5 py-2 font-medium disabled:opacity-50">
           {loading ? "Watching… 🧐" : "Analyze hook"}
         </button>
       </form>

@@ -19,7 +19,7 @@ export default function Marquee() {
               style={{ mask: `url(/logos/${slug}.svg) center/contain no-repeat`, WebkitMask: `url(/logos/${slug}.svg) center/contain no-repeat` }}
             />
             <b className="font-display font-medium text-ink">{name}</b>
-            <span className="ml-8 h-1.5 w-1.5 rounded-full bg-cyan/60" />
+            <span className="mq-dot ml-8 h-1.5 w-1.5 rounded-full bg-cyan/60" />
           </li>
         ))}
       </ul>
