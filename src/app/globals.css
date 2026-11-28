@@ -146,6 +146,45 @@ select option {
 }
 
 
+.pan-frame {
+  container-type: size;
+}
+
+.pan-img {
+  animation: pan 14s linear infinite paused;
+}
+
+@media (hover: hover) {
+  .pan-frame:hover .pan-img {
+    animation-play-state: running;
+  }
+
+  .pan-frame:hover .pan-hint {
+    opacity: 0;
+  }
+}
+
+@media (hover: none) {
+  .pan-hint {
+    display: none;
+  }
+}
+
+.pan-frame.playing .pan-img {
+  animation-play-state: running;
+}
+
+@keyframes pan {
+  0%,
+  6% {
+    transform: translateY(0);
+  }
+  92%,
+  100% {
+    transform: translateY(calc(-100% + 100cqh));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -164,6 +203,14 @@ select option {
   .mq-dot {
     display: none;
   }
+  .pan-img {
+    animation: none;
+  }
+
+  .pan-hint {
+    display: none;
+  }
+
   .marquee-track {
     width: auto;
     flex-wrap: wrap;
