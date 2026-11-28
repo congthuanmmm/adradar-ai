@@ -6,6 +6,7 @@ import { writeBrief, type Teardown } from "@/lib/ai/gemini";
 export const runtime = "nodejs";
 export const maxDuration = 120;
 const DAILY_BRIEFS = 20;
+const clip = (v: unknown, n: number) => Array.from(String(v)).slice(0, n).join("");
 
 export async function POST(req: Request) {
   const user = await getUser(req);
@@ -19,9 +20,10 @@ export async function POST(req: Request) {
   if ((count ?? 0) >= DAILY_BRIEFS) return json({ error: "Daily brief limit reached" }, 429);
   if (await overDailyCap()) return json({ error: "Daily AI budget reached" }, 429);
   try {
-    const clean = { name: String(product.name).slice(0, 100), benefits: String(product.benefits).slice(0, 600), price: product.price ? String(product.price).slice(0, 40) : undefined, audience: product.audience ? String(product.audience).slice(0, 200) : undefined };
+    const clean = { name: clip(product.name, 100), benefits: clip(product.benefits, 600), price: product.price ? clip(product.price, 40) : undefined, audience: product.audience ? clip(product.audience, 200) : undefined };
     const { data: result } = await writeBrief(t.result as Teardown, clean);
-    const { data: row } = await supabaseAdmin.from("briefs").insert({ user_id: user.id, teardown_id: t.id, product: clean, result }).select("id, result, product, created_at").single();
+    const { data: row, error } = await supabaseAdmin.from("briefs").insert({ user_id: user.id, teardown_id: t.id, product: clean, result }).select("id, result, product, created_at").single();
+    if (error) throw error;
     return json({ brief: row });
   } catch (e) {
     return json({ error: (e as Error).message || "Brief failed" }, 502);
