@@ -2,7 +2,7 @@ import { after } from "next/server";
 import { getUser, json } from "@/lib/auth";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { ownBoard } from "@/lib/boards";
-import { backupUrl, r2Enabled } from "@/lib/r2";
+import { backupUrl, r2Enabled, VIDEO_CAP_BYTES } from "@/lib/r2";
 import type { AdData, VideoData } from "@/lib/types";
 
 export const runtime = "nodejs";
@@ -28,7 +28,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
         if (d.thumbnail) patch.thumb_key = await backupUrl(d.thumbnail, `thumbs/${item.id}.jpg`, 5 * 1024 * 1024);
       } catch {}
       try {
-        if (d.videoUrl && d.platform !== "youtube") patch.media_key = await backupUrl(d.videoUrl, `videos/${item.id}.mp4`);
+        if (d.videoUrl && d.platform !== "youtube") patch.media_key = await backupUrl(d.videoUrl, `videos/${item.id}.mp4`, undefined, VIDEO_CAP_BYTES);
       } catch {}
       if (Object.keys(patch).length) await supabaseAdmin.from("board_items").update(patch).eq("board_id", id).eq("item_id", itemId);
     });

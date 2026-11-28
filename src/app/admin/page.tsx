@@ -9,7 +9,7 @@ type Data = {
   users: { email: string; created_at: string; search_credits: number; teardown_credits: number; searches_total: number; teardowns_total: number }[];
   spend: { day: string; provider: string; usd: number; units: number; calls: number }[];
   searches: { query: string; country: string; cached: boolean; cost_usd: number; created_at: string }[];
-  cacheHitRate: number; scrapecreatorsRemaining: number | null; dailyCapUsd: number;
+  cacheHitRate: number; scrapecreatorsRemaining: number | null; dailyCapUsd: number; r2Bytes: number | null; r2VideoCapBytes: number;
 };
 
 export default function Admin() {
@@ -29,12 +29,13 @@ export default function Admin() {
     <>
       <Header />
       <main className="mx-auto max-w-6xl space-y-6 px-4 py-6 text-sm">
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-6">
           <Card l="Users" v={String(data.users.length)} />
           <Card l="Spend today" v={`$${todayUsd.toFixed(3)} / $${data.dailyCapUsd}`} />
           <Card l="Cache hit rate (last 100)" v={`${Math.round(data.cacheHitRate * 100)}%`} />
           <Card l="ScrapeCreators credits left" v={String(data.scrapecreatorsRemaining ?? "—")} />
           <Card l="Searches (last 100)" v={String(data.searches.length)} />
+          <Card l="R2 storage / video cap" v={data.r2Bytes === null ? "—" : `${(data.r2Bytes / 1024 ** 3).toFixed(2)} / ${(data.r2VideoCapBytes / 1024 ** 3).toFixed(0)} GB`} />
         </div>
         <section><h2 className="mb-2 font-semibold">API spend (14 days)</h2>
           <table className="w-full bg-white text-left"><thead><tr className="text-zinc-500"><th>Day</th><th>Provider</th><th>USD</th><th>Units</th><th>Calls</th></tr></thead>

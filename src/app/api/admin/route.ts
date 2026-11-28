@@ -1,6 +1,7 @@
 import { getUser, isAdmin, json } from "@/lib/auth";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { getState } from "@/lib/spend";
+import { bucketBytes, r2Enabled, VIDEO_CAP_BYTES } from "@/lib/r2";
 
 export async function GET(req: Request) {
   const user = await getUser(req);
@@ -12,6 +13,7 @@ export async function GET(req: Request) {
     supabaseAdmin.from("searches").select("query, country, cached, cost_usd, sources, created_at").order("created_at", { ascending: false }).limit(100),
     getState<{ remaining: number }>("scrapecreators"),
   ]);
+  const r2Bytes = r2Enabled() ? await bucketBytes().catch(() => null) : null;
   const s = searches.data ?? [];
   return json({
     users: profiles.data ?? [],
@@ -20,5 +22,7 @@ export async function GET(req: Request) {
     cacheHitRate: s.length ? s.filter((x) => x.cached).length / s.length : 0,
     scrapecreatorsRemaining: sc?.remaining ?? null,
     dailyCapUsd: Number(process.env.DAILY_SPEND_CAP_USD ?? "1"),
+    r2Bytes,
+    r2VideoCapBytes: VIDEO_CAP_BYTES,
   });
 }
