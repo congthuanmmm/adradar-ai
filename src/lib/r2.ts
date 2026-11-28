@@ -25,8 +25,8 @@ export async function exists(key: string) {
 
 const GB = 1024 ** 3;
 // Free tier is 10 GB: videos stop at R2_VIDEO_CAP_GB, everything (thumbnails) stops at R2_HARD_CAP_GB.
-export const VIDEO_CAP_BYTES = Number(process.env.R2_VIDEO_CAP_GB ?? "8") * GB;
 export const HARD_CAP_BYTES = Number(process.env.R2_HARD_CAP_GB ?? "9.5") * GB;
+export const VIDEO_CAP_BYTES = Math.min(Number(process.env.R2_VIDEO_CAP_GB ?? "8") * GB, HARD_CAP_BYTES);
 
 export async function bucketBytes() {
   let total = 0;
