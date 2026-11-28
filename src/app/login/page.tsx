@@ -6,8 +6,10 @@ import { useSession } from "@/lib/hooks/useSession";
 import Header from "@/components/Header";
 
 function safeNext() {
-  const n = new URLSearchParams(location.search).get("next") ?? "";
-  return n.startsWith("/") && !n.startsWith("//") && !n.startsWith("/\\") ? n : "/app";
+  const n = new URLSearchParams(location.search).get("next");
+  if (!n?.startsWith("/")) return "/app";
+  const u = new URL(n, location.origin);
+  return u.origin === location.origin ? u.pathname + u.search + u.hash : "/app";
 }
 
 export default function Login() {
