@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import Header, { useMe } from "@/components/Header";
 import ItemCard from "@/components/ItemCard";
 import SaveDialog from "@/components/SaveDialog";
+import SearchProgress, { type Step, type StepState } from "@/components/SearchProgress";
 import { authFetch } from "@/lib/hooks/useSession";
 import { COUNTRIES } from "@/lib/site";
 import type { AdData, Item, Platform, VideoData } from "@/lib/types";
@@ -23,6 +24,7 @@ export default function SearchPage() {
   const [keywords, setKeywords] = useState<string[]>([]);
   const [err, setErr] = useState("");
   const [running, setRunning] = useState(false);
+  const [run, setRun] = useState<{ started: number; ended: number | null; kw: StepState; ai: StepState; cached: Platform[] } | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
   const [saving, setSaving] = useState<string | null>(null);
   const [hideLow, setHideLow] = useState(true);
@@ -35,9 +37,11 @@ export default function SearchPage() {
     setErr(""); setErrors({}); setKeywords([]); setRunning(true);
     setItems({ meta: [], tiktok: [], youtube: [] });
     setStatus({ meta: "loading", tiktok: "loading", youtube: "loading" });
+    setRun({ started: Date.now(), ended: null, kw: "loading", ai: "idle", cached: [] });
     const r = await authFetch(session.access_token, "/api/search", { method: "POST", body: JSON.stringify({ query, country }) });
     if (!r.ok || !r.body) {
       setErr((await r.json().catch(() => ({}))).error ?? "Search failed");
+      setRun(null);
       setStatus({ meta: "idle", tiktok: "idle", youtube: "idle" });
       setRunning(false);
       return;
@@ -57,15 +61,20 @@ export default function SearchPage() {
         if (ev === "items") {
           setItems((s) => ({ ...s, [data.platform]: data.items }));
           setStatus((s) => ({ ...s, [data.platform]: "done" }));
+          setRun((x) => x && (data.cached ? { ...x, cached: [...x.cached, data.platform] } : { ...x, ai: "loading" }));
         } else if (ev === "scores") {
           setItems((s) => ({ ...s, [data.platform]: s[data.platform as Platform].map((i) => ({ ...i, relevance: data.scores[i.id] ?? i.relevance })) }));
         } else if (ev === "error") {
           setErrors((s) => ({ ...s, [data.platform]: data.error }));
           setStatus((s) => ({ ...s, [data.platform]: "error" }));
-        } else if (ev === "keywords") setKeywords(data.keywords);
+        } else if (ev === "keywords") {
+          setKeywords(data.keywords);
+          setRun((x) => x && { ...x, kw: "done" });
+        } else if (ev === "done") setRun((x) => x && { ...x, kw: "done", ai: "done", ended: Date.now() });
       }
     }
     setRunning(false);
+    setRun((x) => x && (x.ended ? x : { ...x, ended: Date.now(), ai: x.ai === "done" ? "done" : "error" }));
     setRefresh((n) => n + 1);
   }
 
@@ -91,6 +100,19 @@ export default function SearchPage() {
     [items, hideLow],
   );
   const list = tab === "ads" ? ads : viral;
+  const steps: Step[] = run
+    ? [
+        { key: "kw", label: "Related keywords", state: run.kw },
+        ...(["meta", "tiktok", "youtube"] as Platform[]).map((p) => ({
+          key: p,
+          label: { meta: "Meta Ad Library", tiktok: "TikTok", youtube: "YouTube Shorts" }[p],
+          state: status[p] as StepState,
+          count: items[p].length,
+          note: errors[p] ?? (run.cached.includes(p) ? "cached" : undefined),
+        })),
+        { key: "ai", label: "AI relevance check", state: run.ai },
+      ]
+    : [];
   const loadingTab = tab === "ads" ? status.meta === "loading" : status.tiktok === "loading" || status.youtube === "loading";
 
   return (
@@ -107,6 +129,7 @@ export default function SearchPage() {
           </button>
         </form>
         {err && <p className="mt-3 text-sm text-red-600">{err}{err.includes("credits") && <> · <a href="/pricing" className="underline">Upgrade</a></>}</p>}
+        {run && <SearchProgress steps={steps} started={run.started} ended={run.ended} summary={`${items.tiktok.length + items.youtube.length} videos, ${items.meta.length} ads`} />}
         {keywords.length > 0 && <p className="mt-2 text-xs text-zinc-500">Related keywords: {keywords.join(", ")}</p>}
 
         <div className="mt-6 flex flex-wrap items-center gap-2 border-b border-zinc-200 text-sm">

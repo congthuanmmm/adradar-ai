@@ -3,7 +3,8 @@ import { createHash } from "crypto";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import type { AdData, Item, Platform, VideoData } from "@/lib/types";
 
-const TTL_HOURS = 48;
+// TikTok CDN image/video links expire after ~24h, so its results must be refetched sooner.
+const TTL_HOURS: Record<Platform, number> = { meta: 48, youtube: 48, tiktok: 20 };
 
 export const cacheKey = (platform: Platform, query: string, country: string) =>
   createHash("sha256").update(`${platform}|${query.trim().toLowerCase()}|${country}`).digest("hex").slice(0, 32);
@@ -37,6 +38,6 @@ export async function writeCache(platform: Platform, query: string, country: str
     item_ids: items.map((i) => i.id),
     meta, cost_usd: costUsd,
     created_at: new Date().toISOString(),
-    expires_at: new Date(Date.now() + TTL_HOURS * 3600_000).toISOString(),
+    expires_at: new Date(Date.now() + TTL_HOURS[platform] * 3600_000).toISOString(),
   });
 }
