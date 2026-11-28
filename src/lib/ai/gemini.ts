@@ -36,10 +36,10 @@ async function generate<T>(preferred: string, parts: Part[], schema: Schema, sys
   }
   if (!res) throw new Error("AI unavailable");
   const u = res.usageMetadata;
-  if (!res.text?.trim()) throw new Error("AI returned an empty response");
   const [pin, pout] = PRICE[model] ?? [0.3, 2.5];
   const cost = ((u?.promptTokenCount ?? 0) * pin + ((u?.candidatesTokenCount ?? 0) + (u?.thoughtsTokenCount ?? 0)) * pout) / 1e6;
   await addSpend("gemini", cost, (u?.totalTokenCount ?? 0));
+  if (!res.text?.trim()) throw new Error("AI returned an empty response");
   return { data: JSON.parse(res.text) as T, costUsd: cost };
 }
 
