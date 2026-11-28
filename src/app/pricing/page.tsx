@@ -21,11 +21,11 @@ export default function Pricing() {
           {plans.map((p) => {
             const hot = p.name === "Pro";
             return (
-              <div key={p.name} className={`flex flex-col rounded-2xl p-6 ${hot ? "bg-ink text-white" : "border border-zinc-200 bg-white"}`}>
+              <div key={p.name} className={`flex flex-col rounded-2xl p-6 ${hot ? "border border-cyan/50 bg-surface shadow-[0_0_60px_-10px_rgba(56,232,208,0.35)]" : "border border-white/10 bg-white/[0.03] backdrop-blur"}`}>
                 <h2 className="font-semibold">{p.name}</h2>
-                <div className={`mt-2 font-display text-4xl font-bold ${hot ? "text-signal" : "text-ink"}`}>{p.price}</div>
-                <ul className={`mt-6 flex-1 space-y-2 ${hot ? "text-zinc-300" : "text-zinc-600"}`}>{p.items.map((i) => <li key={i}>✓ {i}</li>)}</ul>
-                <Link href={p.price === "$0" ? "/login?mode=signup&next=/app" : "/app"} className={`mt-6 block rounded-lg py-2.5 text-center font-medium transition-colors duration-150 ${hot ? "bg-signal text-ink hover:bg-white" : "bg-ink text-white hover:bg-ink-soft"}`}>{p.price === "$0" ? "Start free" : "Join waitlist"}</Link>
+                <div className={`mt-2 font-display text-4xl font-bold ${hot ? "text-grad" : "text-ink"}`}>{p.price}</div>
+                <ul className={`mt-6 flex-1 space-y-2 text-zinc-600`}>{p.items.map((i) => <li key={i}>✓ {i}</li>)}</ul>
+                <Link href={p.price === "$0" ? "/login?mode=signup&next=/app" : "/app"} className={`mt-6 block rounded-lg py-2.5 text-center font-medium transition-colors duration-150 ${hot ? "btn-grad" : "border border-white/15 hover:border-cyan/60 hover:text-cyan"}`}>{p.price === "$0" ? "Start free" : "Join waitlist"}</Link>
               </div>
             );
           })}

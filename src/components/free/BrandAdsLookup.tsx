@@ -20,7 +20,7 @@ export default function BrandAdsLookup() {
         <select value={country} onChange={(e) => setCountry(e.target.value)} className="rounded-md border border-zinc-300 px-2 py-2">
           {COUNTRIES.map((c) => <option key={c.code} value={c.code}>{c.name}</option>)}
         </select>
-        <button disabled={loading || query.trim().length < 2} className="rounded-md bg-ink px-5 py-2 font-medium text-white disabled:opacity-50">
+        <button disabled={loading || query.trim().length < 2} className="rounded-md btn-grad px-5 py-2 font-medium disabled:opacity-50">
           {loading ? "Stalking… 🕵️" : "Look up ads"}
         </button>
       </form>
@@ -30,7 +30,7 @@ export default function BrandAdsLookup() {
         <>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
             {([["Active ads", data.summary.total], ["Pages", data.summary.pages], ["Avg days running", data.summary.avgDays], ["Scaling", data.summary.scaling], ["Video ads", data.summary.video]] as const).map(([k, v]) => (
-              <div key={k} className="rounded-md border border-zinc-200 bg-white p-3">
+              <div key={k} className="rounded-md border border-zinc-200 bg-surface p-3">
                 <div className="text-2xl font-bold">{v}</div>
                 <div className="text-xs text-zinc-500">{k}</div>
               </div>
@@ -39,7 +39,7 @@ export default function BrandAdsLookup() {
           {data.summary.total === 0 && <p className="text-sm text-zinc-600">No active ads found. Try the brand name or the Facebook Page link instead.</p>}
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
             {data.ads.map((a) => (
-              <a key={a.externalId} href={a.libraryUrl} target="_blank" rel="noreferrer" className="overflow-hidden rounded-lg border border-zinc-200 bg-white text-sm">
+              <a key={a.externalId} href={a.libraryUrl} target="_blank" rel="noreferrer" className="overflow-hidden rounded-lg border border-zinc-200 bg-surface text-sm">
                 <div className="relative aspect-square bg-zinc-100">
                   {a.thumbnail && (
                     // eslint-disable-next-line @next/next/no-img-element
@@ -51,7 +51,7 @@ export default function BrandAdsLookup() {
                   <div className="font-medium">{a.pageName}</div>
                   <p className="line-clamp-2 text-zinc-600">{a.body || a.title}</p>
                   <div className="mt-2 flex flex-wrap gap-1 text-xs">
-                    <span className="rounded bg-signal/30 px-2 py-0.5 text-ink">{a.daysRunning}d running</span>
+                    <span className="rounded bg-cyan/10 px-2 py-0.5 text-ink">{a.daysRunning}d running</span>
                     <span className="rounded bg-zinc-100 px-2 py-0.5">{a.variantCount} variants</span>
                     {a.pagesRunning > 1 && <span className="rounded bg-zinc-100 px-2 py-0.5">{a.pagesRunning} pages</span>}
                   </div>

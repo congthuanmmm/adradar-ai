@@ -25,8 +25,8 @@ export default function SaveDialog({ token, itemId, onClose }: { token: string; 
     else setMsg(j.error);
   }
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40" onClick={onClose}>
-      <div className="w-80 rounded-lg bg-white p-4 text-sm" onClick={(e) => e.stopPropagation()}>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60" onClick={onClose}>
+      <div className="w-80 rounded-lg bg-surface p-4 text-sm" onClick={(e) => e.stopPropagation()}>
         <h3 className="mb-2 font-semibold">Save to swipe board</h3>
         <input value={tags} onChange={(e) => setTags(e.target.value)} placeholder="Tags: hook, ugc, before-after" className="mb-3 w-full rounded border px-2 py-1" />
         <div className="max-h-48 space-y-1 overflow-auto">
@@ -36,7 +36,7 @@ export default function SaveDialog({ token, itemId, onClose }: { token: string; 
         </div>
         <div className="mt-3 flex gap-2">
           <input value={name} onChange={(e) => setName(e.target.value)} placeholder="New board name" className="flex-1 rounded border px-2 py-1" />
-          <button onClick={create} disabled={!name} className="rounded bg-ink px-2 text-white disabled:opacity-50">Create</button>
+          <button onClick={create} disabled={!name} className="rounded btn-grad px-2 disabled:opacity-50">Create</button>
         </div>
         {msg && <p className="mt-2 text-xs">{msg}</p>}
       </div>

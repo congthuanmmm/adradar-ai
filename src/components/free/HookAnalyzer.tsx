@@ -10,7 +10,7 @@ type Res = {
   locked: number;
 };
 
-const grade = (s: number) => (s >= 80 ? ["🔥", "text-green-600"] : s >= 60 ? ["😎", "text-lime-600"] : s >= 40 ? ["🤔", "text-amber-600"] : ["💀", "text-red-600"]);
+const grade = (s: number) => (s >= 80 ? ["🔥", "text-green-400"] : s >= 60 ? ["😎", "text-lime-600"] : s >= 40 ? ["🤔", "text-amber-400"] : ["💀", "text-red-400"]);
 
 export default function HookAnalyzer() {
   const [url, setUrl] = useState("");
@@ -22,7 +22,7 @@ export default function HookAnalyzer() {
     <div className="space-y-6">
       <form onSubmit={(e) => (e.preventDefault(), run({ url }))} className="flex gap-2">
         <input value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://www.tiktok.com/@creator/video/… or youtube.com/shorts/…" className="flex-1 rounded-md border border-zinc-300 px-3 py-2" />
-        <button disabled={loading || !url.trim()} className="rounded-md bg-ink px-5 py-2 font-medium text-white disabled:opacity-50">
+        <button disabled={loading || !url.trim()} className="rounded-md btn-grad px-5 py-2 font-medium disabled:opacity-50">
           {loading ? "Watching… 🧐" : "Analyze hook"}
         </button>
       </form>
@@ -30,7 +30,7 @@ export default function HookAnalyzer() {
       <ErrorBox error={error} />
       {a && s && (
         <>
-          <div className="flex gap-4 rounded-lg border border-zinc-200 bg-white p-4">
+          <div className="flex gap-4 rounded-lg border border-zinc-200 bg-surface p-4">
             {s.thumbnail && (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={s.thumbnail} alt="" referrerPolicy="no-referrer" className="h-40 w-28 shrink-0 rounded object-cover" />
@@ -42,15 +42,15 @@ export default function HookAnalyzer() {
               {s.views != null && (
                 <div className="mt-2 flex flex-wrap gap-3 text-xs text-zinc-700">
                   <span>▶ {fmt(s.views)}</span><span>♥ {fmt(s.likes)}</span><span>💬 {fmt(s.comments)}</span>
-                  <span className="rounded bg-signal/30 px-2 text-ink">{fmt(s.viewsPerDay)} views/day</span>
-                  <span className="rounded bg-signal/30 px-2 text-ink">{((s.engagementRate ?? 0) * 100).toFixed(1)}% engagement</span>
+                  <span className="rounded bg-cyan/10 px-2 text-ink">{fmt(s.viewsPerDay)} views/day</span>
+                  <span className="rounded bg-cyan/10 px-2 text-ink">{((s.engagementRate ?? 0) * 100).toFixed(1)}% engagement</span>
                 </div>
               )}
             </div>
           </div>
           <div className="grid gap-3 sm:grid-cols-3">
             {([["👀 Visual hook", a.visual_hook], ["🗣️ Spoken hook", a.verbal_hook || "No speech"], ["🔤 On-screen text", a.on_screen_text || "None"]] as const).map(([k, v]) => (
-              <div key={k} className="rounded-md border border-zinc-200 bg-white p-3 text-sm">
+              <div key={k} className="rounded-md border border-zinc-200 bg-surface p-3 text-sm">
                 <div className="font-medium">{k}</div>
                 <p className="mt-1 text-zinc-700">{v}</p>
               </div>

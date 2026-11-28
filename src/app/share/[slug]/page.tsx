@@ -22,7 +22,7 @@ export default async function SharePage({ params }: { params: Promise<{ slug: st
           const it = r.items as unknown as { platform: string; data: FlatData };
           const d = it.data;
           return (
-            <a key={r.item_id} href={d.libraryUrl ?? d.url} target="_blank" rel="noreferrer" className="overflow-hidden rounded-lg border border-zinc-200 bg-white text-sm">
+            <a key={r.item_id} href={d.libraryUrl ?? d.url} target="_blank" rel="noreferrer" className="overflow-hidden rounded-lg border border-zinc-200 bg-surface text-sm">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={r.thumbUrl ?? d.thumbnail} alt="" className="aspect-[9/12] w-full object-cover" referrerPolicy="no-referrer" />
               <div className="p-2"><p className="line-clamp-2">{d.title || d.body || d.pageName}</p>

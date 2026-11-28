@@ -26,7 +26,7 @@ export function pagesRunningMap(ads: Pick<AdData, "externalId" | "body" | "title
 
 export const SCALE_STYLE: Record<ScaleLabel, string> = {
   Scaling: "bg-green-600 text-white",
-  Evergreen: "bg-emerald-100 text-emerald-800",
-  Testing: "bg-sky-100 text-sky-800",
+  Evergreen: "bg-emerald-500/15 text-emerald-400",
+  Testing: "bg-sky-500/15 text-sky-400",
   Active: "bg-zinc-100 text-zinc-700",
 };

@@ -52,10 +52,10 @@ export function useFreeTool<T>(endpoint: string) {
 export function Unlock({ locked, what, signedIn }: { locked: number; what: string; signedIn: boolean }) {
   if (signedIn) return <SignedInCta />;
   return (
-    <div className="rounded-lg border border-ink/15 bg-signal/30 p-4 text-sm">
+    <div className="rounded-lg border border-ink/15 bg-cyan/10 p-4 text-sm">
       {locked > 0 && <p className="font-medium text-ink">🔒 {locked} more {what} hidden.</p>}
       <p className="mt-1 text-ink">Sign up free to see everything, save to swipe boards and get 3 full searches + 2 AI teardowns. No card needed.</p>
-      <Link href="/login?mode=signup&next=/app" className="mt-3 inline-block rounded-md bg-ink px-4 py-2 font-medium text-white">Sign up free</Link>
+      <Link href="/login?mode=signup&next=/app" className="mt-3 inline-block rounded-md btn-grad px-4 py-2 font-medium">Sign up free</Link>
     </div>
   );
 }
@@ -70,7 +70,7 @@ function SignedInCta() {
 
 export function ErrorBox({ error }: { error: string | null }) {
   if (!error) return null;
-  return <p className="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>;
+  return <p className="rounded-md border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-400">{error}</p>;
 }
 
 export function ToolHeader({ emoji, title, subtitle }: { emoji: string; title: string; subtitle: string }) {

@@ -3,12 +3,16 @@ import sharp from "sharp";
 import { writeFile } from "node:fs/promises";
 
 const KEY = process.env.KIE_API_KEY;
-const style = "Cinematic editorial photography, deep ink navy (#0c1a2a) shadows with a single electric lime (#c9f227) accent light, cool clean tones, no text, no logos, no watermarks.";
+const style = "Cinematic editorial photography, near-black (#07070C) environment lit by soft cyan (#38E8D0) and violet (#7C6BFF) accent light with a faint magenta glow, moody, premium, shallow depth of field. No text, no logos, no brand names, no watermarks, no circles or rings overlaid.";
 const jobs = [
-  ["hero", "16:9", 2000, `A dark studio wall covered in a grid of glowing vertical smartphone screens playing short-form product videos, a faint circular radar sweep of lime light passing across them. Large calm dark empty area in the center for headline text. ${style}`],
-  ["feed", "4:5", 900, `Close-up of a hand holding a smartphone scrolling a vertical video ad feed, product demo on screen, soft lime rim light, blurred dark desk background. ${style}`],
-  ["storyboard", "16:9", 1600, `Top-down view of a creative strategist's desk with printed storyboard frames of a product video laid in a row, sticky notes, a phone on a small unbranded tripod. No brand names anywhere. Bright neutral daylight with ink navy desk surface. ${style}`],
-  ["creator", "4:5", 900, `A UGC creator in a bright minimal room filming herself holding a skincare product with a phone on a ring light, candid and natural. ${style}`],
+  ["hero", "16:9", 2000, `A dark wall covered in a grid of glowing vertical smartphone screens playing short-form product videos, the screens fade into deep darkness toward the center leaving a calm empty dark area for headline text. ${style}`],
+  ["feed-1", "4:5", 900, `Close-up of a hand holding a smartphone scrolling a vertical social video ad of a product demo, blurred dark desk background. ${style}`],
+  ["feed-2", "4:5", 900, `A laptop on a dark desk showing a grid of many short video ad thumbnails and simple bar charts, a media buyer's hand on the trackpad. ${style}`],
+  ["feed-3", "4:5", 900, `A smartphone on a small stand playing a vertical video of a creator holding a gadget, heart and comment icons glowing softly on screen, dark studio. ${style}`],
+  ["storyboard", "16:9", 1600, `Top-down view of a dark desk with printed storyboard frames of a product video laid in a row, sticky notes, a pen and a phone on a small unbranded tripod. ${style}`],
+  ["tool-1", "4:5", 900, `A UGC creator in a dim modern room filming herself holding a skincare bottle with a phone on a ring light, speaking an energetic hook to camera. ${style}`],
+  ["tool-2", "4:5", 900, `A video editor reviewing the first seconds of a vertical video on a tablet, a timeline with frames visible, finger pointing at a frame. ${style}`],
+  ["tool-3", "4:5", 900, `A marketer at a dark desk with two monitors showing walls of running social media ad creatives, coffee cup, night ambience. ${style}`],
 ];
 
 async function run([name, ratio, width, prompt]) {

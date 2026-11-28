@@ -10,7 +10,7 @@ export default function ItemCard({ item, onTeardown, onSave, busy, pagesRunning 
   const thumb = item.data.thumbnail;
   const link = ad ? ad.libraryUrl : v!.url;
   return (
-    <div className="flex flex-col overflow-hidden rounded-lg border border-zinc-200 bg-white">
+    <div className="flex flex-col overflow-hidden rounded-lg border border-zinc-200 bg-surface">
       <a href={link} target="_blank" rel="noreferrer" className="relative block aspect-[9/12] bg-zinc-100">
         {thumb && (
           // eslint-disable-next-line @next/next/no-img-element
@@ -25,7 +25,7 @@ export default function ItemCard({ item, onTeardown, onSave, busy, pagesRunning 
           </span>
         )}
         {v?.sponsored && <span className="absolute right-2 top-2 rounded bg-amber-500 px-2 py-0.5 text-xs text-white">Sponsored</span>}
-        {item.relevance != null && item.relevance < 40 && <span className="absolute bottom-2 left-2 rounded bg-zinc-800/70 px-2 py-0.5 text-xs text-white">Low relevance</span>}
+        {item.relevance != null && item.relevance < 40 && <span className="absolute bottom-2 left-2 rounded bg-black/70 px-2 py-0.5 text-xs text-white">Low relevance</span>}
       </a>
       <div className="flex flex-1 flex-col gap-2 p-3 text-sm">
         {ad ? (
@@ -33,7 +33,7 @@ export default function ItemCard({ item, onTeardown, onSave, busy, pagesRunning 
             <div className="font-medium">{ad.pageName}</div>
             <p className="line-clamp-3 text-zinc-600">{ad.body || ad.title}</p>
             <div className="flex flex-wrap gap-1 text-xs">
-              <span className="rounded bg-signal/30 px-2 py-0.5 text-ink" title="Signal only, not proof of profitability">{ad.daysRunning}d running</span>
+              <span className="rounded bg-cyan/10 px-2 py-0.5 text-ink" title="Signal only, not proof of profitability">{ad.daysRunning}d running</span>
               <span className="rounded bg-zinc-100 px-2 py-0.5">{ad.variantCount} variants</span>
               {pagesRunning > 1 && <span className="rounded bg-zinc-100 px-2 py-0.5">{pagesRunning} pages</span>}
               <span className="rounded bg-zinc-100 px-2 py-0.5">{ad.funnel}</span>
@@ -50,7 +50,7 @@ export default function ItemCard({ item, onTeardown, onSave, busy, pagesRunning 
         )}
         <div className="mt-auto flex gap-2 pt-2">
           {onTeardown && (
-            <button disabled={busy} onClick={onTeardown} className="flex-1 rounded-md bg-ink px-2 py-1.5 text-xs font-medium text-white disabled:opacity-50">
+            <button disabled={busy} onClick={onTeardown} className="flex-1 rounded-md btn-grad px-2 py-1.5 text-xs font-medium disabled:opacity-50">
               {busy ? "Analyzing…" : "AI Teardown"}
             </button>
           )}

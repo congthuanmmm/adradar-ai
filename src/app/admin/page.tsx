@@ -24,7 +24,7 @@ export default function Admin() {
   if (!data) return null;
   const today = new Date().toISOString().slice(0, 10);
   const todayUsd = data.spend.filter((s) => s.day === today).reduce((a, s) => a + Number(s.usd), 0);
-  const Card = ({ l, v }: { l: string; v: string }) => <div className="rounded-lg border bg-white p-3"><div className="text-xs text-zinc-500">{l}</div><div className="text-xl font-semibold">{v}</div></div>;
+  const Card = ({ l, v }: { l: string; v: string }) => <div className="rounded-lg border bg-surface p-3"><div className="text-xs text-zinc-500">{l}</div><div className="text-xl font-semibold">{v}</div></div>;
   return (
     <>
       <Header />
@@ -38,13 +38,13 @@ export default function Admin() {
           <Card l="R2 storage / video cap" v={data.r2Bytes === null ? "—" : `${(data.r2Bytes / 1024 ** 3).toFixed(2)} / ${(data.r2VideoCapBytes / 1024 ** 3).toFixed(0)} GB`} />
         </div>
         <section><h2 className="mb-2 font-semibold">API spend (14 days)</h2>
-          <table className="w-full bg-white text-left"><thead><tr className="text-zinc-500"><th>Day</th><th>Provider</th><th>USD</th><th>Units</th><th>Calls</th></tr></thead>
+          <table className="w-full bg-surface text-left"><thead><tr className="text-zinc-500"><th>Day</th><th>Provider</th><th>USD</th><th>Units</th><th>Calls</th></tr></thead>
             <tbody>{data.spend.map((s) => <tr key={s.day + s.provider} className="border-t"><td>{s.day}</td><td>{s.provider}</td><td>${Number(s.usd).toFixed(4)}</td><td>{s.units}</td><td>{s.calls}</td></tr>)}</tbody></table></section>
         <section><h2 className="mb-2 font-semibold">Recent searches</h2>
-          <table className="w-full bg-white text-left"><thead><tr className="text-zinc-500"><th>Time</th><th>Query</th><th>Country</th><th>Cached</th><th>Cost</th></tr></thead>
+          <table className="w-full bg-surface text-left"><thead><tr className="text-zinc-500"><th>Time</th><th>Query</th><th>Country</th><th>Cached</th><th>Cost</th></tr></thead>
             <tbody>{data.searches.map((s, i) => <tr key={i} className="border-t"><td>{new Date(s.created_at).toLocaleString()}</td><td>{s.query}</td><td>{s.country}</td><td>{s.cached ? "yes" : ""}</td><td>${Number(s.cost_usd).toFixed(4)}</td></tr>)}</tbody></table></section>
         <section><h2 className="mb-2 font-semibold">Users</h2>
-          <table className="w-full bg-white text-left"><thead><tr className="text-zinc-500"><th>Email</th><th>Joined</th><th>Search credits</th><th>Teardown credits</th><th>Searches</th><th>Teardowns</th></tr></thead>
+          <table className="w-full bg-surface text-left"><thead><tr className="text-zinc-500"><th>Email</th><th>Joined</th><th>Search credits</th><th>Teardown credits</th><th>Searches</th><th>Teardowns</th></tr></thead>
             <tbody>{data.users.map((u) => <tr key={u.email} className="border-t"><td>{u.email}</td><td>{u.created_at.slice(0, 10)}</td><td>{u.search_credits}</td><td>{u.teardown_credits}</td><td>{u.searches_total}</td><td>{u.teardowns_total}</td></tr>)}</tbody></table></section>
       </main>
     </>
