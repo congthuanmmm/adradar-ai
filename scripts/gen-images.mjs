@@ -5,7 +5,7 @@ import { writeFile } from "node:fs/promises";
 const KEY = process.env.KIE_API_KEY;
 const style = "Cinematic editorial photography, near-black (#07070C) environment lit by soft cyan (#38E8D0) and violet (#7C6BFF) accent light with a faint magenta glow, moody, premium, shallow depth of field. No text, no logos, no brand names, no watermarks, no circles or rings overlaid.";
 const jobs = [
-  ["hero", "16:9", 2000, `A dark wall covered in a grid of glowing vertical smartphone screens playing short-form product videos, the screens fade into deep darkness toward the center leaving a calm empty dark area for headline text. ${style}`],
+  ["hero-calm", "16:9", 2000, `Wide dark scene with only four or five large vertical smartphones floating at the far left and far right edges, heavily out of focus with soft bokeh, their screens glowing with blurred colourful product videos. The entire center two thirds of the frame is completely empty smooth near-black darkness for headline text. Minimal, calm, lots of negative space. ${style}`],
   ["feed-1", "4:5", 900, `Close-up of a hand holding a smartphone scrolling a vertical social video ad of a product demo, blurred dark desk background. ${style}`],
   ["feed-2", "4:5", 900, `A laptop on a dark desk showing a grid of many short video ad thumbnails and simple bar charts, a media buyer's hand on the trackpad. ${style}`],
   ["feed-3", "4:5", 900, `A smartphone on a small stand playing a vertical video of a creator holding a gadget, heart and comment icons glowing softly on screen, dark studio. ${style}`],

@@ -52,7 +52,7 @@ export default function Home() {
       <Header />
       <main>
         <section className="relative isolate -mt-[72px] flex min-h-[100dvh] flex-col overflow-hidden">
-          <Image src="/images/hero.webp" alt="" fill priority sizes="100vw" className="-z-10 object-cover opacity-45" />
+          <Image src="/images/hero-calm.webp" alt="" fill priority sizes="100vw" className="-z-10 object-cover opacity-80" />
           <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,rgba(7,7,12,0.85)_0%,rgba(7,7,12,0.55)_55%,rgba(7,7,12,0.2)_100%)]" />
           <div className="absolute inset-x-0 bottom-0 -z-10 h-48 bg-gradient-to-b from-transparent to-paper" />
           <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col items-center justify-center px-4 pb-16 pt-32 text-center">
@@ -91,7 +91,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="mx-auto max-w-6xl px-4 py-16">
+        <section className="mx-auto max-w-6xl px-4 py-20">
           <h2 className="reveal max-w-3xl text-4xl font-bold md:text-5xl">From viral video to a brief your creator can shoot</h2>
           <div className="mt-12">
             <Steps />
@@ -149,7 +149,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="mx-auto max-w-3xl px-4 py-28">
+        <section id="faq" className="mx-auto max-w-3xl scroll-mt-24 px-4 py-28">
           <h2 className="reveal text-4xl font-bold md:text-5xl">Questions</h2>
           <dl className="reveal mt-8 divide-y divide-white/10 border-y border-white/10">
             {faq.map(([q, a]) => (

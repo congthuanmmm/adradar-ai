@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
+import Footer from "@/components/Footer";
 import { APP_NAME, SITE_URL, TAGLINE } from "@/lib/site";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
@@ -25,16 +25,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <div className="grid" />
         </div>
         <div className="flex-1">{children}</div>
-        <footer className="border-t border-white/10 text-sm text-zinc-500">
-          <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-8">
-            <span className="font-display font-bold text-ink">{APP_NAME}</span>
-            <Link href="/free-tools" className="transition-colors duration-150 hover:text-ink">Free tools</Link>
-            <Link href="/pricing" className="transition-colors duration-150 hover:text-ink">Pricing</Link>
-            <Link href="/privacy" className="transition-colors duration-150 hover:text-ink">Privacy</Link>
-            <Link href="/terms" className="transition-colors duration-150 hover:text-ink">Terms</Link>
-            <span className="ml-auto">© {new Date().getFullYear()} {APP_NAME}</span>
-          </div>
-        </footer>
+        <Footer />
       </body>
     </html>
   );

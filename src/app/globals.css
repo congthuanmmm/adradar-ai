@@ -145,15 +145,6 @@ select option {
   }
 }
 
-@keyframes eq {
-  0%,
-  100% {
-    transform: scaleY(0.4);
-  }
-  50% {
-    transform: scaleY(1);
-  }
-}
 
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -182,13 +173,3 @@ select option {
   }
 }
 
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
