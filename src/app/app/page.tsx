@@ -6,6 +6,7 @@ import ItemCard from "@/components/ItemCard";
 import SaveDialog from "@/components/SaveDialog";
 import SearchProgress, { type Step, type StepState } from "@/components/SearchProgress";
 import { authFetch } from "@/lib/hooks/useSession";
+import { pagesRunningMap } from "@/lib/scaling";
 import { COUNTRIES } from "@/lib/site";
 import type { AdData, Item, Platform, VideoData } from "@/lib/types";
 
@@ -100,6 +101,7 @@ export default function SearchPage() {
     [items, hideLow],
   );
   const list = tab === "ads" ? ads : viral;
+  const pages = useMemo(() => pagesRunningMap(items.meta.map((i) => i.data as AdData)), [items.meta]);
   const steps: Step[] = run
     ? [
         { key: "kw", label: "Related keywords", state: run.kw },
@@ -156,7 +158,7 @@ export default function SearchPage() {
         {tab === "ads" && list.length > 0 && <p className="mt-2 text-xs text-zinc-500">Days running and variant count are signals of a scaling ad, not proof of profitability. Spend and ROAS are not public.</p>}
         <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
           {list.map((i) => (
-            <ItemCard key={i.id} item={i} busy={busy === i.id} onTeardown={() => teardown(i)} onSave={() => setSaving(i.id)} />
+            <ItemCard key={i.id} item={i} pagesRunning={pages.get((i.data as AdData).externalId)} busy={busy === i.id} onTeardown={() => teardown(i)} onSave={() => setSaving(i.id)} />
           ))}
           {loadingTab && Array.from({ length: 5 }).map((_, k) => <div key={k} className="aspect-[9/14] animate-pulse rounded-lg bg-zinc-100" />)}
         </div>

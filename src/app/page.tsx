@@ -21,7 +21,7 @@ export default function Home() {
           <p className="mx-auto mt-5 max-w-2xl text-lg text-zinc-600">{TAGLINE}</p>
           <div className="mt-8 flex justify-center gap-3">
             <Link href="/app" className="rounded-md bg-indigo-600 px-6 py-3 font-medium text-white">Start free – 3 searches</Link>
-            <Link href="/pricing" className="rounded-md border border-zinc-300 px-6 py-3 font-medium">Pricing</Link>
+            <Link href="/free-tools" className="rounded-md border border-zinc-300 px-6 py-3 font-medium">Try free tools</Link>
           </div>
           <p className="mt-3 text-xs text-zinc-500">No credit card required. For DTC brands, dropshippers, creative strategists and agencies.</p>
         </section>

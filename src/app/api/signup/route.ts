@@ -1,5 +1,5 @@
-import { createHash } from "node:crypto";
 import { isAdmin, json } from "@/lib/auth";
+import { ipHash as hashIp } from "@/lib/ip";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 
 export const runtime = "nodejs";
@@ -14,8 +14,7 @@ export async function POST(req: Request) {
   // Unverified signups must never claim an allowlisted admin address; admins set a password via reset email.
   if (isAdmin(mail)) return json({ error: "This email already has an account. Use \"Forgot password\" to sign in." }, 409);
 
-  const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || req.headers.get("x-real-ip") || "unknown";
-  const ipHash = createHash("sha256").update(`${ip}:${process.env.SUPABASE_SERVICE_ROLE_KEY}`).digest("hex");
+  const ipHash = hashIp(req);
   const since = new Date(Date.now() - 86400_000).toISOString();
   const { data: slot } = await supabaseAdmin.from("signups").insert({ ip_hash: ipHash }).select("id").single();
   const { data: recent } = await supabaseAdmin.from("signups").select("id").eq("ip_hash", ipHash).gte("created_at", since).order("id").limit(PER_IP_PER_DAY);

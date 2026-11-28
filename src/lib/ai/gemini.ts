@@ -15,7 +15,7 @@ const ai = () => (client ??= new GoogleGenAI({ apiKey: process.env.GEMINI_API_KE
 
 const busy = (e: unknown) => /503|429|UNAVAILABLE|high demand|overloaded|RESOURCE_EXHAUSTED/i.test(String((e as Error)?.message ?? e));
 
-async function generate<T>(preferred: string, parts: Part[], schema: Schema, system: string) {
+async function generate<T>(preferred: string, parts: Part[], schema: Schema, system: string, provider = "gemini") {
   const chain: [string, number][] = preferred === FAST ? [[FAST, 90_000], [FAST, 90_000]] : [[preferred, 45_000], [FAST, 120_000]];
   let res;
   let model = preferred;
@@ -38,7 +38,7 @@ async function generate<T>(preferred: string, parts: Part[], schema: Schema, sys
   const u = res.usageMetadata;
   const [pin, pout] = PRICE[model] ?? [0.3, 2.5];
   const cost = ((u?.promptTokenCount ?? 0) * pin + ((u?.candidatesTokenCount ?? 0) + (u?.thoughtsTokenCount ?? 0)) * pout) / 1e6;
-  await addSpend("gemini", cost, (u?.totalTokenCount ?? 0));
+  await addSpend(provider, cost, (u?.totalTokenCount ?? 0));
   if (!res.text?.trim()) throw new Error("AI returned an empty response");
   return { data: JSON.parse(res.text) as T, costUsd: cost };
 }
@@ -99,7 +99,13 @@ const teardownSchema: Schema = {
   required: ["summary", "hook", "transcript", "storyboard", "pain_points", "objections", "selling_points", "offer", "angle", "pacing", "replicable_formula"],
 };
 
-export async function teardownVideo(video: { youtubeUrl?: string; bytes?: Buffer; mime?: string }, context: string) {
+type VideoInput = { youtubeUrl?: string; bytes?: Buffer; mime?: string };
+
+export async function teardownVideo(video: VideoInput, context: string) {
+  return withVideo(video, (media) => generateTeardown(media, context));
+}
+
+async function withVideo<T>(video: VideoInput, run: (media: Part) => Promise<T>) {
   let media: Part;
   let uploaded: string | undefined;
   const mime = video.mime ?? "video/mp4";
@@ -116,7 +122,7 @@ export async function teardownVideo(video: { youtubeUrl?: string; bytes?: Buffer
     media = { fileData: { fileUri: f.uri!, mimeType: f.mimeType ?? mime } };
   }
   try {
-    return await generateTeardown(media, context);
+    return await run(media);
   } finally {
     if (uploaded) ai().files.delete({ name: uploaded }).catch(() => {});
   }
@@ -157,5 +163,53 @@ export async function writeBrief(t: Teardown, product: { name: string; benefits:
       required: ["concept", "hooks", "script", "cta", "ad_copy", "creator_notes"],
     },
     "Write a ready-to-shoot creative brief for MY PRODUCT that reuses the STRUCTURE (angle, hook mechanics, pacing, proof) of the winning reference, never its exact words or claims. Give 8 hook variations, a 20-40s shot-by-shot script for a UGC creator with the real product, and 3 ad copy variants for Meta/TikTok. No unverifiable medical or income claims. English.",
+  );
+}
+
+export type HookPack = { hooks: { hook: string; type: string }[]; angles: { name: string; why: string }[]; ad_copy: { primary_text: string; headline: string }[] };
+
+export async function generateHooks(product: string, provider = "gemini") {
+  const str = { type: Type.STRING };
+  return generate<HookPack>(
+    FAST,
+    [{ text: `Product: "${product}"` }],
+    {
+      type: Type.OBJECT,
+      properties: {
+        hooks: { type: Type.ARRAY, items: { type: Type.OBJECT, properties: { hook: str, type: { type: Type.STRING, description: "e.g. Problem, Curiosity, Social proof, Before/After, Callout, Contrarian" } }, required: ["hook", "type"] } },
+        angles: { type: Type.ARRAY, items: { type: Type.OBJECT, properties: { name: str, why: str }, required: ["name", "why"] } },
+        ad_copy: { type: Type.ARRAY, items: { type: Type.OBJECT, properties: { primary_text: str, headline: str }, required: ["primary_text", "headline"] } },
+      },
+      required: ["hooks", "angles", "ad_copy"],
+    },
+    "You are a senior direct-response creative strategist for TikTok and Meta ads. For the product, write exactly 10 scroll-stopping opening hooks for short-form video (spoken line, max 14 words each, varied types), 3 marketing angles with one-sentence reasoning, and 2 Meta ad copies (primary text max 60 words, headline max 8 words). Specific, concrete, no hashtags, no emojis, English.",
+    provider,
+  );
+}
+
+export type HookAnalysis = {
+  visual_hook: string; verbal_hook: string; on_screen_text: string; hook_type: string;
+  score: number; why_it_works: string[]; improve: string[]; rewrite_hooks: string[];
+};
+
+export async function analyzeHook(video: VideoInput, context: string, provider = "gemini") {
+  const str = { type: Type.STRING };
+  const list = { type: Type.ARRAY, items: str };
+  return withVideo(video, (media) =>
+    generate<HookAnalysis>(
+      FAST,
+      [media, { text: `Context:\n${context}` }],
+      {
+        type: Type.OBJECT,
+        properties: {
+          visual_hook: str, verbal_hook: str, on_screen_text: str, hook_type: str,
+          score: { type: Type.INTEGER, description: "0-100 hook strength" },
+          why_it_works: list, improve: list, rewrite_hooks: list,
+        },
+        required: ["visual_hook", "verbal_hook", "on_screen_text", "hook_type", "score", "why_it_works", "improve", "rewrite_hooks"],
+      },
+      "You analyze ONLY the first 3 seconds of this short-form video as a performance-marketing creative strategist. Describe exactly what is seen (visual_hook), said (verbal_hook, empty if none) and written on screen. Score hook strength 0-100. Give 3 reasons it works, 2 improvements and 3 rewritten hook lines. English.",
+      provider,
+    ),
   );
 }
