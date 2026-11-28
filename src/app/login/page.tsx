@@ -5,18 +5,23 @@ import { supabase } from "@/lib/supabase/client";
 import { useSession } from "@/lib/hooks/useSession";
 import Header from "@/components/Header";
 
+function safeNext() {
+  const n = new URLSearchParams(location.search).get("next") ?? "";
+  return n.startsWith("/") && !n.startsWith("//") && !n.startsWith("/\\") ? n : "/app";
+}
+
 export default function Login() {
   const { session } = useSession();
   const [email, setEmail] = useState("");
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [err, setErr] = useState("");
   useEffect(() => {
-    if (session) location.replace(new URLSearchParams(location.search).get("next") ?? "/app");
+    if (session) location.replace(safeNext());
   }, [session]);
   async function send(e: React.FormEvent) {
     e.preventDefault();
     setState("sending");
-    const next = new URLSearchParams(location.search).get("next") ?? "/app";
+    const next = safeNext();
     const { error } = await supabase.auth.signInWithOtp({ email, options: { emailRedirectTo: `${location.origin}/login?next=${encodeURIComponent(next)}` } });
     if (error) { setErr(error.message); setState("error"); } else setState("sent");
   }
