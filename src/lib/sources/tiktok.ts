@@ -20,6 +20,12 @@ type SCItem = {
 
 const SC_PRICE_PER_CREDIT = 0.002;
 
+// TikTok serves HEIC covers first; Chrome/Firefox cannot render HEIC.
+const browserImage = (...lists: (string[] | undefined)[]) => {
+  const urls = lists.flatMap((l) => l ?? []);
+  return urls.find((u) => /\.(jpe?g|png|webp)(\?|$)/i.test(u)) ?? urls.find((u) => !/\.heic(\?|$)/i.test(u));
+};
+
 function fromSC(a: SCItem): VideoData {
   const user = a.author?.unique_id ?? "";
   const dur = a.video?.duration ?? 0;
@@ -28,7 +34,7 @@ function fromSC(a: SCItem): VideoData {
     externalId: a.aweme_id,
     url: `https://www.tiktok.com/@${user}/video/${a.aweme_id}`,
     title: a.desc,
-    thumbnail: a.video?.origin_cover?.url_list?.[0] ?? a.video?.cover?.url_list?.[0],
+    thumbnail: browserImage(a.video?.cover?.url_list, a.video?.origin_cover?.url_list),
     videoUrl: a.video?.download_no_watermark_addr?.url_list?.[0] ?? a.video?.play_addr?.url_list?.[0],
     views: a.statistics?.play_count ?? 0,
     likes: a.statistics?.digg_count ?? 0,
@@ -85,7 +91,7 @@ async function apifySearch(query: string) {
     externalId: x.id,
     url: x.webVideoUrl,
     title: x.text,
-    thumbnail: x.videoMeta?.coverUrl,
+    thumbnail: browserImage(x.videoMeta?.coverUrl ? [x.videoMeta.coverUrl] : undefined),
     videoUrl: x.videoMeta?.downloadAddr,
     views: x.playCount ?? 0,
     likes: x.diggCount ?? 0,
