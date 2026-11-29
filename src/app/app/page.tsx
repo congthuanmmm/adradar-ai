@@ -126,11 +126,11 @@ export default function SearchPage() {
           <select value={country} onChange={(e) => setCountry(e.target.value)} className="rounded-md border border-zinc-300 px-2">
             {COUNTRIES.map((c) => <option key={c.code} value={c.code}>{c.name}</option>)}
           </select>
-          <button disabled={running || query.trim().length < 2 || !ready} className="rounded-md bg-ink px-5 py-2 font-medium text-white disabled:opacity-50">
+          <button disabled={running || query.trim().length < 2 || !ready} className="rounded-md btn-grad px-5 py-2 font-medium disabled:opacity-50">
             {running ? "Searching…" : "Search"}
           </button>
         </form>
-        {err && <p className="mt-3 text-sm text-red-600">{err}{err.includes("credits") && <> · <a href="/pricing" className="underline">Upgrade</a></>}</p>}
+        {err && <p className="mt-3 text-sm text-red-400">{err}{err.includes("credits") && <> · <a href="/pricing" className="underline">Upgrade</a></>}</p>}
         {run && <SearchProgress steps={steps} started={run.started} ended={run.ended} summary={`${items.tiktok.length + items.youtube.length} videos, ${items.meta.length} ads`} />}
         {keywords.length > 0 && <p className="mt-2 text-xs text-zinc-500">Related keywords: {keywords.join(", ")}</p>}
 
@@ -153,7 +153,7 @@ export default function SearchPage() {
           </div>
         </div>
         {Object.entries(errors).length > 0 && (
-          <p className="mt-2 text-xs text-amber-700">{Object.entries(errors).map(([p, e]) => `${p}: ${e}`).join(" · ")}</p>
+          <p className="mt-2 text-xs text-amber-400">{Object.entries(errors).map(([p, e]) => `${p}: ${e}`).join(" · ")}</p>
         )}
         {tab === "ads" && list.length > 0 && <p className="mt-2 text-xs text-zinc-500">Days running and variant count are signals of a scaling ad, not proof of profitability. Spend and ROAS are not public.</p>}
         <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">

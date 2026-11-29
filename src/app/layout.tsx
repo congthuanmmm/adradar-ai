@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
+import Footer from "@/components/Footer";
 import { APP_NAME, SITE_URL, TAGLINE } from "@/lib/site";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
@@ -18,17 +18,14 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en">
       <body className={`${inter.variable} ${grotesk.variable} flex min-h-screen flex-col bg-paper font-sans text-zinc-900 antialiased`}>
+        <div aria-hidden className="bg-fx">
+          <div className="blob left-[-10%] top-[-10%] h-[560px] w-[560px] bg-violet" />
+          <div className="blob right-[-12%] top-[20%] h-[520px] w-[520px] bg-[#119c9a] [animation-delay:-7s]" />
+          <div className="blob bottom-[-15%] left-[30%] h-[480px] w-[480px] bg-magenta opacity-25 [animation-delay:-14s]" />
+          <div className="grid" />
+        </div>
         <div className="flex-1">{children}</div>
-        <footer className="bg-ink text-sm text-zinc-400">
-          <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-8">
-            <span className="font-display font-bold text-white">{APP_NAME}</span>
-            <Link href="/free-tools" className="hover:text-white">Free tools</Link>
-            <Link href="/pricing" className="hover:text-white">Pricing</Link>
-            <Link href="/privacy" className="hover:text-white">Privacy</Link>
-            <Link href="/terms" className="hover:text-white">Terms</Link>
-            <span className="ml-auto">© {new Date().getFullYear()} {APP_NAME}</span>
-          </div>
-        </footer>
+        <Footer />
       </body>
     </html>
   );

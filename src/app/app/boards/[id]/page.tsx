@@ -44,7 +44,7 @@ export default function BoardPage({ params }: { params: Promise<{ id: string }> 
           {board.share_slug ? (
             <>
               <input readOnly value={shareUrl} className="w-80 rounded border px-2 py-1 text-xs" onFocus={(e) => e.target.select()} />
-              <button onClick={() => share(false)} className="text-xs text-red-600">Disable link</button>
+              <button onClick={() => share(false)} className="text-xs text-red-400">Disable link</button>
             </>
           ) : (
             <button onClick={() => share(true)} className="rounded border px-3 py-1 text-xs">Create share link</button>
@@ -52,15 +52,15 @@ export default function BoardPage({ params }: { params: Promise<{ id: string }> 
         </div>
         {tags.length > 0 && (
           <div className="mb-4 flex flex-wrap gap-1 text-xs">
-            <button onClick={() => setTag("")} className={`rounded px-2 py-0.5 ${!tag ? "bg-ink text-white" : "bg-zinc-100"}`}>All</button>
-            {tags.map((t) => <button key={t} onClick={() => setTag(t)} className={`rounded px-2 py-0.5 ${tag === t ? "bg-ink text-white" : "bg-zinc-100"}`}>{t}</button>)}
+            <button onClick={() => setTag("")} className={`rounded px-2 py-0.5 ${!tag ? "btn-grad" : "bg-zinc-100"}`}>All</button>
+            {tags.map((t) => <button key={t} onClick={() => setTag(t)} className={`rounded px-2 py-0.5 ${tag === t ? "btn-grad" : "bg-zinc-100"}`}>{t}</button>)}
           </div>
         )}
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
           {shown.map((r) => {
             const d = r.items.data as FlatData;
             return (
-              <div key={r.item_id} className="overflow-hidden rounded-lg border border-zinc-200 bg-white text-sm">
+              <div key={r.item_id} className="overflow-hidden rounded-lg border border-zinc-200 bg-surface text-sm">
                 {r.videoUrl ? (
                   <video src={r.videoUrl} controls preload="none" poster={r.thumbUrl ?? d.thumbnail} className="aspect-[9/12] w-full bg-black object-cover" />
                 ) : (

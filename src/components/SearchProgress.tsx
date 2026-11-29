@@ -21,7 +21,7 @@ export default function SearchProgress({ steps, started, ended, summary }: { ste
   const failed = steps.some((s) => s.state === "error");
 
   return (
-    <div className={`mt-4 rounded-lg border p-3 text-sm ${ended ? (failed ? "border-amber-300 bg-amber-50" : "border-green-300 bg-green-50") : "border-zinc-200 bg-white"}`}>
+    <div className={`mt-4 rounded-lg border p-3 text-sm ${ended ? (failed ? "border-amber-500/30 bg-amber-500/10" : "border-green-500/30 bg-green-500/10") : "border-zinc-200 bg-surface"}`}>
       <div className="flex items-center justify-between gap-2">
         <span className="font-medium">
           {ended ? (failed ? `😅 Search finished with some sources missing · ${summary} · ${secs}s` : `🎉 Search complete · ${summary} · ${secs}s`) : `${LOADING_LINES[Math.floor(secs / 4) % LOADING_LINES.length]} ${secs}s`}
@@ -29,7 +29,7 @@ export default function SearchProgress({ steps, started, ended, summary }: { ste
         {!ended && <span className="text-xs text-zinc-500">usually 30–60s</span>}
       </div>
       <div className="mt-2 h-2 overflow-hidden rounded-full bg-zinc-200">
-        <div className={`h-full rounded-full transition-all duration-500 ${ended ? (failed ? "bg-amber-500" : "bg-green-500") : "bg-ink"}`} style={{ width: `${pct}%` }} />
+        <div className={`h-full rounded-full transition-all duration-500 ${ended ? (failed ? "bg-amber-500" : "bg-green-500") : "bg-cyan"}`} style={{ width: `${pct}%` }} />
       </div>
       <ol className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-zinc-700">
         {steps.map((s) => (

@@ -65,7 +65,7 @@ export default function Login() {
     }
   }
   const tab = (m: typeof mode, label: string) => (
-    <button type="button" onClick={() => { setMode(m); setErr(""); }} className={`flex-1 rounded-md py-1.5 text-sm font-medium ${mode === m ? "bg-white shadow-sm" : "text-zinc-500"}`}>
+    <button type="button" onClick={() => { setMode(m); setErr(""); }} className={`flex-1 rounded-md py-1.5 text-sm font-medium ${mode === m ? "bg-surface shadow-sm" : "text-zinc-500"}`}>
       {label}
     </button>
   );
@@ -83,11 +83,11 @@ export default function Login() {
         <form onSubmit={submit} className="mt-4 space-y-3">
           <input type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@brand.com" className="w-full rounded-md border border-zinc-300 px-3 py-2" />
           {mode !== "forgot" && <input type="password" required minLength={mode === "signin" ? undefined : 8} autoComplete={mode === "signin" ? "current-password" : "new-password"} value={password} onChange={(e) => setPassword(e.target.value)} placeholder={mode === "signin" ? "Password" : "Password (8+ characters)"} className="w-full rounded-md border border-zinc-300 px-3 py-2" />}
-          <button disabled={busy} className="w-full rounded-md bg-ink py-2 font-medium text-white disabled:opacity-60">
+          <button disabled={busy} className="w-full rounded-md btn-grad py-2 font-medium disabled:opacity-60">
             {busy ? "Please wait…" : { signin: "Sign in", signup: "Create account", forgot: "Email me a reset link", reset: "Save password" }[mode]}
           </button>
-          {err && <p className="text-sm text-red-600">{err}</p>}
-          {info && <p className="text-sm text-green-700">{info}</p>}
+          {err && <p className="text-sm text-red-400">{err}</p>}
+          {info && <p className="text-sm text-green-400">{info}</p>}
           {(mode === "signin" || mode === "forgot") && (
             <button type="button" onClick={() => { setMode(mode === "signin" ? "forgot" : "signin"); setErr(""); setInfo(""); }} className="text-sm text-ink">
               {mode === "signin" ? "Forgot password?" : "Back to sign in"}
