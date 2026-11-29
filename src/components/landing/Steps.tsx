@@ -2,32 +2,43 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import MacCursor from "@/components/landing/MacCursor";
+import { useScrollProgress } from "@/lib/hooks/useScrollProgress";
 
 const STEPS = [
-  ["Find", "Running Meta ads and 14-day viral TikTok and Shorts for any product, in one feed scored for relevance.", "/images/walk-find.webp", "AdRadar search results with viral videos and running ads", 3484],
+  ["Find", "Running Meta ads and 14-day viral TikTok, Shorts and Reels for any product, in one feed scored for relevance.", "/images/walk-find.webp", "AdRadar search results with viral videos and running ads", 3484],
   ["Tear down", "AI watches the video and maps the hook, transcript, storyboard, pain points, objections and offer.", "/images/walk-teardown.webp", "AdRadar AI teardown with hook breakdown and storyboard", 3553],
   ["Brief", "Get hook variations, a shot-by-shot script, CTA and ad copy written for your own product.", "/images/walk-brief.webp", "AdRadar creative brief with hooks, script and ad copy", 2527],
 ] as const;
 
 function Card({ step, n }: { step: (typeof STEPS)[number]; n: number }) {
   const [title, desc, src, alt, h] = step;
-  const ref = useRef<HTMLDivElement>(null);
-  const [playing, setPlaying] = useState(false);
+  const frame = useRef<HTMLDivElement>(null);
+  const img = useRef<HTMLDivElement>(null);
+  const cursor = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    if (!matchMedia("(hover: none)").matches) return;
-    const io = new IntersectionObserver(([e]) => setPlaying(e.isIntersecting), { rootMargin: "-35% 0px -35% 0px" });
-    if (ref.current) io.observe(ref.current);
-    return () => io.disconnect();
-  }, []);
+  // The screenshot pans top to bottom as the card centre travels from 85% to 15% of the viewport height.
+  useScrollProgress(
+    frame,
+    (r, vh) => (0.85 * vh - (r.top + r.height / 2)) / (0.7 * vh),
+    (p) => {
+      const f = frame.current, i = img.current, c = cursor.current;
+      if (!f || !i || !c) return;
+      const e = p < 0.5 ? 2 * p * p : 1 - (-2 * p + 2) ** 2 / 2;
+      i.style.transform = `translate3d(0, ${-e * Math.max(0, i.offsetHeight - f.clientHeight)}px, 0)`;
+      c.style.transform = `translate3d(${58 + 16 * Math.sin(p * Math.PI * 2 + n)}cqw, ${30 + 34 * p}cqh, 0)`;
+    },
+  );
 
   return (
     <div className="lift h-full overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur">
-      <div ref={ref} tabIndex={0} aria-label={`${title} preview, focus to scroll`} className={`pan-frame relative outline-none focus-visible:ring-2 focus-visible:ring-cyan aspect-[4/3] overflow-hidden border-b border-white/10 ${playing ? "playing" : ""}`}>
-        <Image src={src} alt={alt} width={900} height={h} sizes="(min-width: 768px) 33vw, 100vw" className="pan-img w-full" />
-        <span className="pan-hint pointer-events-none absolute bottom-3 right-3 rounded-full border border-white/15 bg-[rgba(7,7,12,0.7)] px-3 py-1 text-xs text-zinc-700 backdrop-blur transition-opacity duration-300">
-          Hover to scroll
-        </span>
+      <div ref={frame} tabIndex={0} aria-label={`${title} preview`} className="pan-frame relative aspect-[4/3] overflow-hidden border-b border-white/10 outline-none focus-visible:ring-2 focus-visible:ring-cyan">
+        <div ref={img} className="pan-img will-change-transform">
+          <Image src={src} alt={alt} width={900} height={h} sizes="(min-width: 768px) 50vw, 100vw" className="w-full" />
+        </div>
+        <div ref={cursor} className="pan-cursor absolute left-0 top-0 will-change-transform" style={{ transform: "translate3d(58cqw, 30cqh, 0)" }}>
+          <MacCursor />
+        </div>
       </div>
       <div className="p-6">
         <span className="font-display text-sm text-cyan">0{n + 1}</span>

@@ -8,6 +8,8 @@ import Marquee from "@/components/landing/Marquee";
 import AgentDemo from "@/components/landing/AgentDemo";
 import RevealObserver from "@/components/landing/Reveal";
 import Steps from "@/components/landing/Steps";
+import FeatureRail from "@/components/landing/FeatureRail";
+import ScrollBand from "@/components/landing/ScrollBand";
 import { FAQ as faq } from "@/lib/faq";
 import { FREE_TOOLS } from "@/lib/freeTools";
 import { APP_NAME, SITE_URL, TAGLINE } from "@/lib/site";
@@ -96,6 +98,10 @@ export default function Home() {
             <Steps />
           </div>
         </section>
+
+        <ScrollBand />
+
+        <FeatureRail />
 
         <section className="mx-auto max-w-5xl px-4 py-28">
           <div className="reveal">
