@@ -5,7 +5,9 @@ import { useCallback, useEffect, useState } from "react";
 import Header from "@/components/Header";
 import { authFetch, useSession } from "@/lib/hooks/useSession";
 import { ago } from "@/components/format";
+import { SITE_URL } from "@/lib/site";
 
+type App = { client_id: string; name: string; connected_at: string; last_used_at: string | null };
 type Key = { id: string; name: string; prefix: string; created_at: string; last_used_at: string | null };
 
 export default function Settings() {
@@ -14,7 +16,11 @@ export default function Settings() {
   const [name, setName] = useState("");
   const [secret, setSecret] = useState("");
   const [err, setErr] = useState("");
-  const load = useCallback((t: string) => authFetch(t, "/api/keys").then(async (r) => setKeys((await r.json()).keys ?? [])), []);
+  const [apps, setApps] = useState<App[]>([]);
+  const load = useCallback((t: string) => {
+    authFetch(t, "/api/keys").then(async (r) => setKeys((await r.json()).keys ?? []));
+    authFetch(t, "/api/oauth/connections").then(async (r) => setApps((await r.json()).apps ?? []));
+  }, []);
   useEffect(() => {
     if (ready && !session) location.href = "/login?next=/app/settings";
     if (session) load(session.access_token);
@@ -31,6 +37,11 @@ export default function Settings() {
   async function revoke(id: string) {
     if (!session || !confirm("Revoke this key? Apps using it stop working immediately.")) return;
     await authFetch(session.access_token, `/api/keys?id=${id}`, { method: "DELETE" });
+    load(session.access_token);
+  }
+  async function disconnect(id: string) {
+    if (!session || !confirm("Disconnect this app? It loses access to your AdRadar account.")) return;
+    await authFetch(session.access_token, `/api/oauth/connections?client_id=${encodeURIComponent(id)}`, { method: "DELETE" });
     load(session.access_token);
   }
   return (
@@ -64,6 +75,19 @@ export default function Settings() {
             </li>
           ))}
           {keys.length === 0 && <li className="px-4 py-3 text-sm text-zinc-500">No keys yet.</li>}
+        </ul>
+
+        <h2 className="mt-10 text-lg font-semibold">Connected apps</h2>
+        <p className="mt-1 text-sm text-zinc-500">ChatGPT and Claude connect with one click (OAuth), no key needed. Add <code className="text-cyan">{SITE_URL}/api/mcp</code> as a connector and approve the sign-in.</p>
+        <ul className="mt-4 divide-y divide-white/10 rounded-xl border border-white/10">
+          {apps.map((a) => (
+            <li key={a.client_id} className="flex flex-wrap items-center gap-2 px-4 py-3 text-sm">
+              <span className="font-medium">{a.name}</span>
+              <span className="text-xs text-zinc-500">connected {ago(a.connected_at)} · {a.last_used_at ? `used ${ago(a.last_used_at)}` : "never used"}</span>
+              <button onClick={() => disconnect(a.client_id)} className="ml-auto text-xs text-red-400">Disconnect</button>
+            </li>
+          ))}
+          {apps.length === 0 && <li className="px-4 py-3 text-sm text-zinc-500">No connected apps yet.</li>}
         </ul>
       </main>
     </>

@@ -32,7 +32,18 @@ export default function Developers() {
         <Link href="/app/settings" className="mt-6 inline-block btn-grad rounded-full px-5 py-2.5 font-medium">Create an API key</Link>
 
         <h2 className="mt-14 text-2xl font-semibold">Connect with MCP</h2>
-        <p className="mt-2 text-zinc-600">Endpoint (Streamable HTTP): <code className="text-cyan">{mcp}</code>. Send your key as <code>Authorization: Bearer adr_…</code>.</p>
+        <p className="mt-2 text-zinc-600">Endpoint (Streamable HTTP): <code className="text-cyan">{mcp}</code>. ChatGPT and Claude sign in with OAuth, so you do not need a key. Other clients send a key as <code>Authorization: Bearer adr_…</code>.</p>
+        <h3 className="mt-6 font-semibold">ChatGPT (Plus, Pro, Business)</h3>
+        <ol className="mt-2 list-decimal space-y-1 pl-5 text-zinc-600">
+          <li>Settings → Apps &amp; Connectors → Advanced settings → turn on Developer mode.</li>
+          <li>Create connector: name it AdRadar, paste <code className="text-cyan">{mcp}</code>, choose OAuth.</li>
+          <li>Sign in to AdRadar and click Allow. Then pick AdRadar from the + menu in a chat.</li>
+        </ol>
+        <h3 className="mt-6 font-semibold">Claude (claude.ai)</h3>
+        <ol className="mt-2 list-decimal space-y-1 pl-5 text-zinc-600">
+          <li>Settings → Connectors → Add custom connector.</li>
+          <li>Paste <code className="text-cyan">{mcp}</code>, then Connect, sign in to AdRadar and click Allow.</li>
+        </ol>
         <h3 className="mt-6 font-semibold">Claude Desktop / Cursor (mcp.json)</h3>
         <Code>{`{
   "mcpServers": {
@@ -44,7 +55,7 @@ export default function Developers() {
 }`}</Code>
         <h3 className="mt-6 font-semibold">Claude Code</h3>
         <Code>{`claude mcp add --transport http adradar ${mcp} --header "Authorization: Bearer adr_YOUR_KEY"`}</Code>
-        <p className="mt-3 text-sm text-zinc-500">ChatGPT: add a custom connector (Developer mode) with the same URL and an Authorization header. Tools: search_ads_and_videos, teardown_item, list_teardowns, get_teardown, list_boards, get_board, analyze_landing_page, get_watchlist, get_credits.</p>
+        <p className="mt-3 text-sm text-zinc-500">Tools: search_ads_and_videos, teardown_item, list_teardowns, get_teardown, list_boards, get_board, analyze_landing_page, get_watchlist, get_credits.</p>
 
         <h2 className="mt-14 text-2xl font-semibold">REST API</h2>
         <Code>{`curl -X POST ${SITE_URL}/api/v1/search \\

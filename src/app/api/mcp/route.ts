@@ -1,4 +1,5 @@
 import { getUser, json } from "@/lib/auth";
+import { CORS, originOf } from "@/lib/oauth";
 import { call, collectSearch } from "@/lib/api/internal";
 import { GET as meGET } from "@/app/api/me/route";
 import { GET as boardsGET } from "@/app/api/boards/route";
@@ -12,7 +13,7 @@ export const maxDuration = 300;
 
 const obj = (properties: Record<string, unknown>, required: string[] = []) => ({ type: "object", properties, required });
 const TOOLS = [
-  { name: "search_ads_and_videos", description: "Search running Meta ads, TikTok Creative Center ads and viral TikTok/YouTube Shorts/Instagram Reels (last 14 days) for a product or niche. Uses 1 search credit unless cached.", inputSchema: obj({ query: { type: "string", description: "Product or niche, e.g. 'posture corrector'" }, country: { type: "string", description: "ISO country code, default US" }, limit: { type: "integer", description: "Max results per source, 1-50, default 10" } }, ["query"]) },
+  { name: "search_ads_and_videos", description: "Search running Meta ads, TikTok Creative Center ads and viral TikTok/YouTube Shorts/Instagram Reels/Facebook Reels (last 14 days) for a product or niche. Uses 1 search credit unless cached.", inputSchema: obj({ query: { type: "string", description: "Product or niche, e.g. 'posture corrector'" }, country: { type: "string", description: "ISO country code, default US" }, limit: { type: "integer", description: "Max results per source, 1-50, default 10" } }, ["query"]) },
   { name: "teardown_item", description: "AI teardown (hook, transcript, storyboard, angle, formula) of an item id returned by search. Uses 1 teardown credit.", inputSchema: obj({ item_id: { type: "string" } }, ["item_id"]) },
   { name: "list_teardowns", description: "List your recent teardowns with summaries.", inputSchema: obj({}) },
   { name: "get_teardown", description: "Full teardown by id.", inputSchema: obj({ id: { type: "string" } }, ["id"]) },
@@ -94,7 +95,11 @@ async function handle(m: Rpc, auth: string) {
 
 export async function POST(req: Request) {
   const user = await getUser(req);
-  if (!user) return json({ jsonrpc: "2.0", id: null, error: { code: -32001, message: "Add your AdRadar API key as a Bearer token" } }, 401);
+  if (!user)
+    return new Response(JSON.stringify({ jsonrpc: "2.0", id: null, error: { code: -32001, message: "Connect with OAuth or add your AdRadar API key as a Bearer token" } }), {
+      status: 401,
+      headers: { "Content-Type": "application/json", "WWW-Authenticate": `Bearer resource_metadata="${originOf(req)}/.well-known/oauth-protected-resource"`, ...CORS },
+    });
   const auth = req.headers.get("authorization") ?? `Bearer ${req.headers.get("x-api-key")}`;
   const body = await req.json().catch(() => null);
   if (!body) return json({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } }, 400);
@@ -110,5 +115,7 @@ export async function POST(req: Request) {
 }
 
 export async function GET() {
-  return new Response("AdRadar MCP endpoint. POST JSON-RPC with Authorization: Bearer <API key>.", { status: 405, headers: { Allow: "POST" } });
+  return new Response("AdRadar MCP endpoint. POST JSON-RPC with Authorization: Bearer <OAuth token or API key>.", { status: 405, headers: { Allow: "POST", ...CORS } });
 }
+
+export const OPTIONS = () => new Response(null, { status: 204, headers: CORS });

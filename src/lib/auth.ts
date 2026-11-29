@@ -1,6 +1,7 @@
 import "server-only";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { apiKeyUser } from "@/lib/apiKeys";
+import { oauthUser } from "@/lib/oauth";
 
 export type AuthUser = { id: string; email?: string; viaKey?: boolean };
 
@@ -10,6 +11,10 @@ export async function getUser(req: Request): Promise<AuthUser | null> {
   if (!token) return null;
   if (token.startsWith("adr_")) {
     const u = await apiKeyUser(token);
+    return u && { ...u, viaKey: true };
+  }
+  if (token.startsWith("adro_")) {
+    const u = await oauthUser(token);
     return u && { ...u, viaKey: true };
   }
   const { data } = await supabaseAdmin.auth.getUser(token);
