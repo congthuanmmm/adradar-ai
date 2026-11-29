@@ -4,7 +4,7 @@ import { overDailyCap } from "@/lib/spend";
 import { analyzeLanding } from "@/lib/ai/gemini";
 
 export const runtime = "nodejs";
-export const maxDuration = 120;
+export const maxDuration = 300;
 
 function parseUrl(raw: unknown) {
   try {
@@ -43,7 +43,10 @@ export async function POST(req: Request) {
   if (left === null) return json({ error: "You are out of teardown credits", code: "NO_CREDITS" }, 402);
   try {
     const [text, shot] = await Promise.all([readPage(url), screenshot(url)]);
-    const { data, costUsd } = await analyzeLanding({ url, text });
+    const { data, costUsd } = await Promise.race([
+      analyzeLanding({ url, text }),
+      new Promise<never>((_, rej) => setTimeout(() => rej(new Error("Analysis timed out")), 200_000)),
+    ]);
     const { data: row, error } = await supabaseAdmin.from("landing_analyses").insert({ user_id: user.id, url, screenshot_url: shot, data: { ...data, cost_usd: costUsd } }).select("id").single();
     if (error) throw error;
     return json({ id: row.id });
