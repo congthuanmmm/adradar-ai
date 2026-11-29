@@ -26,7 +26,7 @@ export async function POST(req: Request) {
   const { data: item } = await supabaseAdmin.from("items").select("id, kind, platform, data").eq("id", itemId).maybeSingle();
   if (!item) return json({ error: "Item not found" }, 404);
 
-  const { data: existing } = await supabaseAdmin.from("teardowns").select("id").eq("user_id", user.id).eq("item_id", itemId).limit(1).maybeSingle();
+  const { data: existing } = await supabaseAdmin.from("teardowns").select("id").in("user_id", await memberIds(user.id)).eq("item_id", itemId).limit(1).maybeSingle();
   if (existing) return json({ id: existing.id, reused: true });
 
   if (await overDailyCap()) return json({ error: "Daily AI budget reached. Please try again tomorrow." }, 429);

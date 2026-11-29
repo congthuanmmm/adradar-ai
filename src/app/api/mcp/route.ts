@@ -12,7 +12,7 @@ export const maxDuration = 300;
 
 const obj = (properties: Record<string, unknown>, required: string[] = []) => ({ type: "object", properties, required });
 const TOOLS = [
-  { name: "search_ads_and_videos", description: "Search running Meta ads, TikTok Creative Center ads and viral TikTok/YouTube Shorts/Instagram Reels (last 14 days) for a product or niche. Uses 1 search credit unless cached.", inputSchema: obj({ query: { type: "string", description: "Product or niche, e.g. 'posture corrector'" }, country: { type: "string", description: "ISO country code, default US" } }, ["query"]) },
+  { name: "search_ads_and_videos", description: "Search running Meta ads, TikTok Creative Center ads and viral TikTok/YouTube Shorts/Instagram Reels (last 14 days) for a product or niche. Uses 1 search credit unless cached.", inputSchema: obj({ query: { type: "string", description: "Product or niche, e.g. 'posture corrector'" }, country: { type: "string", description: "ISO country code, default US" }, limit: { type: "integer", description: "Max results per source, 1-50, default 10" } }, ["query"]) },
   { name: "teardown_item", description: "AI teardown (hook, transcript, storyboard, angle, formula) of an item id returned by search. Uses 1 teardown credit.", inputSchema: obj({ item_id: { type: "string" } }, ["item_id"]) },
   { name: "list_teardowns", description: "List your recent teardowns with summaries.", inputSchema: obj({}) },
   { name: "get_teardown", description: "Full teardown by id.", inputSchema: obj({ id: { type: "string" } }, ["id"]) },
@@ -28,7 +28,7 @@ const slim = (v: unknown) => JSON.stringify(v, (k, x) => (["videoUrl", "pageAvat
 async function runTool(name: string, a: Record<string, string>, auth: string) {
   const read = async (r: Response) => ({ status: r.status, body: await r.json() });
   switch (name) {
-    case "search_ads_and_videos": return collectSearch(auth, a.query ?? "", a.country ?? "US");
+    case "search_ads_and_videos": return collectSearch(auth, a.query ?? "", a.country ?? "US", Number(a.limit ?? 10));
     case "teardown_item": {
       const r = await read(await call(teardownPOST, auth, "/api/teardown", { method: "POST", body: JSON.stringify({ itemId: a.item_id }) }));
       return r.body.id ? read(await call(teardownGET, auth, `/api/teardown?id=${r.body.id}`)) : r;

@@ -3,6 +3,7 @@ import { supabaseAdmin } from "@/lib/supabase/admin";
 import { overDailyCap } from "@/lib/spend";
 import { synthesizePatterns, type Teardown } from "@/lib/ai/gemini";
 import { canAccessBoard } from "@/lib/boards";
+import { memberIds } from "@/lib/teams";
 import type { AdData, VideoData } from "@/lib/types";
 
 export const runtime = "nodejs";
@@ -15,7 +16,7 @@ export async function POST(req: Request) {
   const ids = [...new Set((Array.isArray(itemIds) ? itemIds : []).map(String))];
   if (ids.length < 3 || ids.length > 10) return json({ error: "Select 3 to 10 torn-down videos" }, 400);
   if (!(await canAccessBoard(user.id, String(boardId)))) return json({ error: "Board not found" }, 404);
-  const { data: rows } = await supabaseAdmin.from("teardowns").select("item_id, result, items(platform, data)").in("item_id", ids).eq("user_id", user.id);
+  const { data: rows } = await supabaseAdmin.from("teardowns").select("item_id, result, items(platform, data)").in("item_id", ids).in("user_id", await memberIds(user.id));
   const uniq = new Map((rows ?? []).map((r) => [r.item_id as string, r]));
   if (uniq.size < 3) return json({ error: "At least 3 of the selected videos need an AI teardown first" }, 400);
   if (await overDailyCap()) return json({ error: "Daily AI budget reached" }, 429);

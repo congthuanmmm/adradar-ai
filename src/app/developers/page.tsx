@@ -8,7 +8,7 @@ export const metadata = { title, description, alternates: { canonical: "/develop
 
 const ENDPOINTS: [string, string, string][] = [
   ["GET", "/api/v1/me", "Plan and remaining credits"],
-  ["POST", "/api/v1/search", "{ query, country } → Meta ads, TikTok ads, TikTok, Shorts and Reels (1 search credit unless cached)"],
+  ["POST", "/api/v1/search", "{ query, country, limit? } → top results per source (default 20, max 50): Meta ads, TikTok ads, TikTok, Shorts and Reels (1 search credit unless cached)"],
   ["GET", "/api/v1/teardowns", "Your and your team's teardowns (?id= for one)"],
   ["POST", "/api/v1/teardowns", "{ itemId } → AI teardown (1 teardown credit)"],
   ["POST", "/api/v1/landing", "{ url } → landing page analysis (1 teardown credit)"],

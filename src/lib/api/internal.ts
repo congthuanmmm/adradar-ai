@@ -3,7 +3,7 @@ import { POST as searchPOST } from "@/app/api/search/route";
 import type { Item } from "@/lib/types";
 
 /** Runs the streaming search handler and collects the SSE events into one JSON result. */
-export async function collectSearch(auth: string, query: string, country = "US") {
+export async function collectSearch(auth: string, query: string, country = "US", limit = 20) {
   const res = await searchPOST(new Request("http://internal/api/search", { method: "POST", headers: { authorization: auth, "content-type": "application/json" }, body: JSON.stringify({ query, country }) }));
   if (!res.headers.get("content-type")?.includes("event-stream")) return { status: res.status, body: await res.json() };
   const text = await res.text();
@@ -20,6 +20,8 @@ export async function collectSearch(auth: string, query: string, country = "US")
     else if (ev === "keywords") keywords = data.keywords;
     else if (ev === "done") cached = data.cached;
   }
+  const n = Math.min(Math.max(1, Math.floor(limit) || 20), 50);
+  for (const k of Object.keys(items)) items[k] = [...items[k]].sort((a, b) => (b.relevance ?? 50) - (a.relevance ?? 50)).slice(0, n);
   return { status: 200, body: { query, country, cached, keywords, errors, results: items } };
 }
 

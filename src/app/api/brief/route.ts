@@ -1,3 +1,4 @@
+import { memberIds } from "@/lib/teams";
 import { getUser, json } from "@/lib/auth";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { overDailyCap } from "@/lib/spend";
@@ -13,7 +14,7 @@ export async function POST(req: Request) {
   if (!user) return json({ error: "Unauthorized" }, 401);
   const { teardownId, product } = await req.json().catch(() => ({}));
   if (!product?.name || !product?.benefits) return json({ error: "Product name and benefits are required" }, 400);
-  const { data: t } = await supabaseAdmin.from("teardowns").select("id, result").eq("id", teardownId).eq("user_id", user.id).maybeSingle();
+  const { data: t } = await supabaseAdmin.from("teardowns").select("id, result").eq("id", teardownId).in("user_id", await memberIds(user.id)).maybeSingle();
   if (!t) return json({ error: "Teardown not found" }, 404);
   const since = new Date(Date.now() - 86400_000).toISOString();
   const { count } = await supabaseAdmin.from("briefs").select("id", { count: "exact", head: true }).eq("user_id", user.id).gte("created_at", since);

@@ -13,6 +13,8 @@ function Stat({ label, value, hint, accent }: { label: string; value: string; hi
   );
 }
 
+const compact = (n: number) => new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 }).format(n);
+
 export default async function ProductDemo() {
   const s: DemoSnapshot | null = await getDemo().catch(() => null);
   const max = Math.max(1, ...(s?.daily ?? []).map((d) => d.n));
@@ -53,13 +55,15 @@ export default async function ProductDemo() {
             {s && <span className="rounded-full border border-white/10 px-3 py-1 text-[11px] text-zinc-500">Updated {new Date(s.updatedAt).toLocaleDateString("en-US", { month: "short", day: "numeric" })}</span>}
           </div>
 
-          <div className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-3">
+          <div className="mt-5 grid grid-cols-2 gap-3 xl:grid-cols-4">
             <Stat label="Product page age" value={age === null ? "—" : `${age} days`} hint="Since the store published it" accent />
             <Stat label="Price" value={s?.price ? `$${s.price}` : "—"} hint={s?.sizes ? `${s.sizes} sizes` : undefined} />
             <Stat label="Hook score (AI)" value={s?.hook ? `${s.hook.score}/100` : "—"} hint={s?.hook?.type} />
             <Stat label="Active ads in niche" value={s ? String(s.activeAds) : "—"} hint="Meta Ad Library, all countries" />
             <Stat label="Stores advertising" value={s ? String(s.pages) : "—"} hint="Distinct Facebook Pages" />
-            <Stat label="New ads, last 7 days" value={s ? String(s.new7d) : "—"} hint={nicheAge !== null ? `Oldest running ad: ${nicheAge} days` : undefined} />
+            <Stat label="New ads, last 7 days" value={s ? String(s.new7d) : "—"} />
+            <Stat label="Oldest ad still running" value={nicheAge === null ? "—" : `${nicheAge} days`} hint="A proven, scaling niche" />
+            <Stat label="Niche Reels views, 14 days" value={s?.social ? compact(s.social.views) : "—"} hint={s?.social ? `${s.social.videos} public Reels · top ${compact(s.social.top)}` : undefined} />
           </div>
 
           <div className="mt-5 rounded-2xl border border-white/10 bg-white/[0.02] p-4">

@@ -1,5 +1,6 @@
 import "server-only";
-import { scoreRelevance } from "@/lib/ai/gemini";
+import { analyzeHook, scoreRelevance } from "@/lib/ai/gemini";
+import { searchReels } from "@/lib/sources/reels";
 import { searchMetaAds } from "@/lib/sources/meta";
 import { addSpend, getState, setState } from "@/lib/spend";
 
@@ -23,6 +24,7 @@ export type DemoSnapshot = {
   firstSeen: string | null;
   daily: { day: string; n: number }[];
   hook?: { score: number; type: string; why: string[] };
+  social?: { views: number; videos: number; top: number };
 };
 
 async function productJson() {
@@ -35,6 +37,34 @@ async function productJson() {
     } catch {}
   }
   return null;
+}
+
+/** Public Instagram Reels for the niche, last 14 days (views are what Instagram reports). */
+async function socialViews() {
+  try {
+    const { videos, costUsd } = await searchReels(DEMO_PRODUCT.queries[0]);
+    await addSpend("apify-reels", costUsd);
+    const fresh = videos.filter((v) => v.publishedAt && Date.now() - Date.parse(v.publishedAt) < 14 * 86400_000);
+    if (!fresh.length) return null;
+    return { views: fresh.reduce((n, v) => n + (v.views ?? 0), 0), videos: fresh.length, top: Math.max(...fresh.map((v) => v.views ?? 0)) };
+  } catch {
+    return null;
+  }
+}
+
+async function demoHook() {
+  try {
+    const site = process.env.NEXT_PUBLIC_SITE_URL ?? "https://adradar-ai.vercel.app";
+    const res = await fetch(`${site}/demo/glow-pajama.mp4`, { signal: AbortSignal.timeout(30_000) }).catch(() => null);
+    const bytes = res?.ok
+      ? Buffer.from(await res.arrayBuffer())
+      : await import("node:fs/promises").then((fs) => fs.readFile(`${process.cwd()}/public/demo/glow-pajama.mp4`));
+    const { data: h, costUsd } = await analyzeHook({ bytes, mime: "video/mp4" }, `Free-traffic video for ${DEMO_PRODUCT.name} (${DEMO_PRODUCT.niche}).`);
+    await addSpend("gemini", costUsd);
+    return { score: h.score, type: h.hook_type, why: h.why_it_works.slice(0, 3) };
+  } catch {
+    return null;
+  }
 }
 
 export async function refreshDemo(): Promise<DemoSnapshot> {
@@ -56,7 +86,7 @@ export async function refreshDemo(): Promise<DemoSnapshot> {
     const day = new Date(now - (13 - i) * 86400_000).toISOString().slice(0, 10);
     return { day, n: starts.filter((s) => new Date(s).toISOString().slice(0, 10) === day).length };
   });
-  const p = await productJson();
+  const [p, social, hook] = await Promise.all([productJson(), socialViews(), prev?.hook ? prev.hook : demoHook()]);
   const snap: DemoSnapshot = {
     updatedAt: new Date().toISOString(),
     price: p?.variants?.[0]?.price ?? prev?.price ?? null,
@@ -68,7 +98,8 @@ export async function refreshDemo(): Promise<DemoSnapshot> {
     new7d: starts.filter((s) => now - s < 7 * 86400_000).length,
     firstSeen: starts.length ? new Date(Math.min(...starts)).toISOString() : null,
     daily,
-    hook: prev?.hook,
+    hook: hook ?? undefined,
+    social: social ?? prev?.social,
   };
   if (!ads.length && prev) return prev;
   await setState("demo_snapshot", snap);
