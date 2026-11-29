@@ -109,10 +109,18 @@ export async function exchangeCode(p: { code: string; clientId: string; redirect
 }
 
 export async function refreshTokens(refresh: string, clientId: string) {
-  const { data } = await supabaseAdmin.from("oauth_tokens").update({ revoked_at: new Date().toISOString() })
-    .eq("refresh_hash", sha(refresh)).is("revoked_at", null).select("user_id, client_id, refresh_expires_at").maybeSingle();
+  const { data } = await supabaseAdmin.from("oauth_tokens").select("id, user_id, client_id, refresh_expires_at")
+    .eq("refresh_hash", sha(refresh)).is("revoked_at", null).maybeSingle();
   if (!data || data.client_id !== clientId || new Date(data.refresh_expires_at).getTime() < Date.now()) return null;
-  return issueTokens(data.user_id, data.client_id);
+  // Issue first, then revoke the old row only if still active: a Disconnect that lands in between revokes both.
+  const tokens = await issueTokens(data.user_id, data.client_id);
+  const now = new Date().toISOString();
+  const { data: old } = await supabaseAdmin.from("oauth_tokens").update({ revoked_at: now }).eq("id", data.id).is("revoked_at", null).select("id").maybeSingle();
+  if (!old) {
+    await supabaseAdmin.from("oauth_tokens").update({ revoked_at: now }).eq("refresh_hash", sha(tokens.refresh_token));
+    return null;
+  }
+  return tokens;
 }
 
 export async function oauthUser(token: string): Promise<{ id: string; email?: string } | null> {
