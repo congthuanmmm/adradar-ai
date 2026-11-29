@@ -17,7 +17,7 @@ const PLATFORM_LABEL: Record<string, string> = Object.fromEntries(TREND_PLATFORM
 function Chip({ on, onClick, children }: { on: boolean; onClick: () => void; children: React.ReactNode }) {
   return (
     <button type="button" aria-pressed={on} onClick={onClick}
-      className={`rounded-full border px-3.5 py-1.5 text-sm transition-colors ${on ? "border-cyan bg-cyan/15 text-ink" : "border-white/10 text-zinc-600 hover:border-white/30"}`}>
+      className={`shrink-0 whitespace-nowrap rounded-full border px-3.5 py-1.5 text-sm transition-colors ${on ? "border-cyan bg-cyan/15 text-ink" : "border-white/10 text-zinc-600 hover:border-white/30"}`}>
       {children}
     </button>
   );
@@ -78,15 +78,15 @@ export default function TrendsView({ initial }: { initial: Data }) {
   return (
     <div className="mt-8">
       <div className="flex flex-col gap-3">
-        <div className="flex flex-wrap gap-2" role="group" aria-label="Category">
+        <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0" role="group" aria-label="Category">
           <Chip on={cat === "all"} onClick={() => setCat("all")}>All categories</Chip>
           {cats.map((c) => <Chip key={c.slug} on={cat === c.slug} onClick={() => setCat(c.slug)}>{c.name}</Chip>)}
         </div>
-        <div className="flex flex-wrap gap-2" role="group" aria-label="Platform">
+        <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0" role="group" aria-label="Platform">
           <Chip on={platform === "all"} onClick={() => setPlatform("all")}>All platforms</Chip>
           {TREND_PLATFORMS.map((p) => <Chip key={p.id} on={platform === p.id} onClick={() => setPlatform(p.id)}>{p.label}</Chip>)}
         </div>
-        <div className="flex flex-wrap gap-2" role="group" aria-label="Video type">
+        <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0" role="group" aria-label="Video type">
           {KINDS.map((k) => <Chip key={k.id} on={kind === k.id} onClick={() => setKind(k.id)}>{k.label}</Chip>)}
         </div>
         {data.scannedAt && <p className="text-xs text-zinc-600">Updated {new Date(data.scannedAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}</p>}
