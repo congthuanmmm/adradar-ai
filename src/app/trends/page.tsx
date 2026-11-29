@@ -1,5 +1,4 @@
 import Header from "@/components/Header";
-import Footer from "@/components/Footer";
 import TrendsView from "@/components/trends/TrendsView";
 import { loadTrends } from "@/lib/trends";
 
@@ -28,7 +27,6 @@ export default async function Trends() {
         </p>
         <TrendsView initial={initial} />
       </main>
-      <Footer />
     </>
   );
 }
