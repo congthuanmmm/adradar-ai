@@ -16,7 +16,7 @@ export default function ContactForm() {
     setState("sent");
   };
   if (state === "sent")
-    return <p role="status" className="rounded-2xl border border-cyan/30 bg-cyan/10 p-6 text-ink">Thanks. Your message is in. We reply within 1 business day.</p>;
+    return <p role="status" className="rounded-2xl border border-cyan/30 bg-cyan/10 p-6 text-ink">Thanks. Your message is in and we will get back to you by email.</p>;
   const field = "w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-ink placeholder:text-zinc-500 focus:border-cyan/60 focus:outline-none";
   return (
     <form onSubmit={submit} className="space-y-4">

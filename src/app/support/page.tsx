@@ -31,7 +31,7 @@ export default function Support() {
         </section>
         <section id="contact" className="scroll-mt-24">
           <h2 className="text-2xl font-semibold">Contact us</h2>
-          <p className="mt-2 text-zinc-600">Questions, bugs or data requests. We reply within 1 business day.</p>
+          <p className="mt-2 text-zinc-600">Questions, bugs or data requests. We read every message.</p>
           <div className="mt-6"><ContactForm /></div>
         </section>
       </main>

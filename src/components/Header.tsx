@@ -96,7 +96,13 @@ export default function Header({ refreshKey = 0 }: { refreshKey?: number }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && (setOpen(null), setMobile(false));
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      const trigger = navRef.current?.querySelector<HTMLButtonElement>('button[aria-haspopup][aria-expanded="true"]');
+      if (trigger?.parentElement?.contains(document.activeElement)) trigger.focus();
+      setOpen(null);
+      setMobile(false);
+    };
     const onClick = (e: MouseEvent) => navRef.current && !navRef.current.contains(e.target as Node) && setOpen(null);
     document.addEventListener("keydown", onKey);
     document.addEventListener("click", onClick);
