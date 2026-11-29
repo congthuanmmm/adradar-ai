@@ -5,27 +5,12 @@ import { addSpend } from "@/lib/spend";
 import type { AdData } from "@/lib/types";
 
 export const MAX_WATCH = 3;
-export type WatchKind = "domain" | "page" | "keyword";
+import type { WatchKind } from "@/lib/parse";
+
+export { parseTarget, type WatchKind } from "@/lib/parse";
 export type WatchRow = { id: string; user_id: string; kind: WatchKind; value: string; label: string; last_snapshot: Snapshot | null };
 type Snapshot = { ids: string[]; long: string[]; active: number; pages: number; checkedAt: string; top: { id: string; page: string; days: number; variants: number; thumb?: string; body: string }[] };
 
-/** Normalizes user input to a watch target: a domain, a numeric Facebook Page ID, or a keyword. */
-export function parseTarget(raw: string): { kind: WatchKind; value: string; label: string } | null {
-  const v = raw.trim().slice(0, 120);
-  if (v.length < 2) return null;
-  const page =
-    v.match(/facebook\.com\/(?:.*[?&]view_all_page_id=|profile\.php\?id=|(?:people|pages)\/[^/?#]+\/)(\d{5,})/)?.[1] ?? (/^\d{6,}$/.test(v) ? v : null);
-  if (page) return { kind: "page", value: page, label: `Page ${page}` };
-  const handle = v.match(/facebook\.com\/(?!(?:ads|people|pages|groups|watch|share|reel|events|marketplace|profile\.php)(?:[/?#]|$))([A-Za-z0-9.\-]{2,80})/i)?.[1];
-  if (handle) {
-    const name = handle.replace(/[.\-]+/g, " ").trim();
-    return { kind: "keyword", value: name.toLowerCase(), label: name };
-  }
-  const dom = v.replace(/^https?:\/\//i, "").replace(/^www\./i, "").split(/[/?#]/)[0].toLowerCase();
-  if (/(^|\.)(facebook|fb|instagram)\.com$/.test(dom)) return null;
-  if (/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(dom) && !/\s/.test(v)) return { kind: "domain", value: dom, label: dom };
-  return { kind: "keyword", value: v.toLowerCase(), label: v };
-}
 
 const hostOf = (u?: string) => {
   try {

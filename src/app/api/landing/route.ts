@@ -1,3 +1,4 @@
+import { parsePublicUrl as parseUrl } from "@/lib/parse";
 import { getUser, json } from "@/lib/auth";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { overDailyCap } from "@/lib/spend";
@@ -6,16 +7,6 @@ import { analyzeLanding } from "@/lib/ai/gemini";
 export const runtime = "nodejs";
 export const maxDuration = 300;
 
-function parseUrl(raw: unknown) {
-  try {
-    const u = new URL(String(raw ?? "").trim().replace(/^(?!https?:\/\/)/i, "https://"));
-    if (!/^https?:$/.test(u.protocol) || !u.hostname.includes(".") || /^(localhost|127\.|10\.|192\.168\.|169\.254\.)/.test(u.hostname)) return null;
-    ["fbclid", "gclid", "ttclid"].forEach((k) => u.searchParams.delete(k));
-    return u.toString();
-  } catch {
-    return null;
-  }
-}
 
 async function readPage(url: string) {
   const r = await fetch(`https://r.jina.ai/${url}`, { headers: { "X-Return-Format": "markdown" }, signal: AbortSignal.timeout(40_000) });
