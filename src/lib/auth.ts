@@ -1,11 +1,19 @@
 import "server-only";
 import { supabaseAdmin } from "@/lib/supabase/admin";
+import { apiKeyUser } from "@/lib/apiKeys";
 
-export async function getUser(req: Request) {
-  const token = req.headers.get("authorization")?.replace(/^Bearer\s+/i, "");
+export type AuthUser = { id: string; email?: string; viaKey?: boolean };
+
+/** Supabase session token, or a personal API key (`adr_...`) for the REST API and MCP. */
+export async function getUser(req: Request): Promise<AuthUser | null> {
+  const token = req.headers.get("authorization")?.replace(/^Bearer\s+/i, "").trim() || req.headers.get("x-api-key")?.trim();
   if (!token) return null;
+  if (token.startsWith("adr_")) {
+    const u = await apiKeyUser(token);
+    return u && { ...u, viaKey: true };
+  }
   const { data } = await supabaseAdmin.auth.getUser(token);
-  return data.user ?? null;
+  return data.user ? { id: data.user.id, email: data.user.email } : null;
 }
 
 export function isAdmin(email?: string | null) {

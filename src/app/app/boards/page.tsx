@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import Header from "@/components/Header";
 import { authFetch, useSession } from "@/lib/hooks/useSession";
 
-type Board = { id: string; name: string; share_slug: string | null; board_items: { count: number }[] };
+type Board = { id: string; name: string; share_slug: string | null; team_id: string | null; mine: boolean; board_items: { count: number }[] };
 
 export default function Boards() {
   const { session, ready } = useSession();
@@ -36,7 +36,7 @@ export default function Boards() {
           {boards.map((b) => (
             <Link key={b.id} href={`/app/boards/${b.id}`} className="rounded-lg border border-zinc-200 bg-surface p-4 transition-colors duration-150 hover:border-cyan/50">
               <div className="font-medium">{b.name}</div>
-              <div className="text-xs text-zinc-500">{b.board_items?.[0]?.count ?? 0} items{b.share_slug ? " · shared" : ""}</div>
+              <div className="text-xs text-zinc-500">{b.board_items?.[0]?.count ?? 0} items{b.share_slug ? " · public link" : ""}{b.team_id ? (b.mine ? " · team" : " · from teammate") : ""}</div>
             </Link>
           ))}
         </div>

@@ -5,7 +5,7 @@ import { bucketBytes, r2Enabled, VIDEO_CAP_BYTES } from "@/lib/r2";
 
 export async function GET(req: Request) {
   const user = await getUser(req);
-  if (!user || !isAdmin(user.email)) return json({ error: "Not found" }, 404);
+  if (!user || user.viaKey || !isAdmin(user.email)) return json({ error: "Not found" }, 404);
   const since = new Date(Date.now() - 14 * 86400_000).toISOString().slice(0, 10);
   const [profiles, spend, searches, sc, contacts] = await Promise.all([
     supabaseAdmin.from("profiles").select("email, created_at, plan, search_credits, teardown_credits, searches_total, teardowns_total").order("created_at", { ascending: false }).range(0, 999),

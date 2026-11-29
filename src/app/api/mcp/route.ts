@@ -1,0 +1,87 @@
+import { getUser, json } from "@/lib/auth";
+import { call, collectSearch } from "@/lib/api/internal";
+import { GET as meGET } from "@/app/api/me/route";
+import { GET as boardsGET } from "@/app/api/boards/route";
+import { GET as boardGET } from "@/app/api/boards/[id]/route";
+import { GET as teardownGET, POST as teardownPOST } from "@/app/api/teardown/route";
+import { POST as landingPOST, GET as landingGET } from "@/app/api/landing/route";
+import { GET as watchGET } from "@/app/api/watchlist/route";
+
+export const runtime = "nodejs";
+export const maxDuration = 300;
+
+const obj = (properties: Record<string, unknown>, required: string[] = []) => ({ type: "object", properties, required });
+const TOOLS = [
+  { name: "search_ads_and_videos", description: "Search running Meta ads, TikTok Creative Center ads and viral TikTok/YouTube Shorts/Instagram Reels (last 14 days) for a product or niche. Uses 1 search credit unless cached.", inputSchema: obj({ query: { type: "string", description: "Product or niche, e.g. 'posture corrector'" }, country: { type: "string", description: "ISO country code, default US" } }, ["query"]) },
+  { name: "teardown_item", description: "AI teardown (hook, transcript, storyboard, angle, formula) of an item id returned by search. Uses 1 teardown credit.", inputSchema: obj({ item_id: { type: "string" } }, ["item_id"]) },
+  { name: "list_teardowns", description: "List your recent teardowns with summaries.", inputSchema: obj({}) },
+  { name: "get_teardown", description: "Full teardown by id.", inputSchema: obj({ id: { type: "string" } }, ["id"]) },
+  { name: "list_boards", description: "List your swipe boards (and team boards).", inputSchema: obj({}) },
+  { name: "get_board", description: "Items saved on a board.", inputSchema: obj({ id: { type: "string" } }, ["id"]) },
+  { name: "analyze_landing_page", description: "AI review of an ad landing page: offer, price, structure, trust elements, gaps. Uses 1 teardown credit.", inputSchema: obj({ url: { type: "string" } }, ["url"]) },
+  { name: "get_watchlist", description: "Competitor watchlist with latest alerts.", inputSchema: obj({}) },
+  { name: "get_credits", description: "Remaining search and teardown credits.", inputSchema: obj({}) },
+];
+
+const slim = (v: unknown) => JSON.stringify(v, (k, x) => (["videoUrl", "pageAvatar", "reachEstimate", "publisherPlatforms"].includes(k) ? undefined : x));
+
+async function runTool(name: string, a: Record<string, string>, auth: string) {
+  const read = async (r: Response) => ({ status: r.status, body: await r.json() });
+  switch (name) {
+    case "search_ads_and_videos": return collectSearch(auth, a.query ?? "", a.country ?? "US");
+    case "teardown_item": {
+      const r = await read(await call(teardownPOST, auth, "/api/teardown", { method: "POST", body: JSON.stringify({ itemId: a.item_id }) }));
+      return r.body.id ? read(await call(teardownGET, auth, `/api/teardown?id=${r.body.id}`)) : r;
+    }
+    case "list_teardowns": {
+      const r = await read(await call(teardownGET, auth, "/api/teardown"));
+      return { status: r.status, body: (r.body.teardowns ?? []).map((t: { id: string; created_at: string; result: { summary: string; angle: string } }) => ({ id: t.id, created_at: t.created_at, angle: t.result.angle, summary: t.result.summary })) };
+    }
+    case "get_teardown": return read(await call(teardownGET, auth, `/api/teardown?id=${encodeURIComponent(a.id ?? "")}`));
+    case "list_boards": return read(await call(boardsGET, auth, "/api/boards"));
+    case "get_board": return read(await call(boardGET as never, auth, `/api/boards/${a.id}`, {}, { params: Promise.resolve({ id: a.id ?? "" }) }));
+    case "analyze_landing_page": {
+      const r = await read(await call(landingPOST, auth, "/api/landing", { method: "POST", body: JSON.stringify({ url: a.url }) }));
+      return r.body.id ? read(await call(landingGET, auth, `/api/landing?id=${r.body.id}`)) : r;
+    }
+    case "get_watchlist": return read(await call(watchGET, auth, "/api/watchlist"));
+    case "get_credits": return read(await call(meGET, auth, "/api/me"));
+    default: return null;
+  }
+}
+
+type Rpc = { jsonrpc: "2.0"; id?: string | number | null; method: string; params?: Record<string, unknown> };
+
+async function handle(m: Rpc, auth: string) {
+  const ok = (result: unknown) => ({ jsonrpc: "2.0", id: m.id ?? null, result });
+  const err = (code: number, message: string) => ({ jsonrpc: "2.0", id: m.id ?? null, error: { code, message } });
+  switch (m.method) {
+    case "initialize":
+      return ok({ protocolVersion: (m.params?.protocolVersion as string) ?? "2025-06-18", capabilities: { tools: { listChanged: false } }, serverInfo: { name: "adradar", version: "1.0.0" }, instructions: "Ad and viral-video research. Search first, then tear down promising item ids." });
+    case "ping": return ok({});
+    case "tools/list": return ok({ tools: TOOLS });
+    case "tools/call": {
+      const p = m.params as { name: string; arguments?: Record<string, string> };
+      const r = await runTool(p?.name, p?.arguments ?? {}, auth);
+      if (!r) return err(-32602, `Unknown tool ${p?.name}`);
+      return ok({ content: [{ type: "text", text: slim(r.body).slice(0, 90_000) }], isError: r.status >= 400 });
+    }
+    default:
+      return m.method?.startsWith("notifications/") ? null : err(-32601, "Method not found");
+  }
+}
+
+export async function POST(req: Request) {
+  const user = await getUser(req);
+  if (!user) return json({ jsonrpc: "2.0", id: null, error: { code: -32001, message: "Add your AdRadar API key as a Bearer token" } }, 401);
+  const auth = req.headers.get("authorization") ?? `Bearer ${req.headers.get("x-api-key")}`;
+  const body = await req.json().catch(() => null);
+  if (!body) return json({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } }, 400);
+  const out = Array.isArray(body) ? (await Promise.all(body.map((m: Rpc) => handle(m, auth)))).filter(Boolean) : await handle(body, auth);
+  if (!out || (Array.isArray(out) && !out.length)) return new Response(null, { status: 202 });
+  return json(out);
+}
+
+export async function GET() {
+  return new Response("AdRadar MCP endpoint. POST JSON-RPC with Authorization: Bearer <API key>.", { status: 405, headers: { Allow: "POST" } });
+}

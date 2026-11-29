@@ -24,6 +24,7 @@ const APP_LINKS: [string, string][] = [
   ["/app", "Search"],
   ["/app/boards", "Boards"],
   ["/app/teardowns", "Teardowns"],
+  ["/app/landing", "Landing pages"],
   ["/app/watchlist", "Watchlist"],
   ["/app/team", "Team"],
   ["/app/settings", "API"],
