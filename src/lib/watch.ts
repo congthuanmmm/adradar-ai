@@ -15,6 +15,11 @@ export function parseTarget(raw: string): { kind: WatchKind; value: string; labe
   if (v.length < 2) return null;
   const page = v.match(/facebook\.com\/(?:.*[?&]view_all_page_id=|profile\.php\?id=)(\d{5,})/)?.[1] ?? (/^\d{6,}$/.test(v) ? v : null);
   if (page) return { kind: "page", value: page, label: `Page ${page}` };
+  const handle = v.match(/facebook\.com\/(?!ads\/|profile\.php)([A-Za-z0-9.\-]{2,80})/i)?.[1];
+  if (handle) {
+    const name = handle.replace(/[.\-]+/g, " ").trim();
+    return { kind: "keyword", value: name.toLowerCase(), label: name };
+  }
   const dom = v.replace(/^https?:\/\//i, "").replace(/^www\./i, "").split(/[/?#]/)[0].toLowerCase();
   if (/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(dom) && !/\s/.test(v)) return { kind: "domain", value: dom, label: dom };
   return { kind: "keyword", value: v.toLowerCase(), label: v };
@@ -48,9 +53,11 @@ export async function checkWatch(w: WatchRow) {
   };
   const alerts: { kind: string; title: string; detail: Record<string, unknown> }[] = [];
   if (prev) {
-    const fresh = ads.filter((a) => !prev.ids.includes(a.externalId));
+    const since = Date.parse(prev.checkedAt) - 86400_000;
+    const started = (a: AdData) => Date.parse(a.startDate);
+    const fresh = ads.filter((a) => !prev.ids.includes(a.externalId) && started(a) >= since);
     if (fresh.length >= 3) alerts.push({ kind: "burst", title: `${w.label}: ${fresh.length} new ads since last check`, detail: { ids: fresh.slice(0, 10).map((a) => a.externalId) } });
-    const crossed = ads.filter((a) => a.daysRunning > 30 && !prev.long.includes(a.externalId));
+    const crossed = ads.filter((a) => a.daysRunning > 30 && !prev.long.includes(a.externalId) && started(a) >= since - 30 * 86400_000);
     if (crossed.length) alerts.push({ kind: "long_runner", title: `${w.label}: ${crossed.length} ad${crossed.length > 1 ? "s" : ""} now running 30+ days`, detail: { ids: crossed.slice(0, 10).map((a) => a.externalId) } });
   } else {
     alerts.push({ kind: "baseline", title: `${w.label}: tracking ${ads.length} active ads${long.length ? `, ${long.length} running 30+ days` : ""}`, detail: {} });
