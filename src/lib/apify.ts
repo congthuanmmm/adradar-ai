@@ -11,16 +11,19 @@ export async function runActor<T>(actor: string, input: unknown, maxUsd: number,
   let last: unknown;
   for (let attempt = 0; attempt < 3; attempt++) {
     if (attempt) await new Promise((r) => setTimeout(r, 4000 * attempt));
+    let transient = false;
     for (const token of list) {
       try {
         return await runWith<T>(token, actor, input, maxUsd, timeoutSecs);
       } catch (e) {
         last = e;
-        if (!/start (401|402|403|429)/.test(String((e as Error).message))) throw e;
+        const msg = String((e as Error).message);
+        if (!/start (401|402|403|429)/.test(msg)) throw e;
+        // Only a concurrency limit clears by itself; credit or auth errors won't.
+        if (/concurrent-runs-limit|start 429/.test(msg)) transient = true;
       }
     }
-    // Only a concurrency limit clears by itself; credit or auth errors won't.
-    if (!/concurrent-runs-limit|start 429/.test(String((last as Error).message))) break;
+    if (!transient) break;
   }
   throw last;
 }
