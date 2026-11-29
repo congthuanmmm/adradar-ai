@@ -37,7 +37,7 @@ export default function BoardPage({ params }: { params: Promise<{ id: string }> 
   const load = useCallback(async (t: string) => {
     const [b, td, pt] = await Promise.all([
       authFetch(t, `/api/boards/${id}`).then((r) => r.json()),
-      authFetch(t, `/api/teardown`).then((r) => r.json()),
+      authFetch(t, `/api/teardown?board=${id}`).then((r) => r.json()),
       authFetch(t, `/api/patterns?boardId=${id}`).then((r) => r.json()),
     ]);
     setBoard(b.board); setRows(b.items ?? []);

@@ -4,6 +4,7 @@ import { overDailyCap } from "@/lib/spend";
 import { teardownVideo } from "@/lib/ai/gemini";
 import { fetchVideoBytes } from "@/lib/media";
 import { memberIds } from "@/lib/teams";
+import { canAccessBoard } from "@/lib/boards";
 import type { AdData, VideoData } from "@/lib/types";
 
 export const runtime = "nodejs";
@@ -12,9 +13,15 @@ export const maxDuration = 300;
 export async function GET(req: Request) {
   const user = await getUser(req);
   if (!user) return json({ error: "Unauthorized" }, 401);
-  const id = new URL(req.url).searchParams.get("id");
+  const params = new URL(req.url).searchParams;
+  const id = params.get("id");
+  const board = params.get("board");
   let q = supabaseAdmin.from("teardowns").select("id, item_id, user_id, result, created_at, items(kind, platform, data)").in("user_id", await memberIds(user.id));
-  q = id ? q.eq("id", id) : q.order("created_at", { ascending: false }).limit(50);
+  if (board) {
+    if (!(await canAccessBoard(user.id, board))) return json({ teardowns: [] });
+    const { data: rows } = await supabaseAdmin.from("board_items").select("item_id").eq("board_id", board);
+    q = q.in("item_id", (rows ?? []).map((r) => r.item_id));
+  } else q = id ? q.eq("id", id) : q.order("created_at", { ascending: false }).limit(50);
   const { data } = await q;
   return json({ teardowns: data ?? [] });
 }
