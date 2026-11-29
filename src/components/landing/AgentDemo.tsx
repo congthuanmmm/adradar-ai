@@ -17,10 +17,10 @@ const TIMELINE = [0, 1400, 1300, 1600, 1300, 900];
 
 function ToolCall({ name, args, done }: { name: string; args: string; done: boolean }) {
   return (
-    <div className="flex items-center gap-2 rounded-lg border border-white/10 bg-black/30 px-3 py-2 font-mono text-[12px] text-zinc-400">
+    <div className="flex items-center gap-2 rounded-lg border border-white/10 bg-black/30 px-3 py-2 font-mono text-[12px] text-zinc-600">
       <span aria-hidden className={`h-2 w-2 shrink-0 rounded-full ${done ? "bg-cyan" : "animate-pulse bg-amber-300"}`} />
       <span className="truncate">
-        <span className="text-zinc-300">adradar.{name}</span> {args}
+        <span className="text-zinc-800">adradar.{name}</span> {args}
       </span>
       <span className="ml-auto shrink-0 text-[11px]">{done ? "done" : "running…"}</span>
     </div>
@@ -90,8 +90,19 @@ export default function AgentDemo() {
           <button
             key={c.id}
             role="tab"
+            id={`agent-tab-${c.id}`}
             aria-selected={client.id === c.id}
+            aria-controls="agent-panel"
+            tabIndex={client.id === c.id ? 0 : -1}
             onClick={() => setClient(c)}
+            onKeyDown={(e) => {
+              const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+              if (!d) return;
+              e.preventDefault();
+              const next = CLIENTS[(CLIENTS.findIndex((x) => x.id === c.id) + d + CLIENTS.length) % CLIENTS.length];
+              setClient(next);
+              document.getElementById(`agent-tab-${next.id}`)?.focus();
+            }}
             className="flex items-center gap-2 rounded-full px-4 py-1.5 text-sm text-zinc-500 transition-colors aria-selected:bg-white/10 aria-selected:text-ink"
           >
             <span aria-hidden className="h-2 w-2 rounded-full" style={{ background: c.dot }} />
@@ -100,7 +111,7 @@ export default function AgentDemo() {
         ))}
       </div>
 
-      <div ref={box} className="relative mt-6">
+      <div ref={box} id="agent-panel" role="tabpanel" aria-labelledby={`agent-tab-${client.id}`} className="relative mt-6">
         <div aria-hidden className="pointer-events-none absolute -inset-6 -z-10 rounded-[40px] opacity-60 blur-3xl" style={{ background: `radial-gradient(60% 60% at 30% 20%, ${client.dot}33, transparent), radial-gradient(50% 50% at 80% 80%, #38E8D022, transparent)` }} />
         <div className="overflow-hidden rounded-[22px] border border-white/10 shadow-2xl shadow-black/40" style={{ background: client.bg }}>
           <div className="flex items-center gap-2 border-b border-white/5 px-4 py-3">
@@ -108,13 +119,13 @@ export default function AgentDemo() {
             <span className="h-3 w-3 rounded-full bg-[#FEBC2E]" />
             <span className="h-3 w-3 rounded-full bg-[#28C840]" />
             <span className="ml-3 text-xs text-zinc-500">{client.name} · AdRadar connected</span>
-            <button type="button" onClick={play} className="ml-auto rounded-full border border-white/10 px-3 py-1 text-xs text-zinc-400 transition-colors hover:text-ink">
+            <button type="button" onClick={play} className="ml-auto rounded-full border border-white/10 px-3 py-1 text-xs text-zinc-600 transition-colors hover:text-ink">
               Replay
             </button>
           </div>
 
-          <div className="grid min-h-[520px] gap-4 p-4 md:p-6" aria-live="polite">
-            <div className={`ml-auto max-w-xl rounded-2xl px-4 py-3 text-[15px] text-ink ${client.font}`} style={{ background: client.bubble }}>
+          <div className="flex min-h-[520px] flex-col gap-4 p-4 md:p-6" aria-live="polite">
+            <div className={`ml-auto min-h-[3rem] max-w-xl self-end rounded-2xl px-4 py-3 text-[15px] text-ink ${client.font}`} style={{ background: client.bubble }}>
               {D.prompt.slice(0, Math.max(typed, 0))}
               {phase === 0 && typed < D.prompt.length && <span className="ml-0.5 inline-block h-4 w-[2px] translate-y-0.5 animate-pulse bg-ink" />}
             </div>
@@ -151,7 +162,7 @@ export default function AgentDemo() {
                   <p className="mt-1 font-medium text-ink">“{D.teardown.overlay}”</p>
                   <p className="mt-1 text-sm text-zinc-500">{D.teardown.visual}</p>
                   <p className="mt-3 text-xs text-zinc-500">Replicable formula</p>
-                  <p className="mt-1 text-sm text-zinc-300">{D.teardown.formula}</p>
+                  <p className="mt-1 text-sm text-zinc-800">{D.teardown.formula}</p>
                 </div>
                 <div className="grid gap-2 rounded-xl border border-white/10 bg-black/20 p-4 text-sm">
                   <p><span className="text-xs text-zinc-500">Angle</span><br />{D.teardown.angle}</p>
@@ -162,7 +173,7 @@ export default function AgentDemo() {
             )}
 
             {phase >= 5 && (
-              <div className={`max-w-3xl animate-[fadeUp_.4s_ease-out] space-y-2 text-[15px] leading-relaxed text-zinc-300 ${client.font}`}>
+              <div className={`max-w-3xl animate-[fadeUp_.4s_ease-out] space-y-2 text-[15px] leading-relaxed text-zinc-800 ${client.font}`}>
                 {D.answer.map((p) => <p key={p}>{p}</p>)}
               </div>
             )}
@@ -171,7 +182,7 @@ export default function AgentDemo() {
       </div>
 
       <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
-        <code className="rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2 font-mono text-xs text-zinc-300">https://adradar-ai.vercel.app/api/mcp</code>
+        <code className="rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2 font-mono text-xs text-zinc-800">https://adradar-ai.vercel.app/api/mcp</code>
         <Link href="/developers" className="text-cyan hover:underline">Connect in 2 minutes ›</Link>
         <p className="text-xs text-zinc-500">Replay of a real AdRadar MCP session recorded {D.recordedAt}. Live results change daily.</p>
       </div>
