@@ -69,6 +69,7 @@ export default function BoardPage({ params }: { params: Promise<{ id: string }> 
   };
   const remove = async (itemId: string) => {
     await authFetch(token, `/api/boards/${id}/items?itemId=${itemId}`, { method: "DELETE" });
+    setPicked((s) => { const n = new Set(s); n.delete(itemId); return n; });
     load(token);
   };
   const toggle = (itemId: string) => setPicked((s) => {
