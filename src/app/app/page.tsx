@@ -1,5 +1,6 @@
 "use client";
 
+import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import Header, { useMe } from "@/components/Header";
 import ItemCard from "@/components/ItemCard";
@@ -15,7 +16,8 @@ type Status = Record<Platform, "idle" | "loading" | "done" | "error">;
 
 export default function SearchPage() {
   const [refresh, setRefresh] = useState(0);
-  const { session, ready } = useMe(refresh);
+  const { session, ready, me } = useMe(refresh);
+  const tabParam = useSearchParams().get("tab");
   const [query, setQuery] = useState("");
   const [country, setCountry] = useState("US");
   const [tab, setTab] = useState<Tab>("viral");
@@ -31,6 +33,10 @@ export default function SearchPage() {
   const [hideLow, setHideLow] = useState(true);
   const [hideSponsored, setHideSponsored] = useState(false);
   const [platformFilter, setPlatformFilter] = useState<"all" | "tiktok" | "youtube" | "reels">("all");
+
+  useEffect(() => {
+    setTab(tabParam === "ads" || tabParam === "tiktok_ads" ? tabParam : "viral");
+  }, [tabParam]);
 
   useEffect(() => {
     const q = new URLSearchParams(location.search).get("q");
@@ -132,41 +138,73 @@ export default function SearchPage() {
   return (
     <>
       <Header refreshKey={refresh} />
-      <main className="mx-auto max-w-7xl px-4 py-6">
-        <form onSubmit={search} className="flex flex-wrap gap-2">
-          <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Product or niche, e.g. portable car vacuum" className="min-w-64 flex-1 rounded-md border border-zinc-300 px-3 py-2" />
-          <select value={country} onChange={(e) => setCountry(e.target.value)} className="rounded-md border border-zinc-300 px-2">
-            {COUNTRIES.map((c) => <option key={c.code} value={c.code}>{c.name}</option>)}
-          </select>
-          <button disabled={running || query.trim().length < 2 || !ready} className="rounded-md btn-grad px-5 py-2 font-medium disabled:opacity-50">
-            {running ? "Searching…" : "Search"}
-          </button>
-        </form>
+      <main className="mx-auto max-w-7xl px-4 py-6 md:px-8 md:py-10">
+        <section aria-labelledby="tool-title" className={`relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-violet/[0.14] via-surface to-cyan/[0.08] ${run ? "p-4 md:p-5" : "px-5 py-10 text-center md:px-10 md:py-14"}`}>
+          <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-cyan/20 blur-3xl" />
+          {!run && (
+            <>
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan">Ad search</p>
+              <h1 id="tool-title" className="mx-auto mt-3 max-w-2xl font-display text-[clamp(1.8rem,3.6vw,2.8rem)] font-bold leading-tight">
+                Find winning ads and <span className="text-grad">viral videos</span> for any product
+              </h1>
+              <p className="mx-auto mt-3 max-w-xl text-sm text-zinc-600 md:text-base">One search scans Meta Ad Library, TikTok Creative Center and 14-day viral TikTok, Shorts and Reels.</p>
+            </>
+          )}
+          {run && <h1 id="tool-title" className="sr-only">Ad search</h1>}
+          <form onSubmit={search} className={`relative mx-auto flex flex-col gap-2 rounded-2xl border border-white/10 bg-black/30 p-2 sm:flex-row ${run ? "" : "mt-8 max-w-3xl"}`}>
+            <label htmlFor="q" className="sr-only">Product or niche</label>
+            <input id="q" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Product or niche, e.g. portable car vacuum" className="min-w-0 flex-1 rounded-xl bg-transparent px-4 py-3 text-base outline-none placeholder:text-zinc-500 focus-visible:ring-2 focus-visible:ring-cyan/60" />
+            <label htmlFor="country" className="sr-only">Country</label>
+            <select id="country" value={country} onChange={(e) => setCountry(e.target.value)} className="rounded-xl border border-white/10 bg-white/[0.03] px-3 py-3 text-sm">
+              {COUNTRIES.map((c) => <option key={c.code} value={c.code}>{c.name}</option>)}
+            </select>
+            <button disabled={running || query.trim().length < 2 || !ready} className="btn-grad rounded-xl px-6 py-3 font-semibold disabled:opacity-50">
+              {running ? "Searching…" : "Search"}
+            </button>
+          </form>
+          {!run && (
+            <div className="relative mt-4 flex flex-wrap justify-center gap-2 text-sm">
+              <span className="py-1 text-zinc-500">Try:</span>
+              {["glow pajama", "spin scrubber", "portable car vacuum", "posture corrector"].map((s) => (
+                <button key={s} type="button" disabled={running || !ready} onClick={() => search(undefined, s)} className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 transition-colors hover:border-cyan/60 hover:text-ink disabled:opacity-50">
+                  {s}
+                </button>
+              ))}
+            </div>
+          )}
+        </section>
+        {!run && (
+          <dl className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
+            {[
+              ["Searches left", me ? String(me.search_credits) : "–"],
+              ["Teardowns left", me ? String(me.teardown_credits) : "–"],
+              ["Sources per search", "5"],
+              ["Viral window", "14 days"],
+            ].map(([k, v]) => (
+              <div key={k} className="lift rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+                <dt className="text-xs text-zinc-500">{k}</dt>
+                <dd className="mt-1 font-display text-2xl font-bold">{v}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
         {err && <p className="mt-3 text-sm text-red-400">{err}{err.includes("credits") && <> · <a href="/pricing" className="underline">Upgrade</a></>}</p>}
         {run && <SearchProgress steps={steps} started={run.started} ended={run.ended} summary={`${viral.length} videos, ${items.meta.length + items.tiktok_ads.length} ads`} />}
         {keywords.length > 0 && <p className="mt-2 text-xs text-zinc-500">Related keywords: {keywords.join(", ")}</p>}
         {!run && !err && (
           <section aria-labelledby="start" className="mt-6 rounded-2xl border border-zinc-200 bg-surface p-5">
-            <h2 id="start" className="font-display text-lg font-semibold">Start here</h2>
+            <h2 id="start" className="font-display text-lg font-semibold">How it works</h2>
             <ol className="mt-3 grid gap-3 text-sm text-zinc-600 sm:grid-cols-3">
               <li><span className="font-medium text-ink">1. Search a product.</span> One search scans Meta ads, TikTok Creative Center, and 14-day viral TikTok, Shorts and Reels. Uses 1 search credit.</li>
               <li><span className="font-medium text-ink">2. Tear down a winner.</span> Click AI teardown on any video for hook, transcript, storyboard and angles. Uses 1 teardown credit.</li>
               <li><span className="font-medium text-ink">3. Save and brief.</span> Save to a swipe board, generate a creative brief, or compare 3+ teardowns for shared patterns.</li>
             </ol>
-            <p className="mt-4 text-xs text-zinc-500">Try one of these</p>
-            <div className="mt-2 flex flex-wrap gap-2">
-              {["glow pajama", "spin scrubber", "portable car vacuum", "posture corrector"].map((s) => (
-                <button key={s} type="button" disabled={running || !ready} onClick={() => search(undefined, s)} className="rounded-full border border-zinc-300 px-3 py-1 text-sm transition-colors hover:border-ink disabled:opacity-50">
-                  {s}
-                </button>
-              ))}
-            </div>
           </section>
         )}
 
         <div className="mt-6 flex flex-wrap items-center gap-2 border-b border-zinc-200 text-sm">
           {(["viral", "ads", "tiktok_ads"] as Tab[]).map((t) => (
-            <button key={t} onClick={() => setTab(t)} className={`-mb-px border-b-2 px-3 py-2 ${tab === t ? "border-ink font-medium" : "border-transparent text-zinc-500"}`}>
+            <button key={t} onClick={() => (setTab(t), history.replaceState(null, "", `/app?tab=${t}`))} className={`-mb-px border-b-2 px-3 py-2 ${tab === t ? "border-ink font-medium" : "border-transparent text-zinc-500"}`}>
               {t === "viral" ? `Viral Videos · 14 days (${viral.length})` : t === "ads" ? `Meta Ads (${ads.length})` : `TikTok Ads (${ttAds.length})`}
             </button>
           ))}

@@ -36,8 +36,8 @@ export default function Settings() {
   return (
     <>
       <Header />
-      <main className="mx-auto max-w-3xl px-4 py-6">
-        <h1 className="text-xl font-bold">API & MCP keys</h1>
+      <main className="mx-auto max-w-3xl px-4 py-6 md:px-8 md:py-10">
+        <h1 className="font-display text-[clamp(1.6rem,3vw,2.2rem)] font-bold tracking-tight">API & MCP keys</h1>
         <p className="mt-1 text-sm text-zinc-500">Use AdRadar from Claude, ChatGPT, Cursor or your own scripts. Calls use the same credits as the app. <Link href="/developers" className="text-cyan underline">Read the docs</Link></p>
         <form onSubmit={create} className="mt-4 flex flex-wrap gap-2">
           <label htmlFor="key-name" className="sr-only">Key name</label>

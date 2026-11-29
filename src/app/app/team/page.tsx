@@ -38,8 +38,8 @@ export default function TeamPage() {
   return (
     <>
       <Header />
-      <main className="mx-auto max-w-3xl px-4 py-6">
-        <h1 className="text-xl font-bold">Team workspace</h1>
+      <main className="mx-auto max-w-3xl px-4 py-6 md:px-8 md:py-10">
+        <h1 className="font-display text-[clamp(1.6rem,3vw,2.2rem)] font-bold tracking-tight">Team workspace</h1>
         <p className="mt-1 text-sm text-zinc-500">Share swipe boards and teardowns with up to 10 teammates. Credits stay per person.</p>
         {err && <p role="alert" className="mt-3 text-sm text-red-400">{err}</p>}
         {team === undefined && <p className="mt-6 text-sm text-zinc-500">Loading…</p>}
