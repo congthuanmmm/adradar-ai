@@ -102,16 +102,21 @@ export async function POST(req: Request) {
     });
   const auth = req.headers.get("authorization") ?? `Bearer ${req.headers.get("x-api-key")}`;
   const body = await req.json().catch(() => null);
-  if (!body) return json({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } }, 400);
-  if (Array.isArray(body) && body.length > 20) return json({ jsonrpc: "2.0", id: null, error: { code: -32600, message: "Batch too large (max 20)" } }, 400);
+  if (!body) return withCors(json({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } }, 400));
+  if (Array.isArray(body) && body.length > 20) return withCors(json({ jsonrpc: "2.0", id: null, error: { code: -32600, message: "Batch too large (max 20)" } }, 400));
   let out;
   if (Array.isArray(body)) {
     out = [];
     for (const m of body as Rpc[]) out.push(await handle(m, auth));
     out = out.filter(Boolean);
   } else out = await handle(body, auth);
-  if (!out || (Array.isArray(out) && !out.length)) return new Response(null, { status: 202 });
-  return json(out);
+  if (!out || (Array.isArray(out) && !out.length)) return new Response(null, { status: 202, headers: CORS });
+  return withCors(json(out));
+}
+
+function withCors(res: Response) {
+  for (const [k, v] of Object.entries(CORS)) res.headers.set(k, v);
+  return res;
 }
 
 export async function GET() {

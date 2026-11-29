@@ -21,7 +21,8 @@ const rand = (p: string) => `${p}${randomBytes(32).toString("base64url")}`;
 export const CORS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-  "Access-Control-Allow-Headers": "Authorization, Content-Type, mcp-protocol-version",
+  "Access-Control-Allow-Headers": "Authorization, Content-Type, mcp-protocol-version, mcp-session-id",
+  "Access-Control-Expose-Headers": "WWW-Authenticate, mcp-session-id",
 };
 
 export const oauthJson = (body: unknown, status = 200) =>
