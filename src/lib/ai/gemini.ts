@@ -251,3 +251,67 @@ export async function analyzeHook(video: VideoInput, context: string, provider =
     ),
   );
 }
+
+export type LandingAnalysis = {
+  summary: string;
+  product: string;
+  price: string;
+  offer: string;
+  page_type: string;
+  structure: { section: string; purpose: string }[];
+  trust_elements: string[];
+  urgency_tactics: string[];
+  missing: string[];
+  ad_to_page_tips: string[];
+  score: number;
+};
+
+export async function analyzeLanding(page: { url: string; text: string }) {
+  return generate<LandingAnalysis>(
+    MODEL,
+    [{ text: `LANDING PAGE URL: ${page.url}\n\nPAGE CONTENT (markdown, may be truncated):\n${page.text.slice(0, 24_000)}` }],
+    {
+      type: Type.OBJECT,
+      properties: {
+        summary: str, product: str,
+        price: { type: Type.STRING, description: "Main price and bundle prices exactly as shown, or 'Not shown'" },
+        offer: { type: Type.STRING, description: "Discounts, bundles, guarantees, free shipping exactly as shown" },
+        page_type: { type: Type.STRING, description: "Product page / Advertorial / Quiz / Listicle / Home page / Lead form / Other" },
+        structure: { type: Type.ARRAY, items: { type: Type.OBJECT, properties: { section: str, purpose: str }, required: ["section", "purpose"] } },
+        trust_elements: strArr, urgency_tactics: strArr, missing: strArr, ad_to_page_tips: strArr,
+        score: { type: Type.INTEGER, description: "Conversion readiness 0-100" },
+      },
+      required: ["summary", "product", "price", "offer", "page_type", "structure", "trust_elements", "urgency_tactics", "missing", "ad_to_page_tips", "score"],
+    },
+    "You are a direct-response CRO strategist reviewing the landing page an ad sends traffic to. Only report prices, offers, review counts and claims that appear in the content; never invent numbers. List the page sections top to bottom (max 10), trust elements, urgency tactics, what is missing that top-converting pages usually have (max 6), and 3-5 tips for matching ad creative to this page. Be honest with the score. English, concise.",
+  );
+}
+
+export type Pattern = {
+  summary: string;
+  common_hooks: { pattern: string; examples: string[] }[];
+  angles: { name: string; share: string; why: string }[];
+  pacing: string;
+  formula: string;
+  differences: string[];
+  briefs: { title: string; hook: string; outline: string[] }[];
+};
+
+export async function synthesizePatterns(teardowns: { label: string; t: Teardown }[]) {
+  return generate<Pattern>(
+    MODEL,
+    [{ text: teardowns.map((x, i) => `#${i + 1} ${x.label}\n${JSON.stringify({ hook: x.t.hook, angle: x.t.angle, pacing: x.t.pacing, offer: x.t.offer, formula: x.t.replicable_formula, pain_points: x.t.pain_points })}`).join("\n\n") }],
+    {
+      type: Type.OBJECT,
+      properties: {
+        summary: str,
+        common_hooks: { type: Type.ARRAY, items: { type: Type.OBJECT, properties: { pattern: str, examples: strArr }, required: ["pattern", "examples"] } },
+        angles: { type: Type.ARRAY, items: { type: Type.OBJECT, properties: { name: str, share: { type: Type.STRING, description: "e.g. 3 of 5 videos" }, why: str }, required: ["name", "share", "why"] } },
+        pacing: str, formula: str, differences: strArr,
+        briefs: { type: Type.ARRAY, items: { type: Type.OBJECT, properties: { title: str, hook: str, outline: strArr }, required: ["title", "hook", "outline"] } },
+      },
+      required: ["summary", "common_hooks", "angles", "pacing", "formula", "differences", "briefs"],
+    },
+    "You compare several winning short-form video teardowns and extract what they share: recurring hook patterns (cite video numbers as examples), angles with how many videos use each, typical pacing, one reusable creative formula, and notable differences. Then write exactly 3 new brief ideas that combine the strongest shared elements, each with a hook and a 4-6 step outline. English, concise.",
+  );
+}

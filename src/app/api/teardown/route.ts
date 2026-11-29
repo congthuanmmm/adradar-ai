@@ -3,6 +3,7 @@ import { supabaseAdmin } from "@/lib/supabase/admin";
 import { overDailyCap } from "@/lib/spend";
 import { teardownVideo } from "@/lib/ai/gemini";
 import { fetchVideoBytes } from "@/lib/media";
+import { memberIds } from "@/lib/teams";
 import type { AdData, VideoData } from "@/lib/types";
 
 export const runtime = "nodejs";
@@ -12,7 +13,7 @@ export async function GET(req: Request) {
   const user = await getUser(req);
   if (!user) return json({ error: "Unauthorized" }, 401);
   const id = new URL(req.url).searchParams.get("id");
-  let q = supabaseAdmin.from("teardowns").select("id, item_id, result, created_at, items(kind, platform, data)").eq("user_id", user.id);
+  let q = supabaseAdmin.from("teardowns").select("id, item_id, user_id, result, created_at, items(kind, platform, data)").in("user_id", await memberIds(user.id));
   q = id ? q.eq("id", id) : q.order("created_at", { ascending: false }).limit(50);
   const { data } = await q;
   return json({ teardowns: data ?? [] });
