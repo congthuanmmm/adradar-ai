@@ -16,7 +16,7 @@ export const TREND_PLATFORMS = [
 ] as const;
 export const FREE_TREND_PREVIEW = 3;
 
-export type TrendAds = { query: string; active: number; stores: number; longestDays: number; top: { pageName: string; daysRunning: number; libraryUrl: string }[] };
+export type TrendAds = { query: string; active: number; capped?: boolean; stores: number; longestDays: number; top: { pageName: string; daysRunning: number; libraryUrl: string }[] };
 export type TrendVideo = {
   id: string;
   category: string;

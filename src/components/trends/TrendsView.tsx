@@ -41,7 +41,7 @@ function Card({ v }: { v: TrendVideo }) {
         {v.ads && (
           <div className="mt-auto rounded-lg border border-cyan/30 bg-cyan/5 p-2 text-xs">
             <p className="font-medium text-ink">Facebook ads for “{v.ads.query}”</p>
-            <p className="mt-0.5 text-zinc-600">{v.ads.active} active ads · {v.ads.stores} stores · longest {v.ads.longestDays}d</p>
+            <p className="mt-0.5 text-zinc-600">{v.ads.active}{v.ads.capped ? "+" : ""} active ads · {v.ads.stores}{v.ads.capped ? "+" : ""} stores · longest {v.ads.longestDays}d</p>
             {v.ads.top[0] && (
               <a href={v.ads.top[0].libraryUrl} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block text-cyan hover:underline">
                 {v.ads.top[0].pageName} ({v.ads.top[0].daysRunning}d) ↗

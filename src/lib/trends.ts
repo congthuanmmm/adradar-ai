@@ -1,6 +1,6 @@
 import "server-only";
 import { supabaseAdmin } from "@/lib/supabase/admin";
-import { addSpend } from "@/lib/spend";
+import { addSpend, overDailyCap } from "@/lib/spend";
 import { classifyTrends } from "@/lib/ai/gemini";
 import { searchTikTok } from "@/lib/sources/tiktok";
 import { searchReels } from "@/lib/sources/reels";
@@ -12,6 +12,7 @@ import type { VideoData } from "@/lib/types";
 
 const PER_PLATFORM = 10;
 const CROSSREF = 2;
+const AD_SAMPLE = 15;
 
 async function platformVideos(q: string) {
   const runs: [string, () => Promise<VideoData[]>][] = [
@@ -26,17 +27,19 @@ async function platformVideos(q: string) {
     if (r.status === "rejected") { errors[runs[i][0]] = String((r.reason as Error)?.message ?? r.reason).slice(0, 200); return []; }
     return [...r.value].sort((a, b) => b.views - a.views).slice(0, PER_PLATFORM);
   });
-  return { videos, errors };
+  const ok = runs.map(([p]) => p).filter((p) => !errors[p]);
+  return { videos, errors, ok };
 }
 
 async function crossRef(product: string): Promise<TrendAds | null> {
   try {
-    const { ads, costUsd } = await searchMetaAds(product, "US", 15);
+    const { ads, costUsd } = await searchMetaAds(product, "US", AD_SAMPLE);
     await addSpend("apify-meta", costUsd);
     const stores = new Set(ads.map((a) => a.pageId));
     return {
       query: product,
       active: ads.length,
+      capped: ads.length >= AD_SAMPLE,
       stores: stores.size,
       longestDays: Math.max(0, ...ads.map((a) => a.daysRunning)),
       top: [...ads].sort((a, b) => b.daysRunning - a.daysRunning).slice(0, 3).map((a) => ({ pageName: a.pageName, daysRunning: a.daysRunning, libraryUrl: a.libraryUrl })),
@@ -50,8 +53,9 @@ async function crossRef(product: string): Promise<TrendAds | null> {
 export async function scanCategory(slug: string) {
   const cat = TREND_CATEGORIES.find((c) => c.slug === slug);
   if (!cat) throw new Error("Unknown category");
-  const { videos, errors } = await platformVideos(cat.query);
-  const byId = new Map(videos.map((v) => [`${v.platform}:${v.externalId}`, v]));
+  const { videos, errors, ok } = await platformVideos(cat.query);
+  if (await overDailyCap()) throw new Error("Daily spend cap reached after fetching videos");
+  const byId = new Map(videos.map((v) => [`${cat.slug}:${v.platform}:${v.externalId}`, v]));
   const labels = await classifyTrends(cat.name, [...byId].map(([id, v]) => ({ id, text: `${v.title} (by ${v.creator})` })));
   const kept = labels
     .filter((l) => l.relevance >= 50 && byId.has(l.id))
@@ -69,13 +73,14 @@ export async function scanCategory(slug: string) {
     product: l.product || null,
     data: { url: v.url, title: v.title, thumbnail: v.thumbnail, creator: v.creator, publishedAt: v.publishedAt, likes: v.likes, comments: v.comments },
     ads: ads.get(l.id) ?? null,
-    scanned_at: new Date().toISOString(),
   }));
-  await supabaseAdmin.from("trend_videos").delete().eq("category", cat.slug);
+  const scannedAt = new Date().toISOString();
   if (rows.length) {
-    const { error } = await supabaseAdmin.from("trend_videos").upsert(rows);
+    const { error } = await supabaseAdmin.from("trend_videos").upsert(rows.map((r) => ({ ...r, scanned_at: scannedAt })));
     if (error) throw error;
   }
+  // Drop stale rows only for platforms that answered this time, so a failed source keeps its last results.
+  if (ok.length) await supabaseAdmin.from("trend_videos").delete().eq("category", cat.slug).in("platform", ok).lt("scanned_at", scannedAt);
   return { category: cat.slug, scanned: byId.size, kept: rows.length, crossRefs: picks.length, errors };
 }
 
