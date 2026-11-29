@@ -32,6 +32,8 @@ export async function POST(req: Request) {
   const { itemId } = await req.json().catch(() => ({}));
   const { data: item } = await supabaseAdmin.from("items").select("id, kind, platform, data").eq("id", itemId).maybeSingle();
   if (!item) return json({ error: "Item not found" }, 404);
+  const itemData = item.data as AdData | VideoData;
+  if (itemData.platform !== "youtube" && !itemData.videoUrl) return json({ error: "This item has no downloadable video yet, so it can't be torn down" }, 422);
 
   const { data: existing } = await supabaseAdmin.from("teardowns").select("id").in("user_id", await memberIds(user.id)).eq("item_id", itemId).limit(1).maybeSingle();
   if (existing) return json({ id: existing.id, reused: true });

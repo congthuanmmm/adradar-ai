@@ -31,3 +31,31 @@ export function parseTarget(raw: string): { kind: WatchKind; value: string; labe
   if (/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(dom) && !/\s/.test(v)) return { kind: "domain", value: dom, label: dom };
   return { kind: "keyword", value: v.toLowerCase(), label: v };
 }
+
+const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+
+/** Parses Facebook's "281K views" style counts. */
+export function parseCount(s: string) {
+  const m = s.replace(/,/g, "").match(/([\d.]+)\s*([KMB])?/i);
+  if (!m) return 0;
+  return Math.round(Number(m[1]) * ({ k: 1e3, m: 1e6, b: 1e9 }[(m[2] ?? "").toLowerCase()] ?? 1));
+}
+
+/** Parses Facebook's relative post time ("Nov 21", "Mar 6, 2025", "3 days ago", "Yesterday") into a date. */
+export function parseFbDate(s: string, now = new Date()): Date | null {
+  const t = s.trim().toLowerCase();
+  const ago = t.match(/(\d+|an?|about an?)\s*(minute|hour|day|week)s?\s+ago/);
+  if (ago) {
+    const n = /^\d+$/.test(ago[1]) ? Number(ago[1]) : 1;
+    const unit = { minute: 6e4, hour: 36e5, day: 864e5, week: 6048e5 }[ago[2] as "minute"];
+    return new Date(now.getTime() - n * unit);
+  }
+  if (t.startsWith("yesterday")) return new Date(now.getTime() - 864e5);
+  if (t.startsWith("today") || /^just now/.test(t)) return now;
+  const md = t.match(/^([a-z]{3})[a-z]*\s+(\d{1,2})(?:,\s*(\d{4}))?/);
+  if (!md || !MONTHS.includes(md[1])) return null;
+  const year = md[3] ? Number(md[3]) : now.getUTCFullYear();
+  const d = new Date(Date.UTC(year, MONTHS.indexOf(md[1]), Number(md[2])));
+  if (!md[3] && d.getTime() > now.getTime() + 864e5) d.setUTCFullYear(year - 1);
+  return d;
+}

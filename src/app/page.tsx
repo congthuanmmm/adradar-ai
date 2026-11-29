@@ -72,13 +72,14 @@ export default function Home() {
             <Crossfade images={feedImages} />
           </div>
           <div className="reveal">
-            <h2 className="text-4xl font-bold md:text-5xl">Three platforms, <span className="text-grad">one search</span></h2>
+            <h2 className="text-4xl font-bold md:text-5xl">Five sources, <span className="text-grad">one search</span></h2>
             <p className="mt-4 max-w-prose text-lg text-zinc-600">Type a product once. AdRadar pulls what brands are paying to run and what creators are breaking out with, ranked and filtered for relevance.</p>
             <dl className="mt-8 divide-y divide-white/10 border-y border-white/10">
               {[
-                ["Meta Ad Library", "Active Facebook and Instagram ads with days running, variants and a Scaling, Testing or Evergreen signal."],
-                ["TikTok", "Videos posted in the last 14 days, sorted by views, with sponsored posts flagged."],
+                ["Meta Ads (Facebook + Instagram)", "Active ads from the Meta Ad Library with days running, variants and a Scaling, Testing or Evergreen signal."],
+                ["TikTok", "Videos posted in the last 14 days, sorted by views, with sponsored posts flagged. Plus top ads from TikTok Creative Center."],
                 ["YouTube Shorts", "Breakout Shorts from the last 14 days for the same keywords."],
+                ["Instagram Reels + Facebook Reels", "Organic Reels from the last 14 days, so you see what is spreading on Meta without paid reach."],
               ].map(([k, v]) => (
                 <div key={k} className="py-4">
                   <dt className="font-semibold">{k}</dt>

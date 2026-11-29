@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parsePublicUrl, parseTarget } from "../src/lib/parse.ts";
+import { parseCount, parseFbDate, parsePublicUrl, parseTarget } from "../src/lib/parse.ts";
 import { boardCsv } from "../src/lib/csv.ts";
 
 test("parsePublicUrl accepts public pages and strips click ids", () => {
@@ -28,4 +28,20 @@ test("boardCsv escapes quotes and neutralises formulas", () => {
   assert.ok(csv.startsWith("\uFEFFplatform,"));
   assert.ok(csv.includes('"Say ""hi"", now"'));
   assert.ok(csv.includes(`"'=HYPERLINK(""x"")"`));
+});
+
+test("parseCount reads Facebook view counts", () => {
+  assert.equal(parseCount("281K views"), 281000);
+  assert.equal(parseCount(" 1.2M views"), 1200000);
+  assert.equal(parseCount("14 views"), 14);
+});
+
+test("parseFbDate handles absolute and relative Facebook dates", () => {
+  const now = new Date("2026-11-29T12:00:00Z");
+  assert.equal(parseFbDate("Nov 21 ", now)?.toISOString().slice(0, 10), "2026-11-21");
+  assert.equal(parseFbDate("Mar 6, 2025", now)?.toISOString().slice(0, 10), "2025-03-06");
+  assert.equal(parseFbDate("Dec 20", now)?.toISOString().slice(0, 10), "2025-12-20");
+  assert.equal(parseFbDate("about an hour ago", now)?.toISOString(), "2026-11-29T11:00:00.000Z");
+  assert.equal(parseFbDate("3 days ago", now)?.toISOString().slice(0, 10), "2026-11-26");
+  assert.equal(parseFbDate("nonsense", now), null);
 });
