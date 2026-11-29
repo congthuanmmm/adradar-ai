@@ -37,13 +37,21 @@ const MENUS: { label: string; links: NavLink[]; all?: [string, string] }[] = [
 ];
 
 function Dropdown({ label, links, all, open, setOpen }: (typeof MENUS)[number] & { open: boolean; setOpen: (v: string | null) => void }) {
+  const hoverAt = useRef(0);
   return (
-    <div className="relative" onMouseEnter={() => setOpen(label)} onMouseLeave={() => setOpen(null)}>
+    <div
+      className="relative"
+      onMouseEnter={() => {
+        hoverAt.current = Date.now();
+        setOpen(label);
+      }}
+      onMouseLeave={() => setOpen(null)}
+    >
       <button
         type="button"
         aria-expanded={open}
         aria-haspopup="true"
-        onClick={() => setOpen(open ? null : label)}
+        onClick={() => setOpen(open && Date.now() - hoverAt.current > 600 ? null : label)}
         className="flex items-center gap-1 rounded-full px-3 py-2 text-zinc-600 transition-colors duration-150 hover:text-ink aria-expanded:text-ink"
       >
         {label}

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { DemoVideo } from "@/components/landing/DemoVideo";
 import { DEMO_PRODUCT, getDemo, type DemoSnapshot } from "@/lib/demo";
 
 const days = (iso: string | null) => (iso ? Math.max(0, Math.floor((Date.now() - Date.parse(iso)) / 86400_000)) : null);
@@ -32,17 +33,7 @@ export default async function ProductDemo() {
 
       <div className="mt-10 grid gap-6 rounded-[28px] border border-white/10 bg-[rgba(12,12,21,0.7)] p-4 backdrop-blur md:grid-cols-[minmax(0,300px)_1fr] md:p-6">
         <div className="relative mx-auto w-full max-w-[300px] overflow-hidden rounded-2xl border border-white/10 bg-black">
-          <video
-            src="/demo/glow-pajama.mp4"
-            poster="/demo/glow-pajama.webp"
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            aria-label="Organic short video promoting the light-up Christmas pajama set"
-            className="aspect-[9/16] w-full object-cover"
-          />
+          <DemoVideo src="/demo/glow-pajama.mp4" poster="/demo/glow-pajama.webp" label="Organic short video promoting the light-up Christmas pajama set" />
           <span className="absolute left-3 top-3 rounded-full bg-black/70 px-2.5 py-1 text-[11px] font-medium text-ink backdrop-blur">Free-traffic Reel</span>
         </div>
 
@@ -70,7 +61,7 @@ export default async function ProductDemo() {
             <p className="text-xs text-zinc-500">New ads per day in this niche (14 days)</p>
             <div className="mt-3 flex h-24 items-end gap-1.5" role="img" aria-label={`New ads per day: ${(s?.daily ?? []).map((d) => d.n).join(", ")}`}>
               {(s?.daily ?? Array.from({ length: 14 }, () => ({ day: "", n: 0 }))).map((d, i) => (
-                <div key={d.day || i} className="flex flex-1 flex-col items-center justify-end gap-1">
+                <div key={d.day || i} className="flex h-full flex-1 flex-col items-center justify-end gap-1">
                   <div className="w-full rounded-t bg-gradient-to-t from-violet to-cyan" style={{ height: `${Math.max(4, (d.n / max) * 100)}%`, opacity: d.n ? 1 : 0.25 }} />
                 </div>
               ))}

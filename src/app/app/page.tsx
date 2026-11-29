@@ -105,7 +105,11 @@ export default function SearchPage() {
     () => items.meta.filter((i) => !hideLow || i.relevance == null || i.relevance >= 40).sort((a, b) => (b.data as AdData).daysRunning - (a.data as AdData).daysRunning),
     [items, hideLow],
   );
-  const ttAds = useMemo(() => [...items.tiktok_ads].sort((a, b) => ((b.data as VideoData).likes ?? 0) - ((a.data as VideoData).likes ?? 0)), [items.tiktok_ads]);
+  const ttAds = useMemo(
+    () => items.tiktok_ads.filter((i) => !hideLow || i.relevance == null || i.relevance >= 40).sort((a, b) => ((b.data as VideoData).likes ?? 0) - ((a.data as VideoData).likes ?? 0)),
+    [items.tiktok_ads, hideLow],
+  );
+  const ttOffTopic = items.tiktok_ads.length > 0 && items.tiktok_ads.every((i) => i.relevance != null && i.relevance < 40);
   const list = tab === "ads" ? ads : tab === "tiktok_ads" ? ttAds : viral;
   const pages = useMemo(() => pagesRunningMap(items.meta.map((i) => i.data as AdData)), [items.meta]);
   const steps: Step[] = run
@@ -161,6 +165,11 @@ export default function SearchPage() {
         {Object.entries(errors).length > 0 && (
           <p className="mt-2 text-xs text-amber-400">{Object.entries(errors).map(([p, e]) => `${p}: ${e}`).join(" · ")}</p>
         )}
+        {tab === "tiktok_ads" && ttOffTopic && (
+          <p className="mt-2 rounded-lg border border-amber-400/30 bg-amber-400/10 px-3 py-2 text-xs text-amber-200">
+            TikTok Creative Center has no top ads matching this keyword. {hideLow ? "Untick “Hide low relevance” to browse this month’s overall top ads instead." : "Showing this month’s overall top ads instead."}
+          </p>
+        )}
         {tab === "tiktok_ads" && list.length > 0 && <p className="mt-2 text-xs text-zinc-500">Top ads from TikTok Creative Center, last 30 days. CTR and budget are TikTok&apos;s own relative labels.</p>}
         {tab === "ads" && list.length > 0 && <p className="mt-2 text-xs text-zinc-500">Days running and variant count are signals of a scaling ad, not proof of profitability. Spend and ROAS are not public.</p>}
         <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
@@ -169,7 +178,7 @@ export default function SearchPage() {
           ))}
           {loadingTab && Array.from({ length: 5 }).map((_, k) => <div key={k} className="aspect-[9/14] animate-pulse rounded-lg bg-zinc-100" />)}
         </div>
-        {!loadingTab && !running && list.length === 0 && status.meta !== "idle" && <p className="mt-8 text-center text-sm text-zinc-500">No results for this tab.</p>}
+        {!loadingTab && !running && list.length === 0 && status.meta !== "idle" && !(tab === "tiktok_ads" && ttOffTopic) && <p className="mt-8 text-center text-sm text-zinc-500">No results for this tab.</p>}
         {saving && session && <SaveDialog token={session.access_token} itemId={saving} onClose={() => setSaving(null)} />}
       </main>
     </>
