@@ -1,6 +1,6 @@
 import { getUser, json } from "@/lib/auth";
 import { supabaseAdmin } from "@/lib/supabase/admin";
-import { addSpend, fallbackGuard, overDailyCap } from "@/lib/spend";
+import { addSpend, fallbackGuard, logProviderError, overDailyCap } from "@/lib/spend";
 import { readCache, upsertItems, writeCache } from "@/lib/store";
 import { searchMetaAds } from "@/lib/sources/meta";
 import { searchYouTubeShorts } from "@/lib/sources/youtube";
@@ -132,6 +132,7 @@ export async function POST(req: Request) {
         } catch (e) {
           const msg = (e as Error).message;
           sources[p] = { error: msg };
+          await logProviderError(p, msg).catch(() => {});
           send("error", { platform: p, error: msg.includes("quota") ? "YouTube daily quota reached" : "Source temporarily unavailable" });
         }
       });

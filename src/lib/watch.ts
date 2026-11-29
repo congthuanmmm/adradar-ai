@@ -22,6 +22,7 @@ export function parseTarget(raw: string): { kind: WatchKind; value: string; labe
     return { kind: "keyword", value: name.toLowerCase(), label: name };
   }
   const dom = v.replace(/^https?:\/\//i, "").replace(/^www\./i, "").split(/[/?#]/)[0].toLowerCase();
+  if (/(^|\.)(facebook|fb|instagram)\.com$/.test(dom)) return null;
   if (/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(dom) && !/\s/.test(v)) return { kind: "domain", value: dom, label: dom };
   return { kind: "keyword", value: v.toLowerCase(), label: v };
 }

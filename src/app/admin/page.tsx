@@ -11,6 +11,7 @@ type Data = {
   searches: { query: string; country: string; cached: boolean; cost_usd: number; created_at: string }[];
   contacts: { name: string | null; email: string; topic: string; message: string; created_at: string }[];
   fallback: { day: string; ratio: number; tripped: boolean } | null;
+  providerErrors: { at: string; platform: string; error: string }[];
   cacheHitRate: number; scrapecreatorsRemaining: number | null; dailyCapUsd: number; r2Bytes: number | null; r2VideoCapBytes: number;
 };
 
@@ -46,6 +47,11 @@ export default function Admin() {
           <div className="overflow-x-auto"><table className="w-full bg-surface text-left"><thead><tr className="text-zinc-500"><th>Time</th><th>Query</th><th>Country</th><th>Cached</th><th>Cost</th></tr></thead>
             <tbody>{data.searches.map((s, i) => <tr key={i} className="border-t"><td>{new Date(s.created_at).toLocaleString()}</td><td>{s.query}</td><td>{s.country}</td><td>{s.cached ? "yes" : ""}</td><td>${Number(s.cost_usd).toFixed(4)}</td></tr>)}</tbody></table></div></section>
         {data.fallback?.tripped && <p role="alert" className="rounded-lg border border-magenta/40 bg-magenta/10 p-3">Apify TikTok fallback used in {Math.round(data.fallback.ratio * 100)}% of searches on {data.fallback.day}. The Apify fallback is paused until tomorrow; TikTok uses ScrapeCreators only.</p>}
+        <section><h2 className="mb-2 font-semibold">Provider errors (last 30)</h2>
+          {data.providerErrors.length === 0 ? <p className="text-zinc-500">None.</p> : (
+            <div className="overflow-x-auto"><table className="w-full bg-surface text-left"><thead><tr className="text-zinc-500"><th>Time</th><th>Source</th><th>Error</th></tr></thead>
+              <tbody>{data.providerErrors.map((e, i) => <tr key={i} className="border-t"><td>{new Date(e.at).toLocaleString()}</td><td>{e.platform}</td><td>{e.error}</td></tr>)}</tbody></table></div>
+          )}</section>
         <section><h2 className="mb-2 font-semibold">Contact messages</h2>
           <div className="overflow-x-auto"><table className="w-full bg-surface text-left"><thead><tr className="text-zinc-500"><th>Time</th><th>From</th><th>Topic</th><th>Message</th></tr></thead>
             <tbody>{data.contacts.map((c, i) => <tr key={i} className="border-t align-top"><td className="whitespace-nowrap">{new Date(c.created_at).toLocaleString()}</td><td><a href={`mailto:${c.email}`} className="text-cyan">{c.name ? `${c.name} · ` : ""}{c.email}</a></td><td>{c.topic}</td><td className="max-w-md whitespace-pre-wrap">{c.message}</td></tr>)}</tbody></table>

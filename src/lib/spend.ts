@@ -35,6 +35,13 @@ export async function setState(key: string, value: unknown) {
   await supabaseAdmin.from("app_state").upsert({ key, value, updated_at: new Date().toISOString() });
 }
 
+type ProviderError = { at: string; platform: string; error: string };
+
+export async function logProviderError(platform: string, error: string) {
+  const prev = (await getState<ProviderError[]>("provider_errors")) ?? [];
+  await setState("provider_errors", [{ at: new Date().toISOString(), platform, error: error.slice(0, 200) }, ...prev].slice(0, 30));
+}
+
 type Guard = { day: string; total: number; fallback: number; ratio: number; tripped: boolean };
 
 /** Spec rule: if the Apify TikTok fallback serves >10% of today's TikTok searches, pause the fallback until tomorrow. */

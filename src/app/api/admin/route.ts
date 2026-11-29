@@ -26,6 +26,7 @@ export async function GET(req: Request) {
     r2Bytes,
     contacts: contacts.data ?? [],
     fallback: await getState("fallback_guard"),
+    providerErrors: (await getState("provider_errors")) ?? [],
     r2VideoCapBytes: VIDEO_CAP_BYTES,
   });
 }

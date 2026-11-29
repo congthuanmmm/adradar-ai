@@ -37,14 +37,16 @@ export default function SearchPage() {
     if (q) setQuery(q.slice(0, 120));
   }, []);
 
-  async function search(e: React.FormEvent) {
-    e.preventDefault();
+  async function search(e?: React.FormEvent, override?: string) {
+    e?.preventDefault();
     if (!session) return (location.href = "/login?next=/app");
+    const q = override ?? query;
+    if (override) setQuery(override);
     setErr(""); setErrors({}); setKeywords([]); setRunning(true);
     setItems({ meta: [], tiktok: [], youtube: [], reels: [], tiktok_ads: [] });
     setStatus({ meta: "loading", tiktok: "loading", youtube: "loading", reels: "loading", tiktok_ads: "loading" });
     setRun({ started: Date.now(), ended: null, kw: "loading", ai: "idle", cached: [] });
-    const r = await authFetch(session.access_token, "/api/search", { method: "POST", body: JSON.stringify({ query, country }) });
+    const r = await authFetch(session.access_token, "/api/search", { method: "POST", body: JSON.stringify({ query: q, country }) });
     if (!r.ok || !r.body) {
       setErr((await r.json().catch(() => ({}))).error ?? "Search failed");
       setRun(null);
@@ -143,6 +145,24 @@ export default function SearchPage() {
         {err && <p className="mt-3 text-sm text-red-400">{err}{err.includes("credits") && <> · <a href="/pricing" className="underline">Upgrade</a></>}</p>}
         {run && <SearchProgress steps={steps} started={run.started} ended={run.ended} summary={`${viral.length} videos, ${items.meta.length + items.tiktok_ads.length} ads`} />}
         {keywords.length > 0 && <p className="mt-2 text-xs text-zinc-500">Related keywords: {keywords.join(", ")}</p>}
+        {!run && !err && (
+          <section aria-labelledby="start" className="mt-6 rounded-2xl border border-zinc-200 bg-surface p-5">
+            <h2 id="start" className="font-display text-lg font-semibold">Start here</h2>
+            <ol className="mt-3 grid gap-3 text-sm text-zinc-600 sm:grid-cols-3">
+              <li><span className="font-medium text-ink">1. Search a product.</span> One search scans Meta ads, TikTok Creative Center, and 14-day viral TikTok, Shorts and Reels. Uses 1 search credit.</li>
+              <li><span className="font-medium text-ink">2. Tear down a winner.</span> Click AI teardown on any video for hook, transcript, storyboard and angles. Uses 1 teardown credit.</li>
+              <li><span className="font-medium text-ink">3. Save and brief.</span> Save to a swipe board, generate a creative brief, or compare 3+ teardowns for shared patterns.</li>
+            </ol>
+            <p className="mt-4 text-xs text-zinc-500">Try one of these</p>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {["glow pajama", "spin scrubber", "portable car vacuum", "posture corrector"].map((s) => (
+                <button key={s} type="button" disabled={running || !ready} onClick={() => search(undefined, s)} className="rounded-full border border-zinc-300 px-3 py-1 text-sm transition-colors hover:border-ink disabled:opacity-50">
+                  {s}
+                </button>
+              ))}
+            </div>
+          </section>
+        )}
 
         <div className="mt-6 flex flex-wrap items-center gap-2 border-b border-zinc-200 text-sm">
           {(["viral", "ads", "tiktok_ads"] as Tab[]).map((t) => (
