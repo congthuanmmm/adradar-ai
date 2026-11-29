@@ -4,6 +4,6 @@ import { FEATURES, GUIDES, SOLUTIONS } from "@/lib/marketing";
 import { SITE_URL } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const paths = ["", "/pricing", "/free-tools", ...FREE_TOOLS.map((t) => `/free-tools/${t.slug}`), ...FEATURES.map((f) => `/features/${f.slug}`), ...SOLUTIONS.map((s) => `/solutions/${s.slug}`), "/guides", ...GUIDES.map((g) => `/guides/${g.slug}`), "/support", "/privacy", "/terms"];
+  const paths = ["", "/pricing", "/free-tools", ...FREE_TOOLS.map((t) => `/free-tools/${t.slug}`), ...FEATURES.map((f) => `/features/${f.slug}`), ...SOLUTIONS.map((s) => `/solutions/${s.slug}`), "/guides", ...GUIDES.map((g) => `/guides/${g.slug}`), "/support", "/developers", "/privacy", "/terms"];
   return paths.map((p) => ({ url: `${SITE_URL}${p}`, changeFrequency: "weekly", priority: p === "" ? 1 : p.startsWith("/free-tools") ? 0.8 : 0.5 }));
 }
