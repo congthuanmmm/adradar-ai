@@ -60,7 +60,6 @@ async function demoHook() {
       ? Buffer.from(await res.arrayBuffer())
       : await import("node:fs/promises").then((fs) => fs.readFile(`${process.cwd()}/public/demo/glow-pajama.mp4`));
     const { data: h, costUsd } = await analyzeHook({ bytes, mime: "video/mp4" }, `Free-traffic video for ${DEMO_PRODUCT.name} (${DEMO_PRODUCT.niche}).`);
-    await addSpend("gemini", costUsd);
     return { score: h.score, type: h.hook_type, why: h.why_it_works.slice(0, 3) };
   } catch {
     return null;
@@ -78,7 +77,7 @@ export async function refreshDemo(): Promise<DemoSnapshot> {
   let ads = [...seen.values()].filter((a) => /pajama|pyjama|\bpjs?\b/.test(text(a)) && /glow|light|\bled\b|luminous/.test(text(a)));
   try {
     const scores = Object.fromEntries(await scoreRelevance("light-up or glow-in-the-dark Christmas pajama set (clothing product)", ads.map((a) => ({ id: a.externalId, text: `${a.pageName}: ${a.title ?? ""} ${a.body}`.slice(0, 400) }))));
-    ads = ads.filter((a) => (scores[a.externalId] ?? 1) >= 0.5);
+    ads = ads.filter((a) => (scores[a.externalId] ?? 0) >= 50);
   } catch {}
   const now = Date.now();
   const starts = ads.map((a) => Date.parse(a.startDate)).filter(Number.isFinite);
@@ -101,7 +100,7 @@ export async function refreshDemo(): Promise<DemoSnapshot> {
     hook: hook ?? undefined,
     social: social ?? prev?.social,
   };
-  if (!ads.length && prev) return prev;
+  if (runs.every((r) => !r) && prev) return prev;
   await setState("demo_snapshot", snap);
   return snap;
 }
