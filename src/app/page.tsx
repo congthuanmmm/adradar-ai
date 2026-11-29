@@ -72,7 +72,7 @@ export default function Home() {
             <Crossfade images={feedImages} />
           </div>
           <div className="reveal">
-            <h2 className="text-4xl font-bold md:text-5xl">Three platforms, one search</h2>
+            <h2 className="text-4xl font-bold md:text-5xl">Three platforms, <span className="text-grad">one search</span></h2>
             <p className="mt-4 max-w-prose text-lg text-zinc-600">Type a product once. AdRadar pulls what brands are paying to run and what creators are breaking out with, ranked and filtered for relevance.</p>
             <dl className="mt-8 divide-y divide-white/10 border-y border-white/10">
               {[
@@ -90,7 +90,7 @@ export default function Home() {
         </section>
 
         <section className="mx-auto max-w-6xl px-4 py-20">
-          <h2 className="reveal max-w-3xl text-4xl font-bold md:text-5xl">From viral video to a brief your creator can shoot</h2>
+          <h2 className="reveal max-w-3xl text-4xl font-bold md:text-5xl">From viral video to <span className="text-grad">a brief your creator can shoot</span></h2>
           <div className="mt-12">
             <Steps />
           </div>
@@ -98,7 +98,7 @@ export default function Home() {
 
         <section className="mx-auto max-w-5xl px-4 py-28">
           <div className="reveal">
-            <h2 className="text-4xl font-bold md:text-5xl">Built for creative teams, not just ad counters</h2>
+            <h2 className="text-4xl font-bold md:text-5xl">Built for creative teams, <span className="text-grad">not just ad counters</span></h2>
             <p className="mt-4 max-w-prose text-lg text-zinc-600">Meta-only spy tools tell you an ad exists. AdRadar tells you why it works and what to shoot next.</p>
           </div>
           <div className="reveal mt-10 overflow-x-auto rounded-2xl border border-white/10 bg-white/[0.03] px-6 backdrop-blur">
@@ -125,7 +125,7 @@ export default function Home() {
 
         <section className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 md:grid-cols-[6fr_5fr]">
           <div className="reveal">
-            <h2 className="text-4xl font-bold md:text-5xl">Try it free, right now</h2>
+            <h2 className="text-4xl font-bold md:text-5xl">Try it free, <span className="text-grad">right now</span></h2>
             <p className="mt-4 max-w-prose text-lg text-zinc-600">Three tools that work without an account.</p>
             <ul className="mt-8 divide-y divide-white/10 border-y border-white/10">
               {FREE_TOOLS.map((t) => (

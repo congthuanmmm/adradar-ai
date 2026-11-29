@@ -47,6 +47,9 @@ export default function Footer() {
           </div>
         </div>
       </div>
+      <div aria-hidden className="pointer-events-none select-none overflow-hidden">
+        <p className="footer-mark mx-auto max-w-7xl px-4 text-center font-display text-[clamp(4.5rem,19vw,17rem)] font-bold uppercase leading-[0.78] tracking-[-0.04em]">{APP_NAME}</p>
+      </div>
     </footer>
   );
 }
