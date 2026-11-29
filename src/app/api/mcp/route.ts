@@ -24,6 +24,22 @@ const TOOLS = [
 ];
 
 const slim = (v: unknown) => JSON.stringify(v, (k, x) => (["videoUrl", "pageAvatar", "reachEstimate", "publisherPlatforms"].includes(k) ? undefined : x));
+const MAX_TEXT = 90_000;
+
+/** Serializes a tool result under MAX_TEXT, dropping trailing search results instead of cutting JSON mid-string. */
+function toText(body: unknown) {
+  let text = slim(body);
+  const b = body as { results?: Record<string, unknown[]> } | null;
+  if (text.length <= MAX_TEXT || !b?.results) return text.length <= MAX_TEXT ? text : JSON.stringify({ error: "Result too large, lower the limit", truncated: true });
+  const results = { ...b.results };
+  while (text.length > MAX_TEXT) {
+    const longest = Object.keys(results).sort((x, y) => results[y].length - results[x].length)[0];
+    if (!longest || results[longest].length === 0) break;
+    results[longest] = results[longest].slice(0, -1);
+    text = slim({ ...b, results, truncated: true });
+  }
+  return text;
+}
 
 async function runTool(name: string, a: Record<string, string>, auth: string) {
   const read = async (r: Response) => ({ status: r.status, body: await r.json() });
@@ -64,7 +80,7 @@ async function handle(m: Rpc, auth: string) {
       const p = m.params as { name: string; arguments?: Record<string, string> };
       const r = await runTool(p?.name, p?.arguments ?? {}, auth);
       if (!r) return err(-32602, `Unknown tool ${p?.name}`);
-      return ok({ content: [{ type: "text", text: slim(r.body).slice(0, 90_000) }], isError: r.status >= 400 });
+      return ok({ content: [{ type: "text", text: toText(r.body) }], isError: r.status >= 400 });
     }
     default:
       return m.method?.startsWith("notifications/") ? null : err(-32601, "Method not found");

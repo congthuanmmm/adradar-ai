@@ -5,7 +5,7 @@ import Crossfade from "@/components/landing/Crossfade";
 import HeroSearch from "@/components/landing/HeroSearch";
 import MagneticLink from "@/components/landing/Magnetic";
 import Marquee from "@/components/landing/Marquee";
-import ProductDemo from "@/components/landing/ProductDemo";
+import AgentDemo from "@/components/landing/AgentDemo";
 import RevealObserver from "@/components/landing/Reveal";
 import Steps from "@/components/landing/Steps";
 import { FAQ as faq } from "@/lib/faq";
@@ -63,7 +63,7 @@ export default function Home() {
           </div>
         </section>
 
-        <ProductDemo />
+        <AgentDemo />
 
         <Marquee />
 
