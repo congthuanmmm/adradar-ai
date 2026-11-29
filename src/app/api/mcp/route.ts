@@ -26,19 +26,22 @@ const TOOLS = [
 const slim = (v: unknown) => JSON.stringify(v, (k, x) => (["videoUrl", "pageAvatar", "reachEstimate", "publisherPlatforms"].includes(k) ? undefined : x));
 const MAX_TEXT = 90_000;
 
-/** Serializes a tool result under MAX_TEXT, dropping trailing search results instead of cutting JSON mid-string. */
-function toText(body: unknown) {
+/** Serializes a tool result under MAX_TEXT by dropping trailing list entries (search results, board items) instead of cutting JSON mid-string. */
+function toText(body: unknown): { text: string; tooLarge?: true } {
   let text = slim(body);
-  const b = body as { results?: Record<string, unknown[]> } | null;
-  if (text.length <= MAX_TEXT || !b?.results) return text.length <= MAX_TEXT ? text : JSON.stringify({ error: "Result too large, lower the limit", truncated: true });
-  const results = { ...b.results };
+  if (text.length <= MAX_TEXT || !body || typeof body !== "object") return text.length <= MAX_TEXT ? { text } : { text: JSON.stringify({ error: "Result too large" }), tooLarge: true };
+  const b = body as Record<string, unknown>;
+  const nested = b.results && typeof b.results === "object" && !Array.isArray(b.results);
+  const lists = { ...((nested ? b.results : b) as Record<string, unknown>) };
+  const keys = Object.keys(lists).filter((k) => Array.isArray(lists[k]));
+  const build = () => slim(nested ? { ...b, results: lists, truncated: true } : { ...lists, truncated: true });
   while (text.length > MAX_TEXT) {
-    const longest = Object.keys(results).sort((x, y) => results[y].length - results[x].length)[0];
-    if (!longest || results[longest].length === 0) break;
-    results[longest] = results[longest].slice(0, -1);
-    text = slim({ ...b, results, truncated: true });
+    const longest = keys.sort((x, y) => (lists[y] as unknown[]).length - (lists[x] as unknown[]).length)[0];
+    if (!longest || (lists[longest] as unknown[]).length === 0) return { text: JSON.stringify({ error: "Result too large" }), tooLarge: true };
+    lists[longest] = (lists[longest] as unknown[]).slice(0, -1);
+    text = build();
   }
-  return text;
+  return { text };
 }
 
 async function runTool(name: string, a: Record<string, string>, auth: string) {
@@ -80,7 +83,8 @@ async function handle(m: Rpc, auth: string) {
       const p = m.params as { name: string; arguments?: Record<string, string> };
       const r = await runTool(p?.name, p?.arguments ?? {}, auth);
       if (!r) return err(-32602, `Unknown tool ${p?.name}`);
-      return ok({ content: [{ type: "text", text: toText(r.body) }], isError: r.status >= 400 });
+      const t = toText(r.body);
+      return ok({ content: [{ type: "text", text: t.text }], isError: r.status >= 400 || !!t.tooLarge });
     }
     default:
       return m.method?.startsWith("notifications/") ? null : err(-32601, "Method not found");
