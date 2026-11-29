@@ -26,14 +26,14 @@ const TOOLS = [
 const slim = (v: unknown) => JSON.stringify(v, (k, x) => (["videoUrl", "pageAvatar", "reachEstimate", "publisherPlatforms"].includes(k) ? undefined : x));
 const MAX_TEXT = 90_000;
 
-/** Serializes a tool result under MAX_TEXT by dropping trailing list entries (search results, board items) instead of cutting JSON mid-string. */
+/** Serializes a tool result under MAX_TEXT by dropping trailing search results or board items instead of cutting JSON mid-string. */
 function toText(body: unknown): { text: string; tooLarge?: true } {
   let text = slim(body);
   if (text.length <= MAX_TEXT || !body || typeof body !== "object") return text.length <= MAX_TEXT ? { text } : { text: JSON.stringify({ error: "Result too large" }), tooLarge: true };
   const b = body as Record<string, unknown>;
   const nested = b.results && typeof b.results === "object" && !Array.isArray(b.results);
   const lists = { ...((nested ? b.results : b) as Record<string, unknown>) };
-  const keys = Object.keys(lists).filter((k) => Array.isArray(lists[k]));
+  const keys = Object.keys(lists).filter((k) => Array.isArray(lists[k]) && (nested || k === "items"));
   const build = () => slim(nested ? { ...b, results: lists, truncated: true } : { ...lists, truncated: true });
   while (text.length > MAX_TEXT) {
     const longest = keys.sort((x, y) => (lists[y] as unknown[]).length - (lists[x] as unknown[]).length)[0];
