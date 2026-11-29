@@ -4,7 +4,7 @@ import { supabaseAdmin } from "@/lib/supabase/admin";
 import type { AdData, Item, Platform, VideoData } from "@/lib/types";
 
 // TikTok CDN image/video links expire after ~24h, so its results must be refetched sooner.
-const TTL_HOURS: Record<Platform, number> = { meta: 48, youtube: 48, tiktok: 20 };
+const TTL_HOURS: Record<Platform, number> = { meta: 48, youtube: 48, tiktok: 20, reels: 20, tiktok_ads: 20 };
 
 export const cacheKey = (platform: Platform, query: string, country: string) =>
   createHash("sha256").update(`${platform}|${query.trim().toLowerCase()}|${country}`).digest("hex").slice(0, 32);

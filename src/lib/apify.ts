@@ -2,9 +2,25 @@ import "server-only";
 
 const API = "https://api.apify.com/v2";
 
-export async function runActor<T>(actor: string, input: unknown, maxUsd: number, timeoutSecs = 240) {
-  const token = process.env.APIFY_TOKEN;
-  if (!token) throw new Error("APIFY_TOKEN missing");
+const tokens = () => [process.env.APIFY_TOKEN, process.env.APIFY_TOKEN_2].filter(Boolean) as string[];
+
+/** Runs an actor, switching to the backup token when the first account is out of credit or rate limited. */
+export async function runActor<T>(actor: string, input: unknown, maxUsd: number, timeoutSecs = 240): Promise<{ items: T[]; costUsd: number }> {
+  const list = tokens();
+  if (!list.length) throw new Error("APIFY_TOKEN missing");
+  let last: unknown;
+  for (const token of list) {
+    try {
+      return await runWith<T>(token, actor, input, maxUsd, timeoutSecs);
+    } catch (e) {
+      last = e;
+      if (!/start (401|402|403|429)/.test(String((e as Error).message))) throw e;
+    }
+  }
+  throw last;
+}
+
+async function runWith<T>(token: string, actor: string, input: unknown, maxUsd: number, timeoutSecs: number) {
   const start = await fetch(
     `${API}/acts/${actor}/runs?token=${token}&maxTotalChargeUsd=${maxUsd}&timeout=${timeoutSecs}&waitForFinish=60`,
     { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(input) },

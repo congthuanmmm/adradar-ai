@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Header, { useMe } from "@/components/Header";
 import ItemCard from "@/components/ItemCard";
 import SaveDialog from "@/components/SaveDialog";
@@ -10,7 +10,7 @@ import { pagesRunningMap } from "@/lib/scaling";
 import { COUNTRIES } from "@/lib/site";
 import type { AdData, Item, Platform, VideoData } from "@/lib/types";
 
-type Tab = "ads" | "viral";
+type Tab = "ads" | "viral" | "tiktok_ads";
 type Status = Record<Platform, "idle" | "loading" | "done" | "error">;
 
 export default function SearchPage() {
@@ -19,8 +19,8 @@ export default function SearchPage() {
   const [query, setQuery] = useState("");
   const [country, setCountry] = useState("US");
   const [tab, setTab] = useState<Tab>("viral");
-  const [items, setItems] = useState<Record<Platform, Item[]>>({ meta: [], tiktok: [], youtube: [] });
-  const [status, setStatus] = useState<Status>({ meta: "idle", tiktok: "idle", youtube: "idle" });
+  const [items, setItems] = useState<Record<Platform, Item[]>>({ meta: [], tiktok: [], youtube: [], reels: [], tiktok_ads: [] });
+  const [status, setStatus] = useState<Status>({ meta: "idle", tiktok: "idle", youtube: "idle", reels: "idle", tiktok_ads: "idle" });
   const [errors, setErrors] = useState<Partial<Record<Platform, string>>>({});
   const [keywords, setKeywords] = useState<string[]>([]);
   const [err, setErr] = useState("");
@@ -30,20 +30,25 @@ export default function SearchPage() {
   const [saving, setSaving] = useState<string | null>(null);
   const [hideLow, setHideLow] = useState(true);
   const [hideSponsored, setHideSponsored] = useState(false);
-  const [platformFilter, setPlatformFilter] = useState<"all" | "tiktok" | "youtube">("all");
+  const [platformFilter, setPlatformFilter] = useState<"all" | "tiktok" | "youtube" | "reels">("all");
+
+  useEffect(() => {
+    const q = new URLSearchParams(location.search).get("q");
+    if (q) setQuery(q.slice(0, 120));
+  }, []);
 
   async function search(e: React.FormEvent) {
     e.preventDefault();
     if (!session) return (location.href = "/login?next=/app");
     setErr(""); setErrors({}); setKeywords([]); setRunning(true);
-    setItems({ meta: [], tiktok: [], youtube: [] });
-    setStatus({ meta: "loading", tiktok: "loading", youtube: "loading" });
+    setItems({ meta: [], tiktok: [], youtube: [], reels: [], tiktok_ads: [] });
+    setStatus({ meta: "loading", tiktok: "loading", youtube: "loading", reels: "loading", tiktok_ads: "loading" });
     setRun({ started: Date.now(), ended: null, kw: "loading", ai: "idle", cached: [] });
     const r = await authFetch(session.access_token, "/api/search", { method: "POST", body: JSON.stringify({ query, country }) });
     if (!r.ok || !r.body) {
       setErr((await r.json().catch(() => ({}))).error ?? "Search failed");
       setRun(null);
-      setStatus({ meta: "idle", tiktok: "idle", youtube: "idle" });
+      setStatus({ meta: "idle", tiktok: "idle", youtube: "idle", reels: "idle", tiktok_ads: "idle" });
       setRunning(false);
       return;
     }
@@ -90,7 +95,7 @@ export default function SearchPage() {
   }
 
   const viral = useMemo(() => {
-    const all = [...items.tiktok, ...items.youtube]
+    const all = [...items.tiktok, ...items.youtube, ...items.reels]
       .filter((i) => platformFilter === "all" || i.platform === platformFilter)
       .filter((i) => !hideLow || i.relevance == null || i.relevance >= 40)
       .filter((i) => !hideSponsored || !(i.data as VideoData).sponsored);
@@ -100,14 +105,15 @@ export default function SearchPage() {
     () => items.meta.filter((i) => !hideLow || i.relevance == null || i.relevance >= 40).sort((a, b) => (b.data as AdData).daysRunning - (a.data as AdData).daysRunning),
     [items, hideLow],
   );
-  const list = tab === "ads" ? ads : viral;
+  const ttAds = useMemo(() => [...items.tiktok_ads].sort((a, b) => ((b.data as VideoData).likes ?? 0) - ((a.data as VideoData).likes ?? 0)), [items.tiktok_ads]);
+  const list = tab === "ads" ? ads : tab === "tiktok_ads" ? ttAds : viral;
   const pages = useMemo(() => pagesRunningMap(items.meta.map((i) => i.data as AdData)), [items.meta]);
   const steps: Step[] = run
     ? [
         { key: "kw", label: "Related keywords", state: run.kw },
-        ...(["meta", "tiktok", "youtube"] as Platform[]).map((p) => ({
+        ...(["meta", "tiktok_ads", "tiktok", "youtube", "reels"] as Platform[]).map((p) => ({
           key: p,
-          label: { meta: "Meta Ad Library", tiktok: "TikTok", youtube: "YouTube Shorts" }[p],
+          label: { meta: "Meta Ad Library", tiktok_ads: "TikTok Creative Center", tiktok: "TikTok", youtube: "YouTube Shorts", reels: "Instagram Reels" }[p],
           state: status[p] as StepState,
           count: items[p].length,
           note: errors[p] ?? (run.cached.includes(p) ? "cached" : undefined),
@@ -115,7 +121,7 @@ export default function SearchPage() {
         { key: "ai", label: "AI relevance check", state: run.ai },
       ]
     : [];
-  const loadingTab = tab === "ads" ? status.meta === "loading" : status.tiktok === "loading" || status.youtube === "loading";
+  const loadingTab = tab === "ads" ? status.meta === "loading" : tab === "tiktok_ads" ? status.tiktok_ads === "loading" : status.tiktok === "loading" || status.youtube === "loading" || status.reels === "loading";
 
   return (
     <>
@@ -131,20 +137,20 @@ export default function SearchPage() {
           </button>
         </form>
         {err && <p className="mt-3 text-sm text-red-400">{err}{err.includes("credits") && <> · <a href="/pricing" className="underline">Upgrade</a></>}</p>}
-        {run && <SearchProgress steps={steps} started={run.started} ended={run.ended} summary={`${items.tiktok.length + items.youtube.length} videos, ${items.meta.length} ads`} />}
+        {run && <SearchProgress steps={steps} started={run.started} ended={run.ended} summary={`${viral.length} videos, ${items.meta.length + items.tiktok_ads.length} ads`} />}
         {keywords.length > 0 && <p className="mt-2 text-xs text-zinc-500">Related keywords: {keywords.join(", ")}</p>}
 
         <div className="mt-6 flex flex-wrap items-center gap-2 border-b border-zinc-200 text-sm">
-          {(["viral", "ads"] as Tab[]).map((t) => (
+          {(["viral", "ads", "tiktok_ads"] as Tab[]).map((t) => (
             <button key={t} onClick={() => setTab(t)} className={`-mb-px border-b-2 px-3 py-2 ${tab === t ? "border-ink font-medium" : "border-transparent text-zinc-500"}`}>
-              {t === "viral" ? `Viral Videos · 14 days (${viral.length})` : `Running Ads (${ads.length})`}
+              {t === "viral" ? `Viral Videos · 14 days (${viral.length})` : t === "ads" ? `Meta Ads (${ads.length})` : `TikTok Ads (${ttAds.length})`}
             </button>
           ))}
           <div className="ml-auto flex items-center gap-3 pb-2 text-xs text-zinc-600">
             {tab === "viral" && (
               <>
                 <select value={platformFilter} onChange={(e) => setPlatformFilter(e.target.value as typeof platformFilter)} className="rounded border px-1 py-0.5">
-                  <option value="all">All platforms</option><option value="tiktok">TikTok</option><option value="youtube">YouTube Shorts</option>
+                  <option value="all">All platforms</option><option value="tiktok">TikTok</option><option value="youtube">YouTube Shorts</option><option value="reels">Instagram Reels</option>
                 </select>
                 <label><input type="checkbox" checked={hideSponsored} onChange={(e) => setHideSponsored(e.target.checked)} /> Organic only</label>
               </>
@@ -155,6 +161,7 @@ export default function SearchPage() {
         {Object.entries(errors).length > 0 && (
           <p className="mt-2 text-xs text-amber-400">{Object.entries(errors).map(([p, e]) => `${p}: ${e}`).join(" · ")}</p>
         )}
+        {tab === "tiktok_ads" && list.length > 0 && <p className="mt-2 text-xs text-zinc-500">Top ads from TikTok Creative Center, last 30 days. CTR and budget are TikTok&apos;s own relative labels.</p>}
         {tab === "ads" && list.length > 0 && <p className="mt-2 text-xs text-zinc-500">Days running and variant count are signals of a scaling ad, not proof of profitability. Spend and ROAS are not public.</p>}
         <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
           {list.map((i) => (

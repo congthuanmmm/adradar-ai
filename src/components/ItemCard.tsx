@@ -17,14 +17,14 @@ export default function ItemCard({ item, onTeardown, onSave, busy, pagesRunning 
           <img src={thumb} alt="" className="h-full w-full object-cover" loading="lazy" referrerPolicy="no-referrer" />
         )}
         <span className="absolute left-2 top-2 rounded bg-black/70 px-2 py-0.5 text-xs text-white">
-          {item.platform === "meta" ? "Meta Ad" : item.platform === "tiktok" ? "TikTok" : "YT Shorts"}
+          {{ meta: "Meta Ad", tiktok: "TikTok", youtube: "YT Shorts", reels: "IG Reels", tiktok_ads: "TikTok Ad" }[item.platform]}
         </span>
         {ad && (
           <span className={`absolute right-2 top-2 rounded px-2 py-0.5 text-xs font-medium ${SCALE_STYLE[scaleLabel(ad, pagesRunning)]}`} title="Signal from days running, variants and Pages using the same copy">
             {scaleLabel(ad, pagesRunning)}
           </span>
         )}
-        {v?.sponsored && <span className="absolute right-2 top-2 rounded bg-amber-500 px-2 py-0.5 text-xs text-white">Sponsored</span>}
+        {v?.sponsored && v.platform !== "tiktok_ads" && <span className="absolute right-2 top-2 rounded bg-amber-500 px-2 py-0.5 text-xs text-white">Sponsored</span>}
         {item.relevance != null && item.relevance < 40 && <span className="absolute bottom-2 left-2 rounded bg-black/70 px-2 py-0.5 text-xs text-white">Low relevance</span>}
       </a>
       <div className="flex flex-1 flex-col gap-2 p-3 text-sm">
@@ -42,10 +42,21 @@ export default function ItemCard({ item, onTeardown, onSave, busy, pagesRunning 
         ) : (
           <>
             <p className="line-clamp-2 font-medium">{v!.title}</p>
+            {v!.platform === "tiktok_ads" ? (
+              <>
+                <div className="text-xs text-zinc-500">{v!.creator || "TikTok advertiser"} · {Math.round(v!.duration)}s{v!.objective ? ` · ${v!.objective}` : ""}</div>
+                <div className="flex flex-wrap gap-1 text-xs">
+                  {v!.ctrLabel && <span className="rounded bg-cyan/10 px-2 py-0.5 text-ink">{v!.ctrLabel}</span>}
+                  {v!.budget && <span className="rounded bg-zinc-100 px-2 py-0.5">{v!.budget}</span>}
+                  <span className="rounded bg-zinc-100 px-2 py-0.5">♥ {fmt(v!.likes)}</span>
+                </div>
+              </>
+            ) : (<>
             <div className="text-xs text-zinc-500">@{v!.creator} · {ago(v!.publishedAt)} · {v!.duration}s</div>
             <div className="flex gap-3 text-xs text-zinc-700">
               <span>▶ {fmt(v!.views)}</span><span>♥ {fmt(v!.likes)}</span><span>💬 {fmt(v!.comments)}</span>{v!.shares != null && <span>↗ {fmt(v!.shares)}</span>}
             </div>
+            </>)}
           </>
         )}
         <div className="mt-auto flex gap-2 pt-2">

@@ -15,6 +15,41 @@ const ai = () => (client ??= new GoogleGenAI({ apiKey: process.env.GEMINI_API_KE
 
 const busy = (e: unknown) => /503|429|UNAVAILABLE|high demand|overloaded|RESOURCE_EXHAUSTED/i.test(String((e as Error)?.message ?? e));
 
+const OPENAI_MODEL = process.env.OPENAI_MODEL ?? "gpt-4.1-mini";
+
+function toJsonSchema(s: Schema): Record<string, unknown> {
+  const out: Record<string, unknown> = { type: String(s.type).toLowerCase() };
+  if (s.description) out.description = s.description;
+  if (s.enum) out.enum = s.enum;
+  if (s.items) out.items = toJsonSchema(s.items);
+  if (s.properties) {
+    out.properties = Object.fromEntries(Object.entries(s.properties).map(([k, v]) => [k, toJsonSchema(v)]));
+    out.required = Object.keys(s.properties);
+    out.additionalProperties = false;
+  }
+  return out;
+}
+
+/** Text-only backup when Gemini is overloaded. */
+async function openaiFallback<T>(parts: Part[], schema: Schema, system: string, provider: string) {
+  const r = await fetch("https://api.openai.com/v1/chat/completions", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${process.env.OPENAI_API_KEY}`, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      model: OPENAI_MODEL,
+      temperature: 0.4,
+      messages: [{ role: "system", content: system }, { role: "user", content: parts.map((p) => p.text).join("\n\n") }],
+      response_format: { type: "json_schema", json_schema: { name: "result", strict: true, schema: toJsonSchema(schema) } },
+    }),
+    signal: AbortSignal.timeout(90_000),
+  });
+  if (!r.ok) throw new Error(`AI unavailable (${r.status})`);
+  const j = await r.json();
+  const cost = ((j.usage?.prompt_tokens ?? 0) * 0.4 + (j.usage?.completion_tokens ?? 0) * 1.6) / 1e6;
+  await addSpend(provider === "gemini" ? "openai" : provider.replace("gemini", "openai"), cost, j.usage?.total_tokens ?? 0);
+  return { data: JSON.parse(j.choices[0].message.content) as T, costUsd: cost };
+}
+
 async function generate<T>(preferred: string, parts: Part[], schema: Schema, system: string, provider = "gemini") {
   const chain: [string, number][] = preferred === FAST ? [[FAST, 90_000], [FAST, 90_000]] : [[preferred, 45_000], [FAST, 120_000]];
   let res;
@@ -31,7 +66,10 @@ async function generate<T>(preferred: string, parts: Part[], schema: Schema, sys
       break;
     } catch (e) {
       const retryable = busy(e) || (e as Error)?.name === "AbortError" || (e as Error)?.name === "TimeoutError" || /abort|timeout/i.test(String(e));
-      if (!retryable || i === chain.length - 1) throw e;
+      if (!retryable || i === chain.length - 1) {
+        if (retryable && process.env.OPENAI_API_KEY && parts.every((p) => "text" in p)) return openaiFallback<T>(parts, schema, system, provider);
+        throw e;
+      }
     }
   }
   if (!res) throw new Error("AI unavailable");

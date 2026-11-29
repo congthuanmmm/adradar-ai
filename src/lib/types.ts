@@ -1,4 +1,5 @@
-export type Platform = "meta" | "tiktok" | "youtube";
+export type Platform = "meta" | "tiktok" | "youtube" | "reels" | "tiktok_ads";
+export type VideoPlatform = Exclude<Platform, "meta">;
 
 export type AdData = {
   platform: "meta";
@@ -26,7 +27,7 @@ export type AdData = {
 };
 
 export type VideoData = {
-  platform: "tiktok" | "youtube";
+  platform: VideoPlatform;
   externalId: string;
   url: string;
   title: string;
@@ -41,6 +42,10 @@ export type VideoData = {
   duration: number;
   sponsored: boolean;
   language?: string;
+  ctr?: number;
+  ctrLabel?: string;
+  budget?: string;
+  objective?: string;
 };
 
 export type FunnelBadge = "Direct Product Page" | "Pre-sell Advertorial" | "Quiz Funnel" | "Bundle Offer" | "Other";

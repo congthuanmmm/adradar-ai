@@ -5,18 +5,12 @@ import Crossfade from "@/components/landing/Crossfade";
 import HeroSearch from "@/components/landing/HeroSearch";
 import MagneticLink from "@/components/landing/Magnetic";
 import Marquee from "@/components/landing/Marquee";
+import ProductDemo from "@/components/landing/ProductDemo";
 import RevealObserver from "@/components/landing/Reveal";
 import Steps from "@/components/landing/Steps";
+import { FAQ as faq } from "@/lib/faq";
 import { FREE_TOOLS } from "@/lib/freeTools";
 import { APP_NAME, SITE_URL, TAGLINE } from "@/lib/site";
-
-const faq: [string, string][] = [
-  ["Where does the ad data come from?", "Running Facebook and Instagram ads come from the public Meta Ad Library. Viral videos come from TikTok and YouTube Shorts posted in the last 14 days."],
-  ["Do you show ad spend or ROAS?", "No. Meta does not publish spend for commercial ads, so we show the signals that are public: days running, variant count and how many Pages use the same creative."],
-  ["What does the AI teardown include?", "The hook in the first 3 seconds, full transcript, scene-by-scene storyboard, pain points, objections, offer, angle, pacing and a formula you can reuse."],
-  ["Is there a free plan?", "Every new account gets 3 searches and 2 AI teardowns with no card. The free tools work without an account."],
-  ["Do I need to install anything?", "No. Everything runs in the browser, so your team and creators can open shared boards from any device."],
-];
 
 const compare: [string, boolean, string][] = [
   ["Running Meta ads with days running and variants", true, "Yes"],
@@ -44,6 +38,8 @@ const toolImages = [
   { src: "/images/tool-3.webp", alt: "Marketer browsing running ad creatives on two monitors" },
 ];
 
+export const revalidate = 3600;
+
 export default function Home() {
   return (
     <>
@@ -66,6 +62,8 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        <ProductDemo />
 
         <Marquee />
 
