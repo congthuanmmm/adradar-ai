@@ -30,7 +30,7 @@ export async function GET(req: Request) {
 
 export async function POST(req: Request) {
   const user = await getUser(req);
-  if (!user) return json({ error: "Unauthorized" }, 401);
+  if (!user || user.viaKey) return json({ error: "Unauthorized" }, 401);
   const b = await req.json().catch(() => ({}));
   const current = await myTeam(user.id);
 
