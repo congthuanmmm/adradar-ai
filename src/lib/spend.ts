@@ -1,7 +1,7 @@
 import "server-only";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 
-const cap = () => Number(process.env.DAILY_SPEND_CAP_USD ?? "2");
+const cap = () => Number(process.env.DAILY_SPEND_CAP_USD ?? "4");
 
 async function spendRows() {
   const day = new Date().toISOString().slice(0, 10);
