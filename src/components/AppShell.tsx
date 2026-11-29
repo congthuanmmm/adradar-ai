@@ -63,7 +63,7 @@ function Logo() {
   );
 }
 
-function NavLinks({ admin }: { admin: boolean }) {
+function NavLinks({ admin, onNavigate }: { admin: boolean; onNavigate?: () => void }) {
   const pathname = usePathname();
   const tab = useSearchParams().get("tab") ?? "";
   const active = (it: Item) =>
@@ -79,6 +79,7 @@ function NavLinks({ admin }: { admin: boolean }) {
               <li key={it.href}>
                 <Link
                   href={it.href}
+                  onClick={onNavigate}
                   aria-current={active(it) ? "page" : undefined}
                   className="group relative flex items-center gap-3 rounded-xl px-3 py-2 text-sm text-zinc-600 transition-colors hover:bg-white/[0.04] hover:text-ink aria-[current=page]:bg-gradient-to-r aria-[current=page]:from-cyan/[0.14] aria-[current=page]:to-violet/[0.06] aria-[current=page]:text-ink"
                 >
@@ -150,7 +151,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   const side = (
     <>
       <div className="flex-1 overflow-y-auto px-3 py-5 [scrollbar-color:rgba(255,255,255,0.15)_transparent] [scrollbar-width:thin]">
-        <Suspense><NavLinks admin={!!me?.admin} /></Suspense>
+        <Suspense><NavLinks admin={!!me?.admin} onNavigate={() => setOpen(false)} /></Suspense>
       </div>
       <div className="p-3">{ready && <Credits me={me} signedIn={!!session} />}</div>
     </>
