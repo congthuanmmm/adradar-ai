@@ -1,0 +1,216 @@
+{
+  "status": "published",
+  "title": "TikTok product research workflow: find products in 7 steps",
+  "description": "A 7-step TikTok product research workflow: set criteria, scan Creative Center trends and Top Ads, score breakout videos, check ad libraries and test the margin.",
+  "answer": "A TikTok product research workflow is a fixed weekly routine for finding products before they saturate. Set your product criteria, scan TikTok Creative Center Trends and Top Ads, find organic videos with high views per day, confirm advertisers are paying to promote the product, score each candidate the same way and check the margin before you order stock.",
+  "updated": "2026-11-30",
+  "cover": {
+    "src": "/content/guides/tiktok-product-research-workflow-cover.webp",
+    "alt": "A magnifying glass held over a curving filmstrip of short product videos, picking out three products from the stream",
+    "width": 1376,
+    "height": 768
+  },
+  "sections": [
+    {
+      "heading": "What a product research workflow is and why TikTok needs one",
+      "paragraphs": [
+        "A product research workflow is a checklist you run the same way every week, so two people looking at the same product reach the same verdict. On TikTok this matters more than on most platforms, because videos can go from zero to millions of views in days and fade just as fast.",
+        "The workflow below separates three signals that people often mix up. Attention means many people watched a video. Demand means people want to buy the thing in it. Commitment means advertisers keep paying to show it. A product worth testing shows all three."
+      ]
+    },
+    {
+      "heading": "Step 1: Write your product criteria before you scroll",
+      "paragraphs": [
+        "Decide what a good product looks like for your store before you open TikTok. Otherwise every viral video looks like an opportunity. Keep the list short enough to check in a minute:"
+      ],
+      "bullets": [
+        "Visible problem: the pain shows on camera in the first 3 seconds.",
+        "Demo-able result: the product fixes it on screen, with no voiceover needed.",
+        "Price band: a retail price your audience buys on impulse, for example $20 to $60.",
+        "Margin: at least 3 times landed cost, so you can afford to buy traffic.",
+        "Shipping: small, light and hard to break.",
+        "Claims: nothing medical or financial that you cannot prove."
+      ]
+    },
+    {
+      "heading": "Step 2: Scan Creative Center Trends for rising topics",
+      "paragraphs": [
+        "TikTok Creative Center is free and public. Its Trends section ranks hashtags by posts and views, with filters for industry and time range, including the last 7 days. Open it once a week and filter to your industries.",
+        "Look for hashtags whose trend line is still rising. Skip ones that already peaked. A hashtag is a topic, so write down the problems and use cases behind each one. A rising cleaning hashtag might point you to a grout brush, a lint remover or a drain tool."
+      ],
+      "image": {
+        "src": "/content/guides/tiktok-product-research-workflow-trends.webp",
+        "alt": "TikTok Creative Center Trends page showing the top hashtags of the last 7 days ranked by posts and views, with a trend line for each",
+        "width": 1240,
+        "height": 665,
+        "caption": "TikTok Creative Center Trends, filtered to the last 7 days. Each hashtag shows posts, views and a trend line."
+      }
+    },
+    {
+      "heading": "Step 3: Check Top Ads for proof that ads can sell it",
+      "paragraphs": [
+        "The Top Ads dashboard in Creative Center shows high-performing auction ads that you can filter by region, industry and campaign objective. Open an ad to see a second-by-second graph of engagement through the video.",
+        "Use it to see which formats sell in your category: demos, unboxings, reactions or side-by-side comparisons. Note the hook of the top five ads in your industry and the second where the engagement graph peaks.",
+        "TikTok says every ad in Top Ads was authorized by its advertiser. The dashboard is a sample of ads that brands chose to share, so a product missing from Top Ads can still be selling well."
+      ]
+    },
+    {
+      "heading": "Step 4: Find organic breakouts and do the math",
+      "paragraphs": [
+        "Search TikTok for the problems from Step 2 and sort out videos posted in the last 7 days. Total views mislead you, because a video from last year has had more time to collect them. Use two numbers instead."
+      ],
+      "bullets": [
+        "Views per day: total views divided by days since posting. This shows how fast a video is still moving.",
+        "Views per follower: total views divided by the account's followers. A ratio well above 1 means the video reached people who do not follow the creator, which is the clearest breakout signal.",
+        "Repeat count: how many different creators posted the same product this week. Three or more independent creators suggest real demand.",
+        "Comment intent: comments asking where to buy, the price or the link. Count them in the first 50 comments."
+      ]
+    },
+    {
+      "heading": "Step 5: Confirm advertisers are paying for it",
+      "paragraphs": [
+        "Organic views do not prove that the product sells at a profit through ads. Check whether anyone is paying to promote it.",
+        "Search the product in the Meta Ad Library. Each card shows the date the ad started running, and ads live for weeks suggest the advertiser is making money. Then check the TikTok Ad Library, which filters by ad target country, published date range and advertiser name or keyword. Pick the country you plan to sell in. If TikTok does not list it, rely on the Meta Ad Library for this check."
+      ]
+    },
+    {
+      "heading": "Step 6: Score every candidate the same way",
+      "paragraphs": [
+        "Give each product a score from 0 to 2 on five checks and keep the sheet. This scoring scale is a buyer convention with no platform behind it. Its value comes from using it the same way every week."
+      ],
+      "bullets": [
+        "Attention: one or more videos with views per day in the hundreds of thousands. 0, 1 or 2.",
+        "Breakout: views per follower above 10 on at least one video.",
+        "Demand: three or more creators and buying questions in the comments.",
+        "Commitment: ads running 14 days or longer in an ad library.",
+        "Margin: passes the Step 7 math with room to spare.",
+        "Decision: 8 to 10 means test this week, 5 to 7 means watch it for another week, below 5 means drop it."
+      ]
+    },
+    {
+      "heading": "Step 7: Check the margin before you order stock",
+      "paragraphs": [
+        "A product can pass every signal and still lose money. Work out your break-even cost per acquisition (CPA) first: price minus product cost minus shipping minus payment fees. Any CPA above that number loses money on the first order."
+      ],
+      "image": {
+        "src": "/content/guides/tiktok-product-research-workflow-packing.webp",
+        "alt": "An online seller packing product orders at a desk next to a laptop",
+        "width": 1600,
+        "height": 1066,
+        "credit": "Photo: Kampus Production / Pexels",
+        "creditUrl": "https://www.pexels.com/photo/man-preparing-packages-7289725/"
+      }
+    },
+    {
+      "heading": "What to record for every candidate",
+      "paragraphs": [
+        "Write each product into one shared sheet the moment it passes Step 1. A sheet with the same columns every week shows you which sources find winners and stops the team from researching the same product twice."
+      ],
+      "bullets": [
+        "Product name and the problem it solves, in one line.",
+        "Best organic video link, posting date, views, followers and views per day.",
+        "Number of creators who posted it this week.",
+        "Top Ads match, if any, with its hook and the second where engagement peaks.",
+        "Oldest running ad you found and its start date.",
+        "Break-even CPA and the score from Step 6.",
+        "Decision and the date you will check it again."
+      ]
+    },
+    {
+      "heading": "Worked example: scoring a heatless hair curler",
+      "paragraphs": [
+        "A creator with 8,000 followers posted a heatless curler video 4 days ago, and it now has 1,200,000 views. Views per day are 1,200,000 / 4 = 300,000. Views per follower are 1,200,000 / 8,000 = 150. Both are strong, so Attention and Breakout each score 2.",
+        "Five other creators posted the same curler this week and 9 of the first 50 comments ask where to buy it. Demand scores 2. The Meta Ad Library shows two advertisers running it, the oldest for 21 days. Commitment scores 2.",
+        "The margin check: retail price $34.99, product cost $6.50, shipping $4.50, payment fees about 3% plus $0.30, which is $1.35. Break-even CPA is $34.99 - $6.50 - $4.50 - $1.35 = $22.64. Break-even ROAS is $34.99 / $22.64 = 1.55. If the test campaign lands a CPA near $15, each order keeps $22.64 - $15 = $7.64. That is thin but workable, so Margin scores 1.",
+        "Total score: 2 + 2 + 2 + 2 + 1 = 9. The curler goes into this week's creative test."
+      ]
+    },
+    {
+      "heading": "Common product research mistakes and fixes",
+      "bullets": [
+        "Chasing total views. Old videos always win on totals. Fix: rank by views per day.",
+        "Trusting one viral video. A single hit can come from a creator's loyal audience. Fix: require three or more creators.",
+        "Treating Top Ads as the whole market. It shows only authorized ads. Fix: confirm in the Meta Ad Library and TikTok Ad Library.",
+        "Skipping the margin math. A product with a $12 margin cannot pay for a $20 CPA. Fix: run Step 7 before you order samples."
+      ]
+    },
+    {
+      "heading": "When to use what",
+      "bullets": [
+        "Looking for new topics: Creative Center Trends, last 7 days.",
+        "Learning which ad formats sell in your category: Top Ads, filtered by industry and region.",
+        "Measuring demand: organic search with views per day and views per follower.",
+        "Checking commitment: Meta Ad Library and TikTok Ad Library run dates.",
+        "Deciding: the 10-point score and the break-even CPA."
+      ]
+    },
+    {
+      "heading": "How to run this workflow faster",
+      "paragraphs": [
+        "Steps 3 to 5 take the most time by hand. ViralOwl's Viral Finder pulls breakout videos posted in the last 7 days from TikTok, YouTube Shorts, Instagram Reels and Facebook Reels and sorts them by views per day. Ad Search adds TikTok Creative Center top ads and running Meta ads with days running, and the free weekly trend pages summarize each category's top videos."
+      ],
+      "image": {
+        "src": "/content/compare/viralowl-vs-minea-trends.webp",
+        "alt": "ViralOwl weekly trend page for pet products, summarizing the top viral videos of the past 7 days by platform",
+        "width": 898,
+        "height": 750,
+        "caption": "A ViralOwl weekly trend page: the top viral videos of the past 7 days for one category."
+      }
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is TikTok Creative Center free?",
+      "a": "Yes. TikTok describes Creative Center as a free, public hub of trends, ad examples, best practices and creative tools."
+    },
+    {
+      "q": "Do Top Ads show every winning ad on TikTok?",
+      "a": "No. TikTok says every ad in Top Ads was authorized by its advertiser, so it is a sample of shared ads."
+    },
+    {
+      "q": "How often should I run TikTok product research?",
+      "a": "Weekly works for most stores. Trends on TikTok move in days, and a weekly cycle matches the 7-day filters in Creative Center Trends."
+    },
+    {
+      "q": "What is a good views-per-follower ratio?",
+      "a": "There is no official benchmark. A common buyer convention treats anything well above 1 as a breakout and above 10 as a strong one. Use it to compare videos with each other."
+    }
+  ],
+  "sources": [
+    {
+      "label": "TikTok Business Help Center: About Creative Center",
+      "url": "https://ads.tiktok.com/help/article/creative-center"
+    },
+    {
+      "label": "TikTok Creative Center: Trends",
+      "url": "https://ads.tiktok.com/creative/creativeCenter/trends"
+    },
+    {
+      "label": "TikTok Business Help Center: About Top Ads",
+      "url": "https://ads.tiktok.com/help/article/top-ads"
+    },
+    {
+      "label": "TikTok Creative Center: Top Ads dashboard",
+      "url": "https://ads.tiktok.com/business/creativecenter/inspiration/topads/pc/en"
+    },
+    {
+      "label": "TikTok Ad Library",
+      "url": "https://library.tiktok.com/ads"
+    },
+    {
+      "label": "Meta Ad Library (scope and 24-hour listing)",
+      "url": "https://www.facebook.com/ads/library/"
+    },
+    {
+      "label": "Facebook Help Center: What is the Meta Ad Library and how do I search it?",
+      "url": "https://www.facebook.com/help/259468828226154"
+    }
+  ],
+  "related": [
+    "answers/how-to-find-trending-tiktok-products",
+    "answers/how-to-use-tiktok-creative-center",
+    "answers/how-to-tell-if-a-product-is-saturated",
+    "glossary/winning-product",
+    "guides/7-day-viral-video-research"
+  ]
+}
