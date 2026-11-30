@@ -64,7 +64,7 @@ export default function BoardPage({ params }: { params: Promise<{ id: string }> 
     setBusy("csv");
     const r = await authFetch(token, `/api/boards/${id}/export`);
     const url = URL.createObjectURL(await r.blob());
-    const a = Object.assign(document.createElement("a"), { href: url, download: `adradar-${board.name.replace(/[^\w-]+/g, "-")}.csv` });
+    const a = Object.assign(document.createElement("a"), { href: url, download: `viralowl-${board.name.replace(/[^\w-]+/g, "-")}.csv` });
     a.click(); URL.revokeObjectURL(url); setBusy("");
   };
   const remove = async (itemId: string) => {

@@ -6,5 +6,5 @@ export const FAQ: [string, string][] = [
   ["Do I need to install anything?", "No. Everything runs in the browser, so your team and creators can open shared boards from any device."],
   ["Which platforms do you cover?", "Facebook and Instagram ads, TikTok Creative Center top ads, and organic TikTok, YouTube Shorts, Instagram Reels and Facebook Reels from the last 7 days."],
   ["Can my team share research?", "Yes. Create a team workspace, invite teammates with a link, and share boards and teardowns. Public read-only links work for clients."],
-  ["Is there an API?", "Yes. Create an API key in Settings to use the REST API, export boards to CSV, or connect AdRadar to Claude, ChatGPT or Cursor with our MCP server."],
+  ["Is there an API?", "Yes. Create an API key in Settings to use the REST API, export boards to CSV, or connect ViralOwl to Claude, ChatGPT or Cursor with our MCP server."],
 ];

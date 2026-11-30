@@ -10,5 +10,5 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
   if (!board) return new Response("Not found", { status: 404 });
   const csv = boardCsv(await boardItems(id, false));
   const name = board.name.replace(/[^\w-]+/g, "-").slice(0, 40) || "board";
-  return new Response(csv, { headers: { "Content-Type": "text/csv; charset=utf-8", "Content-Disposition": `attachment; filename="adradar-${name}.csv"` } });
+  return new Response(csv, { headers: { "Content-Type": "text/csv; charset=utf-8", "Content-Disposition": `attachment; filename="viralowl-${name}.csv"` } });
 }

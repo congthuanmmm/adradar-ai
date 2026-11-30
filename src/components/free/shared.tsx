@@ -63,7 +63,7 @@ export function Unlock({ locked, what, signedIn }: { locked: number; what: strin
 function SignedInCta() {
   return (
     <div className="rounded-lg border border-zinc-200 bg-zinc-50 p-4 text-sm">
-      Want the full breakdown? Search this product in <Link href="/app" className="font-medium text-ink underline">AdRadar</Link> to find running ads and viral videos, run an AI teardown and save to a board.
+      Want the full breakdown? Search this product in <Link href="/app" className="font-medium text-ink underline">ViralOwl</Link> to find running ads and viral videos, run an AI teardown and save to a board.
     </div>
   );
 }

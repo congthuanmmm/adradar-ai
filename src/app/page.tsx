@@ -57,7 +57,7 @@ export default function Home() {
               </span>
             </h1>
             <p className="word-in mt-7 max-w-2xl text-lg text-zinc-500" style={{ "--d": "1.1s" } as React.CSSProperties}>
-              AdRadar finds <span className="text-ink">running Meta ads</span> and <span className="text-ink">7-day viral TikTok, Shorts and Reels</span> for any product, then turns them into <span className="text-ink">briefs you can shoot</span>.
+              ViralOwl finds <span className="text-ink">running Meta ads</span> and <span className="text-ink">7-day viral TikTok, Shorts and Reels</span> for any product, then turns them into <span className="text-ink">briefs you can shoot</span>.
             </p>
             <div className="word-in mt-10 w-full" style={{ "--d": "1.3s" } as React.CSSProperties}>
               <HeroSearch />
@@ -81,7 +81,7 @@ export default function Home() {
         <section className="mx-auto grid max-w-6xl gap-12 px-4 py-16 md:grid-cols-2">
           <div className="reveal">
             <h2 className="text-3xl font-[470] md:text-4xl">Built for creative teams, <span className="text-grad">not just ad counters</span></h2>
-            <p className="mt-3 text-zinc-600">Meta-only spy tools tell you an ad exists. AdRadar tells you why it works and what to shoot next.</p>
+            <p className="mt-3 text-zinc-600">Meta-only spy tools tell you an ad exists. ViralOwl tells you why it works and what to shoot next.</p>
             <div className="mt-6 overflow-x-auto rounded-2xl border border-white/10 bg-white/[0.03] px-5 backdrop-blur">
               <table className="w-full text-left text-sm">
                 <thead className="text-zinc-500">

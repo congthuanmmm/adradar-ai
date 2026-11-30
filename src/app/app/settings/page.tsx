@@ -40,7 +40,7 @@ export default function Settings() {
     load(session.access_token);
   }
   async function disconnect(id: string) {
-    if (!session || !confirm("Disconnect this app? It loses access to your AdRadar account.")) return;
+    if (!session || !confirm("Disconnect this app? It loses access to your ViralOwl account.")) return;
     await authFetch(session.access_token, `/api/oauth/connections?client_id=${encodeURIComponent(id)}`, { method: "DELETE" });
     load(session.access_token);
   }
@@ -49,7 +49,7 @@ export default function Settings() {
       <Header />
       <main className="mx-auto max-w-3xl px-4 py-6 md:px-8 md:py-10">
         <h1 className="font-display text-[clamp(1.6rem,3vw,2.2rem)] font-bold tracking-tight">API & MCP keys</h1>
-        <p className="mt-1 text-sm text-zinc-500">Use AdRadar from Claude, ChatGPT, Cursor or your own scripts. Calls use the same credits as the app. <Link href="/developers" className="text-cyan underline">Read the docs</Link></p>
+        <p className="mt-1 text-sm text-zinc-500">Use ViralOwl from Claude, ChatGPT, Cursor or your own scripts. Calls use the same credits as the app. <Link href="/developers" className="text-cyan underline">Read the docs</Link></p>
         <form onSubmit={create} className="mt-4 flex flex-wrap gap-2">
           <label htmlFor="key-name" className="sr-only">Key name</label>
           <input id="key-name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Key name, e.g. Claude Desktop" className="min-w-64 flex-1 rounded-md border border-zinc-300 px-3 py-2" />

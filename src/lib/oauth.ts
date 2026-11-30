@@ -51,7 +51,7 @@ export function protectedResourceMetadata(issuer: string) {
     authorization_servers: [issuer],
     scopes_supported: [SCOPE],
     bearer_methods_supported: ["header"],
-    resource_name: "AdRadar AI",
+    resource_name: "ViralOwl",
   };
 }
 

@@ -56,7 +56,7 @@ export default function Authorize() {
             <p className="text-sm text-zinc-400">Loading…</p>
           ) : (
             <>
-              <h1 className="text-xl font-bold">Connect {client.name} to AdRadar</h1>
+              <h1 className="text-xl font-bold">Connect {client.name} to ViralOwl</h1>
               <p className="mt-2 text-sm text-zinc-400">
                 Signed in as <span className="text-zinc-200">{session?.user.email}</span>. {client.name} ({client.host}) will be able to:
               </p>

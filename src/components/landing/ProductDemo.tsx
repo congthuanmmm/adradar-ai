@@ -28,7 +28,7 @@ export default async function ProductDemo() {
         Is this product still early, or already saturated?
       </h2>
       <p className="mt-4 max-w-2xl text-zinc-600">
-        One real product, checked with the same data AdRadar uses: the store page, the Meta Ad Library and an AI read of the free-traffic video.
+        One real product, checked with the same data ViralOwl uses: the store page, the Meta Ad Library and an AI read of the free-traffic video.
       </p>
 
       <div className="mt-10 grid gap-6 rounded-[28px] border border-white/10 bg-[rgba(12,12,21,0.7)] p-4 backdrop-blur md:grid-cols-[minmax(0,300px)_1fr] md:p-6">

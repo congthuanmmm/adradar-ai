@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { APP_NAME } from "@/lib/site";
+import { OwlMark } from "@/components/Logo";
 import { FREE_TOOLS } from "@/lib/freeTools";
 import { PRODUCT_LINKS, SOLUTION_LINKS } from "@/lib/nav";
 
@@ -17,7 +18,7 @@ export default function Footer() {
         <div className="grid grid-cols-2 gap-10 md:grid-cols-[1.3fr_1fr_1fr_1.1fr_1fr]">
           <div className="col-span-2 md:col-span-1">
             <Link href="/" className="flex items-center gap-2 font-display text-xl font-bold">
-              <span className="h-2.5 w-2.5 rounded-full bg-gradient-to-br from-cyan to-violet" />
+              <OwlMark size={26} />
               {APP_NAME}
             </Link>
             <p className="mt-4 max-w-xs text-sm text-zinc-600">Running Meta ads and viral TikTok and Shorts, torn down by AI into briefs your creators can shoot.</p>

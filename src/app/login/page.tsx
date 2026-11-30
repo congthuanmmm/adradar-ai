@@ -69,7 +69,7 @@ export default function Login() {
       {label}
     </button>
   );
-  const title = { signin: "Sign in to AdRadar", signup: "Create your AdRadar account", forgot: "Reset your password", reset: "Set a new password" }[mode];
+  const title = { signin: "Sign in to ViralOwl", signup: "Create your ViralOwl account", forgot: "Reset your password", reset: "Set a new password" }[mode];
   return (
     <>
       <Header />
