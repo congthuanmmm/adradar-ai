@@ -30,26 +30,40 @@ function Card({ step, n }: { step: (typeof STEPS)[number]; n: number }) {
       c.style.transform = `translate3d(${58 + 16 * Math.sin(p * Math.PI * 2 + n)}cqw, ${30 + 34 * p}cqh, 0)`;
       raf = requestAnimationFrame(draw);
     };
-    const io = new IntersectionObserver(([en]) => {
-      if (en.isIntersecting && !raf) {
+    let visible = false, held = false;
+    const sync = () => {
+      const run = visible && !held;
+      if (run && !raf) {
         t0 = performance.now();
         raf = requestAnimationFrame(draw);
-      } else if (!en.isIntersecting && raf) {
+      } else if (!run && raf) {
         cancelAnimationFrame(raf);
         raf = 0;
         elapsed += performance.now() - t0;
       }
-    }, { threshold: 0.4 });
+    };
+    const io = new IntersectionObserver(([en]) => { visible = en.isIntersecting; sync(); }, { threshold: 0.4 });
     io.observe(f);
+    // Hover or keyboard focus pauses the preview so it can be read.
+    const hold = (h: boolean) => () => { held = h; sync(); };
+    const on = hold(true), off = hold(false);
+    f.addEventListener("pointerenter", on);
+    f.addEventListener("pointerleave", off);
+    f.addEventListener("focusin", on);
+    f.addEventListener("focusout", off);
     return () => {
       io.disconnect();
       cancelAnimationFrame(raf);
+      f.removeEventListener("pointerenter", on);
+      f.removeEventListener("pointerleave", off);
+      f.removeEventListener("focusin", on);
+      f.removeEventListener("focusout", off);
     };
   }, [n]);
 
   return (
     <div className="lift h-full overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur">
-      <div ref={frame} tabIndex={0} aria-label={`${title} preview`} className="pan-frame relative aspect-[4/3] overflow-hidden border-b border-white/10 outline-none focus-visible:ring-2 focus-visible:ring-cyan">
+      <div ref={frame} tabIndex={0} aria-label={`${title} preview, hover or focus to pause`} className="pan-frame relative aspect-[4/3] overflow-hidden border-b border-white/10 outline-none focus-visible:ring-2 focus-visible:ring-cyan">
         <div ref={img} className="pan-img will-change-transform">
           <Image src={src} alt={alt} width={900} height={h} sizes="(min-width: 768px) 50vw, 100vw" className="w-full" />
         </div>
