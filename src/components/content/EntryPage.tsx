@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 import Header from "@/components/Header";
 import { GROUPS, entries, entry, relatedEntries, type Group, type Img } from "@/lib/content";
 
-function Figure({ img, priority = false }: { img: Img; priority?: boolean }) {
+export function Figure({ img, priority = false }: { img: Img; priority?: boolean }) {
   return (
     <figure className="mt-6">
       <Image src={img.src} alt={img.alt} width={img.width} height={img.height} priority={priority} sizes="(max-width: 768px) 100vw, 768px" className="h-auto w-full rounded-2xl border border-white/10 bg-white/[0.03]" />
