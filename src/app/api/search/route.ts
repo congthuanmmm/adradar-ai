@@ -61,7 +61,8 @@ export async function POST(req: Request) {
       let keywords: string[] = [];
       if (missing.length) {
         try {
-          keywords = await expandKeywords(query);
+          // Bounded so keyword expansion plus the slowest source stays well inside maxDuration and the refund below always runs.
+          keywords = await Promise.race([expandKeywords(query), new Promise<string[]>((res) => setTimeout(() => res([]), 15_000))]);
         } catch {}
         send("keywords", { keywords });
       }
