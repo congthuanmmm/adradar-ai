@@ -1,6 +1,5 @@
 import Link from "next/link";
 import Header from "@/components/Header";
-import Crossfade from "@/components/landing/Crossfade";
 import HeroSearch from "@/components/landing/HeroSearch";
 import MagneticLink from "@/components/landing/Magnetic";
 import Marquee from "@/components/landing/Marquee";
@@ -26,18 +25,6 @@ const jsonLd = [
   { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
 ];
 
-const feedImages = [
-  { src: "/images/feed-1.webp", alt: "Hand scrolling a short-form video ad on a phone" },
-  { src: "/images/feed-2.webp", alt: "Laptop showing a grid of running video ads and charts" },
-  { src: "/images/feed-3.webp", alt: "Phone on a stand playing a viral creator video" },
-];
-
-const toolImages = [
-  { src: "/images/tool-1.webp", alt: "Creator filming a product hook with a ring light" },
-  { src: "/images/tool-2.webp", alt: "Editor reviewing the first seconds of a video on a tablet" },
-  { src: "/images/tool-3.webp", alt: "Marketer browsing running ad creatives on two monitors" },
-];
-
 export const revalidate = 3600;
 
 const words = (text: string, start: number) =>
@@ -56,7 +43,7 @@ export default function Home() {
       <main>
         <section className="relative isolate -mt-[72px] flex min-h-[100dvh] flex-col">
           <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col items-center justify-center px-4 pb-10 pt-32 text-center">
-            <h1 className="max-w-5xl text-[clamp(2.6rem,6.8vw,6.2rem)] leading-[1.02] tracking-tight">
+            <h1 className="max-w-5xl text-[clamp(1.9rem,4.5vw,4.1rem)] leading-[1.05] tracking-tight">
               <span className="block font-[470] text-zinc-500">
                 {words("Find the ads that win.", 0)}
               </span>
@@ -79,68 +66,42 @@ export default function Home() {
 
         <AgentDemo />
 
-        <section className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-28 md:grid-cols-[5fr_6fr]">
-          <div className="reveal">
-            <Crossfade images={feedImages} />
-          </div>
-          <div className="reveal">
-            <h2 className="text-4xl font-[470] md:text-5xl">Five sources, <span className="text-grad">one search</span></h2>
-            <p className="mt-4 max-w-prose text-lg text-zinc-600">Type a product once. AdRadar pulls what brands are paying to run and what creators are breaking out with, ranked and filtered for relevance.</p>
-            <dl className="mt-8 divide-y divide-white/10 border-y border-white/10">
-              {[
-                ["Meta Ads (Facebook + Instagram)", "Active ads from the Meta Ad Library with days running, variants and a Scaling, Testing or Evergreen signal."],
-                ["TikTok", "Videos posted in the last 14 days, sorted by views, with sponsored posts flagged. Plus top ads from TikTok Creative Center."],
-                ["YouTube Shorts", "Breakout Shorts from the last 14 days for the same keywords."],
-                ["Instagram Reels + Facebook Reels", "Organic Reels from the last 14 days, so you see what is spreading on Meta without paid reach."],
-              ].map(([k, v]) => (
-                <div key={k} className="py-4">
-                  <dt className="font-semibold">{k}</dt>
-                  <dd className="mt-1 text-zinc-600">{v}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </section>
-
-        <section className="mx-auto max-w-6xl px-4 py-20">
+        <section className="mx-auto max-w-6xl px-4 py-16">
           <h2 className="reveal max-w-3xl text-4xl font-[470] md:text-5xl">From viral video to <span className="text-grad">a brief your creator can shoot</span></h2>
           <div className="mt-12">
             <Steps />
           </div>
         </section>
 
-        <section className="mx-auto max-w-5xl px-4 py-28">
+        <section className="mx-auto grid max-w-6xl gap-12 px-4 py-16 md:grid-cols-2">
           <div className="reveal">
-            <h2 className="text-4xl font-[470] md:text-5xl">Built for creative teams, <span className="text-grad">not just ad counters</span></h2>
-            <p className="mt-4 max-w-prose text-lg text-zinc-600">Meta-only spy tools tell you an ad exists. AdRadar tells you why it works and what to shoot next.</p>
-          </div>
-          <div className="reveal mt-10 overflow-x-auto rounded-2xl border border-white/10 bg-white/[0.03] px-6 backdrop-blur">
-            <table className="w-full min-w-[520px] text-left">
-              <thead className="text-sm text-zinc-500">
-                <tr className="border-b border-white/10">
-                  <th className="py-4 font-medium">Capability</th>
-                  <th className="py-4 font-medium text-cyan">{APP_NAME}</th>
-                  <th className="py-4 font-medium">Meta-only spy tools</th>
-                </tr>
-              </thead>
-              <tbody>
-                {compare.map(([k, , other]) => (
-                  <tr key={k} className="border-b border-white/10 last:border-0">
-                    <td className="py-4 pr-4">{k}</td>
-                    <td className="py-4 pr-4 font-semibold text-cyan">Yes</td>
-                    <td className="py-4 text-zinc-500">{other}</td>
+            <h2 className="text-3xl font-[470] md:text-4xl">Built for creative teams, <span className="text-grad">not just ad counters</span></h2>
+            <p className="mt-3 text-zinc-600">Meta-only spy tools tell you an ad exists. AdRadar tells you why it works and what to shoot next.</p>
+            <div className="mt-6 overflow-x-auto rounded-2xl border border-white/10 bg-white/[0.03] px-5 backdrop-blur">
+              <table className="w-full text-left text-sm">
+                <thead className="text-zinc-500">
+                  <tr className="border-b border-white/10">
+                    <th className="py-3 pr-3 font-medium">Capability</th>
+                    <th className="py-3 pr-3 font-medium text-cyan">{APP_NAME}</th>
+                    <th className="py-3 font-medium">Meta-only tools</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {compare.map(([k, , other]) => (
+                    <tr key={k} className="border-b border-white/10 last:border-0">
+                      <td className="py-3 pr-3">{k}</td>
+                      <td className="py-3 pr-3 font-semibold text-cyan">Yes</td>
+                      <td className="py-3 text-zinc-500">{other}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
-        </section>
-
-        <section className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 md:grid-cols-[6fr_5fr]">
           <div className="reveal">
-            <h2 className="text-4xl font-[470] md:text-5xl">Try it free, <span className="text-grad">right now</span></h2>
-            <p className="mt-4 max-w-prose text-lg text-zinc-600">Three tools that work without an account.</p>
-            <ul className="mt-8 divide-y divide-white/10 border-y border-white/10">
+            <h2 className="text-3xl font-[470] md:text-4xl">Try it free, <span className="text-grad">right now</span></h2>
+            <p className="mt-3 text-zinc-600">Three tools that work without an account.</p>
+            <ul className="mt-6 divide-y divide-white/10 border-y border-white/10">
               {FREE_TOOLS.map((t) => (
                 <li key={t.slug}>
                   <Link href={`/free-tools/${t.slug}`} className="group flex items-start gap-4 py-5">
@@ -149,27 +110,27 @@ export default function Home() {
                       <span className="font-semibold transition-colors duration-150 group-hover:text-cyan">{t.name}</span>
                       <span className="mt-1 block text-zinc-600">{t.short}</span>
                     </span>
-                    <span className="text-sm text-zinc-500">{t.limit}</span>
+                    <span className="whitespace-nowrap text-sm text-zinc-500">{t.limit}</span>
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
-          <div className="reveal">
-            <Crossfade images={toolImages} />
-          </div>
         </section>
 
-        <section id="faq" className="mx-auto max-w-3xl scroll-mt-24 px-4 py-28">
+        <section id="faq" className="mx-auto max-w-3xl scroll-mt-24 px-4 py-16">
           <h2 className="reveal text-4xl font-[470] md:text-5xl">Questions</h2>
-          <dl className="reveal mt-8 divide-y divide-white/10 border-y border-white/10">
+          <div className="reveal mt-8 divide-y divide-white/10 border-y border-white/10">
             {faq.map(([q, a]) => (
-              <div key={q} className="py-5">
-                <dt className="font-semibold">{q}</dt>
-                <dd className="mt-2 text-zinc-600">{a}</dd>
-              </div>
+              <details key={q} className="group py-5">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold [&::-webkit-details-marker]:hidden">
+                  {q}
+                  <span aria-hidden className="text-xl text-zinc-500 transition-transform duration-200 group-open:rotate-45">+</span>
+                </summary>
+                <p className="mt-3 text-zinc-600">{a}</p>
+              </details>
             ))}
-          </dl>
+          </div>
         </section>
 
         <section className="relative isolate overflow-hidden border-t border-white/10 py-28">

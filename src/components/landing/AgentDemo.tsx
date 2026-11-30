@@ -39,6 +39,8 @@ export default function AgentDemo() {
   };
 
   const video = useRef<HTMLVideoElement>(null);
+  const win = useRef<HTMLDivElement>(null);
+  const feed = useRef<HTMLDivElement>(null);
   const recorded = client.id === "chatgpt";
 
   const play = useCallback(() => {
@@ -74,6 +76,32 @@ export default function AgentDemo() {
       clear();
     };
   }, [play]);
+
+  // The recording is taller than its window: pan down through it as it plays.
+  useEffect(() => {
+    const v = video.current, w = win.current;
+    if (!recorded || !v || !w) return;
+    let raf = 0;
+    const tick = () => {
+      const p = v.duration ? v.currentTime / v.duration : 0;
+      const e = p < 0.5 ? 2 * p * p : 1 - (-2 * p + 2) ** 2 / 2;
+      v.style.transform = `translate3d(0, ${-e * Math.max(0, v.offsetHeight - w.clientHeight)}px, 0)`;
+      raf = v.paused ? 0 : requestAnimationFrame(tick);
+    };
+    const start = () => { if (!raf) raf = requestAnimationFrame(tick); };
+    v.addEventListener("play", start);
+    v.addEventListener("seeked", tick);
+    return () => {
+      v.removeEventListener("play", start);
+      v.removeEventListener("seeked", tick);
+      cancelAnimationFrame(raf);
+    };
+  }, [recorded]);
+
+  useEffect(() => {
+    const f = feed.current;
+    if (f) f.scrollTo({ top: f.scrollHeight, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }, [phase, typed]);
 
   useEffect(() => {
     if (phase >= 0) play();
@@ -131,7 +159,7 @@ export default function AgentDemo() {
           </div>
 
           {recorded ? (
-            <>
+            <div ref={win} className="relative max-h-[260px] overflow-hidden bg-white">
             <video
               ref={video}
               src="/demo/chatgpt-adradar.mp4"
@@ -139,18 +167,18 @@ export default function AgentDemo() {
               muted
               playsInline
               preload="metadata"
-              controls
+              onClick={(e) => { const v = e.currentTarget; if (v.paused) v.play().catch(() => {}); else v.pause(); }}
               aria-label="Screen recording: ChatGPT uses the AdRadar connector to find Facebook ads for light-up Christmas pajamas and suggest 3 hooks"
-              className="block aspect-[1280/838] w-full bg-white"
+              className="block aspect-[1280/838] w-full cursor-pointer bg-white will-change-transform"
             />
             <div className="sr-only">
               <p>ChatGPT called AdRadar and answered: Facebook ads worth studying, by days running: Family Christmas Pajamas – Schnauzer (48 days, family bonding), Capybara Christmas Lights (47 days), Maltese Matching Pajamas (42 days, 5 ad variations), Tipsy Elves (32 days, seasonal discounts). These are potential winners, not verified profitable ads.</p>
               <p>Viral Instagram Reels from the last 14 days: Hello Kitty pajamas 376K views, Harry Potter pajamas 295K, Grinch pajamas 222K. The Harry Potter teardown formula: normal pajamas, clap, lights off, glowing pajamas, call to action.</p>
               <p>Three hooks to test: a curiosity reveal when the lights go off, a gift reaction when kids see the pajamas glow, and a humor hook where the room goes dark and the pajamas glow while dancing. Suggested test: three 12–15 second UGC videos at $20 per day each for 3 days.</p>
             </div>
-            </>
+            </div>
           ) : (
-          <div className="flex min-h-[520px] flex-col gap-4 p-4 md:p-6" aria-live="polite">
+          <div ref={feed} tabIndex={0} aria-label="Assistant conversation" className="flex h-[260px] flex-col gap-4 overflow-y-auto p-4 [scrollbar-width:none] md:p-6 [&::-webkit-scrollbar]:hidden" aria-live="polite">
             <div className={`ml-auto min-h-[3rem] max-w-xl self-end rounded-2xl px-4 py-3 text-[15px] text-ink ${client.font}`} style={{ background: client.bubble }}>
               {D.prompt.slice(0, Math.max(typed, 0))}
               {phase === 0 && typed < D.prompt.length && <span className="ml-0.5 inline-block h-4 w-[2px] translate-y-0.5 animate-pulse bg-ink" />}
@@ -212,6 +240,7 @@ export default function AgentDemo() {
         <code className="rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2 font-mono text-xs text-zinc-800">https://adradar-ai.vercel.app/api/mcp</code>
         <Link href="/developers" className="text-cyan hover:underline">Connect in 2 minutes ›</Link>
         <p className="text-xs text-zinc-500">
+          {recorded ? "Click the video to pause. " : ""}
           {recorded
             ? "Real screen recording of ChatGPT with AdRadar connected over OAuth, Nov 30, 2026. Trimmed and sped up."
             : `Replay of a real AdRadar MCP session recorded ${D.recordedAt}. Live results change daily.`}
