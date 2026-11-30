@@ -109,7 +109,7 @@ export default function TeardownPage({ params }: { params: Promise<{ id: string 
               <textarea required placeholder="Key benefits / USP" value={product.benefits} onChange={(e) => setProduct({ ...product, benefits: e.target.value })} className="rounded border px-2 py-1.5 md:col-span-2" />
               <input placeholder="Target audience (optional)" value={product.audience} onChange={(e) => setProduct({ ...product, audience: e.target.value })} className="rounded border px-2 py-1.5 md:col-span-2" />
               <button disabled={busy} className="rounded btn-grad py-2 font-medium disabled:opacity-50 md:col-span-2">{busy ? "Writing brief…" : "Generate brief"}</button>
-              {busy && <div className="md:col-span-2"><WorkingNote stages={["Reading the winning structure", "Writing 8 hook variations", "Writing the shot-by-shot script", "Writing ad copy"]} typical={45} /></div>}
+              {busy && <div className="md:col-span-2"><WorkingNote stages={["Reading the winning structure", "Writing 8 hook variations", "Writing the shot-by-shot script", "Writing ad copy"]} typical={60} /></div>}
               {err && <p className="text-red-400">{err}</p>}
             </form>
           </Section>

@@ -98,7 +98,7 @@ url = "${mcp}"
 bearer_token_env_var = "VIRALOWL_API_KEY"`}</Code>
         <h3 className="mt-6 font-semibold">OpenClaw, Hermes and other MCP agents</h3>
         <p className="mt-2 text-zinc-600">Add a remote (Streamable HTTP) MCP server with the URL <code className="text-cyan">{mcp}</code> and the header <code>Authorization: Bearer vo_YOUR_KEY</code>.</p>
-        <p className="mt-3 text-sm text-zinc-500">Tools: search_ads_and_videos, teardown_item, list_teardowns, get_teardown, list_boards, get_board, analyze_landing_page, get_watchlist, get_credits.</p>
+        <p className="mt-3 text-sm text-zinc-500">Tools: search_ads_and_videos, teardown_item, list_teardowns, get_teardown, list_boards, get_board, analyze_landing_page, get_watchlist, create_brief, create_board, save_to_board, add_to_watchlist, get_credits.</p>
 
         <h2 className="mt-14 text-2xl font-semibold">REST API</h2>
         <Code>{`curl -X POST ${SITE_URL}/api/v1/search \\

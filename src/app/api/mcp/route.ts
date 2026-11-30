@@ -2,11 +2,13 @@ import { getUser, json } from "@/lib/auth";
 import { CORS, originOf } from "@/lib/oauth";
 import { call, collectSearch } from "@/lib/api/internal";
 import { GET as meGET } from "@/app/api/me/route";
-import { GET as boardsGET } from "@/app/api/boards/route";
+import { GET as boardsGET, POST as boardsPOST } from "@/app/api/boards/route";
+import { POST as boardItemsPOST } from "@/app/api/boards/[id]/items/route";
+import { POST as briefPOST } from "@/app/api/brief/route";
 import { GET as boardGET } from "@/app/api/boards/[id]/route";
 import { GET as teardownGET, POST as teardownPOST } from "@/app/api/teardown/route";
 import { POST as landingPOST, GET as landingGET } from "@/app/api/landing/route";
-import { GET as watchGET } from "@/app/api/watchlist/route";
+import { GET as watchGET, POST as watchPOST } from "@/app/api/watchlist/route";
 
 export const runtime = "nodejs";
 export const maxDuration = 300;
@@ -21,6 +23,10 @@ const TOOLS = [
   { name: "get_board", description: "Items saved on a board.", inputSchema: obj({ id: { type: "string" } }, ["id"]) },
   { name: "analyze_landing_page", description: "AI review of an ad landing page: offer, price, structure, trust elements, gaps. Uses 1 teardown credit.", inputSchema: obj({ url: { type: "string" } }, ["url"]) },
   { name: "get_watchlist", description: "Competitor watchlist with latest alerts.", inputSchema: obj({}) },
+  { name: "create_brief", description: "Write a creative brief (8 hooks, shot-by-shot script, ad copy) for YOUR product from a teardown id. Product facts come only from what you pass; missing facts stay as [placeholders]. Uses 1 teardown credit.", inputSchema: obj({ teardown_id: { type: "string" }, product_name: { type: "string" }, benefits: { type: "string", description: "Key benefits and features, comma separated" }, audience: { type: "string" }, price: { type: "string" } }, ["teardown_id", "product_name", "benefits"]) },
+  { name: "create_board", description: "Create a swipe board. Returns its id.", inputSchema: obj({ name: { type: "string" } }, ["name"]) },
+  { name: "save_to_board", description: "Save an item id returned by search to a swipe board.", inputSchema: obj({ board_id: { type: "string" }, item_id: { type: "string" }, tags: { type: "array", items: { type: "string" } } }, ["board_id", "item_id"]) },
+  { name: "add_to_watchlist", description: "Track a competitor: a domain (brand.com), a Facebook Page link or id, or a keyword. You get alerts when new ads appear.", inputSchema: obj({ target: { type: "string" } }, ["target"]) },
   { name: "get_credits", description: "Remaining search and teardown credits.", inputSchema: obj({}) },
 ];
 
@@ -54,7 +60,7 @@ function toText(body: unknown): { text: string; tooLarge?: true } {
   return { text };
 }
 
-async function runTool(name: string, a: Record<string, string>, auth: string) {
+async function runTool(name: string, a: Record<string, string> & { tags?: string[] }, auth: string) {
   const read = async (r: Response) => ({ status: r.status, body: await r.json() });
   switch (name) {
     case "search_ads_and_videos": return collectSearch(auth, a.query ?? "", a.country ?? "US", Number(a.limit ?? 10));
@@ -74,6 +80,10 @@ async function runTool(name: string, a: Record<string, string>, auth: string) {
       return r.body.id ? read(await call(landingGET, auth, `/api/landing?id=${r.body.id}`)) : r;
     }
     case "get_watchlist": return read(await call(watchGET, auth, "/api/watchlist"));
+    case "create_brief": return read(await call(briefPOST, auth, "/api/brief", { method: "POST", body: JSON.stringify({ teardownId: a.teardown_id, product: { name: a.product_name, benefits: a.benefits, audience: a.audience, price: a.price } }) }));
+    case "create_board": return read(await call(boardsPOST, auth, "/api/boards", { method: "POST", body: JSON.stringify({ name: a.name }) }));
+    case "save_to_board": return read(await call(boardItemsPOST as never, auth, `/api/boards/${a.board_id}/items`, { method: "POST", body: JSON.stringify({ itemId: a.item_id, tags: a.tags }) }, { params: Promise.resolve({ id: a.board_id ?? "" }) }));
+    case "add_to_watchlist": return read(await call(watchPOST, auth, "/api/watchlist", { method: "POST", body: JSON.stringify({ target: a.target }) }));
     case "get_credits": return read(await call(meGET, auth, "/api/me"));
     default: return null;
   }

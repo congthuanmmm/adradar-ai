@@ -16,6 +16,7 @@ import type { AdData, Item, Platform, VideoData } from "@/lib/types";
 export const runtime = "nodejs";
 export const maxDuration = 300;
 
+const SOURCE_TIMEOUT_MS = 90_000;
 const PLATFORMS: Platform[] = ["youtube", "meta", "tiktok", "reels", "facebook", "tiktok_ads"];
 
 export async function POST(req: Request) {
@@ -83,7 +84,22 @@ export async function POST(req: Request) {
       };
 
       const tasks = (capped ? [] : missing).map(async (p) => {
+        let timer: ReturnType<typeof setTimeout> | undefined;
+        const tooSlow = new Promise<never>((_, rej) => { timer = setTimeout(() => rej(new Error("Source took too long")), SOURCE_TIMEOUT_MS); });
         try {
+          await Promise.race([fetchSource(p), tooSlow]);
+        } catch (e) {
+          const msg = (e as Error).message;
+          sources[p] = { error: msg };
+          await logProviderError(p, msg).catch(() => {});
+          send("error", { platform: p, error: msg.includes("quota") ? "YouTube daily quota reached" : msg === "Source took too long" ? "Source took too long, try again in a minute" : "Source temporarily unavailable" });
+        } finally {
+          clearTimeout(timer);
+        }
+      });
+
+      async function fetchSource(p: Platform) {
+        {
           let list: (AdData | VideoData)[] = [];
           let cost = 0;
           let provider = p as string;
@@ -106,7 +122,7 @@ export async function POST(req: Request) {
             list = r.videos; cost = r.costUsd; provider = "apify-facebook";
             await addSpend(provider, cost);
           } else if (p === "tiktok_ads") {
-            const r = await searchTikTokAds(query, country);
+            const r = await searchTikTokAds(query, country, 20, keywords.find((k) => k.split(" ").length <= 2));
             list = r.ads; cost = r.costUsd; provider = "apify-tiktok-ads";
             meta.keywordMatch = r.matched;
             await addSpend(provider, cost);
@@ -136,13 +152,8 @@ export async function POST(req: Request) {
           await writeCache(p, query, country, items, cost, { ...meta, scores, provider, keywords });
           sources[p] = { provider, count: items.length, cost };
           ok++;
-        } catch (e) {
-          const msg = (e as Error).message;
-          sources[p] = { error: msg };
-          await logProviderError(p, msg).catch(() => {});
-          send("error", { platform: p, error: msg.includes("quota") ? "YouTube daily quota reached" : "Source temporarily unavailable" });
         }
-      });
+      }
       await Promise.all(tasks);
 
       if (missing.length && ok === 0) await supabaseAdmin.rpc("refund_credit", { p_user: user.id, p_kind: "search" });

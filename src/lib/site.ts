@@ -15,6 +15,8 @@ export const COUNTRIES = [
 ] as const;
 export type Country = (typeof COUNTRIES)[number]["code"];
 export const VIRAL_WINDOW_DAYS = 7;
+/** Instagram keyword search mostly returns older Reels; when the viral window is too thin, Reels widen to this many days. */
+export const REELS_FALLBACK_DAYS = 30;
 export const MAX_SHORT_SECONDS = 180;
 
 /** Legal identity used on policy, about, contact and security pages. */

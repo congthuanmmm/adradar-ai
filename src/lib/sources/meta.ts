@@ -87,5 +87,14 @@ export async function searchMetaAds(query: string, country: string, max = 30, pa
     });
   }
   ads.sort((x, y) => Number(exactIds.has(y.externalId)) - Number(exactIds.has(x.externalId)) || y.daysRunning - x.daysRunning || y.variantCount - x.variantCount);
-  return { ads: ads.slice(0, max), costUsd };
+  // Max 3 ads per advertiser up front so one brand cannot fill the list; the rest keep their order after.
+  const perPage = new Map<string, number>();
+  const firstPass: typeof ads = [];
+  const overflow: typeof ads = [];
+  for (const a of ads) {
+    const n = (perPage.get(a.pageId ?? a.pageName) ?? 0) + 1;
+    perPage.set(a.pageId ?? a.pageName, n);
+    (n <= 3 || pageId ? firstPass : overflow).push(a);
+  }
+  return { ads: [...firstPass, ...overflow].slice(0, max), costUsd };
 }

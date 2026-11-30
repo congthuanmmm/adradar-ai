@@ -57,6 +57,7 @@ export function GET() {
     link("/contact", "Contact", "Support email and form, 1 business day response target"),
     link("/security", "Security", "HTTPS, hashed API keys and OAuth tokens, row-level security, responsible disclosure"),
     link("/subprocessors", "Subprocessors", "Third-party services that process data, with purpose and location"),
+    link("/dpa", "Data Processing Addendum", "GDPR Article 28 terms for business customers"),
     link("/status", "Status", "Live health of the site, database, search and weekly trend scans"),
     "",
   ].join("\n");

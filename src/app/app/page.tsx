@@ -9,7 +9,7 @@ import WorkingNote from "@/components/WorkingNote";
 import SearchProgress, { type Step, type StepState } from "@/components/SearchProgress";
 import { authFetch } from "@/lib/hooks/useSession";
 import { pagesRunningMap, viewsPerDay } from "@/lib/scaling";
-import { COUNTRIES } from "@/lib/site";
+import { COUNTRIES, REELS_FALLBACK_DAYS, VIRAL_WINDOW_DAYS } from "@/lib/site";
 import type { AdData, Item, Platform, VideoData } from "@/lib/types";
 import { DEMO_QUERIES } from "@/lib/demoQueries";
 
@@ -144,6 +144,7 @@ export default function SearchPage() {
   );
   const ttOffTopic = items.tiktok_ads.length > 0 && items.tiktok_ads.every((i) => i.relevance != null && i.relevance < 40);
   const list = tab === "ads" ? ads : tab === "tiktok_ads" ? ttAds : viral;
+  const olderReels = items.reels.some((i) => Date.now() - new Date((i.data as VideoData).publishedAt).getTime() > VIRAL_WINDOW_DAYS * 86_400_000);
   const found = { ads: items.meta.length, tiktok_ads: items.tiktok_ads.length, viral: items.tiktok.length + items.youtube.length + items.reels.length + items.facebook.length };
   const shown = { ads: ads.length, tiktok_ads: ttAds.length, viral: viral.length };
   const hidden = found[tab] - shown[tab];
@@ -273,10 +274,11 @@ export default function SearchPage() {
         )}
         {tab === "tiktok_ads" && ttOffTopic && (
           <p className="mt-2 rounded-lg border border-amber-400/30 bg-amber-400/10 px-3 py-2 text-xs text-amber-200">
-            TikTok Creative Center has no top ads matching this keyword. {hideLow ? "Untick “Hide low relevance” to browse this month’s overall top ads instead." : "Showing this month’s overall top ads instead."}
+            TikTok Creative Center lists only its top-performing ads, and none of them closely match this product. Try a broader keyword, or untick “Hide low relevance” to see the nearest matches.
           </p>
         )}
-        {tab === "tiktok_ads" && list.length > 0 && <p className="mt-2 text-xs text-zinc-500">Top ads from TikTok Creative Center, last 30 days. CTR and budget are TikTok&apos;s own relative labels.</p>}
+        {tab === "tiktok_ads" && list.length > 0 && <p className="mt-2 text-xs text-zinc-500">Top ads from TikTok Creative Center matching your keyword, last 30 to 180 days. CTR and budget are TikTok&apos;s own relative labels.</p>}
+        {tab === "viral" && olderReels && <p className="mt-2 text-xs text-zinc-500">Instagram search returned few Reels from the last {VIRAL_WINDOW_DAYS} days, so Reels here go back up to {REELS_FALLBACK_DAYS} days. Check the date on each card.</p>}
         {tab === "ads" && list.length > 0 && <p className="mt-2 text-xs text-zinc-500">Days running and variant count are signals of a scaling ad, not proof of profitability. Spend and ROAS are not public.</p>}
         <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
           {list.map((i) => (
@@ -284,8 +286,12 @@ export default function SearchPage() {
           ))}
           {loadingTab && Array.from({ length: 5 }).map((_, k) => <div key={k} className="aspect-[9/14] animate-pulse rounded-lg bg-zinc-100" />)}
         </div>
-        {!loadingTab && !running && list.length === 0 && status.meta !== "idle" && !(tab === "tiktok_ads" && ttOffTopic) && <p className="mt-8 text-center text-sm text-zinc-500">No results for this tab.</p>}
-        {busy && <div className="fixed inset-x-4 bottom-4 z-50 mx-auto max-w-md shadow-2xl"><WorkingNote stages={["Downloading the video", "Watching the first 3 seconds", "Transcribing and mapping the storyboard", "Scoring the hook and writing rewrites"]} typical={35} /></div>}
+        {!loadingTab && !running && list.length === 0 && status.meta !== "idle" && !(tab === "tiktok_ads" && ttOffTopic) && (
+          <p className="mt-8 text-center text-sm text-zinc-500">
+            {tab === "tiktok_ads" && found.tiktok_ads === 0 ? "TikTok Creative Center lists only its top-performing ads, and none match this keyword. Try a broader term, e.g. the product category." : "No results for this tab."}
+          </p>
+        )}
+        {busy && <div className="fixed inset-x-4 bottom-4 z-50 mx-auto max-w-md shadow-2xl"><WorkingNote stages={["Downloading the video", "Watching the first 3 seconds", "Transcribing and mapping the storyboard", "Scoring the hook and writing rewrites"]} typical={50} /></div>}
         {saving && session && <SaveDialog token={session.access_token} itemId={saving} onClose={() => setSaving(null)} />}
       </main>
     </>
