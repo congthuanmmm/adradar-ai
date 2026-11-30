@@ -12,7 +12,8 @@ export function originOf(req: Request) {
 }
 /** voa_ access tokens; adro_ tokens issued before the rename stay valid until they expire. */
 export const isOAuthToken = (t: string) => t.startsWith("voa_") || t.startsWith("adro_");
-export const SCOPE = "viralowl";
+// Internal grant identifier, never shown to users; existing connector grants depend on it, so it keeps its pre-rename value.
+export const SCOPE = "adradar";
 const ACCESS_TTL = 7 * 864e5;
 const REFRESH_TTL = 90 * 864e5;
 const CODE_TTL = 5 * 6e4;
