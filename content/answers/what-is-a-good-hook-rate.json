@@ -1,0 +1,178 @@
+{
+  "status": "published",
+  "title": "What is a good hook rate for video ads?",
+  "description": "Hook rate is 3-second video plays divided by impressions. See how to calculate it, what buyers treat as good, how to read it with hold rate and how to fix a low one.",
+  "answer": "Hook rate is the share of impressions that turn into 3-second video plays: 3-second plays divided by impressions, times 100. Many media buyers treat about 25% as a solid hook rate on Meta and 30% or more as strong. Those figures are buyer conventions, since no platform publishes a target. Compare against your own account and read hook rate with hold rate and cost per result.",
+  "updated": "2026-11-30",
+  "cover": {
+    "src": "/content/answers/what-is-a-good-hook-rate-cover.webp",
+    "alt": "Illustration of a crowd of viewer icons narrowing as they pass a three-second mark on a video timeline",
+    "width": 1376,
+    "height": 768
+  },
+  "sections": [
+    {
+      "heading": "What is hook rate?",
+      "paragraphs": [
+        "Hook rate, often called thumb-stop rate, measures how well the first seconds of a video ad stop the scroll. It is a buyer metric built from platform columns. Meta reports 3-second video plays and impressions, and you divide one by the other.",
+        "Meta counts a 3-second video play when your video plays for at least 3 seconds, or for 97% of its length if it is shorter. The count is per impression and excludes time spent replaying. That definition matters: a viewer who replays the first two seconds twice does not count."
+      ]
+    },
+    {
+      "heading": "How to calculate hook rate",
+      "paragraphs": [
+        "Formula: hook rate = 3-second video plays / impressions x 100.",
+        "Example: an ad gets 48,000 impressions and 12,960 3-second video plays. 12,960 / 48,000 = 0.27, so the hook rate is 27%.",
+        "Build it as a custom metric in Ads Manager or a column in your sheet so you can sort ads by it. Use impressions, not reach, because one person can see the ad several times and each impression is a fresh chance to stop them."
+      ],
+      "image": {
+        "src": "/content/answers/what-is-a-good-hook-rate-funnel.webp",
+        "alt": "Illustration of a wide stream of impressions narrowing into a smaller stream of three-second views, showing hook rate as a ratio",
+        "width": 1376,
+        "height": 768
+      }
+    },
+    {
+      "heading": "What hook rate is good?",
+      "paragraphs": [
+        "Neither Meta nor TikTok publishes a target hook rate. The ranges below are conventions you will hear from media buyers for Meta feed and Reels placements. Use them as a starting point, then replace them with your account's own median after a few weeks of data.",
+        "Write your formula at the top of the report so every buyer on the team reads the same number. A 27% from impressions and a 27% from reach describe different ads."
+      ],
+      "bullets": [
+        "Under 20%: the opening loses most people. Rework the first frame and the first line.",
+        "20% to 25%: workable. Test new hooks before you scale.",
+        "25% to 30%: solid for most niches.",
+        "Above 30%: strong. Check that clicks and sales hold up, because a curiosity hook can stop the wrong people.",
+        "Placement changes the range. Reels and Stories viewers behave differently from feed viewers, so compare like with like."
+      ]
+    },
+    {
+      "heading": "How to set your own hook rate benchmark",
+      "paragraphs": [
+        "Your account's history beats any rule of thumb. Pull every video ad from the last 90 days with at least a few thousand impressions, calculate hook rate for each and sort the list.",
+        "Worked example: you have 9 ads with hook rates of 14%, 17%, 19%, 21%, 23%, 24%, 26%, 29% and 33%. The middle value, the 5th of 9, is 23%, so your median is 23%. Call anything above 26%, the top third, a strong opening for your account. Call anything under 19%, the bottom third, a rewrite.",
+        "Rerun the numbers each quarter. Your benchmark moves as your creative improves and as placements shift."
+      ]
+    },
+    {
+      "heading": "Why hook rate alone can mislead you",
+      "paragraphs": [
+        "A hook stops people, and the rest of the ad has to sell. Read hook rate with hold rate, click-through rate and cost per result before you call a winner.",
+        "Hold rate shows whether the body keeps the people the hook stopped. A common version is ThruPlays divided by 3-second video plays. Meta counts a ThruPlay when someone watches at least 15 seconds, or to 97% completion if the video is shorter. Some buyers use 6-second ThruPlays instead for short ads.",
+        "Worked example with two hooks on the same body, each with 20,000 impressions. Hook A: 6,400 3-second plays, so 6,400 / 20,000 = 32% hook rate, then 960 ThruPlays, so 960 / 6,400 = 15% hold rate. Hook B: 4,800 3-second plays, so 24% hook rate, then 1,200 ThruPlays, so 1,200 / 4,800 = 25% hold rate.",
+        "Hook A stops more people but loses them. Hook B stops fewer and keeps more, with 1,200 completed views against 960. If hook B also has the lower cost per purchase, it is the better ad despite the lower hook rate."
+      ]
+    },
+    {
+      "heading": "How to improve a low hook rate",
+      "paragraphs": [
+        "Change one thing at a time on the same body so you know which change worked."
+      ],
+      "bullets": [
+        "Start mid-action: cut logos, greetings and slow pans from the first second.",
+        "Show the problem or the result in frame one.",
+        "Add a short text overlay that carries the hook with the sound off.",
+        "Put a person on camera talking directly to the viewer.",
+        "Test a different hook formula: problem callout, result first, contrarian or curiosity.",
+        "Follow platform guidance. Meta advises capturing attention in the first three seconds, and TikTok advises introducing your proposition in the first 3 seconds.",
+        "Start the voiceover on frame one so silence does not waste the opening second."
+      ],
+      "image": {
+        "src": "/content/answers/what-is-a-good-hook-rate-phone.webp",
+        "alt": "Person scrolling a social feed on a smartphone, the moment a video ad has to earn a stop",
+        "width": 1600,
+        "height": 1066,
+        "credit": "Photo: cottonbro studio / Pexels",
+        "creditUrl": "https://www.pexels.com/photo/a-woman-browsing-on-a-smartphone-6963602/"
+      }
+    },
+    {
+      "heading": "Common hook rate mistakes",
+      "paragraphs": [
+        "Reading it too early. A few hundred impressions give a noisy number. Wait for a few thousand impressions per ad before comparing.",
+        "Comparing across placements. A Reels ad and a feed ad will not land in the same range. Compare within a placement.",
+        "Chasing the metric. Shock openings raise hook rate and lower sales. Judge the full funnel.",
+        "Mixing definitions. Some tools divide by reach or use 2-second plays. Pick one formula and use it everywhere."
+      ]
+    },
+    {
+      "heading": "How to use hook rate to spot creative fatigue",
+      "paragraphs": [
+        "Track hook rate week by week for every ad you scale. A hook that worked can wear out as the same people see it again.",
+        "Worked example: week one, 31%. Week two, 30%. Week three, 26%. Week four, 22%. The drop from 31% to 22% is (31 - 22) / 31 = 29% in relative terms. If cost per result rose over the same weeks, the opening is tiring. Shoot two or three new hooks on the same body and keep the rest of the ad, since the body still works."
+      ]
+    },
+    {
+      "heading": "When to use hook rate and when to use other metrics",
+      "paragraphs": [
+        "Use hook rate to compare openings on the same body and to spot fatigue early, since a falling hook rate often comes before rising costs. Use hold rate to judge the script. Use click-through rate and cost per result to decide budget. For organic research, TikTok's Creative Center lets you sort trending videos by 6-second views, a rough public proxy for openings that hold."
+      ]
+    },
+    {
+      "heading": "How to find high-hook-rate openings faster",
+      "paragraphs": [
+        "ViralOwl's free Hook Analyzer takes a TikTok or YouTube Shorts link and returns the first-3-second hook breakdown, a hook score from 0 to 100 and views per day. Use it to study openings that already pull attention before you write your own.",
+        "Save the strongest ones to a swipe file with their scores."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is hook rate the same as thumb-stop rate?",
+      "a": "Yes. Both names describe 3-second video plays divided by impressions. Some buyers divide by reach instead, so check the formula before comparing numbers."
+    },
+    {
+      "q": "Does Meta show hook rate in Ads Manager?",
+      "a": "Meta reports 3-second video plays and impressions. You create hook rate as a custom metric or calculate it in a spreadsheet."
+    },
+    {
+      "q": "What is a good hook rate on TikTok?",
+      "a": "TikTok publishes no target. Measure your own ads on a consistent formula, compare against your account median, and judge with cost per result."
+    },
+    {
+      "q": "Why is my hook rate high but sales low?",
+      "a": "The opening may attract curious viewers who are not buyers, or the body may not deliver what the hook promised. Check hold rate and click-through rate."
+    },
+    {
+      "q": "How many impressions do I need to judge hook rate?",
+      "a": "There is no official minimum. Many buyers wait for a few thousand impressions per ad so one odd hour does not swing the number."
+    },
+    {
+      "q": "Should I divide by impressions or reach?",
+      "a": "Use impressions for ad comparisons, since every impression is a chance to stop the viewer. Whatever you choose, keep the same formula across every ad and report."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Meta Business Help: 3-second video plays",
+      "url": "https://www.facebook.com/business/help/743427195703387"
+    },
+    {
+      "label": "Meta Business Help: About ThruPlay",
+      "url": "https://www.facebook.com/business/help/2051461368219124"
+    },
+    {
+      "label": "Meta Business Help: 6-second ThruPlays",
+      "url": "https://www.facebook.com/business/help/1441620301326177"
+    },
+    {
+      "label": "Meta for Business: Ad creative best practices",
+      "url": "https://www.facebook.com/business/ads/ad-creative"
+    },
+    {
+      "label": "TikTok Business Help: Creative best practices",
+      "url": "https://ads.tiktok.com/help/article/creative-best-practices"
+    },
+    {
+      "label": "TikTok Creative Center: Trends (Video)",
+      "url": "https://ads.tiktok.com/creative/creativeCenter/trends/video?region=US&period=7"
+    }
+  ],
+  "related": [
+    "glossary/thumb-stop-rate",
+    "glossary/hold-rate",
+    "glossary/hook",
+    "answers/how-to-write-a-video-ad-hook",
+    "glossary/ctr"
+  ]
+}

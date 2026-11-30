@@ -1,0 +1,165 @@
+{
+  "status": "published",
+  "title": "How to tell how long a Facebook ad has been running",
+  "description": "Find out how long any Facebook or Instagram ad has run: read the start date in the Meta Ad Library, calculate days running, check versions and avoid the common traps.",
+  "answer": "To tell how long a Facebook ad has been running, find it in the Meta Ad Library and read the \"Started running on\" date on its card. Subtract that date from today to get days running. For commercial ads the library shows active ads, so the ad is still live. Long run time plus several versions is the strongest public sign that an ad is working.",
+  "updated": "2026-11-30",
+  "cover": {
+    "src": "/content/answers/how-to-tell-how-long-a-facebook-ad-has-been-running-cover.webp",
+    "alt": "Illustration of a social ad card with a calendar and an hourglass showing how long it has run",
+    "width": 1376,
+    "height": 768
+  },
+  "sections": [
+    {
+      "heading": "Where Facebook shows an ad's start date",
+      "paragraphs": [
+        "Every ad card in the Meta Ad Library shows a Library ID, a status, the platforms it runs on and a line that reads Started running on, followed by a date. Meta says ads appear in the library within 24 hours of their first impression and that it shows all active ads across Meta technologies, including Facebook and Instagram.",
+        "For commercial ads, the library shows ads that are active now. Ads about social issues, elections or politics stay in the library for seven years, including inactive ones. In the EU and UK, Meta keeps additional ad records under its transparency rules."
+      ]
+    },
+    {
+      "heading": "How to check how long an ad has run",
+      "paragraphs": [
+        "The whole check takes under two minutes per ad."
+      ],
+      "bullets": [
+        "Open facebook.com/ads/library and choose the country where the ad runs.",
+        "Set the category to All ads and search the advertiser's Page, or a keyword from the ad.",
+        "Find the ad. If you only saw it in your feed, search a distinctive phrase from its copy as a keyword.",
+        "Read the Started running on date on the card.",
+        "Count the days from that date to today.",
+        "Check whether the card says the ad has multiple versions, or that several ads use this creative and text.",
+        "Open See ad details or See summary details to view the versions."
+      ],
+      "image": {
+        "src": "/content/answers/how-to-find-winning-facebook-ads-library.webp",
+        "alt": "Meta Ad Library search for dog collar filtered to active video ads in the United States, showing each ad's start date and platforms",
+        "width": 1425,
+        "height": 900,
+        "caption": "Each Meta Ad Library card shows the date the ad started running, which you subtract from today."
+      }
+    },
+    {
+      "heading": "How to find an ad you saw in your feed",
+      "paragraphs": [
+        "You often see an ad first and want its age later. Write down two things before you scroll on: the advertiser's name and one unusual phrase from the copy, such as a specific number or a strange claim.",
+        "In the library, search the Page first. If the Page runs dozens of ads, search the phrase as a keyword instead, with the country set to where you saw the ad. Keyword search returns ads whose text contains the term, so a rare phrase narrows the results to a few cards quickly. Check the media type filter too, since setting it to videos removes static ads from the list."
+      ]
+    },
+    {
+      "heading": "Worked example: calculating days running",
+      "paragraphs": [
+        "Say today is November 30, 2026, and a card reads Started running on Sep 21, 2026. September has 30 days, so the ad ran 9 days in September (21 to 30), 31 days in October and 30 days in November. 9 + 31 + 30 = 70 days.",
+        "A second card reads Started running on Oct 31, 2024. From Oct 31, 2024 to Oct 31, 2026 is two years, or 365 + 365 = 730 days. Add the 30 days from Oct 31 to Nov 30, 2026, and the ad has been running for about 760 days.",
+        "For a spreadsheet, put the start date in A2 and use =TODAY()-A2 to get days running for every ad you track."
+      ]
+    },
+    {
+      "heading": "What days running tells you",
+      "paragraphs": [
+        "Advertisers usually switch off ads that lose money, so time is a filter. These bands are rules of thumb that ViralOwl also uses for its labels. Meta publishes no thresholds."
+      ],
+      "bullets": [
+        "7 days or fewer with one or two versions: likely a test. Too early to judge.",
+        "8 to 13 days: active, still proving itself.",
+        "14 days or more with two or more versions: likely scaling.",
+        "60 days or more: an evergreen ad that has kept earning its budget."
+      ],
+      "image": {
+        "src": "/content/answers/how-to-tell-how-long-a-facebook-ad-has-been-running-timeline.webp",
+        "alt": "Illustration of a calendar timeline with an ad card pinned at its start date and a glowing bar stretching across weeks to today",
+        "width": 1376,
+        "height": 768
+      }
+    },
+    {
+      "heading": "What the start date cannot tell you",
+      "paragraphs": [
+        "The card shows one date. It does not show spend, results or whether the ad paused for a while and resumed. Meta shows spend ranges only for social issue, election and political ads.",
+        "Date fields can also differ for developers. In Meta's Ad Library API, the ad_delivery_start_time field is the date and time the advertiser wanted delivery to start, and ad_creation_time is when the ad was created, which can be different. A card's date reflects delivery, not creation.",
+        "Versions matter as much as dates. A 90-day ad with one version may run on a small budget. A 30-day ad with eight versions shows a brand cutting new hooks and sizes from a concept it believes in."
+      ]
+    },
+    {
+      "heading": "How to track run time across many ads",
+      "paragraphs": [
+        "One date tells you about one ad. A sheet of dates tells you how a competitor works. Log every active ad with its Library ID, start date and version note, and add a days running column.",
+        "Worked example: a brand has 20 active ads. Their days running add up to 1,240, so the average is 1,240 / 20 = 62 days. Sorted, the middle two values are 21 and 35, so the median is (21 + 35) / 2 = 28 days. The average sits well above the median because three ads have run more than 200 days. Those three long runners carry the account, and they are the ones to study first.",
+        "Recheck the sheet weekly. Ads that drop out were stopped, and new rows show what the brand is testing now."
+      ]
+    },
+    {
+      "heading": "Common mistakes and fixes",
+      "paragraphs": [
+        "Counting from the wrong date. Some screenshots show the date you saw the ad, not when it started. Fix it by reading the date on the library card.",
+        "Ignoring country. The library shows ads delivered in the country you choose. Fix it by checking each market.",
+        "Treating long as profitable. A brand testing slowly can leave an ad on at low spend. Fix it by weighing days running with versions and how many Pages run the same creative.",
+        "Assuming an ad is new because the copy changed. Advertisers duplicate winners into fresh ads with new IDs. Fix it by searching a distinctive line of copy to find older copies of the same creative."
+      ]
+    },
+    {
+      "heading": "When to check run time and when to track it",
+      "paragraphs": [
+        "A one-off check is enough when you judge a single ad. Track run time when you follow competitors: log the Library ID and start date each week, and note when an ad disappears. An ad that vanishes after 10 days was a test that lost. An ad still live at 60 days is worth studying."
+      ]
+    },
+    {
+      "heading": "How to see days running faster",
+      "paragraphs": [
+        "ViralOwl's Ad Search shows days running and variant count on every Meta ad and sorts by them. It labels ads Testing, Scaling or Evergreen with the thresholds above, and the Watchlist alerts you when a tracked brand's ad passes 30 days running."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does the Meta Ad Library show when an ad stopped?",
+      "a": "For commercial ads, the library shows active ads, so stopped ads drop out of results. For political and social issue ads, Meta keeps inactive ads for seven years."
+    },
+    {
+      "q": "Can I see how long an Instagram ad has been running?",
+      "a": "Yes. Instagram ads appear in the Meta Ad Library with the same Started running on date. Filter by platform to see Instagram only."
+    },
+    {
+      "q": "How long does a winning Facebook ad usually run?",
+      "a": "There is no official figure. Many buyers treat 14 days with several versions as scaling and 60 days or more as evergreen."
+    },
+    {
+      "q": "Why does an ad's start date look recent when I've seen it for months?",
+      "a": "The advertiser may have relaunched the same creative as a new ad. Search a distinctive line of copy to find other copies."
+    },
+    {
+      "q": "Do I need to log in to see start dates?",
+      "a": "No. Meta says anyone can view and search the Ad Library without logging in."
+    },
+    {
+      "q": "Is days running the same as how long an ad has been profitable?",
+      "a": "No one outside the brand can know profit. Days running only shows how long the advertiser kept paying for delivery, which is why buyers combine it with versions and Pages."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Meta Ad Library",
+      "url": "https://www.facebook.com/ads/library/"
+    },
+    {
+      "label": "Facebook Help: How do I view ads in the Ad Library?",
+      "url": "https://www.facebook.com/help/259468828226154"
+    },
+    {
+      "label": "Meta Business Help: About the Meta Ad Library",
+      "url": "https://www.facebook.com/business/help/2405092116183307"
+    },
+    {
+      "label": "Meta for Developers: Archived Ad (Ad Library API)",
+      "url": "https://developers.facebook.com/docs/graph-api/reference/archived-ad/"
+    }
+  ],
+  "related": [
+    "answers/how-to-find-winning-facebook-ads",
+    "glossary/meta-ad-library",
+    "answers/how-to-see-competitors-facebook-ads",
+    "compare/viralowl-vs-meta-ad-library",
+    "glossary/creative-fatigue"
+  ]
+}

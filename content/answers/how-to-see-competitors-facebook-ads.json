@@ -1,0 +1,147 @@
+{
+  "status": "published",
+  "title": "How to see your competitors' Facebook ads",
+  "description": "See any competitor's Facebook and Instagram ads in the Meta Ad Library: search by Page, set the country, read start dates and versions, and track changes weekly.",
+  "answer": "To see a competitor's Facebook ads, open the Meta Ad Library, choose a country, set the category to All ads and search the competitor's Page name, then pick the Page from the suggestions. You will see every ad that Page is running now on Facebook, Instagram and other Meta technologies, with start dates and versions. The Page's Transparency section links to the same list.",
+  "updated": "2026-11-30",
+  "cover": {
+    "src": "/content/answers/how-to-see-competitors-facebook-ads-cover.webp",
+    "alt": "Illustration of a magnifying glass over a wall of social ad cards from several rival brands",
+    "width": 1376,
+    "height": 768
+  },
+  "sections": [
+    {
+      "heading": "Where Facebook shows a competitor's ads",
+      "paragraphs": [
+        "Meta publishes all active ads in the Meta Ad Library, a public search tool that anyone can use without an account. Meta says an ad appears in the library within 24 hours of its first impression. For commercial ads you see the ads that are running now. Ads about social issues, elections or politics stay in the library for seven years and come with spend and reach ranges, and ads delivered in the EU and UK carry extra transparency details.",
+        "You can reach a Page's ads two ways. Search the Page in the Ad Library, or go to the Page itself. On a computer, click the Page name below the cover photo, choose Transparency and privacy policy, then select Go to Ad Library below Ads From This Page. Both routes land on the same list, and Meta lets you switch the country to see what the Page runs elsewhere."
+      ]
+    },
+    {
+      "heading": "How to search the Meta Ad Library by advertiser",
+      "paragraphs": [
+        "The most common error is typing a brand name and reading the keyword results. A keyword search returns any ad whose text contains the word, from any advertiser. Select the Page from the dropdown suggestions so you only see ads that Page runs."
+      ],
+      "bullets": [
+        "Go to facebook.com/ads/library.",
+        "Choose the country where the competitor sells. Ads shown are the ones delivered in that country.",
+        "Set the ad category to All ads.",
+        "Type the competitor's name and pick their Page from the dropdown list, not the keyword option.",
+        "Filter by active status, platform and media type if you only want video ads on Instagram, for example.",
+        "Open See ad details on the ads you care about to view every version of the creative.",
+        "Repeat for each country you share with the competitor."
+      ],
+      "image": {
+        "src": "/content/answers/how-to-see-competitors-facebook-ads-keyword.webp",
+        "alt": "Meta Ad Library keyword search results showing active ad cards with Library IDs, start dates and advertisers that do not all match the searched brand",
+        "width": 1440,
+        "height": 900,
+        "caption": "A keyword search in the Meta Ad Library returns any ad that contains the term, so results mix several advertisers (November 2026)."
+      }
+    },
+    {
+      "heading": "What can you learn from a competitor's ad list?",
+      "paragraphs": [
+        "Each card shows the start date, the platforms and a note when an ad has multiple versions. Those three fields tell you more than the creative alone.",
+        "Start dates show staying power. Advertisers switch off ads that lose money, so a creative live for months has likely paid its way. Versions show investment. A brand that cut one ad into five hooks or sizes believes in the concept. The landing page link shows the offer and which product they push hardest.",
+        "Count the ads started in the last 7 days as well. A brand that launches 20 new ads in a week is testing hard, and its ad list will churn. A brand with 6 ads, all older than 60 days, has settled winners and tests slowly.",
+        "Read the copy and the call to action too. If most long runners lead with the same pain point or the same discount, that is the angle the brand trusts. If the landing pages split between two products, the one with more long runners is usually the one paying the bills. Write the angle down in one line per ad, because the patterns show up only when you compare ten of them side by side."
+      ]
+    },
+    {
+      "heading": "Worked example: reading a competitor in 10 minutes",
+      "paragraphs": [
+        "Say a competitor's Page shows 42 active ads in the United States. You sort them into three buckets by start date.",
+        "Ads started in the last 7 days: 18. Ads running 8 to 59 days: 17. Ads running 60 days or more: 7. That means 18 / 42 = 43% of the account is fresh testing, while 7 / 42 = 17% are long runners.",
+        "Next you check versions on the 7 long runners. Four of them have five or more versions. Those four are the concepts to study first, because they combine time and duplication. You save them, write down the hook and offer of each, and ignore the 18 tests until they survive another two weeks.",
+        "Two weeks later you check again. Three of the 18 tests are still live and two new long runners crossed 60 days. Your watch list for this brand is now six concepts, and you know which hooks they keep paying for.",
+        "Treat these cutoffs as buyer conventions. Meta does not label ads as winners, and the library shows no spend or results for commercial ads."
+      ]
+    },
+    {
+      "heading": "How to track competitor ads every week",
+      "paragraphs": [
+        "One look gives you a snapshot. A weekly review shows the changes that matter: which ads died, which survived and which new concepts appeared. Keep a sheet with one row per ad, the Library ID, the start date and the date you last saw it live.",
+        "Pick three to five competitors per market. More than that and the review stops happening. Spend 15 minutes per brand each week, mark new ads and removed ads, and write one sentence on what changed in their angle or offer."
+      ],
+      "image": {
+        "src": "/content/answers/how-to-find-winning-facebook-ads-watchlist.webp",
+        "alt": "ViralOwl competitor watchlist tracking a brand's 15 active Meta ads with days running for each creative",
+        "width": 1000,
+        "height": 480,
+        "caption": "ViralOwl Watchlist: tracked brands with their active ads and days running on each creative."
+      }
+    },
+    {
+      "heading": "Common mistakes and how to fix them",
+      "paragraphs": [
+        "Reading keyword results as one brand. A brand name search mixes in resellers, affiliates and fans. Fix it by selecting the Page from the suggestions.",
+        "Checking one country. Many brands run different ads per market. Fix it by switching the country selector for each market you care about.",
+        "Missing a brand's other Pages. Large advertisers run ads from several Pages, regional Pages or creator partnership ads. Fix it by searching the website domain as a keyword to find other Pages that link to the same store.",
+        "Copying the newest ad. New ads are tests and most will be switched off. Fix it by studying long runners with several versions first.",
+        "Expecting spend data. Commercial ads show no spend or reach outside the EU and UK transparency fields. Use time and versions as your proxy."
+      ]
+    },
+    {
+      "heading": "When to use the Ad Library and when to use a tool",
+      "paragraphs": [
+        "The Ad Library is free and complete for active ads, so it is the right tool for spot checks and one-off research. It does not save history across visits, alert you to new ads or rank creatives, so weekly tracking across many brands gets slow by hand.",
+        "A paid research tool adds tracking, sorting and alerts on top of the same public data. Use one when you review more than a handful of competitors or need a team to share the work."
+      ]
+    },
+    {
+      "heading": "How to see competitor ads faster",
+      "paragraphs": [
+        "ViralOwl's Watchlist tracks competitor brands and alerts you when a tracked brand launches three or more new ads or when one of its ads passes 30 days running. Ad Search ranks running Meta ads by days running and variant count, and the free Brand Ads Lookup tool shows a brand's ads with one free lookup per day."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do I need a Facebook account to use the Ad Library?",
+      "a": "No. Meta says anyone can view and search the Ad Library. You need to log in to download results, and some age-restricted ads are hidden from people who are not logged in."
+    },
+    {
+      "q": "Can I see a competitor's ad spend on Facebook?",
+      "a": "Only for ads about social issues, elections or politics, which show spend ranges. For commercial ads, Meta shows no spend outside the extra EU and UK transparency fields."
+    },
+    {
+      "q": "Why can't I find a competitor's ads?",
+      "a": "Check the country selector first. Meta says a Page shows no ads if it is not running any or is not running any in your selected country."
+    },
+    {
+      "q": "Can I see a competitor's old Facebook ads?",
+      "a": "For commercial ads, the library shows ads that are active now. Save screenshots or IDs each week if you want your own history."
+    },
+    {
+      "q": "Do Instagram ads show up in the Ad Library?",
+      "a": "Yes. The Meta Ad Library covers ads across Meta technologies, including Instagram, and you can filter results by platform."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Meta Ad Library",
+      "url": "https://www.facebook.com/ads/library/"
+    },
+    {
+      "label": "Facebook Help: How do I view ads in the Ad Library?",
+      "url": "https://www.facebook.com/help/259468828226154"
+    },
+    {
+      "label": "Facebook Help: See the ads a Page is running",
+      "url": "https://www.facebook.com/help/314419145702905"
+    },
+    {
+      "label": "Meta Business Help: About the Meta Ad Library",
+      "url": "https://www.facebook.com/business/help/2405092116183307"
+    }
+  ],
+  "related": [
+    "glossary/meta-ad-library",
+    "answers/how-to-find-winning-facebook-ads",
+    "answers/how-to-tell-how-long-a-facebook-ad-has-been-running",
+    "guides/weekly-competitor-ad-review",
+    "compare/viralowl-vs-meta-ad-library"
+  ]
+}
