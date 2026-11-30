@@ -112,7 +112,6 @@ export function EntryPage({ group, slug }: { group: Group; slug: string }) {
 
 export function GroupIndex({ group }: { group: Group }) {
   const g = GROUPS[group];
-  const list = entries(group);
   return (
     <>
       <Header />
