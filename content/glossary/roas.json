@@ -16,7 +16,7 @@
     {
       "heading": "How do you calculate ROAS?",
       "paragraphs": [
-        "The formula is simple: ROAS = revenue attributed to ads ÷ ad spend. Meta's Ads Manager calls the purchase version purchase ROAS and defines it as purchase conversion value divided by amount spent. Purchases conversion value is the total value of purchases attributed to your ads, which comes from the value your pixel or Conversions API sends.",
+        "Formula: ROAS = revenue attributed to ads ÷ ad spend. Meta's Ads Manager calls the purchase version purchase ROAS and defines it as purchase conversion value divided by amount spent. Purchases conversion value is the total value of purchases, calculated from the value parameters you set on the purchase event plus approximate Shop sales on Meta.",
         "Meta notes that these numbers can include estimated and modeled data. So ROAS in Ads Manager is an attributed figure. It will not match your store's revenue line exactly. Your store counts every order from every source, while Ads Manager counts the purchases it attributes to your ads.",
         "Example: an ad set spends $2,400 and Meta attributes 60 purchases worth $7,200. ROAS = $7,200 ÷ $2,400 = 3.0."
       ],
@@ -80,13 +80,13 @@
       "heading": "When to use ROAS, CPA or MER",
       "paragraphs": [
         "Use ROAS when order values vary, such as a store with bundles or multiple products, because it weighs revenue as well as count. Use CPA when every sale is worth about the same, such as a single product with one price or a lead form. Use MER, or marketing efficiency ratio (total revenue ÷ total marketing spend), when you run several channels and attribution overlaps. MER is a buyer convention and no ad platform reports it.",
-        "In practice, most buyers set a target CPA from break-even ROAS. In the example above, the margin per order before ads is $20, so break-even CPA is $20. A $40 order at a $20 cost per purchase is exactly 2.0x ROAS."
+        "Many buyers turn break-even ROAS into a target CPA. In the example above, the margin per order before ads is $20, so break-even CPA is $20. A $40 order at a $20 cost per purchase is exactly 2.0x ROAS."
       ]
     },
     {
       "heading": "How to find creatives that lift ROAS, faster",
       "paragraphs": [
-        "ROAS moves most when the creative changes, because the creative decides who clicks and what they expect. ViralOwl's Ad Search ranks running Meta ads by days running and variant count and labels them Scaling, Testing, Evergreen or Active. Those labels are heuristics from public Ad Library data, not proof of spend or profit, but an ad still running after 60 days with several variants tells you which angles a competitor keeps paying for."
+        "ROAS rises with order value as well as with conversion rate. ViralOwl's Landing Page Analysis screenshots the page behind a competitor's ad and reviews its offer, price anchoring and trust elements, so you can see how long-running advertisers use bundles, discounts and guarantees to lift each order. Test one of those offers against your current page."
       ]
     }
   ],

@@ -25,7 +25,7 @@
       "paragraphs": [
         "Meta reports two versions. Link click-through rate is link clicks ÷ impressions. Meta defines link clicks as clicks, swipes or other gestures on links that lead to destinations or experiences the advertiser chose, such as a website or app store.",
         "CTR (all) is clicks (all) ÷ impressions. Meta says clicks (all) includes link clicks plus clicks on other parts of the ad, such as post likes, comments or shares, clicks to a Facebook Page or Instagram profile, and clicks that expand a photo or video to full screen. CTR (all) is almost always higher than link CTR, and it can make an ad that people only react to look like a winner.",
-        "TikTok splits clicks in a similar way. Its reporting separates clicks from destination clicks, which count clicks that send users to your destination. Use destination clicks when you compare TikTok with Meta link CTR."
+        "TikTok splits clicks the same way. Clicks (all) include social interactions, and Clicks (destination) count clicks that lead to your chosen destination. Use destination clicks when you compare TikTok with Meta link CTR."
       ]
     },
     {
@@ -105,7 +105,7 @@
     {
       "heading": "How to find high-CTR angles faster",
       "paragraphs": [
-        "Ads that keep running usually earn their clicks. ViralOwl pulls TikTok Creative Center Top Ads next to running Meta ads in one search, so you can scan the angles, offers and calls to action that already rank, then save them to a swipe board."
+        "ViralOwl's Ad Search has a TikTok Ads tab with Creative Center top ads next to its running Meta ads, so you can scan the offers and calls to action that already rank on both platforms, then save them to a swipe board."
       ]
     }
   ],

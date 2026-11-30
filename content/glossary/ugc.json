@@ -2,7 +2,7 @@
   "status": "published",
   "title": "What is a UGC ad?",
   "description": "A UGC ad is a paid ad that looks like a customer filmed it on a phone. Learn the formats, structure, costs, disclosure rules and how to test UGC ads.",
-  "answer": "A UGC ad is a paid ad built from user-generated style content: a customer or hired creator filming a product on a phone, in their own words, usually in vertical video. Brands run these clips on Meta, TikTok and YouTube because they look native to the feed. If the creator is paid or got free product, that connection must be disclosed.",
+  "answer": "A UGC ad is a paid ad built from user-generated style content: a customer or hired creator filming a product on a phone, in their own words, usually in vertical video. Brands run these clips on Meta, TikTok and YouTube because they look native to the feed. In the US, the FTC expects a paid or gifted creator to disclose that connection.",
   "updated": "2026-11-30",
   "cover": {
     "src": "/content/glossary/ugc-cover.webp",
@@ -17,7 +17,7 @@
       "heading": "What counts as a UGC ad?",
       "paragraphs": [
         "UGC stands for user-generated content. In advertising the term has drifted. Strictly, UGC is content a real customer made on their own, such as a review video or an unboxing post. Most UGC ads today come from creators a brand pays to film content in that same handheld, first-person style.",
-        "So a UGC ad has three possible sources. A brand can license an organic customer post. It can commission a creator to shoot new clips. Or it can boost a creator's own post through a format such as TikTok Spark Ads, where the ad runs on the original post and its engagement stays there. The footage looks similar in all three cases. The rights, the disclosure and the reporting differ.",
+        "A UGC ad has three possible sources. A brand can license an organic customer post. It can commission a creator to shoot new clips. Or it can boost a creator's own post through a format such as TikTok Spark Ads, where the ad runs on the original post and its engagement stays there. The footage looks similar in all three cases. The rights, the disclosure and the reporting differ.",
         "Common UGC ad formats:"
       ],
       "bullets": [
@@ -41,14 +41,14 @@
     {
       "heading": "Why do UGC ads work in the feed?",
       "paragraphs": [
-        "Platforms tell advertisers to make ads that fit the feed. Meta's creative guidance says video ads should capture attention in the first three seconds and put the key message early. TikTok's creative best practices recommend vertical 9:16 video, at least 720p, content that respects the interface safe zones, and featuring people or creators on screen. A phone-shot clip of a person talking to camera meets most of those points by default.",
+        "Meta's creative guidance says video ads should capture attention in the first three seconds and put the key message early. TikTok's creative best practices recommend vertical 9:16 video, at least 720p, content that respects the interface safe zones, and featuring people or creators on screen. A phone-shot clip of a person talking to camera meets most of those points by default.",
         "Many media buyers also report that UGC beats polished studio ads on cost per purchase for direct-response offers. Treat that as a buyer convention. Neither Meta nor TikTok publishes a rule that UGC outperforms other styles, and plenty of accounts scale with motion graphics or founder videos. Test it in your own account."
       ]
     },
     {
       "heading": "What is the structure of a UGC ad?",
       "paragraphs": [
-        "Most UGC ads that run for weeks follow a short, repeatable shape. The lengths below are typical for a 20 to 40 second ad and are buyer conventions, not platform rules."
+        "Most UGC ads that run for weeks follow a short, repeatable shape. The lengths below are typical for a 20 to 40 second ad and come from buyer convention."
       ],
       "bullets": [
         "Hook, 0 to 3 seconds: a visual and a line that stop the scroll. See the hook glossary entry for the layers.",
@@ -108,7 +108,7 @@
     {
       "heading": "How to find UGC ads that work, faster",
       "paragraphs": [
-        "The quickest research loop starts with ads and videos that already hold attention. ViralOwl's Viral Finder surfaces TikTok, YouTube Shorts, Instagram and Facebook Reels posted in the last 7 days, sorted by views per day. Run an AI teardown on a promising clip to get the hook, transcript and storyboard, then turn it into a creative brief to send to your creators."
+        "Start research with videos that already hold attention. ViralOwl's Viral Finder searches TikTok, YouTube Shorts, Instagram Reels and Facebook Reels posted in the last 7 days and ranks them by views. Run an AI teardown on a promising clip to get the hook, transcript and storyboard, then turn it into a creative brief to send to your creators."
       ],
       "image": {
         "src": "/content/answers/how-to-find-winning-facebook-ads-teardown.webp",

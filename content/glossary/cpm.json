@@ -67,7 +67,7 @@
         "Look at frequency. Rising frequency with rising CPM often means a small audience is exhausted.",
         "Check CPM by day of week and by placement in the breakdown menu.",
         "Read CTR and CPA next to it before you act.",
-        "Compare against your own last 30 days, not a benchmark from another account."
+        "Compare against your own last 30 days. Another account's benchmark tells you little."
       ]
     },
     {
@@ -84,7 +84,7 @@
       ],
       "image": {
         "src": "/content/glossary/cpm-buyer.webp",
-        "alt": "Media buyer looking at a laptop while reviewing campaign costs",
+        "alt": "Man working on a laptop at a standing desk in an office",
         "width": 1600,
         "height": 1066,
         "credit": "Photo: Andrea Piacquadio / Pexels",
@@ -164,7 +164,7 @@
     },
     {
       "q": "Does a video ad cost more per impression than an image?",
-      "a": "Meta counts impressions the same way for images and videos outside Audience Network, so the counting is equal. The price depends on the auction, not the format."
+      "a": "Meta counts impressions the same way for images and videos outside Audience Network, so the counting is equal. The auction sets the price."
     },
     {
       "q": "Should I bid on CPM?",

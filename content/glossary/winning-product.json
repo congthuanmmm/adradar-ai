@@ -53,7 +53,7 @@
       "heading": "Worked example: does the margin support ads?",
       "paragraphs": [
         "You find a heated eye mask. Landed cost from the supplier is $11, including shipping. You plan to sell it at $34.99. Payment fees are about $1.30, and you budget $1.70 per order for returns and support. Variable cost = $11 + $1.30 + $1.70 = $14. Margin before ads = $34.99 − $14 = $20.99.",
-        "So break-even CPA is $20.99. If similar products in your account convert at a $25 CPA, this product loses about $4 per order and only works with a higher price or a bundle. A 2-pack at $54.99 with a $22 landed cost gives a margin of $54.99 − $22 − $2 − $2.50 = $28.49. At the same $25 CPA, each order now makes $3.49.",
+        "So break-even CPA is $20.99. If similar products in your account convert at a $25 CPA, this product loses about $4 per order and only works with a higher price or a bundle. A 2-pack at $54.99 with a $22 landed cost, $2 in fees and $2.50 for returns gives a margin of $54.99 − $22 − $2 − $2.50 = $28.49. At the same $25 CPA, each order now makes $3.49.",
         "Run the numbers before the test. Many products look like winners on video and lose money in the account. Write the break-even CPA at the top of your test sheet so every creative is judged against the same line."
       ]
     },
@@ -86,7 +86,7 @@
         "Buying a list of \"winning products\". Fix: anyone can buy the same list, so validate every pick yourself.",
         "Picking on views alone. Fix: check that stores also run paid ads for it.",
         "Ignoring shipping times. Fix: state honest delivery estimates. The FTC expects a reasonable basis for shipping claims and, if you state none, shipment within 30 days.",
-        "Underpricing. Fix: price from margin math, not from competitors' lowest price.",
+        "Underpricing. Fix: price from margin math and ignore the lowest competitor price.",
         "Testing with one creative. Fix: launch 3 to 5 different angles."
       ],
       "image": {
@@ -107,7 +107,7 @@
     {
       "heading": "How to find winning products faster",
       "paragraphs": [
-        "ViralOwl's weekly trend pages show breakout videos from the last 7 days by category, such as beauty, pets, home, fashion, baby and gifts. Videos tagged Selling show how many stores run Facebook ads for the same product. From there, Ad Search ranks those running Meta ads by days running and variants."
+        "ViralOwl's weekly trend pages show breakout videos from the last 7 days by category, such as beauty, pets, home, fashion, baby and gifts. For the top 3 videos in each category, the public page names the product and counts the stores running Facebook ads for it; sign up free to see this for every video. In Ad Search, the Scaling label also fires when 3 or more Pages run the same creative, a sign that several stores push the product."
       ]
     }
   ],

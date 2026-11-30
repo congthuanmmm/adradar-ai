@@ -17,7 +17,7 @@
       "heading": "What does hold rate measure?",
       "paragraphs": [
         "A video ad has two attention jobs. The hook stops the scroll, which thumb-stop rate or hook rate measures. The body keeps people watching long enough to hear the offer. Hold rate measures the second job, so it tells you whether the middle of your ad works.",
-        "The most common formula on Meta is: hold rate = ThruPlays ÷ 3-second video plays × 100. Meta counts a ThruPlay when a video plays to completion or for at least 15 seconds. For videos shorter than 15 seconds, a ThruPlay counts at 97% of the length. Replays do not count.",
+        "The most common formula on Meta is: hold rate = ThruPlays ÷ 3-second video plays × 100. Meta counts a ThruPlay when a video plays to completion or for at least 15 seconds. For videos shorter than 15 seconds, a ThruPlay counts at 97% of the length. Meta counts how much of the video played, not how long it was on screen.",
         "Some buyers use other versions, such as 15-second plays ÷ impressions, or video plays at 50% ÷ 3-second plays. All are buyer conventions. Pick one definition and use it across your account, or your comparisons will mean nothing."
       ]
     },
@@ -41,7 +41,7 @@
       "paragraphs": [
         "You run one opening on two bodies, both 30 seconds long. Each ad gets 20,000 impressions and 5,000 three-second plays, so thumb-stop rate is 25% for both.",
         "Body A, a fast product demo, gets 1,250 ThruPlays. Hold rate = 1,250 ÷ 5,000 = 25%. Body B, a long personal story before the product appears, gets 600 ThruPlays. Hold rate = 600 ÷ 5,000 = 12%.",
-        "Body A keeps 650 more viewers past the 15-second mark. If the offer appears at 20 seconds, A puts that offer in front of more than twice as many people, since 1,250 ÷ 600 = 2.08. Keep A, then cut B's story to its strongest 5 seconds and retest."
+        "Body A keeps 650 more viewers past the 15-second mark, 2.08 times as many as B (1,250 ÷ 600). If the offer appears before 15 seconds, A shows it to about twice as many people. Keep A, then cut B's story to its strongest 5 seconds and retest."
       ]
     },
     {
@@ -59,19 +59,19 @@
     {
       "heading": "How to improve hold rate",
       "paragraphs": [
-        "Most hold-rate problems sit in seconds 3 to 10, right after the hook."
+        "Buyers look first at seconds 3 to 10, right after the hook. These fixes come from buyer convention."
       ],
       "bullets": [
         "Pay off the hook in the next shot. If the hook asks a question, answer it fast.",
         "Show the product working by second 8. Long introductions lose viewers.",
         "Cut every pause and filler word. Jump cuts keep pace.",
-        "Change the visual every 2 to 3 seconds: a new angle, a close-up, a text callout. This is a buyer convention for short-form pacing.",
+        "Change the visual every 2 to 3 seconds: a new angle, a close-up, a text callout.",
         "Add captions. Many people watch with sound off.",
         "Move proof earlier: one review or result line before the halfway mark."
       ],
       "image": {
         "src": "/content/glossary/hold-rate-viewer.webp",
-        "alt": "Person watching a video on a smartphone at night",
+        "alt": "Person eating dinner while watching a video on a smartphone at night",
         "width": 1600,
         "height": 1066,
         "credit": "Photo: Sóc Năng Động / Pexels",
@@ -91,7 +91,7 @@
     {
       "heading": "When to use hold rate",
       "paragraphs": [
-        "Use hold rate when the hook is already proven and you want to test bodies, edits or lengths. Use it to diagnose a fading ad: if hold rate falls while thumb-stop rate holds, the audience has seen the body too often. Skip it for static images, where no video plays exist."
+        "Use hold rate when the hook is already proven and you want to test bodies, edits or lengths. On a fading ad, a falling hold rate next to a steady thumb-stop rate points to the body, so test a new body before a new hook. Skip it for static images, where no video plays exist."
       ]
     },
     {

@@ -6,7 +6,7 @@
   "updated": "2026-11-30",
   "cover": {
     "src": "/content/glossary/creative-brief-cover.webp",
-    "alt": "Sketch with handwritten notes and a pen on paper, planning a video ad",
+    "alt": "Pen resting on a paper sketch covered in handwritten notes",
     "width": 1600,
     "height": 1066,
     "credit": "Photo: Thijs van der Weide / Pexels",
@@ -43,7 +43,7 @@
       "heading": "Why does a brief matter for paid social?",
       "paragraphs": [
         "Without a brief, creators guess. You get five videos with the same angle, no alternate hooks and a product that appears at second 15. A brief makes every video testable, because each one has a planned hook, angle and structure.",
-        "Platform guidance points the same way. Meta advises capturing attention in the first three seconds. TikTok recommends 9:16 vertical video, at least 720p, content inside the safe zones, and 3 to 5 creatives per ad group with materially different versions. A brief is where you write those requirements down."
+        "Platform guidance points the same way. Meta advises capturing attention in the first three seconds. TikTok recommends 9:16 vertical video, at least 720p, content inside the safe zones, and 3 to 5 creatives per ad group, with big differences between them when you test. A brief is where you write those requirements down."
       ]
     },
     {
@@ -112,14 +112,14 @@
     {
       "heading": "How to go from research to brief faster",
       "paragraphs": [
-        "ViralOwl runs an AI teardown on any saved video, listing the hook, transcript, storyboard, pain points, objections, offer and angle. One click turns that teardown into a shoot-ready brief with hook variants, a scene list, b-roll, on-screen text and a CTA, and a team share link sends it to the creator."
+        "ViralOwl runs an AI teardown on any saved video, listing the hook, transcript, storyboard, pain points, objections, offer and angle. One click turns that teardown into a shoot-ready brief with hook variants, a scene list, b-roll, on-screen text and a CTA, Save the reference videos to a board and send the creator its read-only share link."
       ],
       "image": {
         "src": "/content/glossary/hook-teardown.webp",
         "alt": "ViralOwl AI teardown of a viral pajama video, splitting its 3-second hook into visual, spoken line and text overlay, followed by a shot-by-shot storyboard",
         "width": 1135,
         "height": 630,
-        "caption": "A ViralOwl teardown breaks the first 3 seconds into visual, spoken and on-screen text."
+        "caption": "The hook breakdown and storyboard from a teardown become the hooks and scene list of the brief."
       }
     }
   ],
@@ -142,7 +142,7 @@
     },
     {
       "q": "Can I reuse a brief for several creators?",
-      "a": "Yes, if each creator gets a different angle or hook set. Five creators filming one identical brief gives you five similar ads, which TikTok's advice on materially different creatives warns against."
+      "a": "Yes, if each creator gets a different angle or hook set. Five creators filming one identical brief gives you five similar ads, the opposite of TikTok's advice to test creatives with big differences."
     },
     {
       "q": "What is the difference between a creative brief and a storyboard?",

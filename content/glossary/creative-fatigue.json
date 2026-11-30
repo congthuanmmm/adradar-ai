@@ -2,7 +2,7 @@
   "status": "published",
   "title": "What is creative fatigue in ads?",
   "description": "Creative fatigue is when an audience sees one ad so often that results drop and costs rise. Learn Meta's fatigue statuses, the math and how to refresh ads.",
-  "answer": "Creative fatigue happens when an audience has seen the same ad so many times that people stop engaging and your cost per result rises. Meta shows a Creative fatigue status when an ad's cost per result is at least twice that of your past ads. The fix is a materially different creative or a larger audience, not small edits to the same ad.",
+  "answer": "Creative fatigue happens when an audience has seen the same ad so many times that people stop engaging and your cost per result rises. Meta shows a Creative fatigue status when an ad's cost per result is at least twice that of your past ads. The fix is a materially different creative or a larger audience. Small edits to the same ad rarely help.",
   "updated": "2026-11-30",
   "cover": {
     "src": "/content/glossary/creative-fatigue-cover.webp",
@@ -16,7 +16,7 @@
     {
       "heading": "What is creative fatigue?",
       "paragraphs": [
-        "Every ad wears out. The first time someone sees it, the hook is new. By the sixth time, they scroll past. Meta's definition: creative fatigue occurs when an audience has seen the same creative too many times, people may be less likely to engage, and that can lead to a higher cost per result.",
+        "Every ad wears out. The first time someone sees it, the hook is new. After enough repeats, they scroll past. Meta's definition: creative fatigue occurs when an audience has seen the same creative too many times, people may be less likely to engage, and that can lead to a higher cost per result.",
         "Fatigue is about the creative and the audience together. The same video can be fatigued in a small retargeting audience and still fresh in a broad prospecting one."
       ]
     },
@@ -103,7 +103,7 @@
     {
       "heading": "How to keep a pipeline of fresh creatives",
       "paragraphs": [
-        "The cure for fatigue is a steady supply of new angles. ViralOwl's Watchlist checks up to 3 competitors weekly and alerts you when a brand launches a burst of new variants, which often means they found a fresh angle. Save those ads to a swipe board, run an AI teardown and turn the hook variants into your next brief."
+        "Fatigue needs a steady supply of new angles. ViralOwl's Viral Finder shows short videos posted in the last 7 days, so the angles you find there are new to your audience too. An AI teardown of one gives you three rewritten hooks to test on your current body, and the teardown turns into a brief for the next full creative."
       ]
     }
   ],
@@ -114,7 +114,7 @@
     },
     {
       "q": "Does creative fatigue happen on TikTok?",
-      "a": "Yes, the same idea applies. TikTok recommends running 3 to 5 creatives per ad group and refreshing them with materially different versions."
+      "a": "Yes. TikTok recommends 3 to 5 creatives per ad group and says creatives with big differences work better, so plan refreshes the same way."
     },
     {
       "q": "How long does a creative last?",

@@ -6,7 +6,7 @@
   "updated": "2026-11-30",
   "cover": {
     "src": "/content/glossary/thumb-stop-rate-cover.webp",
-    "alt": "Finger touching a phone screen mid-scroll",
+    "alt": "Close-up of a fingertip touching a glowing touchscreen",
     "width": 1600,
     "height": 1066,
     "credit": "Photo: Leandro Alamino / Pexels",
@@ -16,7 +16,7 @@
     {
       "heading": "What does thumb-stop rate measure?",
       "paragraphs": [
-        "The name comes from the gesture. A viewer's thumb is moving through the feed, and your opening makes it stop. Thumb-stop rate measures how often that happens per impression. Most media buyers use thumb-stop rate and hook rate as two names for the same number.",
+        "The name comes from the gesture. A viewer's thumb is moving through the feed, and your opening makes it stop. Thumb-stop rate measures how often that happens per impression. Many media buyers use thumb-stop rate and hook rate as two names for the same number.",
         "On Meta, the formula is: thumb-stop rate = 3-second video plays ÷ impressions × 100. Meta defines a 3-second video play as at least 3 seconds of playback, or 97% of the video if it is shorter than 3 seconds. Replays are excluded, and a viewer who watches 2 seconds, rewinds and watches 2 seconds again does not count.",
         "On TikTok, the closest inputs are the 2-second and 6-second video views TikTok reports. Some buyers compute a TikTok thumb-stop rate as 2-second views ÷ impressions. That is a different window, so never compare a TikTok figure with a Meta figure directly."
       ],
@@ -55,7 +55,7 @@
       "paragraphs": [
         "You test two openings on the same body. Each gets 15,000 impressions.",
         "Opening A, a close-up of the product mid-use, gets 4,500 three-second plays. Thumb-stop rate = 4,500 ÷ 15,000 = 30%. Opening B, the creator saying hello, gets 2,700. Thumb-stop rate = 2,700 ÷ 15,000 = 18%.",
-        "A stops 1,800 more people. If both openings keep the same share of viewers to the end and convert at the same rate, A delivers 1.67 times as many buyers, since 4,500 ÷ 2,700 = 1.67. In practice, check hold rate and cost per purchase too. An opening that stops people with a misleading frame often loses them two seconds later."
+        "A stops 1,800 more people. If both openings keep the same share of viewers to the end and convert at the same rate, A delivers 1.67 times as many buyers, since 4,500 ÷ 2,700 = 1.67. Check hold rate and cost per purchase too. An opening that stops people with a misleading frame often loses them two seconds later."
       ],
       "image": {
         "src": "/content/glossary/thumb-stop-rate-hook-analyzer.webp",
@@ -68,7 +68,7 @@
     {
       "heading": "How to raise thumb-stop rate",
       "paragraphs": [
-        "Meta advises capturing attention in the first three seconds. TikTok recommends a strong hook at the start and a clear proposition early. These fixes target the first frame and line."
+        "Meta advises capturing attention in the first three seconds. TikTok recommends introducing your proposition in the first 3 seconds and landing the hook within 6. These fixes target the first frame and line."
       ],
       "bullets": [
         "Start on motion. A static logo frame gives the thumb nothing to react to.",
@@ -113,7 +113,7 @@
     },
     {
       "q": "Should I use reach or impressions?",
-      "a": "Impressions. The metric asks how often an impression turns into a 3-second view, and Meta reports 3-second plays against impressions."
+      "a": "Impressions. The metric asks how often an impression turns into a 3-second view, and Meta counts 3-second plays per impression."
     },
     {
       "q": "What thumb-stop rate should I target on TikTok?",
@@ -133,7 +133,7 @@
     },
     {
       "q": "How fast does thumb-stop rate change after launch?",
-      "a": "It settles once an ad has a few thousand impressions in a stable audience. Early numbers swing because delivery is still exploring who to show the ad to."
+      "a": "As a rule of thumb, buyers wait for a few thousand impressions before reading it. Early numbers swing because delivery is still exploring who to show the ad to."
     }
   ],
   "sources": [

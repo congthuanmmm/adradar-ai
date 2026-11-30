@@ -23,7 +23,7 @@
     {
       "heading": "What data do ad spy tools show?",
       "paragraphs": [
-        "Most tools show some mix of these fields. Check which ones each tool really collects before you trust a filter."
+        "Most tools show some mix of these fields. Check which ones a tool collects before you trust its filters."
       ],
       "bullets": [
         "The creative: video or image, primary text, headline and call to action.",
@@ -38,7 +38,7 @@
     {
       "heading": "How to tell if an ad is worth copying",
       "paragraphs": [
-        "Running time is the strongest public signal, because advertisers rarely keep paying for ads that lose money for long. It is still a heuristic. A big brand may leave a weak ad on, and a new ad may already be profitable.",
+        "Buyers treat running time as the strongest public signal, on the reasoning that advertisers rarely keep paying for losing ads. It is still a heuristic. A big brand may leave a weak ad on, and a new ad may already be profitable.",
         "Worked example: you find three ads for the same posture corrector. Ad A started 45 days ago and has 6 variants. Ad B started 4 days ago with 1 variant. Ad C started 70 days ago with 1 variant. Under ViralOwl's labels, A is Scaling because it has 5 or more variants, B is Testing because it is 7 days old or less with 2 or fewer variants, and C is Evergreen because it has run 60 days or more. Study A first: the advertiser is making new versions of it. C shows a stable angle. B tells you what they are testing now."
       ],
       "image": {
@@ -65,7 +65,7 @@
     {
       "heading": "How to choose an ad spy tool",
       "paragraphs": [
-        "Pick based on your workflow, not the size of the database."
+        "Pick for your workflow. Database size matters less."
       ],
       "bullets": [
         "Platform fit: if you sell through TikTok, check TikTok coverage first.",

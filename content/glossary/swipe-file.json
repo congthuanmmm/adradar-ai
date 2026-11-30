@@ -39,7 +39,7 @@
     {
       "heading": "Why keep a swipe file?",
       "paragraphs": [
-        "Ideas fade. You see a great ad on Tuesday and cannot find it on Friday. Ads also disappear. Meta's Ad Library only keeps commercial ads searchable while they are active, so an ad you meant to study may vanish from search when the advertiser stops it.",
+        "Ideas fade. You see a great ad on Tuesday and cannot find it on Friday. Ads also disappear. Outside the EU and UK, Meta's Ad Library keeps commercial ads searchable only while they are active, so an ad you meant to study may vanish from search when the advertiser stops it.",
         "A swipe file also shows patterns. One saved ad is an example. Twenty saved ads with the same hook type tell you what your market responds to."
       ]
     },
@@ -72,7 +72,7 @@
       "heading": "Worked example: finding a pattern in your swipe file",
       "paragraphs": [
         "You tag 30 saved ads for a skincare niche. 12 open with a before and after, 9 with a problem call-out and 9 with other hooks. Of the 12 before-and-after ads, 8 have run 30 days or more. Of the 9 problem call-outs, 3 have.",
-        "Share of long runners: 8 ÷ 12 = 67% for before and after, 3 ÷ 9 = 33% for problem call-outs. Before-and-after hooks appear more often and last longer in this sample. That is a hypothesis for your next test, not a rule. Brief three before-and-after hooks and one problem call-out as a control.",
+        "Share of long runners: 8 ÷ 12 = 67% for before and after, 3 ÷ 9 = 33% for problem call-outs. Before-and-after hooks appear more often and last longer in this sample. Treat that as a hypothesis for your next test. Brief three before-and-after hooks and one problem call-out as a control.",
         "The sample is small and running time is only a proxy for performance, so retest the pattern every month as you add ads."
       ]
     },
@@ -145,7 +145,7 @@
     },
     {
       "q": "Should I save organic videos?",
-      "a": "Yes, when they show unusual views per day. Organic hooks often move into ads a few weeks later."
+      "a": "Yes, when they show unusual views per day. Buyers often see organic hooks reappear in paid ads."
     },
     {
       "q": "Should I save my own ads?",

@@ -37,7 +37,7 @@
     {
       "heading": "What are the pros and cons of dropshipping?",
       "paragraphs": [
-        "Shopify lists lower startup costs as the main advantage: no warehouse and no unsold inventory. The trade-off is control. You depend on the supplier for stock, packing and delivery times, and customers blame your store when something goes wrong."
+        "Shopify says dropshipping removes costs like warehouse storage and unsold inventory, and names the trade-off: limited control over the customer experience. You depend on the supplier for stock, packing and delivery times, and customers blame your store when something goes wrong."
       ],
       "bullets": [
         "Pro: low upfront cost, since you buy each item only after it sells.",
@@ -53,7 +53,7 @@
       "heading": "Worked example: dropshipping unit economics",
       "paragraphs": [
         "You sell a pet hair remover at $29.99. The supplier charges $7.50 plus $4.50 shipping, so landed cost is $12. Payment fees are about $1.20. You set aside $1.30 per order for refunds and support. Variable cost = $12 + $1.20 + $1.30 = $14.50.",
-        "Margin before ads = $29.99 − $14.50 = $15.49. That is your break-even CPA. Break-even ROAS = $29.99 ÷ $15.49 = 1.94.",
+        "Margin before ads = $29.99 − $14.50 = $15.49. That is your break-even CPA. Break-even ROAS = $29.99 ÷ $15.49 = 1.94, the same as 1 ÷ the 51.6% margin.",
         "If your Meta ads bring sales at a $12 CPA, you make $15.49 − $12 = $3.49 per order. At 300 orders a month that is $1,047 before app subscriptions and other fixed costs. If CPA drifts to $17, you lose $1.51 on each order. Raise the average order with a 2-pack, or find a cheaper supplier, before you scale."
       ]
     },
@@ -96,7 +96,7 @@
     {
       "heading": "Common dropshipping mistakes",
       "paragraphs": [
-        "Most new stores fail on operations or margins rather than on product choice. These are the usual causes."
+        "These operational mistakes hurt stores even when the product is good."
       ],
       "bullets": [
         "Promising fast delivery the supplier cannot meet. Fix: state honest times and keep proof of the basis.",
@@ -115,7 +115,7 @@
     {
       "heading": "How to research dropshipping products faster",
       "paragraphs": [
-        "ViralOwl's weekly trend pages group breakout videos from the last 7 days by category, and videos marked Selling show how many stores run Facebook ads for the same product. Ad Search then ranks those Meta ads by days running and variants, and the AI landing page analysis breaks down a competitor's offer."
+        "ViralOwl's weekly trend pages group breakout videos from the last 7 days by category, and for the top 3 videos per category the public page counts the stores running Facebook ads for the product. Ad Search then ranks those Meta ads by days running and variants, and the AI landing page analysis breaks down a competitor's offer."
       ]
     }
   ],
