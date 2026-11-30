@@ -2,6 +2,7 @@
 
 import { use, useEffect, useState } from "react";
 import Header from "@/components/Header";
+import Thumbnail from "@/components/Thumbnail";
 import WorkingNote from "@/components/WorkingNote";
 import { authFetch, useSession } from "@/lib/hooks/useSession";
 import type { Brief, Teardown } from "@/lib/ai/gemini";
@@ -66,8 +67,7 @@ export default function TeardownPage({ params }: { params: Promise<{ id: string 
       <Header />
       <main className="mx-auto grid max-w-6xl gap-4 px-4 py-6 lg:grid-cols-[260px_1fr]">
         <aside className="space-y-2">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          {d.thumbnail && <img src={d.thumbnail} alt="" className="w-full rounded-lg" referrerPolicy="no-referrer" />}
+          <Thumbnail src={d.thumbnail} className="w-full rounded-lg" />
           <a href={src} target="_blank" rel="noreferrer" className="block text-sm text-ink underline">Open original</a>
           <div className="rounded bg-cyan/10 p-2 text-sm"><b>Angle:</b> {t.angle}</div>
         </aside>

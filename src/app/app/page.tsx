@@ -37,7 +37,7 @@ export default function SearchPage() {
   const [saving, setSaving] = useState<string | null>(null);
   const [hideLow, setHideLow] = useState(true);
   const [hideSponsored, setHideSponsored] = useState(false);
-  const [demo, setDemo] = useState<{ query: string; savedAt: string | null; queries: string[] } | null>(null);
+  const [demo, setDemo] = useState<{ query: string; country: string; savedAt: string | null; queries: string[] } | null>(null);
   const [platformFilter, setPlatformFilter] = useState<"all" | "tiktok" | "youtube" | "reels" | "facebook">("all");
 
   useEffect(() => {
@@ -59,7 +59,7 @@ export default function SearchPage() {
     if (!r.ok) throw new Error("Demo search failed. Please try again.");
     const j = await r.json();
     setErrors({}); setKeywords([]);
-    setDemo({ query: q, savedAt: j.savedAt ?? null, queries: j.queries ?? [] });
+    setDemo({ query: q, country: c, savedAt: j.savedAt ?? null, queries: j.queries ?? [] });
     const empty = { meta: [], tiktok: [], youtube: [], reels: [], facebook: [], tiktok_ads: [] };
     if (!j.items) {
       setItems(empty); setRun(null);
@@ -255,12 +255,15 @@ export default function SearchPage() {
           <div className="mt-4 rounded-2xl border border-cyan/30 bg-cyan/5 p-4 text-sm">
             {demo.savedAt
               ? <p><b className="text-ink">Demo results</b> from a saved search on {new Date(demo.savedAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}. Live searches, AI teardowns and briefs need a free account.</p>
-              : <p><b className="text-ink">No saved results for “{demo.query}” yet.</b> Live searches need a free account (3 searches and 2 teardowns included), or try a saved demo:</p>}
+              : <p><b className="text-ink">No saved results for “{demo.query}” yet.</b> Live searches need a free account (3 searches and 2 teardowns included).</p>}
             <div className="mt-3 flex flex-wrap items-center gap-2">
               <a href="/login?next=/app" className="btn-grad rounded-full px-4 py-1.5 font-medium">Create free account</a>
               {demo.queries.filter((x) => x !== demo.query.toLowerCase()).slice(0, 5).map((x) => (
-                <button key={x} type="button" disabled={running} onClick={() => search(undefined, x)} className="rounded-full border border-white/10 px-3 py-1 hover:border-cyan/60 disabled:opacity-50">{x}</button>
+                <button key={x} type="button" disabled={running} onClick={() => search(undefined, x, demo.country)} className="rounded-full border border-white/10 px-3 py-1 hover:border-cyan/60 disabled:opacity-50">{x}</button>
               ))}
+              {!demo.savedAt && demo.country !== "US" && (
+                <button type="button" disabled={running} onClick={() => search(undefined, DEMO_QUERIES[0], "US")} className="rounded-full border border-white/10 px-3 py-1 hover:border-cyan/60 disabled:opacity-50">Try the US demo</button>
+              )}
             </div>
           </div>
         )}

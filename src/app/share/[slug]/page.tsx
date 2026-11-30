@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import Thumbnail from "@/components/Thumbnail";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { boardItems } from "@/lib/boards";
 import type { FlatData } from "@/lib/types";
@@ -23,8 +24,7 @@ export default async function SharePage({ params }: { params: Promise<{ slug: st
           const d = it.data;
           return (
             <a key={r.item_id} href={d.libraryUrl ?? d.url} target="_blank" rel="noreferrer" className="overflow-hidden rounded-lg border border-zinc-200 bg-surface text-sm">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={r.thumbUrl ?? d.thumbnail} alt="" className="aspect-[9/12] w-full object-cover" referrerPolicy="no-referrer" />
+              <Thumbnail src={r.thumbUrl ?? d.thumbnail} className="aspect-[9/12] w-full" />
               <div className="p-2"><p className="line-clamp-2">{d.title || d.body || d.pageName}</p>
                 <div className="mt-1 flex flex-wrap gap-1">{r.tags.map((t: string) => <span key={t} className="rounded bg-zinc-100 px-1.5 text-xs">{t}</span>)}</div></div>
             </a>

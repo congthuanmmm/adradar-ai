@@ -2,21 +2,18 @@
 
 import type { AdData, Item, VideoData } from "@/lib/types";
 import { ago, fmt } from "@/components/format";
+import Thumbnail from "@/components/Thumbnail";
 import { SCALE_STYLE, scaleLabel } from "@/lib/scaling";
 import { Heart, MessageCircle, Play, Share2 } from "lucide-react";
 
 export default function ItemCard({ item, onTeardown, onSave, busy, pagesRunning = 1 }: { item: Item; onTeardown?: () => void; onSave?: () => void; busy?: boolean; pagesRunning?: number }) {
   const ad = item.kind === "ad" ? (item.data as AdData) : null;
   const v = item.kind === "video" ? (item.data as VideoData) : null;
-  const thumb = item.data.thumbnail;
   const link = ad ? ad.libraryUrl : v!.url;
   return (
     <div className="flex flex-col overflow-hidden rounded-lg border border-zinc-200 bg-surface">
       <a href={link} target="_blank" rel="noreferrer" className="relative block aspect-[9/12] bg-zinc-100">
-        {thumb && (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={thumb} alt="" className="h-full w-full object-cover" loading="lazy" referrerPolicy="no-referrer" />
-        )}
+        <Thumbnail src={item.data.thumbnail} className="h-full w-full" />
         <span className="absolute left-2 top-2 rounded bg-black/70 px-2 py-0.5 text-xs text-white">
           {{ meta: "Meta Ad", tiktok: "TikTok", youtube: "YT Shorts", reels: "IG Reels", facebook: "FB Reels", tiktok_ads: "TikTok Ad" }[item.platform]}
         </span>
