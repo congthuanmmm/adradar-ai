@@ -79,7 +79,7 @@ const spec = {
       },
     },
     "/api/v1/boards/{id}": {
-      get: { operationId: "getBoard", summary: "Board and its items", parameters: [id], responses: { 200: ok("Board", obj({ board: ref("Board"), items: { type: "array", items: ref("Item") } })), 401: E[401], 404: E[404] } },
+      get: { operationId: "getBoard", summary: "Board and its items", parameters: [id], responses: { 200: ok("Board", obj({ board: ref("Board"), items: { type: "array", items: ref("BoardItem") } })), 401: E[401], 404: E[404] } },
     },
     "/api/v1/boards/{id}/export": {
       get: {
@@ -114,6 +114,7 @@ const spec = {
       SearchResult: obj({ query: { type: "string" }, country: { type: "string" }, cached: { type: "boolean" }, keywords: { type: "array", items: { type: "string" } }, errors: { type: "object", additionalProperties: { type: "string" } }, results: { type: "object", additionalProperties: { type: "array", items: ref("Item") } } }),
       Teardown: obj({ id: { type: "string", format: "uuid" }, item_id: { type: "string", format: "uuid" }, user_id: { type: "string" }, created_at: { type: "string", format: "date-time" }, result: { type: "object", description: "Hook, transcript, storyboard, angle, formula, summary" }, items: { type: "object" } }),
       LandingAnalysis: obj({ id: { type: "string", format: "uuid" }, url: { type: "string" }, screenshot_url: { type: ["string", "null"] }, data: { type: "object" }, created_at: { type: "string", format: "date-time" } }),
+      BoardItem: obj({ item_id: { type: "string", format: "uuid" }, tags: { type: "array", items: { type: "string" } }, note: { type: ["string", "null"] }, media_key: { type: ["string", "null"] }, thumb_key: { type: ["string", "null"] }, created_at: { type: "string", format: "date-time" }, items: ref("Item"), thumbUrl: { type: ["string", "null"], description: "Signed thumbnail URL" }, videoUrl: { type: ["string", "null"], description: "Signed cached video URL" } }),
       Board: obj({ id: { type: "string", format: "uuid" }, name: { type: "string" }, share_slug: { type: ["string", "null"] }, created_at: { type: "string", format: "date-time" }, team_id: { type: ["string", "null"] }, mine: { type: "boolean" } }),
       Watch: obj({ id: { type: "string", format: "uuid" }, kind: { type: "string" }, value: { type: "string" }, label: { type: ["string", "null"] }, last_checked_at: { type: ["string", "null"] }, last_snapshot: {}, created_at: { type: "string" } }),
       Alert: obj({ id: { type: "string" }, watch_id: { type: "string" }, kind: { type: "string" }, title: { type: "string" }, detail: {}, created_at: { type: "string" }, read_at: { type: ["string", "null"] } }),
