@@ -4,13 +4,26 @@
   "description": "ViralOwl vs Minea compared on price, Meta and TikTok ads, viral videos, AI analysis, product sourcing and team features, using each tool's public pages.",
   "answer": "Minea is a product research and ad spy tool for dropshippers, with Meta and TikTok ad listings, shop data and supplier links, from $49 a month as of November 30, 2026. ViralOwl is built for creative research: it ranks running Meta ads by days running and variants, finds short videos posted in the last 7 days, and turns a video into a brief with an AI teardown. In a ViralOwl vs Minea decision, choose Minea for product and store research and ViralOwl when finding and briefing creative is your bottleneck.",
   "updated": "2026-11-30",
+  "cover": {
+    "src": "/content/compare/viralowl-vs-minea-cover.webp",
+    "alt": "Illustration of two research dashboards side by side, one showing a grid of ad cards and the other a grid of vertical short videos",
+    "width": 1376,
+    "height": 768
+  },
   "sections": [
     {
       "heading": "What do Minea and ViralOwl do?",
       "paragraphs": [
         "Minea calls itself an all-in-one solution to launch an ecommerce store and find winning products. Its plans list Meta and TikTok ad listings, product and shop listings, supplier search, a brand tracker, daily niche lists, AI ad analysis, AI transcripts and Magic search. Its Facebook Ads Spy page adds engagement metrics, estimated budgets, landing page tracking and sourcing from AliExpress and Amazon. Minea also has a Chrome extension and a tool that builds a Shopify store from a product.",
         "ViralOwl starts from the creative. Ad Search shows running Facebook and Instagram ads from the Meta Ad Library with days running, variant count and Pages running, and a TikTok Ads tab shows top ads from TikTok Creative Center. Viral Finder returns TikTok videos, YouTube Shorts, Instagram Reels and Facebook Reels posted in the last 7 days, sorted by views per day. AI Teardown pulls out a video's hook, transcript, storyboard, pain points, offer and angle, and Creative Brief turns that into a shoot-ready script."
-      ]
+      ],
+      "image": {
+        "src": "/content/compare/viralowl-vs-minea-trends.webp",
+        "alt": "ViralOwl weekly trend page for pet products, summarizing the top viral videos of the past 7 days by platform",
+        "width": 898,
+        "height": 310,
+        "caption": "ViralOwl weekly trend page for the Pets category."
+      }
     },
     {
       "heading": "How much do Minea and ViralOwl cost?",
@@ -46,7 +59,14 @@
         "Creative production: AI Teardown gives a scene-by-scene storyboard with timestamps and three rewritten hooks, and you can turn any teardown into a brief. Multi-Video Pattern finds the shared formula across 3 to 10 videos.",
         "Transparent signals: ViralOwl's Scaling, Testing and Evergreen labels come from run time, variants and Pages running, which you can check yourself in the Meta Ad Library.",
         "Teams and clients: team workspaces, read-only share links, CSV export, a REST API and an MCP server for Claude, ChatGPT or Cursor. Minea's FAQ forbids sharing one subscription."
-      ]
+      ],
+      "image": {
+        "src": "/content/compare/viralowl-vs-minea-pattern.webp",
+        "alt": "ViralOwl pattern analysis across three saved videos, listing shared hooks, angles, pacing and three new brief ideas",
+        "width": 1153,
+        "height": 860,
+        "caption": "ViralOwl pattern analysis across 3 saved videos on a swipe board."
+      }
     },
     {
       "heading": "How each tool fits a weekly workflow",
@@ -54,7 +74,15 @@
         "A dropshipper on Minea Premium might start the day with the daily niche lists, filter ads by activity or spend, open a shop to see its top ads, then follow the supplier link to AliExpress or Amazon. Minea's homepage also offers an image search that finds ads from a product screenshot.",
         "A media buyer on ViralOwl starts from the creative. The Watchlist checks up to three competitors every Monday and flags three or more new ads since the last check and any ad that passes 30 days. Ad Search sorts results by days running, Viral Finder adds TikTok, Shorts and Reels from the last 7 days, and the buyer runs an AI Teardown on the two strongest videos. Generate brief returns 8 hook variations, a 20 to 40 second shot-by-shot script and 3 ad copy variants, and a read-only board link goes to the client or editor.",
         "ViralOwl's public Trends pages cover six categories, from beauty to Christmas gifts, and refresh weekly. Each lists the most-viewed short videos of the last 7 days, labels each one as selling a product or growing a channel, and shows how many Facebook ads run for the products in the top three."
-      ]
+      ],
+      "image": {
+        "src": "/content/compare/viralowl-vs-minea-workspace.webp",
+        "alt": "A desk with a laptop and monitor set up for social media marketing work",
+        "width": 1600,
+        "height": 1136,
+        "credit": "Photo: Walls.io / Pexels",
+        "creditUrl": "https://www.pexels.com/photo/monitor-and-laptop-on-desk-15555796/"
+      }
     },
     {
       "heading": "What to check during a free trial",

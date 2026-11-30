@@ -4,6 +4,12 @@
   "description": "Find winning Facebook ads in the Meta Ad Library by reading days running, variant count and Pages running. A step-by-step workflow, rules of thumb and mistakes.",
   "answer": "To find winning Facebook ads, search the Meta Ad Library for your product, niche or competitor and look for ads that have run for weeks with several versions. Advertisers tend to switch off ads that lose money, so a long run time plus multiple variants is the strongest public signal of a winner. Meta does not publish spend or sales for commercial ads, so confirm what you find with your own tests.",
   "updated": "2026-11-30",
+  "cover": {
+    "src": "/content/answers/how-to-find-winning-facebook-ads-cover.webp",
+    "alt": "Illustration of a grid of social ad cards where a few long-running ads glow brighter than the rest",
+    "width": 1376,
+    "height": 768
+  },
   "sections": [
     {
       "heading": "What counts as a winning Facebook ad?",
@@ -36,7 +42,14 @@
         "On each card, subtract the \"Started running on\" date from today to get days running. Open \"This ad has multiple versions\" to count variants.",
         "Click through to the landing page. Write down the price, offer, guarantee and any bundle.",
         "Save the Library ID of each strong ad so you can find it again next week and see if it is still running."
-      ]
+      ],
+      "image": {
+        "src": "/content/answers/how-to-find-winning-facebook-ads-library.webp",
+        "alt": "Meta Ad Library search for dog collar filtered to active video ads in the United States, showing each ad's start date and platforms",
+        "width": 1425,
+        "height": 900,
+        "caption": "Meta Ad Library: keyword search, filtered to active video ads. Each card shows the date the ad started running."
+      }
     },
     {
       "heading": "Worked example: reading five ad cards",
@@ -71,14 +84,28 @@
         "Keep the ad count low. Meta says that when you run too many ads at once, each delivers less often and fewer exit learning. It suggests fewer ads per ad set, with up to 10 creative assets in one ad.",
         "Judge after learning ends, which usually takes about 50 results in the week after the last significant edit. Meta warns that results during learning are less stable.",
         "Refresh when Ads Manager shows Creative fatigue, which Meta flags when cost per result reaches twice that of your past ads."
-      ]
+      ],
+      "image": {
+        "src": "/content/answers/how-to-find-winning-facebook-ads-teardown.webp",
+        "alt": "ViralOwl AI teardown of a viral glow-in-the-dark pajama video with a replicable formula, the 3-second hook and a storyboard",
+        "width": 1135,
+        "height": 630,
+        "caption": "A teardown gives you the formula to adapt: hook, storyboard and the reason each shot is there."
+      }
     },
     {
       "heading": "How to track a competitor's ads over time",
       "paragraphs": [
         "The Library shows only ads running today, so it cannot tell you what a competitor switched off or when it launched a batch. Check the same advertisers each week and log what changed.",
         "Three changes matter. A cluster of new ads in one week usually means a new offer, product or angle. An ad that passes 30 days running is worth a teardown. An ad that disappears was likely switched off, so move it out of your active swipe file and keep the notes."
-      ]
+      ],
+      "image": {
+        "src": "/content/answers/how-to-find-winning-facebook-ads-watchlist.webp",
+        "alt": "ViralOwl competitor watchlist tracking a brand's 15 active Meta ads with days running for each creative",
+        "width": 1000,
+        "height": 480,
+        "caption": "ViralOwl Watchlist: active ads per tracked brand, with days running on each creative."
+      }
     },
     {
       "heading": "Mistakes that waste research time",
@@ -88,7 +115,15 @@
         "Copying the video frame for frame. Viewers who saw the original will scroll past, and you skip the step that teaches you why the ad worked.",
         "Ignoring the country filter. An ad that wins in the US may not run in your market at all.",
         "Browsing logged out. Meta hides age-restricted creative, such as alcohol or gambling ads, from logged-out visitors. Log in before you research those niches."
-      ]
+      ],
+      "image": {
+        "src": "/content/answers/how-to-find-winning-facebook-ads-research.webp",
+        "alt": "A marketer reviewing social media ads on a laptop",
+        "width": 1600,
+        "height": 1066,
+        "credit": "Photo: Darlene Alderson / Pexels",
+        "creditUrl": "https://www.pexels.com/photo/close-up-shot-of-a-person-using-a-laptop-7970817/"
+      }
     },
     {
       "heading": "How to speed this up with ViralOwl",
