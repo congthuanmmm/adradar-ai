@@ -92,14 +92,18 @@ export async function searchMetaAds(query: string, country: string, max = 30, pa
     });
   }
   ads.sort((x, y) => Number(exactIds.has(y.externalId)) - Number(exactIds.has(x.externalId)) || y.daysRunning - x.daysRunning || y.variantCount - x.variantCount);
-  // Max 3 ads per advertiser up front so one brand cannot fill the list; the rest keep their order after.
-  const perPage = new Map<string, number>();
-  const firstPass: typeof ads = [];
-  const overflow: typeof ads = [];
-  for (const a of ads) {
-    const n = (perPage.get(a.pageId ?? a.pageName) ?? 0) + 1;
-    perPage.set(a.pageId ?? a.pageName, n);
-    (n <= 3 || pageId ? firstPass : overflow).push(a);
-  }
-  return { ads: [...firstPass, ...overflow].slice(0, max), costUsd };
+  // Within exact matches, then within fallback matches, max 3 ads per advertiser come first so one brand cannot fill the list.
+  const diverse = (group: typeof ads) => {
+    const perPage = new Map<string, number>();
+    const firstPass: typeof ads = [];
+    const overflow: typeof ads = [];
+    for (const a of group) {
+      const n = (perPage.get(a.pageId ?? a.pageName) ?? 0) + 1;
+      perPage.set(a.pageId ?? a.pageName, n);
+      (n <= 3 || pageId ? firstPass : overflow).push(a);
+    }
+    return [...firstPass, ...overflow];
+  };
+  const ranked = [...diverse(ads.filter((a) => exactIds.has(a.externalId))), ...diverse(ads.filter((a) => !exactIds.has(a.externalId)))];
+  return { ads: ranked.slice(0, max), costUsd };
 }
