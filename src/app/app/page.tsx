@@ -268,7 +268,7 @@ export default function SearchPage() {
         {hidden > 0 && !running && !(tab === "tiktok_ads" && ttOffTopic) && (
           <p className="mt-2 text-xs text-zinc-600">
             {hidden} {tab === "viral" ? "videos" : "ads"} hidden{hideLow ? " (filters, or AI scored them as a different product or not in English)" : " by filters"}.{" "}
-            <button onClick={() => { setHideLow(false); setPlatformFilter("all"); setHideSponsored(false); }} className="text-cyan underline">Show all {found[tab]}</button>
+            <button onClick={() => { setHideLow(false); if (tab === "viral") { setPlatformFilter("all"); setHideSponsored(false); } }} className="text-cyan underline">Show all {found[tab]}</button>
           </p>
         )}
         {tab === "tiktok_ads" && ttOffTopic && (
