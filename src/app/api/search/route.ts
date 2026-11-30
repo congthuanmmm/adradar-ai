@@ -94,7 +94,9 @@ export async function POST(req: Request) {
           const msg = (e as Error).message;
           sources[p] = { error: msg };
           await logProviderError(p, msg).catch(() => {});
-          send("error", { platform: p, error: msg.includes("quota") ? "YouTube daily quota reached" : msg === "Source took too long" ? "Source took too long, try again in a minute" : "Source temporarily unavailable" });
+          const saved = await readCache(p, query, country, true).catch(() => null);
+          if (saved?.items.length) send("items", { platform: p, items: saved.items, cached: true, stale: saved.savedAt });
+          else send("error", { platform: p, error: msg.includes("quota") ? "YouTube daily quota reached" : msg === "Source took too long" ? "Source took too long, try again in a minute" : "Source temporarily unavailable" });
         } finally {
           clearTimeout(timer);
         }

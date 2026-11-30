@@ -20,16 +20,17 @@ export async function upsertItems(platform: Platform, list: (AdData | VideoData)
   return list.map((d) => ({ id: idByExt.get(d.externalId)!, kind, platform, data: d }));
 }
 
-export async function readCache(platform: Platform, query: string, country: string) {
-  const { data } = await supabaseAdmin.from("search_cache").select("item_ids, meta, expires_at").eq("key", cacheKey(platform, query, country)).maybeSingle();
-  if (!data || Date.parse(data.expires_at) < Date.now()) return null;
+/** With `stale`, expired results are returned too (used when the live source fails). */
+export async function readCache(platform: Platform, query: string, country: string, stale = false) {
+  const { data } = await supabaseAdmin.from("search_cache").select("item_ids, meta, expires_at, created_at").eq("key", cacheKey(platform, query, country)).maybeSingle();
+  if (!data || (!stale && Date.parse(data.expires_at) < Date.now())) return null;
   const ids = data.item_ids as string[];
-  if (!ids.length) return { items: [] as Item[], meta: data.meta };
+  if (!ids.length) return { items: [] as Item[], meta: data.meta, savedAt: data.created_at as string };
   const { data: rows } = await supabaseAdmin.from("items").select("id, kind, platform, data").in("id", ids);
   const byId = new Map((rows ?? []).map((r) => [r.id, r]));
   const scores = (data.meta?.scores ?? {}) as Record<string, number>;
   const items = ids.map((id) => byId.get(id)).filter(Boolean).map((r) => ({ ...(r as Item), relevance: scores[r!.id] }));
-  return { items, meta: data.meta };
+  return { items, meta: data.meta, savedAt: data.created_at as string };
 }
 
 export async function writeCache(platform: Platform, query: string, country: string, items: Item[], costUsd: number, meta: Record<string, unknown>) {

@@ -109,6 +109,7 @@ export default function SearchPage() {
           setItems((s) => ({ ...s, [data.platform]: data.items }));
           setStatus((s) => ({ ...s, [data.platform]: "done" }));
           setRun((x) => x && (data.cached ? { ...x, cached: [...x.cached, data.platform] } : { ...x, ai: "loading" }));
+          if (data.stale) setErrors((s) => ({ ...s, [data.platform]: `live source busy, showing results saved ${new Date(data.stale).toLocaleDateString("en-US", { month: "short", day: "numeric" })}` }));
         } else if (ev === "scores") {
           setItems((s) => ({ ...s, [data.platform]: s[data.platform as Platform].map((i) => ({ ...i, relevance: data.scores[i.id] ?? i.relevance })) }));
         } else if (ev === "error") {
