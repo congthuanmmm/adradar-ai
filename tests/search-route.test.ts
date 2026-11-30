@@ -1,0 +1,108 @@
+import assert from "node:assert/strict";
+import { registerHooks } from "node:module";
+import test from "node:test";
+
+const base = new URL("../src/", import.meta.url);
+const state = {
+  capped: false,
+  calls: [] as string[],
+  saved: false,
+  score: async () => new Map<string, number>(),
+  capAfterExpansion: false,
+};
+Object.assign(globalThis, { searchTestState: state });
+
+const mocks: Record<string, string> = {
+  "lib/auth": `export const getUser = async () => ({ id: "user" }); export const json = (body, status) => Response.json(body, { status });`,
+  "lib/supabase/admin": `export const supabaseAdmin = { rpc: async (name) => { globalThis.searchTestState.calls.push(name); return { data: 2 }; }, from: () => ({ insert: async () => ({}) }) };`,
+  "lib/spend": `
+    export const overDailyCap = async () => globalThis.searchTestState.capped;
+    export const addSpend = async () => {};
+    export const logProviderError = async () => {};
+    export const fallbackGuard = async () => ({ tripped: true });
+  `,
+  "lib/store": `
+    export const readCache = async (p, _q, _c, stale) => stale && p === "meta" && globalThis.searchTestState.saved
+      ? { items: [{ id: "saved" }], savedAt: "2026-01-01T00:00:00Z" } : null;
+    export const upsertItems = async (_p, items) => items.map((item) => ({ id: "live", kind: "ad", data: item }));
+    export const writeCache = async () => {};
+  `,
+  "lib/sources/meta": `
+    export const META_BUDGET_MS = 25;
+    export const searchMetaAds = async () => {
+      globalThis.searchTestState.calls.push("meta");
+      return { ads: [{ title: "Live ad" }], costUsd: 0 };
+    };
+  `,
+  "lib/sources/youtube": `export const searchYouTubeShorts = async () => { throw new Error("Offline fixture"); };`,
+  "lib/sources/tiktok": `export const searchTikTok = async () => { throw new Error("Offline fixture"); };`,
+  "lib/sources/reels": `export const searchReels = async () => { throw new Error("Offline fixture"); };`,
+  "lib/sources/facebook": `export const searchFacebookVideos = async () => { throw new Error("Offline fixture"); };`,
+  "lib/sources/tiktokAds": `export const searchTikTokAds = async () => { throw new Error("Offline fixture"); };`,
+  "lib/ai/gemini": `
+    export const expandKeywords = async () => {
+      if (globalThis.searchTestState.capAfterExpansion) globalThis.searchTestState.capped = true;
+      return [];
+    };
+    export const scoreRelevance = () => globalThis.searchTestState.score();
+  `,
+  "lib/site": `export const COUNTRIES = [{ code: "US" }];`,
+  "lib/scaling": `export const viewsPerDay = () => 0;`,
+};
+
+const hook = registerHooks({
+  resolve(specifier, context, nextResolve) {
+    if (!specifier.startsWith("@/")) return nextResolve(specifier, context);
+    const path = specifier.slice(2);
+    const mock = mocks[path];
+    return nextResolve(mock ? `data:text/javascript,${encodeURIComponent(mock)}` : new URL(`${path}.ts`, base).href, context);
+  },
+});
+const { POST } = await import("../src/app/api/search/route.ts");
+hook.deregister();
+
+async function search() {
+  state.calls.length = 0;
+  return POST(new Request("https://example.test/api/search", { method: "POST", body: JSON.stringify({ query: "dog collar" }) }));
+}
+
+test("at the daily cap, return saved results without charging or calling providers", async () => {
+  state.capped = true;
+  state.saved = true;
+  const r = await search();
+  assert.equal(r.status, 200);
+  const stream = await r.text();
+  assert.match(stream, /"id":"saved"/);
+  assert.match(stream, /"stale":"2026-01-01T00:00:00Z"/);
+  assert.match(stream, /"refunded":false/);
+  assert.deepEqual(state.calls, []);
+});
+
+test("at the daily cap with nothing saved, retain the documented 429", async () => {
+  state.capped = true;
+  state.saved = false;
+  assert.equal((await search()).status, 429);
+  assert.deepEqual(state.calls, []);
+});
+
+test("slow relevance scoring does not overwrite or refund delivered live results", async () => {
+  state.capped = false;
+  state.saved = true;
+  state.score = () => new Promise(() => {});
+  const r = await search();
+  const stream = await r.text();
+  assert.match(stream, /"id":"live"/);
+  assert.doesNotMatch(stream, /"id":"saved"/);
+  assert.match(stream, /"refunded":false/);
+  assert.deepEqual(state.calls, ["consume_credit", "meta"]);
+});
+
+test("refund the held credit if the budget is reached while preparing the search", async () => {
+  state.capped = false;
+  state.saved = true;
+  state.capAfterExpansion = true;
+  const stream = await (await search()).text();
+  assert.match(stream, /"id":"saved"/);
+  assert.match(stream, /"refunded":true/);
+  assert.deepEqual(state.calls, ["consume_credit", "refund_credit"]);
+});

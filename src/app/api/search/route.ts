@@ -24,18 +24,22 @@ export async function POST(req: Request) {
   const user = await getUser(req);
   if (!user) return json({ error: "Sign in to search" }, 401);
   const body = await req.json().catch(() => ({}));
-  const query = String(body.query ?? "").trim().slice(0, 80);
-  const country = String(body.country ?? "US");
+  const query = String(body?.query ?? "").trim().slice(0, 80);
+  const country = String(body?.country ?? "US");
   if (query.length < 2) return json({ error: "Enter a product or niche" }, 400);
   if (!COUNTRIES.some((c) => c.code === country)) return json({ error: "Unsupported country" }, 400);
 
-  const cached = new Map<Platform, Awaited<ReturnType<typeof readCache>>>();
-  for (const p of PLATFORMS) cached.set(p, await readCache(p, query, country));
+  const cached = new Map(await Promise.all(PLATFORMS.map(async (p) => [p, await readCache(p, query, country)] as const)));
   const missing = PLATFORMS.filter((p) => !cached.get(p));
 
-  if (missing.length) {
-    if (await overDailyCap()) return json({ error: "Daily data budget reached. Please try again tomorrow." }, 429);
-    const { data: left } = await supabaseAdmin.rpc("consume_credit", { p_user: user.id, p_kind: "search" });
+  const cappedAtStart = missing.length > 0 && await overDailyCap();
+  const cappedSaved = new Map(cappedAtStart ? await Promise.all(missing.map(async (p) => [p, await readCache(p, query, country, true)] as const)) : []);
+  if (cappedAtStart && missing.length === PLATFORMS.length && ![...cappedSaved.values()].some((r) => r?.items.length)) {
+    return json({ error: "Daily data budget reached. Please try again tomorrow." }, 429);
+  }
+  if (missing.length && !cappedAtStart) {
+    const { data: left, error } = await supabaseAdmin.rpc("consume_credit", { p_user: user.id, p_kind: "search" });
+    if (error) return json({ error: "Could not check search credits. Please try again." }, 503);
     if (left === null) return json({ error: "You are out of search credits", code: "NO_CREDITS" }, 402);
   }
 
@@ -50,7 +54,6 @@ export async function POST(req: Request) {
       };
       let total = 0;
       const sources: Record<string, unknown> = {};
-      let ok = 0;
 
       for (const p of PLATFORMS) {
         const c = cached.get(p);
@@ -61,51 +64,64 @@ export async function POST(req: Request) {
       }
 
       let keywords: string[] = [];
-      if (missing.length) {
+      if (missing.length && !cappedAtStart) {
+        let timer: ReturnType<typeof setTimeout> | undefined;
         try {
-          // Bounded so keyword expansion plus the slowest source stays well inside maxDuration and the refund below always runs.
-          keywords = await Promise.race([expandKeywords(query), new Promise<string[]>((res) => setTimeout(() => res([]), 15_000))]);
+          keywords = await Promise.race([expandKeywords(query), new Promise<string[]>((res) => { timer = setTimeout(() => res([]), 15_000); })]);
         } catch {}
+        finally { clearTimeout(timer); }
         send("keywords", { keywords });
       }
-      const capped = missing.length > 0 && (await overDailyCap());
-      if (capped) for (const p of missing) send("error", { platform: p, error: "Daily data budget reached" });
+      const capped = cappedAtStart || (missing.length > 0 && await overDailyCap());
       const extra = keywords[0];
 
-      const score = async (p: Platform, items: Item[]) => {
+      const sendSavedOrError = async (p: Platform, error: string) => {
+        const saved = cappedAtStart ? cappedSaved.get(p) : await readCache(p, query, country, true).catch(() => null);
+        if (saved?.items.length) send("items", { platform: p, items: saved.items, cached: true, stale: saved.savedAt });
+        else send("error", { platform: p, error });
+      };
+
+      const score = async (items: Item[]) => {
         try {
           const scores = await scoreRelevance(query, items.map((i) => ({
             id: i.id,
             text: i.kind === "ad" ? `${(i.data as AdData).pageName}: ${(i.data as AdData).title ?? ""} ${(i.data as AdData).body}` : (i.data as VideoData).title,
           })));
-          const obj = Object.fromEntries(scores);
-          send("scores", { platform: p, scores: obj });
-          return obj;
+          return Object.fromEntries(scores);
         } catch {
           return {};
         }
       };
 
       const delivered = new Set<Platform>();
-      const tasks = (capped ? [] : missing).map(async (p) => {
+      const tasks = missing.map(async (p) => {
+        if (capped) {
+          sources[p] = { error: "Daily data budget reached" };
+          await sendSavedOrError(p, "Daily data budget reached. Try again tomorrow.");
+          return;
+        }
         let timer: ReturnType<typeof setTimeout> | undefined;
-        const tooSlow = new Promise<never>((_, rej) => { timer = setTimeout(() => rej(new Error("Source took too long")), p === "meta" ? META_BUDGET_MS : SOURCE_TIMEOUT_MS); });
+        let timedOut = false;
+        const tooSlow = new Promise<never>((_, rej) => {
+          timer = setTimeout(() => {
+            timedOut = true;
+            rej(new Error("Source took too long"));
+          }, p === "meta" ? META_BUDGET_MS : SOURCE_TIMEOUT_MS);
+        });
         try {
-          await Promise.race([fetchSource(p), tooSlow]);
+          await Promise.race([fetchSource(p, () => timedOut), tooSlow]);
         } catch (e) {
           const msg = (e as Error).message;
-          sources[p] = { error: msg };
-          await logProviderError(p, msg).catch(() => {});
-          // Live results already went out (scoring ran late); keep them rather than replacing with saved ones.
-          const saved = delivered.has(p) ? null : await readCache(p, query, country, true).catch(() => null);
-          if (saved?.items.length) send("items", { platform: p, items: saved.items, cached: true, stale: saved.savedAt });
-          else if (!delivered.has(p)) send("error", { platform: p, error: sourceError(msg) });
+          if (!delivered.has(p)) {
+            sources[p] = { error: msg };
+            await Promise.all([logProviderError(p, msg).catch(() => {}), sendSavedOrError(p, sourceError(msg))]);
+          }
         } finally {
           clearTimeout(timer);
         }
       });
 
-      async function fetchSource(p: Platform) {
+      async function fetchSource(p: Platform, timedOut: () => boolean) {
         {
           let list: (AdData | VideoData)[] = [];
           let cost = 0;
@@ -116,10 +132,13 @@ export async function POST(req: Request) {
             list = r.ads; cost = r.costUsd; provider = "apify-meta";
             await addSpend(provider, cost);
           } else if (p === "youtube") {
-            const runs = await Promise.all([query, extra].filter(Boolean).map((k) => searchYouTubeShorts(k!, country)));
+            const runs = await Promise.allSettled([query, extra].filter(Boolean).map((k) => searchYouTubeShorts(k!, country)));
+            const primary = runs[0];
+            const successes = runs.flatMap((r) => r.status === "fulfilled" ? [r.value] : []);
+            if (!successes.length && primary.status === "rejected") throw primary.reason;
             const seen = new Set<string>();
-            list = runs.flatMap((r) => r.videos).filter((v) => !seen.has(v.externalId) && seen.add(v.externalId)).sort((a, b) => (b as VideoData).views - (a as VideoData).views);
-            await addSpend("youtube", 0, runs.reduce((s, r) => s + r.units, 0));
+            list = successes.flatMap((r) => r.videos).filter((v) => !seen.has(v.externalId) && seen.add(v.externalId)).sort((a, b) => b.views - a.views);
+            await addSpend("youtube", 0, successes.reduce((s, r) => s + r.units, 0));
           } else if (p === "reels") {
             const r = await searchReels(query);
             list = r.videos; cost = r.costUsd; provider = "apify-reels";
@@ -141,7 +160,7 @@ export async function POST(req: Request) {
             cost = main.costUsd; provider = main.provider;
             let credits = main.credits;
             if (main.fallbackReason) meta.fallbackReason = main.fallbackReason;
-            if (extra && main.provider === "scrapecreators") {
+            if (extra && !timedOut() && main.provider === "scrapecreators") {
               try {
                 const more = await searchTikTok(extra, country, 1, false);
                 all.push(...more.videos); cost += more.costUsd; credits += more.credits;
@@ -154,21 +173,29 @@ export async function POST(req: Request) {
           total += cost;
           if (p !== "meta" && p !== "tiktok_ads") list = [...(list as VideoData[])].sort((a, b) => viewsPerDay(b) - viewsPerDay(a));
           const items = await upsertItems(p, list.slice(0, 40));
+          if (timedOut()) {
+            await writeCache(p, query, country, items, cost, { ...meta, provider, keywords });
+            return;
+          }
           send("items", { platform: p, items, cached: false, provider });
           delivered.add(p);
-          const scores = await score(p, items);
-          await writeCache(p, query, country, items, cost, { ...meta, scores, provider, keywords });
           sources[p] = { provider, count: items.length, cost };
-          ok++;
+          const scores = items.length ? await score(items) : {};
+          if (!timedOut() && Object.keys(scores).length) send("scores", { platform: p, scores });
+          await writeCache(p, query, country, items, cost, { ...meta, scores, provider, keywords });
         }
       }
       await Promise.all(tasks);
 
-      if (missing.length && ok === 0) await supabaseAdmin.rpc("refund_credit", { p_user: user.id, p_kind: "search" });
+      let refunded = false;
+      if (missing.length && !cappedAtStart && delivered.size === 0) {
+        const { error } = await supabaseAdmin.rpc("refund_credit", { p_user: user.id, p_kind: "search" });
+        refunded = !error;
+      }
       await supabaseAdmin.from("searches").insert({
         user_id: user.id, query, country, keywords, cached: missing.length === 0, cost_usd: total, sources,
       });
-      send("done", { cached: missing.length === 0, refunded: missing.length > 0 && ok === 0 });
+      send("done", { cached: missing.length === 0, refunded });
       try {
         ctl.close();
       } catch {}

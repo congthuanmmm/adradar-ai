@@ -26,10 +26,12 @@ export async function readCache(platform: Platform, query: string, country: stri
   if (!data || (!stale && Date.parse(data.expires_at) < Date.now())) return null;
   const ids = data.item_ids as string[];
   if (!ids.length) return { items: [] as Item[], meta: data.meta, savedAt: data.created_at as string };
-  const { data: rows } = await supabaseAdmin.from("items").select("id, kind, platform, data").in("id", ids);
+  const { data: rows, error } = await supabaseAdmin.from("items").select("id, kind, platform, data").in("id", ids);
+  if (error) return null;
   const byId = new Map((rows ?? []).map((r) => [r.id, r]));
   const scores = (data.meta?.scores ?? {}) as Record<string, number>;
   const items = ids.map((id) => byId.get(id)).filter(Boolean).map((r) => ({ ...(r as Item), relevance: scores[r!.id] }));
+  if (!items.length) return null;
   return { items, meta: data.meta, savedAt: data.created_at as string };
 }
 

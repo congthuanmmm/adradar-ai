@@ -2,7 +2,7 @@
 import Link from "next/link";
 
 import { useSearchParams } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Header, { useMe } from "@/components/Header";
 import ItemCard from "@/components/ItemCard";
 import SaveDialog from "@/components/SaveDialog";
@@ -30,13 +30,14 @@ export default function SearchPage() {
   const [keywords, setKeywords] = useState<string[]>([]);
   const [err, setErr] = useState("");
   const [running, setRunning] = useState(false);
+  const inFlight = useRef(false);
   const [lastReq, setLastReq] = useState<{ q: string; c: string } | null>(null);
   const [run, setRun] = useState<{ started: number; ended: number | null; kw: StepState; ai: StepState; cached: Platform[] } | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
   const [saving, setSaving] = useState<string | null>(null);
   const [hideLow, setHideLow] = useState(true);
   const [hideSponsored, setHideSponsored] = useState(false);
-  const [demo, setDemo] = useState<{ savedAt: string | null; queries: string[] } | null>(null);
+  const [demo, setDemo] = useState<{ query: string; savedAt: string | null; queries: string[] } | null>(null);
   const [platformFilter, setPlatformFilter] = useState<"all" | "tiktok" | "youtube" | "reels" | "facebook">("all");
 
   useEffect(() => {
@@ -53,11 +54,12 @@ export default function SearchPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready, session]);
 
-  async function demoSearch(q: string) {
-    setErr(""); setErrors({}); setKeywords([]);
-    const r = await fetch(`/api/search/demo?q=${encodeURIComponent(q)}&country=${country}`);
-    const j = await r.json().catch(() => ({}));
-    setDemo({ savedAt: j.savedAt ?? null, queries: j.queries ?? [] });
+  async function demoSearch(q: string, c: string) {
+    const r = await fetch(`/api/search/demo?q=${encodeURIComponent(q)}&country=${encodeURIComponent(c)}`);
+    if (!r.ok) throw new Error("Demo search failed. Please try again.");
+    const j = await r.json();
+    setErrors({}); setKeywords([]);
+    setDemo({ query: q, savedAt: j.savedAt ?? null, queries: j.queries ?? [] });
     const empty = { meta: [], tiktok: [], youtube: [], reels: [], facebook: [], tiktok_ads: [] };
     if (!j.items) {
       setItems(empty); setRun(null);
@@ -72,23 +74,37 @@ export default function SearchPage() {
 
   async function search(e?: React.FormEvent, override?: string, c = country) {
     e?.preventDefault();
-    const q = override ?? query;
+    const q = (override ?? query).trim();
+    if (inFlight.current || q.length < 2) return;
     if (override) setQuery(override);
     if (c !== country) setCountry(c);
-    if (!session) return demoSearch(q);
-    setErr(""); setErrors({}); setKeywords([]); setRunning(true);
-    setItems({ meta: [], tiktok: [], youtube: [], reels: [], facebook: [], tiktok_ads: [] });
-    setStatus({ meta: "loading", tiktok: "loading", youtube: "loading", reels: "loading", facebook: "loading", tiktok_ads: "loading" });
-    setRun({ started: Date.now(), ended: null, kw: "loading", ai: "idle", cached: [] });
-    setLastReq({ q, c });
-    const r = await authFetch(session.access_token, "/api/search", { method: "POST", body: JSON.stringify({ query: q, country: c }) });
+    inFlight.current = true;
+    setRunning(true);
+    setErr("");
+    try {
+      if (session) await liveSearch(session.access_token, q, c);
+      else await demoSearch(q, c);
+    } catch {
+      setErr("Could not connect to search. Please try again.");
+    } finally {
+      inFlight.current = false;
+      setRunning(false);
+      if (session) setRefresh((n) => n + 1);
+    }
+  }
+
+  async function liveSearch(token: string, q: string, c: string) {
+    const started = Date.now();
+    const r = await authFetch(token, "/api/search", { method: "POST", body: JSON.stringify({ query: q, country: c }) });
     if (!r.ok || !r.body) {
       setErr((await r.json().catch(() => ({}))).error ?? "Search failed");
-      setRun(null);
-      setStatus({ meta: "idle", tiktok: "idle", youtube: "idle", reels: "idle", facebook: "idle", tiktok_ads: "idle" });
-      setRunning(false);
       return;
     }
+    setErrors({}); setKeywords([]);
+    setItems({ meta: [], tiktok: [], youtube: [], reels: [], facebook: [], tiktok_ads: [] });
+    setStatus({ meta: "loading", tiktok: "loading", youtube: "loading", reels: "loading", facebook: "loading", tiktok_ads: "loading" });
+    setRun({ started, ended: null, kw: "loading", ai: "idle", cached: [] });
+    setLastReq({ q, c });
     const reader = r.body.getReader();
     const dec = new TextDecoder();
     let buf = "";
@@ -130,9 +146,7 @@ export default function SearchPage() {
       setStatus((s) => ({ ...s, ...Object.fromEntries(missing.map((p) => [p, "error"])) }));
       setErrors((e) => ({ ...e, ...Object.fromEntries(missing.map((p) => [p, "The search stopped before this source answered. Try again."])) }));
     }
-    setRunning(false);
     setRun((x) => x && (x.ended ? x : { ...x, ended: Date.now(), ai: x.ai === "done" ? "done" : "error" }));
-    setRefresh((n) => n + 1);
   }
 
   async function teardown(item: Item) {
@@ -181,7 +195,7 @@ export default function SearchPage() {
         { key: "ai", label: "AI relevance check", state: run.ai },
       ]
     : [];
-  const loadingTab = tab === "ads" ? status.meta === "loading" : tab === "tiktok_ads" ? status.tiktok_ads === "loading" : status.tiktok === "loading" || status.youtube === "loading" || status.reels === "loading";
+  const loadingTab = tab === "ads" ? status.meta === "loading" : tab === "tiktok_ads" ? status.tiktok_ads === "loading" : status.tiktok === "loading" || status.youtube === "loading" || status.reels === "loading" || status.facebook === "loading";
 
   return (
     <>
@@ -241,11 +255,11 @@ export default function SearchPage() {
           <div className="mt-4 rounded-2xl border border-cyan/30 bg-cyan/5 p-4 text-sm">
             {demo.savedAt
               ? <p><b className="text-ink">Demo results</b> from a saved search on {new Date(demo.savedAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}. Live searches, AI teardowns and briefs need a free account.</p>
-              : <p><b className="text-ink">No saved results for “{query}” yet.</b> Live searches need a free account (3 searches and 2 teardowns included), or try a saved demo:</p>}
+              : <p><b className="text-ink">No saved results for “{demo.query}” yet.</b> Live searches need a free account (3 searches and 2 teardowns included), or try a saved demo:</p>}
             <div className="mt-3 flex flex-wrap items-center gap-2">
               <a href="/login?next=/app" className="btn-grad rounded-full px-4 py-1.5 font-medium">Create free account</a>
-              {demo.queries.filter((x) => x !== query.trim().toLowerCase()).slice(0, 5).map((x) => (
-                <button key={x} type="button" onClick={() => search(undefined, x)} className="rounded-full border border-white/10 px-3 py-1 hover:border-cyan/60">{x}</button>
+              {demo.queries.filter((x) => x !== demo.query.toLowerCase()).slice(0, 5).map((x) => (
+                <button key={x} type="button" disabled={running} onClick={() => search(undefined, x)} className="rounded-full border border-white/10 px-3 py-1 hover:border-cyan/60 disabled:opacity-50">{x}</button>
               ))}
             </div>
           </div>
