@@ -65,7 +65,7 @@
       ],
       "image": {
         "src": "/content/guides/agency-creative-research-process-team.webp",
-        "alt": "An agency team brainstorming around a table covered with design work",
+        "alt": "Hands of a team marking up printed layouts, magazines and color swatches on a shared table",
         "width": 1600,
         "height": 1066,
         "credit": "Photo: Karolina Grabowska / Pexels",
@@ -149,7 +149,7 @@
       ]
     },
     {
-      "heading": "Common mistakes and how to fix them",
+      "heading": "Common agency research mistakes and fixes",
       "bullets": [
         "Research that lives in one person's head. Fix: every reference goes on the client board with tags.",
         "Briefs with no references. Clients push back on angles they cannot see. Fix: link each brief to its sources.",
@@ -170,7 +170,7 @@
     {
       "heading": "How to run this process faster",
       "paragraphs": [
-        "ViralOwl's Agency plan, listed at $149 per month on the pricing page, where paid plans are marked as launching soon, includes a team workspace with shared boards and competitor watchlists. Keep one swipe board per client, run pattern analysis on 3 to 10 saved videos to get shared hooks, angles and three new brief ideas, and send clients read-only share links. Export boards to CSV or pull them through the REST API or MCP server."
+        "ViralOwl's pricing page lists an Agency plan at $149 per month with a team workspace, shared boards and competitor watchlists. Paid plans are marked as launching soon, so check the page before you budget for it. Keep one swipe board per client, run pattern analysis on 3 to 10 saved videos to get shared hooks, angles and three new brief ideas, and send clients read-only share links. Export boards to CSV or pull them through the REST API or MCP server."
       ]
     }
   ],

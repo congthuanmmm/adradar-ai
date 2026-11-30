@@ -15,13 +15,13 @@
       "heading": "What reverse-engineering a video ad means",
       "paragraphs": [
         "Reverse-engineering a video ad means turning a finished video back into its blueprint. You end up with a formula that says what happens in each second and why, written so you could brief a creator with it tomorrow.",
-        "The output is structure, never content. You keep the angle, the hook mechanic, the order of beats and the pacing. You throw away the creator, the footage, the exact words and any claims. That keeps your ad original and keeps you clear of copyright and platform rules."
+        "You reuse the structure. Keep the angle, the hook mechanic, the order of beats and the pacing. Throw away the creator, the footage, the exact words and any claims. That keeps your ad original and keeps you clear of copyright and platform rules."
       ]
     },
     {
       "heading": "Step 1: Choose a video worth taking apart",
       "paragraphs": [
-        "A teardown takes 20 to 40 minutes by hand, so spend it on videos with real evidence behind them. Use one of these filters:"
+        "Logging every shot by hand is slow, so spend that time on videos with real evidence behind them. Use one of these filters:"
       ],
       "bullets": [
         "Organic breakout: posted in the last 7 days with high views per day, ideally from an account with far fewer followers than views.",
@@ -89,7 +89,7 @@
     {
       "heading": "Step 6: Name the angle, pains, objections and offer",
       "paragraphs": [
-        "Now step back from the shots and write the strategy in four lines. The angle is the single reason to buy. The pain points are the problems the video shows or names. The objections are the doubts it answers, such as price, difficulty or whether it really works. The offer is what the viewer gets if they act now, such as a discount, a bundle or free shipping. If one of these is missing, write \"none\". A missing offer is information too."
+        "Step back from the shots and write the strategy in four lines. The angle is the single reason to buy. The pain points are the problems the video shows or names. The objections are the doubts it answers, such as price, difficulty or whether it really works. The offer is what the viewer gets if they act now, such as a discount, a bundle or free shipping. If one of these is missing, write \"none\". A missing offer is information too."
       ]
     },
     {
@@ -142,7 +142,7 @@
       ]
     },
     {
-      "heading": "Common mistakes and how to fix them",
+      "heading": "Common teardown mistakes and fixes",
       "bullets": [
         "Copying the script. Fix: keep the beat purposes and write new lines.",
         "Studying only the hook. The body decides whether people click. Fix: log every shot to the end of the video.",
@@ -173,7 +173,7 @@
     },
     {
       "q": "How long does a manual teardown take?",
-      "a": "Plan on 20 to 40 minutes for a 30-second video if you log every shot. Most of that time goes into the beat sheet."
+      "a": "As a rough estimate, plan on 20 to 40 minutes for a 30-second video if you log every shot. Most of that time goes into the beat sheet."
     },
     {
       "q": "Does this work for YouTube Shorts?",

@@ -35,7 +35,7 @@
       "heading": "Step 2: Pull the same snapshot every week",
       "paragraphs": [
         "Use the same filters every time, or your diff will compare different things. In the Meta Ad Library, search each competitor's Page, set the country you sell in, filter to active ads and keep the media type the same. Meta lists active ads across its products and adds a new ad within 24 hours of its first impression, so a weekly pull shows the launches from the past seven days. Each card shows the date the ad started running.",
-        "Record four numbers per competitor: total active ads, ads new since last week, ads that disappeared, and the start date of the oldest ad. On TikTok, the TikTok Ad Library lets you search by advertiser name or keyword with a target country and a publish date range. Set the range to the last 7 days."
+        "Record four numbers per competitor: total active ads, ads new since last week, ads that disappeared, and the start date of the oldest ad. On TikTok, the TikTok Ad Library lets you search by advertiser name or keyword with a target country and a published date range. Set the range to the last 7 days."
       ],
       "image": {
         "src": "/content/answers/how-to-find-winning-facebook-ads-library.webp",
@@ -48,7 +48,7 @@
     {
       "heading": "Step 3: Diff this week against last week",
       "paragraphs": [
-        "Sort every ad into one of four buckets. The day cutoffs below are buyer conventions, and ViralOwl uses the same ones for its labels. Meta publishes no thresholds."
+        "Sort every ad into one of four buckets. The day cutoffs below are buyer conventions. Meta publishes no thresholds. ViralOwl's labels use related cutoffs: Testing means 7 days or younger with 2 or fewer variants, Evergreen starts at 60 days, and Watchlist alerts when an ad passes 30 days."
       ],
       "bullets": [
         "New: started in the last 7 days. The competitor is testing it.",
@@ -132,7 +132,7 @@
       ]
     },
     {
-      "heading": "Common mistakes and how to fix them",
+      "heading": "Common weekly review mistakes and fixes",
       "bullets": [
         "Changing filters between weeks. Fix: save the exact country, status and media settings in the sheet.",
         "Reading a stopped ad as a failure for sure. A competitor may pause a winner for stock or season. Fix: call it a probable loser and check if it returns.",

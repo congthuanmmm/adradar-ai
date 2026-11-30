@@ -27,7 +27,7 @@
       ]
     },
     {
-      "heading": "Step 1: Confirm the ad is really a winner",
+      "heading": "Step 1: Confirm the ad is a winner",
       "paragraphs": [
         "Only swap hooks on ads with enough data to trust. Use this check before you spend editing time:"
       ],
@@ -129,7 +129,7 @@
       ]
     },
     {
-      "heading": "Common mistakes and how to fix them",
+      "heading": "Common hook-swap mistakes and fixes",
       "bullets": [
         "Swapping hooks on an ad with a weak body. Fix: check hold rate and CTR before you edit.",
         "Writing five versions of one idea. Fix: one hook per type.",
@@ -165,7 +165,7 @@
     },
     {
       "q": "How long should the hook be?",
-      "a": "Plan for 1 to 3 seconds. TikTok advises putting the hook in the first 6 seconds and introducing the product proposition in the first 3."
+      "a": "Plan for 1 to 3 seconds. TikTok advises putting the hook in the first 6 seconds and stating the core message, which TikTok calls the content proposition, in the first 3."
     },
     {
       "q": "When should I stop swapping hooks and make a new ad?",

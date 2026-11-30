@@ -43,10 +43,10 @@
       ],
       "image": {
         "src": "/content/guides/ugc-ad-brief-for-creators-ringlight.webp",
-        "alt": "A creator filming herself at home with a smartphone and a ring light",
+        "alt": "A creator in a hijab sitting in front of a ring light in a bright room, ready to film",
         "width": 1600,
         "height": 1066,
-        "credit": "Photo: Hanna Pad / Pexels",
+        "credit": "Photo: Anna Nekrashevich / Pexels",
         "creditUrl": "https://www.pexels.com/photo/a-woman-in-hijab-blogging-8993879/"
       }
     },
@@ -72,7 +72,7 @@
       "bullets": [
         "Vertical 9:16 at 720p or higher.",
         "Keep faces, product and text inside the platform's UI safe zone.",
-        "Put the hook in the first 6 seconds and introduce the product proposition in the first 3, as TikTok recommends.",
+        "Put the hook in the first 6 seconds and state the core message (TikTok calls it the content proposition) in the first 3, as TikTok recommends.",
         "Use sound. If you add captions or text overlays, TikTok suggests 5 to 10 words per second.",
         "Deliver raw clips plus one edited version, with no music baked into the raw files, so your editor can cut new hooks later."
       ]
@@ -95,7 +95,7 @@
     {
       "heading": "Worked example: pricing a brief by usable variants",
       "paragraphs": [
-        "Price creator work by the number of testable ads you get back. Here is an example with illustrative rates; real creator rates vary widely by market and niche.",
+        "Price creator work by the number of testable ads you get back. This example uses illustrative rates; real creator rates vary widely by market and niche.",
         "A brand books a creator for one 30-second video at $200, plus $40 for each extra hook take. The brief asks for four hooks, so the cost is $200 + 3 x $40 = $320.",
         "Your editor cuts each hook onto the same body, which gives four ads. Cost per testable ad is $320 / 4 = $80. A second creator charges $150 for one video with one hook. That looks cheaper, but it gives one ad at $150, almost twice the cost per testable ad.",
         "Add 60 days of paid usage at 20% of the fee, and the first deal becomes $320 x 1.2 = $384, or $384 / 4 = $96 per ad. Write the usage fee into the brief so the math is settled before filming."
@@ -128,7 +128,7 @@
       ]
     },
     {
-      "heading": "Common mistakes and how to fix them",
+      "heading": "Common UGC brief mistakes and fixes",
       "bullets": [
         "A brief longer than a page. Creators skim it and miss key details. Fix: cut to one page and link to extras.",
         "Scripting every word. The video sounds like an ad and loses the native feel. Fix: script the hook and the call to action, and let the creator phrase the middle.",

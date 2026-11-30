@@ -66,7 +66,7 @@
       "heading": "Step 3: Set the budget with simple math",
       "paragraphs": [
         "Budget decides whether a test can reach a verdict. A common buyer convention is to let an ad spend 2 to 3 times your target cost per acquisition (CPA) before you judge it. Meta publishes no such number, so treat it as a starting point and adjust it to your margins.",
-        "Here is the math for a store with a $30 target CPA testing 4 concepts with 2 variants each. That is 8 ads. At 2 times CPA, each ad needs $60 of spend to earn a verdict, so the round needs 8 x $60 = $480. Spread over Meta's recommended 7 days, that is $480 / 7 = about $69 per day, or about $17 per concept ad set per day.",
+        "Take a store with a $30 target CPA testing 4 concepts with 2 variants each. That is 8 ads. At 2 times CPA, each ad needs $60 of spend to earn a verdict, so the round needs 8 x $60 = $480. Spread over 7 days, the minimum Meta recommends for an A/B test, that is $480 / 7 = about $69 per day, or about $17 per concept ad set per day.",
         "If $69 a day is too much, cut the number of concepts and keep the spend per ad. Three concepts with 2 variants each need 6 x $60 = $360, or about $51 a day. A smaller test that finishes beats a big test that never collects enough data."
       ]
     },
@@ -114,7 +114,7 @@
       ]
     },
     {
-      "heading": "Common mistakes and how to fix them",
+      "heading": "Common creative testing mistakes and fixes",
       "bullets": [
         "Testing too many ads per ad set. Spend piles onto one ad and the rest never get a fair look. Fix: keep 2 to 4 ads per ad set and fewer ad sets.",
         "Changing two things at once. A new hook and a new offer in one variant tells you nothing. Fix: one variable per variant, as Meta recommends.",

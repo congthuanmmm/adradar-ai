@@ -49,9 +49,9 @@
     {
       "heading": "Step 3: Check Top Ads for proof that ads can sell it",
       "paragraphs": [
-        "The Top Ads dashboard in Creative Center shows high-performing auction ads that you can filter by region, industry and campaign objective. Each ad card shows likes and CTR, and the detail view includes a second-by-second graph of engagement through the video.",
+        "The Top Ads dashboard in Creative Center shows high-performing auction ads that you can filter by region, industry and campaign objective. Open an ad to see a second-by-second graph of engagement through the video.",
         "Use it to see which formats sell in your category: demos, unboxings, reactions or side-by-side comparisons. Note the hook of the top five ads in your industry and the second where the engagement graph peaks.",
-        "Remember one limit. TikTok says every ad in Top Ads was authorized by its advertiser. It is a sample of ads that brands chose to share, so a product missing from Top Ads can still be selling well."
+        "TikTok says every ad in Top Ads was authorized by its advertiser. The dashboard is a sample of ads that brands chose to share, so a product missing from Top Ads can still be selling well."
       ]
     },
     {
@@ -70,7 +70,7 @@
       "heading": "Step 5: Confirm advertisers are paying for it",
       "paragraphs": [
         "Organic views do not prove that the product sells at a profit through ads. Check whether anyone is paying to promote it.",
-        "Search the product in the Meta Ad Library, which lists active ads across Meta products and adds an ad within 24 hours of its first impression. Each card shows the date the ad started running, so ads live for weeks suggest the advertiser is making money. Then check the TikTok Ad Library, which lets you search by target country, publish date and advertiser name or keyword. Pick the country you plan to sell in, because results depend on the target country you choose."
+        "Search the product in the Meta Ad Library. Each card shows the date the ad started running, and ads live for weeks suggest the advertiser is making money. Then check the TikTok Ad Library, which filters by ad target country, published date range and advertiser name or keyword. Pick the country you plan to sell in. If TikTok does not list it, rely on the Meta Ad Library for this check."
       ]
     },
     {
@@ -126,7 +126,7 @@
       ]
     },
     {
-      "heading": "Common mistakes and how to fix them",
+      "heading": "Common product research mistakes and fixes",
       "bullets": [
         "Chasing total views. Old videos always win on totals. Fix: rank by views per day.",
         "Trusting one viral video. A single hit can come from a creator's loyal audience. Fix: require three or more creators.",
@@ -173,7 +173,7 @@
     },
     {
       "q": "What is a good views-per-follower ratio?",
-      "a": "There is no official benchmark. Many researchers treat anything well above 1 as a breakout and above 10 as a strong one. Use it to compare videos with each other."
+      "a": "There is no official benchmark. A common buyer convention treats anything well above 1 as a breakout and above 10 as a strong one. Use it to compare videos with each other."
     }
   ],
   "sources": [
