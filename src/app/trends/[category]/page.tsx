@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Header from "@/components/Header";
 import { loadTrends } from "@/lib/trends";
-import { TREND_CATEGORIES, TREND_PLATFORMS } from "@/lib/trendCategories";
+import { FREE_TREND_PREVIEW, TREND_CATEGORIES, TREND_PLATFORMS } from "@/lib/trendCategories";
 import { abs, breadcrumbLd, ldJson, ogImage } from "@/lib/seo";
 
 export const revalidate = 3600;
@@ -59,10 +59,11 @@ export default async function Page({ params }: { params: Promise<{ category: str
                 {v.creator ? <span>@{v.creator}</span> : null}
               </div>
               <a href={v.url} target="_blank" rel="nofollow noopener" className="mt-2 block font-medium text-ink hover:text-cyan">{v.title.slice(0, 160) || "Untitled video"}</a>
-              {v.product ? <p className="mt-1 text-sm text-zinc-600">Product: {v.product}{v.ads?.active ? ` · ${v.ads.active} running Facebook ads from ${v.ads.stores} stores` : ""}</p> : null}
+              {i < FREE_TREND_PREVIEW && v.product ? <p className="mt-1 text-sm text-zinc-600">Product: {v.product}{v.ads?.active ? ` · ${v.ads.active} running Facebook ads from ${v.ads.stores} stores` : ""}</p> : null}
             </li>
           ))}
         </ol>
+        {list.length > FREE_TREND_PREVIEW ? <p className="mt-4 text-sm text-zinc-500"><Link href={`/login?mode=signup&next=/trends`} className="text-cyan hover:underline">Sign up free</Link> to see the product and running Facebook ads for every video.</p> : null}
         <div className="mt-10 flex flex-wrap gap-2">
           {TREND_CATEGORIES.filter((x) => x.slug !== c.slug).map((x) => <Link key={x.slug} href={`/trends/${x.slug}`} className="rounded-full border border-white/10 px-4 py-2 text-sm text-zinc-600 hover:border-cyan/50 hover:text-ink">{x.name}</Link>)}
         </div>
