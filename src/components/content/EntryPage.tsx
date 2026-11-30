@@ -26,7 +26,7 @@ export function entryMetadata(group: Group, slug: string): Metadata {
   const e = entry(group, slug);
   if (!e) return {};
   const url = `/${group}/${e.slug}`;
-  const img = e.cover?.src ?? ogImage(e.title, GROUPS[group].kicker);
+  const img = ogImage(e.title, GROUPS[group].kicker);
   return { title: e.title, description: e.description, alternates: { canonical: url }, openGraph: { type: "article", title: e.title, description: e.description, url, images: [img] }, twitter: { card: "summary_large_image", images: [img] } };
 }
 
