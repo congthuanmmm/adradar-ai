@@ -17,6 +17,10 @@ export async function seedStarterWorkspace(userId: string) {
     if (board) await supabaseAdmin.from("board_items").insert(picks.map((i) => ({ board_id: board.id, item_id: i.id, tags: ["starter"] })));
   }
   const ids = Object.values(demo.items).flat().map((i) => i!.id);
-  const { data: template } = await supabaseAdmin.from("teardowns").select("item_id, result").in("item_id", ids).not("result->hook->score", "is", null).order("created_at", { ascending: false }).limit(1).maybeSingle();
+  // Only teardowns made by admin accounts are templates; never copy a customer's work.
+  const admins = (process.env.ADMIN_EMAILS ?? "").split(",").map((s) => s.trim().toLowerCase()).filter(Boolean);
+  const { data: owners } = admins.length ? await supabaseAdmin.from("profiles").select("id").in("email", admins) : { data: [] };
+  if (!owners?.length) return;
+  const { data: template } = await supabaseAdmin.from("teardowns").select("item_id, result").in("user_id", owners.map((o) => o.id)).in("item_id", ids).not("result->hook->score", "is", null).order("created_at", { ascending: false }).limit(1).maybeSingle();
   if (template) await supabaseAdmin.from("teardowns").insert({ user_id: userId, item_id: template.item_id, result: template.result, cost_usd: 0 });
 }
