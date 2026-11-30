@@ -1,7 +1,7 @@
 import { after } from "next/server";
 import { getUser, json } from "@/lib/auth";
 import { supabaseAdmin } from "@/lib/supabase/admin";
-import { ownBoard } from "@/lib/boards";
+import { canAccessBoard } from "@/lib/boards";
 import { backupUrl, r2Enabled, VIDEO_CAP_BYTES } from "@/lib/r2";
 import type { AdData, VideoData } from "@/lib/types";
 
@@ -12,7 +12,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
   const user = await getUser(req);
   if (!user) return json({ error: "Unauthorized" }, 401);
   const { id } = await params;
-  if (!(await ownBoard(user.id, id))) return json({ error: "Not found" }, 404);
+  if (!(await canAccessBoard(user.id, id))) return json({ error: "Not found" }, 404);
   const { itemId, tags } = await req.json().catch(() => ({}));
   const { data: item } = await supabaseAdmin.from("items").select("id, platform, data").eq("id", itemId).maybeSingle();
   if (!item) return json({ error: "Item not found" }, 404);
@@ -40,7 +40,7 @@ export async function DELETE(req: Request, { params }: { params: Promise<{ id: s
   const user = await getUser(req);
   if (!user) return json({ error: "Unauthorized" }, 401);
   const { id } = await params;
-  if (!(await ownBoard(user.id, id))) return json({ error: "Not found" }, 404);
+  if (!(await canAccessBoard(user.id, id))) return json({ error: "Not found" }, 404);
   const itemId = new URL(req.url).searchParams.get("itemId");
   await supabaseAdmin.from("board_items").delete().eq("board_id", id).eq("item_id", itemId);
   return json({ ok: true });

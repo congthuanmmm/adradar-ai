@@ -1,10 +1,13 @@
 import { getUser, json } from "@/lib/auth";
 import { supabaseAdmin } from "@/lib/supabase/admin";
-import { addSpend, overDailyCap } from "@/lib/spend";
+import { addSpend, fallbackGuard, logProviderError, overDailyCap } from "@/lib/spend";
 import { readCache, upsertItems, writeCache } from "@/lib/store";
 import { searchMetaAds } from "@/lib/sources/meta";
 import { searchYouTubeShorts } from "@/lib/sources/youtube";
 import { searchTikTok } from "@/lib/sources/tiktok";
+import { searchReels } from "@/lib/sources/reels";
+import { searchFacebookVideos } from "@/lib/sources/facebook";
+import { searchTikTokAds } from "@/lib/sources/tiktokAds";
 import { expandKeywords, scoreRelevance } from "@/lib/ai/gemini";
 import { COUNTRIES } from "@/lib/site";
 import type { AdData, Item, Platform, VideoData } from "@/lib/types";
@@ -12,7 +15,7 @@ import type { AdData, Item, Platform, VideoData } from "@/lib/types";
 export const runtime = "nodejs";
 export const maxDuration = 300;
 
-const PLATFORMS: Platform[] = ["youtube", "meta", "tiktok"];
+const PLATFORMS: Platform[] = ["youtube", "meta", "tiktok", "reels", "facebook", "tiktok_ads"];
 
 export async function POST(req: Request) {
   const user = await getUser(req);
@@ -93,8 +96,23 @@ export async function POST(req: Request) {
             const seen = new Set<string>();
             list = runs.flatMap((r) => r.videos).filter((v) => !seen.has(v.externalId) && seen.add(v.externalId)).sort((a, b) => (b as VideoData).views - (a as VideoData).views);
             await addSpend("youtube", 0, runs.reduce((s, r) => s + r.units, 0));
+          } else if (p === "reels") {
+            const r = await searchReels(query);
+            list = r.videos; cost = r.costUsd; provider = "apify-reels";
+            await addSpend(provider, cost);
+          } else if (p === "facebook") {
+            const r = await searchFacebookVideos(query);
+            list = r.videos; cost = r.costUsd; provider = "apify-facebook";
+            await addSpend(provider, cost);
+          } else if (p === "tiktok_ads") {
+            const r = await searchTikTokAds(query, country);
+            list = r.ads; cost = r.costUsd; provider = "apify-tiktok-ads";
+            meta.keywordMatch = r.matched;
+            await addSpend(provider, cost);
           } else {
-            const main = await searchTikTok(query, country, 2);
+            const guard = await fallbackGuard();
+            const main = await searchTikTok(query, country, 2, !guard.tripped);
+            await fallbackGuard(main.provider !== "scrapecreators");
             const all = [...main.videos];
             cost = main.costUsd; provider = main.provider;
             let credits = main.credits;
@@ -119,6 +137,7 @@ export async function POST(req: Request) {
         } catch (e) {
           const msg = (e as Error).message;
           sources[p] = { error: msg };
+          await logProviderError(p, msg).catch(() => {});
           send("error", { platform: p, error: msg.includes("quota") ? "YouTube daily quota reached" : "Source temporarily unavailable" });
         }
       });

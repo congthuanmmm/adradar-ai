@@ -1,7 +1,7 @@
 import "server-only";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 
-const cap = () => Number(process.env.DAILY_SPEND_CAP_USD ?? "1");
+const cap = () => Number(process.env.DAILY_SPEND_CAP_USD ?? "4");
 
 async function spendRows() {
   const day = new Date().toISOString().slice(0, 10);
@@ -33,4 +33,27 @@ export async function getState<T>(key: string): Promise<T | null> {
 
 export async function setState(key: string, value: unknown) {
   await supabaseAdmin.from("app_state").upsert({ key, value, updated_at: new Date().toISOString() });
+}
+
+type ProviderError = { at: string; platform: string; error: string };
+
+export async function logProviderError(platform: string, error: string) {
+  const prev = (await getState<ProviderError[]>("provider_errors")) ?? [];
+  await setState("provider_errors", [{ at: new Date().toISOString(), platform, error: error.slice(0, 200) }, ...prev].slice(0, 30));
+}
+
+type Guard = { day: string; total: number; fallback: number; ratio: number; tripped: boolean };
+
+/** Spec rule: if the Apify TikTok fallback serves >10% of today's TikTok searches, pause the fallback until tomorrow. */
+export async function fallbackGuard(usedFallback?: boolean): Promise<Guard> {
+  const day = new Date().toISOString().slice(0, 10);
+  const g0 = await getState<Guard>("fallback_guard");
+  const g = g0?.day === day ? g0 : { day, total: 0, fallback: 0, ratio: 0, tripped: false };
+  if (usedFallback === undefined) return g;
+  g.total++;
+  if (usedFallback) g.fallback++;
+  g.ratio = g.fallback / g.total;
+  g.tripped = g.tripped || (g.total >= 5 && g.ratio > 0.1);
+  await setState("fallback_guard", g);
+  return g;
 }

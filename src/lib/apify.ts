@@ -2,9 +2,33 @@ import "server-only";
 
 const API = "https://api.apify.com/v2";
 
-export async function runActor<T>(actor: string, input: unknown, maxUsd: number, timeoutSecs = 240) {
-  const token = process.env.APIFY_TOKEN;
-  if (!token) throw new Error("APIFY_TOKEN missing");
+const tokens = () => [process.env.APIFY_TOKEN, process.env.APIFY_TOKEN_2].filter(Boolean) as string[];
+
+/** Runs an actor, switching to the backup token when the first account is out of credit or rate limited, and retrying briefly when both are at their concurrent-run limit. */
+export async function runActor<T>(actor: string, input: unknown, maxUsd: number, timeoutSecs = 240): Promise<{ items: T[]; costUsd: number }> {
+  const list = tokens();
+  if (!list.length) throw new Error("APIFY_TOKEN missing");
+  let last: unknown;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    if (attempt) await new Promise((r) => setTimeout(r, 4000 * attempt));
+    let transient = false;
+    for (const token of list) {
+      try {
+        return await runWith<T>(token, actor, input, maxUsd, timeoutSecs);
+      } catch (e) {
+        last = e;
+        const msg = String((e as Error).message);
+        if (!/start (401|402|403|429)/.test(msg)) throw e;
+        // Only a concurrency limit clears by itself; credit or auth errors won't.
+        if (/concurrent-runs-limit|start 429/.test(msg)) transient = true;
+      }
+    }
+    if (!transient) break;
+  }
+  throw last;
+}
+
+async function runWith<T>(token: string, actor: string, input: unknown, maxUsd: number, timeoutSecs: number) {
   const start = await fetch(
     `${API}/acts/${actor}/runs?token=${token}&maxTotalChargeUsd=${maxUsd}&timeout=${timeoutSecs}&waitForFinish=60`,
     { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(input) },

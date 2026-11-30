@@ -15,6 +15,41 @@ const ai = () => (client ??= new GoogleGenAI({ apiKey: process.env.GEMINI_API_KE
 
 const busy = (e: unknown) => /503|429|UNAVAILABLE|high demand|overloaded|RESOURCE_EXHAUSTED/i.test(String((e as Error)?.message ?? e));
 
+const OPENAI_MODEL = process.env.OPENAI_MODEL ?? "gpt-4.1-mini";
+
+function toJsonSchema(s: Schema): Record<string, unknown> {
+  const out: Record<string, unknown> = { type: String(s.type).toLowerCase() };
+  if (s.description) out.description = s.description;
+  if (s.enum) out.enum = s.enum;
+  if (s.items) out.items = toJsonSchema(s.items);
+  if (s.properties) {
+    out.properties = Object.fromEntries(Object.entries(s.properties).map(([k, v]) => [k, toJsonSchema(v)]));
+    out.required = Object.keys(s.properties);
+    out.additionalProperties = false;
+  }
+  return out;
+}
+
+/** Text-only backup when Gemini is overloaded. */
+async function openaiFallback<T>(parts: Part[], schema: Schema, system: string, provider: string) {
+  const r = await fetch("https://api.openai.com/v1/chat/completions", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${process.env.OPENAI_API_KEY}`, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      model: OPENAI_MODEL,
+      temperature: 0.4,
+      messages: [{ role: "system", content: system }, { role: "user", content: parts.map((p) => p.text).join("\n\n") }],
+      response_format: { type: "json_schema", json_schema: { name: "result", strict: true, schema: toJsonSchema(schema) } },
+    }),
+    signal: AbortSignal.timeout(90_000),
+  });
+  if (!r.ok) throw new Error(`AI unavailable (${r.status})`);
+  const j = await r.json();
+  const cost = ((j.usage?.prompt_tokens ?? 0) * 0.4 + (j.usage?.completion_tokens ?? 0) * 1.6) / 1e6;
+  await addSpend(provider === "gemini" ? "openai" : provider.replace("gemini", "openai"), cost, j.usage?.total_tokens ?? 0);
+  return { data: JSON.parse(j.choices[0].message.content) as T, costUsd: cost };
+}
+
 async function generate<T>(preferred: string, parts: Part[], schema: Schema, system: string, provider = "gemini") {
   const chain: [string, number][] = preferred === FAST ? [[FAST, 90_000], [FAST, 90_000]] : [[preferred, 45_000], [FAST, 120_000]];
   let res;
@@ -31,7 +66,10 @@ async function generate<T>(preferred: string, parts: Part[], schema: Schema, sys
       break;
     } catch (e) {
       const retryable = busy(e) || (e as Error)?.name === "AbortError" || (e as Error)?.name === "TimeoutError" || /abort|timeout/i.test(String(e));
-      if (!retryable || i === chain.length - 1) throw e;
+      if (!retryable || i === chain.length - 1) {
+        if (retryable && process.env.OPENAI_API_KEY && parts.every((p) => "text" in p)) return openaiFallback<T>(parts, schema, system, provider);
+        throw e;
+      }
     }
   }
   if (!res) throw new Error("AI unavailable");
@@ -212,4 +250,95 @@ export async function analyzeHook(video: VideoInput, context: string, provider =
       provider,
     ),
   );
+}
+
+export type LandingAnalysis = {
+  summary: string;
+  product: string;
+  price: string;
+  offer: string;
+  page_type: string;
+  structure: { section: string; purpose: string }[];
+  trust_elements: string[];
+  urgency_tactics: string[];
+  missing: string[];
+  ad_to_page_tips: string[];
+  score: number;
+};
+
+export async function analyzeLanding(page: { url: string; text: string }) {
+  return generate<LandingAnalysis>(
+    MODEL,
+    [{ text: `LANDING PAGE URL: ${page.url}\n\nPAGE CONTENT (markdown, may be truncated):\n${page.text.slice(0, 24_000)}` }],
+    {
+      type: Type.OBJECT,
+      properties: {
+        summary: str, product: str,
+        price: { type: Type.STRING, description: "Main price and bundle prices exactly as shown, or 'Not shown'" },
+        offer: { type: Type.STRING, description: "Discounts, bundles, guarantees, free shipping exactly as shown" },
+        page_type: { type: Type.STRING, description: "Product page / Advertorial / Quiz / Listicle / Home page / Lead form / Other" },
+        structure: { type: Type.ARRAY, items: { type: Type.OBJECT, properties: { section: str, purpose: str }, required: ["section", "purpose"] } },
+        trust_elements: strArr, urgency_tactics: strArr, missing: strArr, ad_to_page_tips: strArr,
+        score: { type: Type.INTEGER, description: "Conversion readiness 0-100" },
+      },
+      required: ["summary", "product", "price", "offer", "page_type", "structure", "trust_elements", "urgency_tactics", "missing", "ad_to_page_tips", "score"],
+    },
+    "You are a direct-response CRO strategist reviewing the landing page an ad sends traffic to. Only report prices, offers, review counts and claims that appear in the content; never invent numbers. List the page sections top to bottom (max 10), trust elements, urgency tactics, what is missing that top-converting pages usually have (max 6), and 3-5 tips for matching ad creative to this page. Be honest with the score. English, concise.",
+  );
+}
+
+export type Pattern = {
+  summary: string;
+  common_hooks: { pattern: string; examples: string[] }[];
+  angles: { name: string; share: string; why: string }[];
+  pacing: string;
+  formula: string;
+  differences: string[];
+  briefs: { title: string; hook: string; outline: string[] }[];
+};
+
+export async function synthesizePatterns(teardowns: { label: string; t: Teardown }[]) {
+  return generate<Pattern>(
+    MODEL,
+    [{ text: teardowns.map((x, i) => `#${i + 1} ${x.label}\n${JSON.stringify({ hook: x.t.hook, angle: x.t.angle, pacing: x.t.pacing, offer: x.t.offer, formula: x.t.replicable_formula, pain_points: x.t.pain_points })}`).join("\n\n") }],
+    {
+      type: Type.OBJECT,
+      properties: {
+        summary: str,
+        common_hooks: { type: Type.ARRAY, items: { type: Type.OBJECT, properties: { pattern: str, examples: strArr }, required: ["pattern", "examples"] } },
+        angles: { type: Type.ARRAY, items: { type: Type.OBJECT, properties: { name: str, share: { type: Type.STRING, description: "e.g. 3 of 5 videos" }, why: str }, required: ["name", "share", "why"] } },
+        pacing: str, formula: str, differences: strArr,
+        briefs: { type: Type.ARRAY, items: { type: Type.OBJECT, properties: { title: str, hook: str, outline: strArr }, required: ["title", "hook", "outline"] } },
+      },
+      required: ["summary", "common_hooks", "angles", "pacing", "formula", "differences", "briefs"],
+    },
+    "You compare several winning short-form video teardowns and extract what they share: recurring hook patterns (cite video numbers as examples), angles with how many videos use each, typical pacing, one reusable creative formula, and notable differences. Then write exactly 3 new brief ideas that combine the strongest shared elements, each with a hook and a 4-6 step outline. English, concise.",
+  );
+}
+
+export type TrendLabel = { id: string; relevance: number; kind: "selling" | "channel"; product: string };
+
+/** Splits trend videos into "selling" (pushes a buyable product) vs "channel" (audience-building) and extracts the product. */
+export async function classifyTrends(category: string, items: { id: string; text: string }[]) {
+  if (!items.length) return [] as TrendLabel[];
+  const { data } = await generate<{ labels: TrendLabel[] }>(
+    FAST,
+    [{ text: `Category: "${category}".\n\n${items.map((i) => `[${i.id}] ${i.text.slice(0, 260).replace(/\s+/g, " ")}`).join("\n")}` }],
+    {
+      type: Type.OBJECT,
+      properties: {
+        labels: {
+          type: Type.ARRAY,
+          items: {
+            type: Type.OBJECT,
+            properties: { id: { type: Type.STRING }, relevance: { type: Type.INTEGER }, kind: { type: Type.STRING, enum: ["selling", "channel"] }, product: { type: Type.STRING } },
+            required: ["id", "relevance", "kind", "product"],
+          },
+        },
+      },
+      required: ["labels"],
+    },
+    "For each short video caption: relevance 0-100 to the category for an ecommerce researcher (score < 30 if not English or off-topic). kind = \"selling\" if it promotes a specific product people can buy (shop link, product demo, haul, 'link in bio', discount, TikTok Shop), else \"channel\" (entertainment, tips, vlog, audience building). product = 2-4 word generic English product name for selling videos (e.g. \"led dog collar\"), empty string for channel. Return every id.",
+  );
+  return data.labels;
 }

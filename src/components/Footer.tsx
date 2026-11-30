@@ -1,18 +1,20 @@
 import Link from "next/link";
 import { APP_NAME } from "@/lib/site";
 import { FREE_TOOLS } from "@/lib/freeTools";
+import { PRODUCT_LINKS, SOLUTION_LINKS } from "@/lib/nav";
 
 const COLUMNS: [string, [string, string][]][] = [
-  ["Product", [["/app", "Ad search"], ["/app/boards", "Swipe boards"], ["/app/teardowns", "Teardowns"], ["/pricing", "Pricing"]]],
+  ["Product", [...PRODUCT_LINKS.map((l) => [l.href, l.label] as [string, string]), ["/pricing", "Pricing"]]],
+  ["Solutions", SOLUTION_LINKS.map((l) => [l.href, l.label] as [string, string])],
   ["Free Tools", [...FREE_TOOLS.map((t) => [`/free-tools/${t.slug}`, t.name] as [string, string]), ["/free-tools", "All free tools"]]],
-  ["Resources", [["/#faq", "FAQ"], ["/privacy", "Privacy Policy"], ["/terms", "Terms of Service"]]],
+  ["Resources", [["/guides", "Guides"], ["/support", "Support & FAQ"], ["/support#contact", "Contact us"], ["/developers", "API & MCP"], ["/privacy", "Privacy Policy"], ["/terms", "Terms of Service"]]],
 ];
 
 export default function Footer() {
   return (
     <footer className="border-t border-white/10 bg-[rgba(7,7,12,0.6)] backdrop-blur">
       <div className="mx-auto max-w-7xl px-4 pb-8 pt-16">
-        <div className="grid grid-cols-2 gap-10 md:grid-cols-[1.4fr_1fr_1.2fr_1fr]">
+        <div className="grid grid-cols-2 gap-10 md:grid-cols-[1.3fr_1fr_1fr_1.1fr_1fr]">
           <div className="col-span-2 md:col-span-1">
             <Link href="/" className="flex items-center gap-2 font-display text-xl font-bold">
               <span className="h-2.5 w-2.5 rounded-full bg-gradient-to-br from-cyan to-violet" />
@@ -44,6 +46,9 @@ export default function Footer() {
             <Link href="/pricing" className="rounded-full border border-white/15 px-5 py-2.5 text-sm font-semibold transition-colors duration-150 hover:border-cyan/60 hover:text-cyan">View pricing →</Link>
           </div>
         </div>
+      </div>
+      <div aria-hidden className="pointer-events-none select-none overflow-hidden">
+        <p className="footer-mark mx-auto max-w-7xl px-4 text-center font-display text-[clamp(4.5rem,19vw,17rem)] font-bold uppercase leading-[0.78] tracking-[-0.04em]">{APP_NAME}</p>
       </div>
     </footer>
   );
