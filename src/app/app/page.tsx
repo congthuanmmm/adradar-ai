@@ -11,6 +11,7 @@ import { authFetch } from "@/lib/hooks/useSession";
 import { pagesRunningMap, viewsPerDay } from "@/lib/scaling";
 import { COUNTRIES } from "@/lib/site";
 import type { AdData, Item, Platform, VideoData } from "@/lib/types";
+import { DEMO_QUERIES } from "@/lib/demoQueries";
 
 type Tab = "ads" | "viral" | "tiktok_ads";
 type Status = Record<Platform, "idle" | "loading" | "done" | "error">;
@@ -193,7 +194,7 @@ export default function SearchPage() {
           {!run && (
             <div className="relative mt-4 flex flex-wrap justify-center gap-2 text-sm">
               <span className="py-1 text-zinc-500">Try:</span>
-              {["glow pajama", "spin scrubber", "portable car vacuum", "posture corrector"].map((s) => (
+              {DEMO_QUERIES.slice(0, 4).map((s) => (
                 <button key={s} type="button" disabled={running} onClick={() => search(undefined, s)} className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 transition-colors hover:border-cyan/60 hover:text-ink disabled:opacity-50">
                   {s}
                 </button>

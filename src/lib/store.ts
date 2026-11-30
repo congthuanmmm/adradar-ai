@@ -2,6 +2,7 @@ import "server-only";
 import { createHash } from "crypto";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import type { AdData, Item, Platform, VideoData } from "@/lib/types";
+import { DEMO_QUERIES, isDemoQuery } from "@/lib/demoQueries";
 
 // TikTok CDN image/video links expire after ~24h, so its results must be refetched sooner.
 const TTL_HOURS: Record<Platform, number> = { meta: 48, youtube: 48, tiktok: 20, reels: 20, facebook: 20, tiktok_ads: 20 };
@@ -42,9 +43,6 @@ export async function writeCache(platform: Platform, query: string, country: str
   });
 }
 
-/** Queries ViralOwl ran itself; the guest demo never reveals what customers searched. */
-export const DEMO_QUERIES = ["led dog collar", "glow in the dark pajamas", "posture corrector", "magnetic phone mount", "light up christmas pajamas", "glow pajama"];
-export const isDemoQuery = (q: string) => DEMO_QUERIES.includes(q.trim().toLowerCase());
 
 /** Latest saved results for a curated demo query on every platform, ignoring expiry: powers the no-signup demo search without any data spend. */
 export async function readDemo(query: string, country: string) {
