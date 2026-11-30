@@ -1,0 +1,167 @@
+{
+  "status": "published",
+  "title": "What is hold rate in video ads?",
+  "description": "Hold rate measures how many viewers who stopped on your video ad keep watching. Learn the ThruPlay formula, worked examples, and how to fix a weak body.",
+  "answer": "Hold rate is the share of viewers who keep watching a video ad after the hook stops them. On Meta, buyers usually calculate it as ThruPlays divided by 3-second video plays. If 3,000 people watch 3 seconds and 600 reach a ThruPlay, hold rate is 20%. Meta does not report hold rate directly, so it is a buyer-made metric you build yourself.",
+  "updated": "2026-11-30",
+  "cover": {
+    "src": "/content/glossary/hold-rate-cover.webp",
+    "alt": "Video editing timeline on a computer screen",
+    "width": 1600,
+    "height": 929,
+    "credit": "Photo: Alex Fu / Pexels",
+    "creditUrl": "https://www.pexels.com/photo/adobe-premier-application-screengrab-1188751/"
+  },
+  "sections": [
+    {
+      "heading": "What does hold rate measure?",
+      "paragraphs": [
+        "A video ad has two attention jobs. The hook stops the scroll, which thumb-stop rate or hook rate measures. The body keeps people watching long enough to hear the offer. Hold rate measures the second job, so it tells you whether the middle of your ad works.",
+        "The most common formula on Meta is: hold rate = ThruPlays ÷ 3-second video plays × 100. Meta counts a ThruPlay when a video plays to completion or for at least 15 seconds. For videos shorter than 15 seconds, a ThruPlay counts at 97% of the length. Replays do not count.",
+        "Some buyers use other versions, such as 15-second plays ÷ impressions, or video plays at 50% ÷ 3-second plays. All are buyer conventions. Pick one definition and use it across your account, or your comparisons will mean nothing."
+      ]
+    },
+    {
+      "heading": "Why does hold rate change with video length?",
+      "paragraphs": [
+        "ThruPlay has a 15-second cutoff. A 12-second ad only needs viewers to reach 97% of 12 seconds. A 45-second ad needs them to reach 15 seconds. So short ads often show higher hold rates without being better.",
+        "Compare hold rate only between ads of similar length. If you compare a 10-second cut with a 40-second cut, look at the percentage view metrics instead. Meta's glossary lists video plays at 25%, 50%, 75%, 95% and 100%. TikTok reports 2-second views, 6-second views and views at 25%, 50%, 75% and 100%, along with focused views."
+      ],
+      "image": {
+        "src": "/content/glossary/hold-rate-edit.webp",
+        "alt": "Laptop with video editing software showing a clip timeline",
+        "width": 1600,
+        "height": 1066,
+        "credit": "Photo: Moises  Caro | Photographer / Pexels",
+        "creditUrl": "https://www.pexels.com/photo/close-up-of-macbook-pro-with-video-editing-software-29272604/"
+      }
+    },
+    {
+      "heading": "Worked example: same hook, two bodies",
+      "paragraphs": [
+        "You run one opening on two bodies, both 30 seconds long. Each ad gets 20,000 impressions and 5,000 three-second plays, so thumb-stop rate is 25% for both.",
+        "Body A, a fast product demo, gets 1,250 ThruPlays. Hold rate = 1,250 ÷ 5,000 = 25%. Body B, a long personal story before the product appears, gets 600 ThruPlays. Hold rate = 600 ÷ 5,000 = 12%.",
+        "Body A keeps 650 more viewers past the 15-second mark. If the offer appears at 20 seconds, A puts that offer in front of more than twice as many people, since 1,250 ÷ 600 = 2.08. Keep A, then cut B's story to its strongest 5 seconds and retest."
+      ]
+    },
+    {
+      "heading": "How to read hold rate with other metrics",
+      "paragraphs": [
+        "Hold rate makes the most sense next to the metric before it and the metrics after it."
+      ],
+      "bullets": [
+        "High thumb-stop, low hold: the opening promises something the body does not deliver. Rewrite the second scene so it pays off the hook.",
+        "Low thumb-stop, high hold: the body works. Test new openings on it.",
+        "High hold, low CTR: people watch but do not want to act. Check the offer, the CTA and the price.",
+        "High hold, high CTR, poor cost per purchase: the landing page or checkout loses them."
+      ]
+    },
+    {
+      "heading": "How to improve hold rate",
+      "paragraphs": [
+        "Most hold-rate problems sit in seconds 3 to 10, right after the hook."
+      ],
+      "bullets": [
+        "Pay off the hook in the next shot. If the hook asks a question, answer it fast.",
+        "Show the product working by second 8. Long introductions lose viewers.",
+        "Cut every pause and filler word. Jump cuts keep pace.",
+        "Change the visual every 2 to 3 seconds: a new angle, a close-up, a text callout. This is a buyer convention for short-form pacing.",
+        "Add captions. Many people watch with sound off.",
+        "Move proof earlier: one review or result line before the halfway mark."
+      ],
+      "image": {
+        "src": "/content/glossary/hold-rate-viewer.webp",
+        "alt": "Person watching a video on a smartphone at night",
+        "width": 1600,
+        "height": 1066,
+        "credit": "Photo: Sóc Năng Động / Pexels",
+        "creditUrl": "https://www.pexels.com/photo/young-adult-dining-while-watching-video-on-mobile-34689953/"
+      }
+    },
+    {
+      "heading": "Common hold rate mistakes",
+      "paragraphs": [],
+      "bullets": [
+        "Comparing a 9-second ad with a 40-second ad. Fix: compare similar lengths or use percentage view metrics.",
+        "Calling hold rate a Meta metric. Fix: label it as your own calculation in reports.",
+        "Mixing definitions across team members. Fix: write the formula at the top of the reporting sheet.",
+        "Optimizing hold rate over sales. Fix: an ad that holds viewers but sells nothing is still a loser. Decide on cost per purchase."
+      ]
+    },
+    {
+      "heading": "When to use hold rate",
+      "paragraphs": [
+        "Use hold rate when the hook is already proven and you want to test bodies, edits or lengths. Use it to diagnose a fading ad: if hold rate falls while thumb-stop rate holds, the audience has seen the body too often. Skip it for static images, where no video plays exist."
+      ]
+    },
+    {
+      "heading": "How to study bodies that hold attention",
+      "paragraphs": [
+        "Ads that run for weeks usually have bodies that hold. An AI teardown in ViralOwl gives you the transcript, a shot-by-shot storyboard and the first-three-second breakdown for any saved video, so you can see where a long-running ad shows the product, adds proof and makes the offer, then copy the pacing into your next brief."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is a good hold rate?",
+      "a": "Meta publishes no hold-rate benchmark, and buyers do not agree on one because ThruPlay depends on video length. Use your own account average for ads of similar length as the baseline."
+    },
+    {
+      "q": "Is hold rate the same as retention?",
+      "a": "Close. Retention usually means the full curve of viewers over time. Hold rate is a single number taken at one point, usually the ThruPlay mark."
+    },
+    {
+      "q": "Does Meta report hold rate?",
+      "a": "No. Meta reports ThruPlays and 3-second video plays. Divide them yourself or build a custom column in your reporting tool."
+    },
+    {
+      "q": "How do I calculate hold rate on TikTok?",
+      "a": "A common buyer version is 6-second views ÷ 2-second views, or 100% views ÷ 2-second views for short ads. TikTok does not report hold rate itself."
+    },
+    {
+      "q": "Should hold rate be higher for retargeting?",
+      "a": "Usually, because warm viewers already know the brand. Report prospecting and retargeting hold rates separately so one does not hide the other."
+    },
+    {
+      "q": "Can a short ad have a high hold rate and still fail?",
+      "a": "Yes. A 7-second ad can hold most viewers to the end and still not make the offer clear. Judge by CTR and cost per purchase too."
+    },
+    {
+      "q": "Does hold rate matter for 6-second ads?",
+      "a": "Less. In a 6-second ad, the hook and the offer overlap, so thumb-stop rate, CTR and cost per purchase tell you more."
+    },
+    {
+      "q": "Which part of the ad should I edit first when hold rate is low?",
+      "a": "Seconds 3 to 10. Cut the slowest shot after the hook, show the product sooner and retest the same opening on the new body."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Meta Business Help Center: ThruPlays",
+      "url": "https://www.facebook.com/business/help/471190536725647"
+    },
+    {
+      "label": "Meta Business Help Center: 3-second video plays",
+      "url": "https://www.facebook.com/business/help/743427195703387"
+    },
+    {
+      "label": "Meta Business Help Center: Glossary of ad terms, U to V (video plays at 25% to 100%)",
+      "url": "https://www.facebook.com/business/help/863736740000947"
+    },
+    {
+      "label": "TikTok Ads: Video play metrics",
+      "url": "https://ads.tiktok.com/resources/help/article/video-play"
+    },
+    {
+      "label": "TikTok Ads: All metrics",
+      "url": "https://ads.tiktok.com/resources/help/article/all-metrics"
+    }
+  ],
+  "related": [
+    "glossary/hook",
+    "glossary/thumb-stop-rate",
+    "glossary/ctr",
+    "guides/reverse-engineer-a-viral-video-ad",
+    "answers/what-is-a-good-hook-rate"
+  ]
+}

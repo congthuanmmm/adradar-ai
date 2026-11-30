@@ -1,0 +1,177 @@
+{
+  "status": "published",
+  "title": "What is a UGC ad?",
+  "description": "A UGC ad is a paid ad that looks like a customer filmed it on a phone. Learn the formats, structure, costs, disclosure rules and how to test UGC ads.",
+  "answer": "A UGC ad is a paid ad built from user-generated style content: a customer or hired creator filming a product on a phone, in their own words, usually in vertical video. Brands run these clips on Meta, TikTok and YouTube because they look native to the feed. If the creator is paid or got free product, that connection must be disclosed.",
+  "updated": "2026-11-30",
+  "cover": {
+    "src": "/content/glossary/ugc-cover.webp",
+    "alt": "Creator adjusting a smartphone on a tripod before filming a UGC video",
+    "width": 1600,
+    "height": 1068,
+    "credit": "Photo: Kampus Production / Pexels",
+    "creditUrl": "https://www.pexels.com/photo/woman-arranging-the-smartphone-on-a-tripod-7514815/"
+  },
+  "sections": [
+    {
+      "heading": "What counts as a UGC ad?",
+      "paragraphs": [
+        "UGC stands for user-generated content. In advertising the term has drifted. Strictly, UGC is content a real customer made on their own, such as a review video or an unboxing post. Most UGC ads today come from creators a brand pays to film content in that same handheld, first-person style.",
+        "So a UGC ad has three possible sources. A brand can license an organic customer post. It can commission a creator to shoot new clips. Or it can boost a creator's own post through a format such as TikTok Spark Ads, where the ad runs on the original post and its engagement stays there. The footage looks similar in all three cases. The rights, the disclosure and the reporting differ.",
+        "Common UGC ad formats:"
+      ],
+      "bullets": [
+        "Talking-head testimonial: the creator explains a problem and how the product fixed it.",
+        "Unboxing: first reaction while opening the package.",
+        "Demonstration: hands using the product, filmed close up.",
+        "Before and after: the result first, then the starting point.",
+        "List format: \"3 reasons I switched to this.\"",
+        "Reply to a comment: the creator answers a question shown on screen.",
+        "POV skit: a short scene from the buyer's point of view."
+      ],
+      "image": {
+        "src": "/content/glossary/ugc-creator.webp",
+        "alt": "Creator filming a makeup tutorial on a phone under a ring light",
+        "width": 1600,
+        "height": 1066,
+        "credit": "Photo: Ivan S / Pexels",
+        "creditUrl": "https://www.pexels.com/photo/a-woman-in-blue-long-sleeves-top-applying-makeup-7676472/"
+      }
+    },
+    {
+      "heading": "Why do UGC ads work in the feed?",
+      "paragraphs": [
+        "Platforms tell advertisers to make ads that fit the feed. Meta's creative guidance says video ads should capture attention in the first three seconds and put the key message early. TikTok's creative best practices recommend vertical 9:16 video, at least 720p, content that respects the interface safe zones, and featuring people or creators on screen. A phone-shot clip of a person talking to camera meets most of those points by default.",
+        "Many media buyers also report that UGC beats polished studio ads on cost per purchase for direct-response offers. Treat that as a buyer convention. Neither Meta nor TikTok publishes a rule that UGC outperforms other styles, and plenty of accounts scale with motion graphics or founder videos. Test it in your own account."
+      ]
+    },
+    {
+      "heading": "What is the structure of a UGC ad?",
+      "paragraphs": [
+        "Most UGC ads that run for weeks follow a short, repeatable shape. The lengths below are typical for a 20 to 40 second ad and are buyer conventions, not platform rules."
+      ],
+      "bullets": [
+        "Hook, 0 to 3 seconds: a visual and a line that stop the scroll. See the hook glossary entry for the layers.",
+        "Problem, 3 to 8 seconds: the pain in the creator's words.",
+        "Demo, 8 to 20 seconds: the product doing its job on camera.",
+        "Proof, 20 to 28 seconds: a result, a review, a comparison.",
+        "Offer and CTA, last 5 seconds: price, discount or guarantee, then what to tap."
+      ],
+      "image": {
+        "src": "/content/glossary/ugc-demo.webp",
+        "alt": "Close-up of hands squeezing lotion, the kind of product demo shot used in UGC ads",
+        "width": 1600,
+        "height": 1068,
+        "credit": "Photo: Arina Krasnikova / Pexels",
+        "creditUrl": "https://www.pexels.com/photo/person-squeezing-a-white-cream-tube-6663469/"
+      }
+    },
+    {
+      "heading": "Worked example: cost per usable UGC ad",
+      "paragraphs": [
+        "Say you hire 5 creators at $150 each for one 30-second video plus 3 alternate hooks. That is $750 for 5 bodies and 20 hook variants. Cost per variant is $750 ÷ 20 = $37.50.",
+        "You launch the 5 bodies with their original hooks. After $600 of spend each, Creator A has 15 purchases and Creator B has 8. Cost per purchase is $600 ÷ 15 = $40 for A and $600 ÷ 8 = $75 for B. A is the body to keep. Now test A's three alternate hooks against the original, since only the opening changes and the body is already proven.",
+        "The math also shows why you order alternate hooks up front. A reshoot to add hooks costs another creator fee. Three extra hooks recorded in the same session cost the creator a few minutes."
+      ]
+    },
+    {
+      "heading": "How to check a UGC ad before launch",
+      "paragraphs": [
+        "Run every new clip through the same short checklist. It catches the problems that waste the first $100 of a test."
+      ],
+      "bullets": [
+        "Watch the first 3 seconds with sound off. Does the frame alone show the product or the problem?",
+        "Read the captions. They should match what the creator says and stay inside TikTok's safe zones.",
+        "Check the claim. Anything a customer could not verify, such as \"cures acne\", is a risk for review and for the law.",
+        "Confirm usage rights in writing: platforms, paid use, duration and whether you can edit the footage.",
+        "Add the disclosure. Under the FTC's Endorsement Guides, a material connection such as payment or free product must be disclosed clearly. Meta uses a \"Paid partnership\" label for branded content."
+      ]
+    },
+    {
+      "heading": "Common UGC ad mistakes and how to fix them",
+      "paragraphs": [],
+      "bullets": [
+        "Scripted lines read like an ad. Fix: give the creator bullet points and let them speak in their own words.",
+        "Every creator films the same angle. Fix: assign a different angle per creator, such as price, convenience and results.",
+        "Product appears after 10 seconds. Fix: put the product or its result in the first frame.",
+        "One hook per video. Fix: order 3 alternate openings per shoot.",
+        "No rights for paid use. Fix: add paid-usage terms and a duration to the creator agreement before the shoot."
+      ]
+    },
+    {
+      "heading": "When to use UGC, studio or Spark Ads",
+      "paragraphs": [
+        "Use creator-shot UGC when the product needs a demo or a personal story and you want many variants cheaply. Use studio footage when the product sells on looks, such as jewelry or furniture, and lighting matters. Use a Spark Ad when a creator's organic TikTok post already has traction, because TikTok attributes the paid engagement to the original post and the handle adds social proof.",
+        "Many accounts run all three. The UGC batch finds the angle. Studio footage refreshes it once the angle is proven."
+      ]
+    },
+    {
+      "heading": "How to find UGC ads that work, faster",
+      "paragraphs": [
+        "The quickest research loop starts with ads and videos that already hold attention. ViralOwl's Viral Finder surfaces TikTok, YouTube Shorts, Instagram and Facebook Reels posted in the last 7 days, sorted by views per day. Run an AI teardown on a promising clip to get the hook, transcript and storyboard, then turn it into a creative brief to send to your creators."
+      ],
+      "image": {
+        "src": "/content/answers/how-to-find-winning-facebook-ads-teardown.webp",
+        "alt": "ViralOwl AI teardown of a viral glow-in-the-dark pajama video with a replicable formula, the 3-second hook and a storyboard",
+        "width": 1135,
+        "height": 630,
+        "caption": "A teardown gives you the formula to adapt: hook, storyboard and the reason each shot is there."
+      }
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is a UGC ad the same as an influencer ad?",
+      "a": "Not always. An influencer ad usually relies on the creator's audience and handle. A UGC ad uses the creator's footage, often run from the brand's own page, so the creator's follower count matters less than how well they present the product."
+    },
+    {
+      "q": "How much does a UGC creator cost?",
+      "a": "Rates vary widely by platform, niche and usage rights, and no platform publishes a standard rate. Ask each creator for a quote that lists the number of videos, hook variants, paid-usage duration and revisions."
+    },
+    {
+      "q": "Do UGC ads need a disclosure?",
+      "a": "If the creator was paid, got free product or has another material connection, the FTC expects a clear disclosure. On Meta, branded content uses the Paid partnership label. Check local rules outside the US."
+    },
+    {
+      "q": "How many UGC ads should I test at once?",
+      "a": "TikTok recommends 3 to 5 creatives per ad group. Many buyers test 3 to 5 bodies first, then test new hooks on the winner."
+    },
+    {
+      "q": "Can UGC ads run on YouTube Shorts?",
+      "a": "Yes. The same vertical, phone-shot format fits Shorts placements. Check the length and safe zones for each placement before export."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Meta for Business: Expand your ad creative strategy",
+      "url": "https://www.facebook.com/business/ads/ad-creative"
+    },
+    {
+      "label": "TikTok Ads: Creative best practices for performance ads",
+      "url": "https://ads.tiktok.com/resources/help/article/creative-best-practices"
+    },
+    {
+      "label": "FTC: Endorsement Guides, what people are asking",
+      "url": "https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking"
+    },
+    {
+      "label": "Meta Business Help Center: Paid partnership label",
+      "url": "https://www.facebook.com/business/help/213764212711862"
+    },
+    {
+      "label": "TikTok Ads: About Spark Ads",
+      "url": "https://ads.tiktok.com/resources/help/article/spark-ads"
+    },
+    {
+      "label": "Meta Business Help Center: Cost per purchase",
+      "url": "https://www.facebook.com/business/help/2057725494492853"
+    }
+  ],
+  "related": [
+    "glossary/hook",
+    "glossary/creative-brief",
+    "glossary/spark-ads",
+    "answers/what-makes-a-ugc-ad-convert",
+    "guides/ugc-ad-brief-for-creators"
+  ]
+}

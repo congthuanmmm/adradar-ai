@@ -1,0 +1,179 @@
+{
+  "status": "published",
+  "title": "What is CTR in advertising?",
+  "description": "CTR, or click-through rate, is clicks divided by impressions. Learn link CTR vs CTR (all) on Meta, TikTok clicks, worked math and how to fix a low CTR.",
+  "answer": "CTR, or click-through rate, is the percentage of ad impressions that lead to a click. The formula is clicks divided by impressions, times 100. On Meta, link CTR counts only clicks to your destination, while CTR (all) counts every click, including likes and profile taps. For direct-response ads, link CTR is the version to watch.",
+  "updated": "2026-11-30",
+  "cover": {
+    "src": "/content/glossary/ctr-cover.webp",
+    "alt": "Person tapping a smartphone screen",
+    "width": 1600,
+    "height": 1066,
+    "credit": "Photo: freestocks.org / Pexels",
+    "creditUrl": "https://www.pexels.com/photo/person-holding-sony-android-smartphone-14551/"
+  },
+  "sections": [
+    {
+      "heading": "What does CTR measure?",
+      "paragraphs": [
+        "CTR tells you how often an impression turns into a click. It reflects whether the ad makes people want to know more. It does not tell you whether they buy, which is why CTR sits in the middle of the funnel between attention metrics and cost per purchase.",
+        "Formula: CTR = clicks ÷ impressions × 100. An ad with 20,000 impressions and 240 clicks has a CTR of 240 ÷ 20,000 × 100 = 1.2%."
+      ]
+    },
+    {
+      "heading": "What is the difference between link CTR and CTR (all)?",
+      "paragraphs": [
+        "Meta reports two versions. Link click-through rate is link clicks ÷ impressions. Meta defines link clicks as clicks, swipes or other gestures on links that lead to destinations or experiences the advertiser chose, such as a website or app store.",
+        "CTR (all) is clicks (all) ÷ impressions. Meta says clicks (all) includes link clicks plus clicks on other parts of the ad, such as post likes, comments or shares, clicks to a Facebook Page or Instagram profile, and clicks that expand a photo or video to full screen. CTR (all) is almost always higher than link CTR, and it can make an ad that people only react to look like a winner.",
+        "TikTok splits clicks in a similar way. Its reporting separates clicks from destination clicks, which count clicks that send users to your destination. Use destination clicks when you compare TikTok with Meta link CTR."
+      ]
+    },
+    {
+      "heading": "Worked example: CTR and what it does to cost",
+      "paragraphs": [
+        "Two ads each spend $500 at a $10 CPM, so each gets $500 ÷ $10 × 1,000 = 50,000 impressions.",
+        "Ad A has a link CTR of 1.5%, so 50,000 × 0.015 = 750 link clicks. Cost per link click is $500 ÷ 750 = $0.67. Ad B has a link CTR of 0.6%, so 300 link clicks at $500 ÷ 300 = $1.67 each.",
+        "If both landing pages convert at 3%, A gets 750 × 0.03 = 22.5 purchases and B gets 300 × 0.03 = 9. Cost per purchase is $500 ÷ 22.5 = $22.22 for A and $500 ÷ 9 = $55.56 for B. Same CPM, same page, and CTR alone made A two and a half times cheaper per sale."
+      ],
+      "image": {
+        "src": "/content/glossary/ctr-shopper.webp",
+        "alt": "Woman holding a smartphone and a credit card while shopping online",
+        "width": 1600,
+        "height": 900,
+        "credit": "Photo: Vitaly Gariev / Pexels",
+        "creditUrl": "https://www.pexels.com/photo/woman-shopping-online-with-smartphone-and-card-36764826/"
+      }
+    },
+    {
+      "heading": "What is a good CTR?",
+      "paragraphs": [
+        "Meta and TikTok do not publish CTR benchmarks for advertisers. A common buyer convention for Meta cold traffic treats a link CTR around 1% as acceptable and 2% or more as strong for ecommerce. Those figures are rules of thumb from media buyers. CTR varies with placement, offer and audience temperature, and retargeting audiences usually click more.",
+        "TikTok's Creative Center ranks Top Ads with a relative CTR band such as Top 37%, compared with other ads in the same filters. That band shows how an ad ranks, not its raw CTR, and TikTok notes that Top Ads only includes ads advertisers authorized for display."
+      ],
+      "image": {
+        "src": "/content/glossary/ctr-topads.webp",
+        "alt": "TikTok Creative Center Top Ads dashboard filtered to the United States showing likes, CTR rank and budget for each ad",
+        "width": 1440,
+        "height": 1000,
+        "caption": "TikTok Creative Center Top Ads ranks ads with a relative CTR band and budget level, not raw click data."
+      }
+    },
+    {
+      "heading": "How to check CTR step by step",
+      "paragraphs": [
+        "Run these checks in order. Each one rules out a common reason a CTR number misleads you."
+      ],
+      "bullets": [
+        "Switch to link CTR in your columns for any conversion campaign.",
+        "Compare CTR only within the same placement and audience type.",
+        "Check thumb-stop rate first. If few people watch, few will click.",
+        "Check CTR against cost per purchase. A high CTR with poor sales points to the landing page or a misleading ad.",
+        "Watch CTR over time. A steady decline at stable spend is an early sign of creative fatigue."
+      ]
+    },
+    {
+      "heading": "How to raise CTR",
+      "paragraphs": [
+        "CTR depends on the message after the hook. These changes target the offer and the call to action."
+      ],
+      "bullets": [
+        "State the offer clearly: price, discount or guarantee in the video and the primary text.",
+        "Add a direct call to action in the last seconds and on screen.",
+        "Match the ad to the audience's stage. Cold audiences need the problem, warm ones need the offer.",
+        "Test the first line of primary text. Keep the offer in the opening words, since long text may be shortened on small screens.",
+        "Show the product in use. Viewers click when they can picture the result."
+      ]
+    },
+    {
+      "heading": "Common CTR mistakes",
+      "paragraphs": [
+        "Most CTR problems come from reading the wrong version of the metric or reading it in isolation."
+      ],
+      "bullets": [
+        "Reporting CTR (all) as success. Fix: report link CTR.",
+        "Chasing CTR with clickbait. Fix: check that cost per purchase falls as CTR rises.",
+        "Comparing Meta link CTR with TikTok clicks. Fix: use TikTok destination clicks.",
+        "Ignoring frequency. Fix: if frequency climbs and CTR drops, refresh the creative."
+      ]
+    },
+    {
+      "heading": "When to use CTR",
+      "paragraphs": [
+        "Use CTR to compare messages, offers and calls to action on ads that already stop people. Use thumb-stop rate for openings and hold rate for bodies. Use cost per purchase and ROAS to decide budget. CTR is a diagnostic metric. It helps you find where the ad loses people."
+      ]
+    },
+    {
+      "heading": "How to find high-CTR angles faster",
+      "paragraphs": [
+        "Ads that keep running usually earn their clicks. ViralOwl pulls TikTok Creative Center Top Ads next to running Meta ads in one search, so you can scan the angles, offers and calls to action that already rank, then save them to a swipe board."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is a high CTR always good?",
+      "a": "No. A high CTR with a low conversion rate means the ad attracts the wrong clicks or promises something the page does not deliver."
+    },
+    {
+      "q": "Why is my CTR (all) much higher than link CTR?",
+      "a": "CTR (all) counts every interaction, including reactions, comments and profile taps. Link CTR counts only clicks to your destination."
+    },
+    {
+      "q": "Does CTR affect CPM?",
+      "a": "Meta and TikTok do not publish a formula linking the two. Many buyers observe that ads with stronger engagement tend to deliver more efficiently, but treat that as a convention."
+    },
+    {
+      "q": "What CTR should I expect on TikTok?",
+      "a": "TikTok publishes no benchmark. Track destination clicks ÷ impressions and compare against your own TikTok history."
+    },
+    {
+      "q": "How many impressions do I need before judging CTR?",
+      "a": "Enough for at least a few dozen clicks. With 50 clicks, a single extra click moves CTR by 2% of its value."
+    },
+    {
+      "q": "Does CTR differ between Feed and Reels?",
+      "a": "Usually, because people interact with each placement differently. Compare CTR placement by placement, using the breakdown in your reports."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Meta Business Help Center: CTR (link click-through rate)",
+      "url": "https://www.facebook.com/business/help/877711998984611"
+    },
+    {
+      "label": "Meta Business Help Center: CTR (all)",
+      "url": "https://www.facebook.com/business/help/928745330472862"
+    },
+    {
+      "label": "Meta Business Help Center: Link clicks",
+      "url": "https://www.facebook.com/business/help/659185130844708"
+    },
+    {
+      "label": "Meta Business Help Center: Clicks (all) vs link clicks",
+      "url": "https://www.facebook.com/business/help/674769555983979"
+    },
+    {
+      "label": "Meta Business Help Center: CPM (cost per 1,000 impressions)",
+      "url": "https://www.facebook.com/business/help/753932008002620"
+    },
+    {
+      "label": "TikTok Ads: Basic data metrics",
+      "url": "https://ads.tiktok.com/resources/help/article/basic-data?lang=en"
+    },
+    {
+      "label": "TikTok Creative Center: Top Ads",
+      "url": "https://ads.tiktok.com/business/creativecenter/inspiration/topads/pc/en"
+    },
+    {
+      "label": "Meta Business Help Center: About creative fatigue recommendations",
+      "url": "https://www.facebook.com/business/help/1346816142327858"
+    }
+  ],
+  "related": [
+    "glossary/cpm",
+    "glossary/cpa",
+    "glossary/thumb-stop-rate",
+    "answers/how-to-use-tiktok-creative-center",
+    "guides/facebook-ad-creative-testing-framework"
+  ]
+}

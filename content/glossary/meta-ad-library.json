@@ -1,0 +1,167 @@
+{
+  "status": "published",
+  "title": "What is the Meta Ad Library?",
+  "description": "The Meta Ad Library is Meta's free public search of active ads on Facebook, Instagram and more. See what it shows, how to search it and how to read start dates.",
+  "answer": "The Meta Ad Library is Meta's free, public database of ads running across Facebook, Instagram, Messenger and Meta's other products. Anyone can search active ads by keyword or advertiser without an ad account. Ads about social issues, elections or politics stay searchable after they stop. Marketers use it to see competitors' current creatives, copy, start dates and landing pages.",
+  "updated": "2026-11-30",
+  "cover": {
+    "src": "/content/glossary/meta-ad-library-cover.webp",
+    "alt": "Organized wooden bookshelves under warm light",
+    "width": 1600,
+    "height": 1066,
+    "credit": "Photo: Tima Miroshnichenko / Pexels",
+    "creditUrl": "https://www.pexels.com/photo/books-in-wooden-bookshelves-9572664/"
+  },
+  "sections": [
+    {
+      "heading": "What does the Meta Ad Library include?",
+      "paragraphs": [
+        "Meta built the library for transparency. For all ads, you can search ads that are currently active on Meta products. Meta's business help page says the library includes all active ads and branded content with the paid partnership label.",
+        "Ads about social issues, elections or politics get extra treatment. You can also search them after they stop running, Meta shows extra details such as who paid for them, and Meta keeps them in the library for seven years. Meta notes that new ads and edits can take up to 24 hours to appear. In limited cases, such as serious Community Standards violations or valid government requests, Meta removes ads."
+      ]
+    },
+    {
+      "heading": "How to search the Meta Ad Library step by step",
+      "paragraphs": [],
+      "bullets": [
+        "Go to facebook.com/ads/library.",
+        "Pick a country, or All.",
+        "Choose the ad category. All ads covers commercial ads.",
+        "Type a keyword, such as a product name, or an advertiser's name. Pick the advertiser from the dropdown to see only their ads.",
+        "Narrow results with the filters, such as active status and media type.",
+        "Open an ad's details to see the start date, platforms and other versions."
+      ],
+      "image": {
+        "src": "/content/glossary/meta-ad-library-search.webp",
+        "alt": "Meta Ad Library search results for posture corrector showing active video ads with start dates and multiple versions",
+        "width": 1440,
+        "height": 1000,
+        "caption": "A keyword search in Meta Ad Library shows each ad's start date and when several ads use the same creative."
+      }
+    },
+    {
+      "heading": "How to read start dates and variants",
+      "paragraphs": [
+        "Each ad card shows a line such as \"Started running on\" with a date. That is your best public signal of performance, because advertisers usually stop ads that lose money. When a card says several ads use the same creative and text, the advertiser has launched variations, often for different audiences or placements.",
+        "Worked example: today is November 30. Ad A started running on October 1 and 4 ads use its creative. Ad B started on November 26 with 1 version. Ad A has run 61 days (30 days left in October plus 30 in November, plus the start day), and the advertiser has duplicated it. Ad B is 5 days old and probably a test. Study A for what works and B for what the brand is trying next.",
+        "These are inferences. The library does not show spend, results or ROAS for commercial ads, so a long-running ad is a strong hint, not proof."
+      ],
+      "image": {
+        "src": "/content/glossary/meta-ad-library-dates.webp",
+        "alt": "Person writing dates in a desk calendar",
+        "width": 1600,
+        "height": 1066,
+        "credit": "Photo: RDNE Stock project / Pexels",
+        "creditUrl": "https://www.pexels.com/photo/a-person-writing-on-calendar-6172482/"
+      }
+    },
+    {
+      "heading": "Who uses the Meta Ad Library and why?",
+      "paragraphs": [
+        "Researchers and journalists use it to check political advertising. Marketers use it for three jobs. Media buyers check which hooks and offers competitors keep paying for. Dropshippers check whether a product already has stores advertising it, and how long those ads have lasted. Agencies build a picture of a prospect's current ads before a pitch.",
+        "Worked example for product research: you search \"heated eye mask\" in the United States and find 14 active ads from 6 advertisers. Four of those ads started more than 30 days ago. Four long-running ads out of 14 is 29%, so a solid share of advertisers keep paying for this product. Open those four first, note their angles and prices, then check whether newer ads copy the same angle. If every new ad looks the same, look for a different angle before you test."
+      ]
+    },
+    {
+      "heading": "What can you not see in the Meta Ad Library?",
+      "paragraphs": [
+        "The library is built for transparency, so it leaves out the numbers advertisers would treat as private."
+      ],
+      "bullets": [
+        "Spend, impressions or results for commercial ads.",
+        "Targeting details for commercial ads.",
+        "Stopped commercial ads, which drop out of search once inactive.",
+        "Organic posts, unless they run as ads or carry the paid partnership label as branded content.",
+        "Ads from the last 24 hours, which may not appear yet."
+      ]
+    },
+    {
+      "heading": "Common Meta Ad Library mistakes",
+      "paragraphs": [
+        "These mistakes waste research time or lead to the wrong conclusions."
+      ],
+      "bullets": [
+        "Searching only by keyword. Fix: select the advertiser's Page from the dropdown for a complete list.",
+        "Reading the newest ads first. Fix: scan for the oldest start dates.",
+        "Ignoring the country filter. Fix: some brands run different creatives by market.",
+        "Saving screenshots without dates. Fix: record the start date and URL so you can track the ad later.",
+        "Treating one long-running ad as a winner for you. Fix: test the angle in your own account."
+      ]
+    },
+    {
+      "heading": "When to use the Meta Ad Library vs a spy tool",
+      "paragraphs": [
+        "Use the library when you want one competitor's live ads right now. It is free, official and current. Use an ad spy tool when you research many brands every week, want to sort by running time across a whole niche, or need saving, tagging and team sharing. The data underneath is often the same library."
+      ]
+    },
+    {
+      "heading": "How to research the Ad Library faster",
+      "paragraphs": [
+        "ViralOwl's Ad Search queries running Meta ads and ranks them by days running and variant count, so the ads that have lasted rise to the top instead of the newest ones. Each ad gets a Scaling, Testing, Evergreen or Active label based on those public signals. The free Brand Ads Lookup does this for one brand's domain or Page."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is the Meta Ad Library free?",
+      "a": "Yes. Anyone can search it at facebook.com/ads/library, with or without a Facebook account."
+    },
+    {
+      "q": "Does the Ad Library show ad spend?",
+      "a": "Not for commercial ads. Meta shows extra details, such as who paid, only for ads about social issues, elections or politics."
+    },
+    {
+      "q": "How far back does the Ad Library go?",
+      "a": "For commercial ads, only active ads are searchable. Ads about social issues, elections or politics stay for seven years."
+    },
+    {
+      "q": "Does the Ad Library include Instagram ads?",
+      "a": "Yes. It covers ads running across Meta products, including Instagram. Each ad's details list the platforms it runs on."
+    },
+    {
+      "q": "Can I see an ad's targeting?",
+      "a": "Not for commercial ads. You can infer the audience from the country, language and creative."
+    },
+    {
+      "q": "Why can't I find an ad I just saw?",
+      "a": "New ads and edits can take up to 24 hours to appear, and the ad may have stopped since."
+    },
+    {
+      "q": "Can I download ads from the Meta Ad Library?",
+      "a": "The library is built for viewing. Save the link, start date and a note on the hook, or use a tool that stores a copy for research."
+    },
+    {
+      "q": "Does the Ad Library show ads in every country?",
+      "a": "You can search by country or all countries. Some brands run different creatives by market, so check each country you sell in."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Meta Ad Library",
+      "url": "https://www.facebook.com/ads/library/"
+    },
+    {
+      "label": "Facebook Help Center: About the Ad Library",
+      "url": "https://www.facebook.com/help/259468828226154"
+    },
+    {
+      "label": "Meta Business Help Center: About Meta Ad Library",
+      "url": "https://www.facebook.com/business/help/2405092116183307"
+    },
+    {
+      "label": "Meta Business Help Center: Paid partnership label",
+      "url": "https://www.facebook.com/business/help/213764212711862"
+    },
+    {
+      "label": "ViralOwl Brand Ads Lookup",
+      "url": "https://viralowl.app/free-tools/brand-ads-lookup"
+    }
+  ],
+  "related": [
+    "glossary/ad-spy-tool",
+    "compare/viralowl-vs-meta-ad-library",
+    "answers/how-to-tell-how-long-a-facebook-ad-has-been-running",
+    "answers/how-to-see-competitors-facebook-ads",
+    "guides/find-winning-products-with-meta-ad-library"
+  ]
+}

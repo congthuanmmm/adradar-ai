@@ -1,0 +1,180 @@
+{
+  "status": "published",
+  "title": "What is ROAS in advertising?",
+  "description": "ROAS is revenue from ads divided by ad spend. Learn the formula, how Meta reports purchase ROAS, break-even ROAS math, and when ROAS misleads you.",
+  "answer": "ROAS, or return on ad spend, is the revenue your ads generate divided by what you spent on them. If $1,000 of spend brings $3,000 in attributed sales, ROAS is 3.0, often written 3x. Meta reports it as purchase ROAS. A good ROAS depends on your margins, so calculate your break-even ROAS before judging any campaign.",
+  "updated": "2026-11-30",
+  "cover": {
+    "src": "/content/glossary/roas-cover.webp",
+    "alt": "Calculator with gold coins representing return on ad spend",
+    "width": 1600,
+    "height": 900,
+    "credit": "Photo: crazy motions / Pexels",
+    "creditUrl": "https://www.pexels.com/photo/3d-render-of-calculator-and-coins-12198531/"
+  },
+  "sections": [
+    {
+      "heading": "How do you calculate ROAS?",
+      "paragraphs": [
+        "The formula is simple: ROAS = revenue attributed to ads ÷ ad spend. Meta's Ads Manager calls the purchase version purchase ROAS and defines it as purchase conversion value divided by amount spent. Purchases conversion value is the total value of purchases attributed to your ads, which comes from the value your pixel or Conversions API sends.",
+        "Meta notes that these numbers can include estimated and modeled data. So ROAS in Ads Manager is an attributed figure. It will not match your store's revenue line exactly. Your store counts every order from every source, while Ads Manager counts the purchases it attributes to your ads.",
+        "Example: an ad set spends $2,400 and Meta attributes 60 purchases worth $7,200. ROAS = $7,200 ÷ $2,400 = 3.0."
+      ],
+      "image": {
+        "src": "/content/glossary/roas-dashboard.webp",
+        "alt": "Laptop on a desk showing revenue and spend charts",
+        "width": 1600,
+        "height": 1060,
+        "credit": "Photo: Lukas Blazek / Pexels",
+        "creditUrl": "https://www.pexels.com/photo/turned-on-laptop-computer-577195/"
+      }
+    },
+    {
+      "heading": "What is break-even ROAS?",
+      "paragraphs": [
+        "Break-even ROAS is the ROAS at which ad revenue just covers product costs, fees and the ad spend itself. Below it you lose money on each sale. The formula: break-even ROAS = 1 ÷ contribution margin before ads, where contribution margin is the share of the sale price left after product, shipping, payment fees and other variable costs.",
+        "This is the number to set your targets from. Two stores can both show 2.5x ROAS while one makes money and the other loses it."
+      ]
+    },
+    {
+      "heading": "Worked example: break-even ROAS for a $40 product",
+      "paragraphs": [
+        "Say you sell a product for $40. The product costs $10, shipping costs $6, payment and app fees come to $2, and returns average $2 per order. Variable costs are $10 + $6 + $2 + $2 = $20. Contribution margin before ads is ($40 − $20) ÷ $40 = 50%.",
+        "Break-even ROAS = 1 ÷ 0.50 = 2.0. At 2.0x, $1,000 of spend brings $2,000 in revenue, $1,000 of margin, and the margin pays exactly for the ads.",
+        "Now compare two ad sets. Ad set A shows 2.6x ROAS. Ad set B shows 1.7x. A clears break-even by 0.6. On $1,000 of spend it brings $2,600 in revenue and $1,300 of margin, so profit after ads is $300. B brings $1,700 in revenue and $850 of margin, a $150 loss. B needs a better creative, a higher price or a cheaper product before you scale it."
+      ],
+      "image": {
+        "src": "/content/glossary/roas-margin.webp",
+        "alt": "Business owner calculating costs with receipts and a calculator",
+        "width": 1600,
+        "height": 1066,
+        "credit": "Photo: kaboompics / Pexels",
+        "creditUrl": "https://www.pexels.com/photo/person-holding-oink-calculator-7680744/"
+      }
+    },
+    {
+      "heading": "How to check whether your ROAS is real",
+      "paragraphs": [
+        "Ads Manager ROAS is a starting point. Check it against your store before you raise budgets."
+      ],
+      "bullets": [
+        "Compare attributed purchases in Ads Manager with orders in your store for the same dates.",
+        "Confirm the purchase event sends the order value, currency and no duplicates.",
+        "Note the attribution setting. A longer click window credits more sales to ads.",
+        "Look at blended ROAS too: total store revenue ÷ total ad spend across all channels.",
+        "Recheck against net revenue after refunds and chargebacks, which your store records and your purchase event may not."
+      ]
+    },
+    {
+      "heading": "Common ROAS mistakes and how to fix them",
+      "paragraphs": [],
+      "bullets": [
+        "Using a generic \"good ROAS\" like 3x. Fix: compute break-even from your own margin.",
+        "Judging ROAS during the learning phase. Fix: Meta says performance is less stable in learning, which usually ends after about 50 results in the week after the last significant edit. Wait for it.",
+        "Scaling on a small sample. Fix: a 6x ROAS on 3 purchases is noise. Wait for enough purchases to trust the average.",
+        "Ignoring repeat purchases. Fix: if customers reorder, use first-order margin for break-even and track lifetime value separately.",
+        "Counting retargeting ROAS as new growth. Fix: report prospecting and retargeting ROAS separately."
+      ]
+    },
+    {
+      "heading": "When to use ROAS, CPA or MER",
+      "paragraphs": [
+        "Use ROAS when order values vary, such as a store with bundles or multiple products, because it weighs revenue as well as count. Use CPA when every sale is worth about the same, such as a single product with one price or a lead form. Use MER, or marketing efficiency ratio (total revenue ÷ total marketing spend), when you run several channels and attribution overlaps. MER is a buyer convention and no ad platform reports it.",
+        "In practice, most buyers set a target CPA from break-even ROAS. In the example above, the margin per order before ads is $20, so break-even CPA is $20. A $40 order at a $20 cost per purchase is exactly 2.0x ROAS."
+      ]
+    },
+    {
+      "heading": "How to find creatives that lift ROAS, faster",
+      "paragraphs": [
+        "ROAS moves most when the creative changes, because the creative decides who clicks and what they expect. ViralOwl's Ad Search ranks running Meta ads by days running and variant count and labels them Scaling, Testing, Evergreen or Active. Those labels are heuristics from public Ad Library data, not proof of spend or profit, but an ad still running after 60 days with several variants tells you which angles a competitor keeps paying for."
+      ]
+    }
+  ],
+  "table": {
+    "columns": [
+      "",
+      "ROAS",
+      "CPA",
+      "MER"
+    ],
+    "rows": [
+      [
+        "Formula",
+        "Attributed revenue ÷ ad spend",
+        "Ad spend ÷ conversions",
+        "Total revenue ÷ total marketing spend"
+      ],
+      [
+        "Best for",
+        "Stores with varied order values",
+        "Single price or lead goals",
+        "Multi-channel brands"
+      ],
+      [
+        "Reported in Ads Manager",
+        "Yes, as purchase ROAS",
+        "Yes, as cost per result",
+        "No, calculate it yourself"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "What is a good ROAS?",
+      "a": "Any ROAS above your break-even ROAS is profitable on first purchase. A store with a 50% margin breaks even at 2.0x. A store with a 25% margin needs 4.0x. Calculate yours instead of copying a benchmark."
+    },
+    {
+      "q": "Is ROAS the same as ROI?",
+      "a": "No. ROAS counts revenue against ad spend only. ROI counts profit against total investment, including product costs and overhead."
+    },
+    {
+      "q": "Why is my ROAS in Ads Manager different from Shopify?",
+      "a": "Meta reports attributed purchases using its attribution setting and may include modeled conversions. Your store counts every order regardless of source. Compare both and expect a gap."
+    },
+    {
+      "q": "How do I write ROAS?",
+      "a": "As a ratio (3.0), a multiple (3x) or a percentage (300%). All three mean $3 of revenue per $1 of spend."
+    },
+    {
+      "q": "Does ROAS include refunds?",
+      "a": "Purchase ROAS uses the conversion value your pixel or Conversions API sends for each purchase. If refunds happen later, net revenue is lower than that value, so recheck ROAS against your store's net figures."
+    },
+    {
+      "q": "Should I raise budget when ROAS is high?",
+      "a": "Only after the result holds on enough purchases and outside the learning phase. Raise budget in steps and watch whether CPM and cost per purchase climb as you reach colder audiences."
+    },
+    {
+      "q": "How does ROAS relate to CPA?",
+      "a": "For a fixed order value, ROAS = average order value ÷ CPA. A $60 order at a $20 CPA is 3.0x ROAS. If CPA rises to $30, ROAS falls to 2.0x."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Meta Business Help Center: Purchase ROAS (return on ad spend)",
+      "url": "https://www.facebook.com/business/help/274294333328345"
+    },
+    {
+      "label": "Meta Business Help Center: Purchases conversion value",
+      "url": "https://www.facebook.com/business/help/1736088569845993"
+    },
+    {
+      "label": "Meta Business Help Center: Cost per purchase",
+      "url": "https://www.facebook.com/business/help/2057725494492853"
+    },
+    {
+      "label": "Meta Business Help Center: About the learning phase",
+      "url": "https://www.facebook.com/business/help/112167992830700"
+    },
+    {
+      "label": "Meta Business Help Center: Cost per result",
+      "url": "https://www.facebook.com/business/help/762109693832964"
+    }
+  ],
+  "related": [
+    "glossary/cpa",
+    "glossary/cpm",
+    "glossary/ctr",
+    "glossary/winning-product",
+    "guides/facebook-ad-creative-testing-framework"
+  ]
+}

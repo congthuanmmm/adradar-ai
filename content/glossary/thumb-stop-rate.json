@@ -1,0 +1,172 @@
+{
+  "status": "published",
+  "title": "What is thumb-stop rate in video ads?",
+  "description": "Thumb-stop rate is the share of impressions that watch at least 3 seconds of a video ad. See the formula, worked examples, buyer benchmarks and fixes.",
+  "answer": "Thumb-stop rate is the share of people who stop scrolling to watch the start of your video ad. On Meta, buyers calculate it as 3-second video plays divided by impressions, the same math as hook rate. If 10,000 impressions produce 2,800 three-second plays, thumb-stop rate is 28%. Meta does not report it directly, so you build it as a custom metric.",
+  "updated": "2026-11-30",
+  "cover": {
+    "src": "/content/glossary/thumb-stop-rate-cover.webp",
+    "alt": "Finger touching a phone screen mid-scroll",
+    "width": 1600,
+    "height": 1066,
+    "credit": "Photo: Leandro Alamino / Pexels",
+    "creditUrl": "https://www.pexels.com/photo/a-close-up-photo-of-the-fingers-of-a-person-4278336/"
+  },
+  "sections": [
+    {
+      "heading": "What does thumb-stop rate measure?",
+      "paragraphs": [
+        "The name comes from the gesture. A viewer's thumb is moving through the feed, and your opening makes it stop. Thumb-stop rate measures how often that happens per impression. Most media buyers use thumb-stop rate and hook rate as two names for the same number.",
+        "On Meta, the formula is: thumb-stop rate = 3-second video plays ÷ impressions × 100. Meta defines a 3-second video play as at least 3 seconds of playback, or 97% of the video if it is shorter than 3 seconds. Replays are excluded, and a viewer who watches 2 seconds, rewinds and watches 2 seconds again does not count.",
+        "On TikTok, the closest inputs are the 2-second and 6-second video views TikTok reports. Some buyers compute a TikTok thumb-stop rate as 2-second views ÷ impressions. That is a different window, so never compare a TikTok figure with a Meta figure directly."
+      ],
+      "image": {
+        "src": "/content/glossary/thumb-stop-rate-scroll.webp",
+        "alt": "Close-up of a person scrolling a social feed on a smartphone",
+        "width": 1600,
+        "height": 1066,
+        "credit": "Photo: cottonbro studio / Pexels",
+        "creditUrl": "https://www.pexels.com/photo/a-woman-browsing-on-a-smartphone-6963602/"
+      }
+    },
+    {
+      "heading": "How to calculate thumb-stop rate step by step",
+      "paragraphs": [
+        "You can calculate it from any export, so the steps do not depend on a particular Ads Manager layout."
+      ],
+      "bullets": [
+        "Pick one placement and date range, so you compare like with like.",
+        "Export impressions and 3-second video plays for each ad.",
+        "Divide 3-second plays by impressions and multiply by 100.",
+        "Add ThruPlays to the same sheet and compute hold rate, ThruPlays ÷ 3-second plays, so you see both stages of attention side by side.",
+        "Sort by thumb-stop rate, then check that the top openings also hold a normal hold rate and cost per purchase.",
+        "If you check this daily, save the division as a custom column in your reporting tool."
+      ]
+    },
+    {
+      "heading": "What is a good thumb-stop rate?",
+      "paragraphs": [
+        "Meta publishes no benchmark for this metric. A common buyer convention treats 25 to 30% as healthy for cold traffic on Meta feeds, with 30% or more as strong. Those ranges come from media buyers sharing results and vary by placement, niche and audience.",
+        "The better benchmark is your own account. Compare each new opening against your average for the same placement, format and audience. A Reels-only ad set and a Feed-only ad set will not land in the same range."
+      ]
+    },
+    {
+      "heading": "Worked example: comparing two openings",
+      "paragraphs": [
+        "You test two openings on the same body. Each gets 15,000 impressions.",
+        "Opening A, a close-up of the product mid-use, gets 4,500 three-second plays. Thumb-stop rate = 4,500 ÷ 15,000 = 30%. Opening B, the creator saying hello, gets 2,700. Thumb-stop rate = 2,700 ÷ 15,000 = 18%.",
+        "A stops 1,800 more people. If both openings keep the same share of viewers to the end and convert at the same rate, A delivers 1.67 times as many buyers, since 4,500 ÷ 2,700 = 1.67. In practice, check hold rate and cost per purchase too. An opening that stops people with a misleading frame often loses them two seconds later."
+      ],
+      "image": {
+        "src": "/content/glossary/thumb-stop-rate-hook-analyzer.webp",
+        "alt": "ViralOwl Hook Analyzer result scoring a beet mask TikTok at 85/100 with visual hook, spoken hook and on-screen text breakdown",
+        "width": 900,
+        "height": 660,
+        "caption": "ViralOwl's free Hook Analyzer breaks the first three seconds of a public TikTok into visual hook, spoken hook and on-screen text."
+      }
+    },
+    {
+      "heading": "How to raise thumb-stop rate",
+      "paragraphs": [
+        "Meta advises capturing attention in the first three seconds. TikTok recommends a strong hook at the start and a clear proposition early. These fixes target the first frame and line."
+      ],
+      "bullets": [
+        "Start on motion. A static logo frame gives the thumb nothing to react to.",
+        "Show the product or result in frame one, before any introduction.",
+        "Put a short text hook on screen for viewers watching with sound off.",
+        "Use a pattern break: an unexpected object, an extreme close-up or a sudden action.",
+        "Cut the first second if the creator takes a breath or says hello.",
+        "Test 3 to 5 openings on one proven body instead of new full videos."
+      ]
+    },
+    {
+      "heading": "Common thumb-stop rate mistakes",
+      "paragraphs": [],
+      "bullets": [
+        "Reading it alone. A high thumb-stop rate with a low hold rate means the opening is clickbait. Fix: track both.",
+        "Comparing across placements. Fix: compare Reels with Reels and Feed with Feed.",
+        "Judging after a few hundred impressions. Fix: wait for a few thousand impressions per opening before you call a winner.",
+        "Mixing up impressions and reach. The formula uses impressions, so one person seeing the ad twice counts twice."
+      ]
+    },
+    {
+      "heading": "When to use thumb-stop rate vs other metrics",
+      "paragraphs": [
+        "Use thumb-stop rate to compare openings on the same body. Use hold rate to judge the body. Use CTR to judge whether the message makes people want to act, and cost per purchase to decide which ad to scale. Thumb-stop rate is the earliest signal, so it is the first metric to read and the last one to decide on."
+      ]
+    },
+    {
+      "heading": "How to score an opening before you spend",
+      "paragraphs": [
+        "ViralOwl's free Hook Analyzer takes one public TikTok or YouTube Shorts link and breaks the first 3 seconds into visual hook, spoken hook and on-screen text, with a score. The score is an AI estimate, not a prediction of thumb-stop rate, but it tells you which layer of a competitor's opening does the work before you copy the idea."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is thumb-stop rate the same as hook rate?",
+      "a": "Yes, for most buyers. Both usually mean 3-second video plays divided by impressions on Meta."
+    },
+    {
+      "q": "Does Meta report thumb-stop rate?",
+      "a": "No. Meta reports 3-second video plays and impressions. You divide them yourself or build a custom metric in Ads Manager."
+    },
+    {
+      "q": "Should I use reach or impressions?",
+      "a": "Impressions. The metric asks how often an impression turns into a 3-second view, and Meta reports 3-second plays against impressions."
+    },
+    {
+      "q": "What thumb-stop rate should I target on TikTok?",
+      "a": "TikTok publishes no target. If you use 2-second views ÷ impressions, compare only against your own TikTok history."
+    },
+    {
+      "q": "Does thumb-stop rate matter for image ads?",
+      "a": "No. It needs video plays, so it only applies to video. For static images, read CTR and cost per purchase instead, and judge the image by whether people click."
+    },
+    {
+      "q": "Can a low thumb-stop rate ad still win?",
+      "a": "Yes. If the few people who stop convert well, cost per purchase can beat a high thumb-stop ad. Decide on cost per purchase."
+    },
+    {
+      "q": "Does sound affect thumb-stop rate?",
+      "a": "Often. Many people scroll with sound off, so the first frame and the on-screen text carry the stop. Test a sound-off version of each opening by watching it muted before launch."
+    },
+    {
+      "q": "How fast does thumb-stop rate change after launch?",
+      "a": "It settles once an ad has a few thousand impressions in a stable audience. Early numbers swing because delivery is still exploring who to show the ad to."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Meta Business Help Center: 3-second video plays",
+      "url": "https://www.facebook.com/business/help/743427195703387"
+    },
+    {
+      "label": "Meta for Business: Expand your ad creative strategy",
+      "url": "https://www.facebook.com/business/ads/ad-creative"
+    },
+    {
+      "label": "TikTok Ads: Creative best practices for performance ads",
+      "url": "https://ads.tiktok.com/resources/help/article/creative-best-practices"
+    },
+    {
+      "label": "TikTok Ads: Video play metrics",
+      "url": "https://ads.tiktok.com/resources/help/article/video-play"
+    },
+    {
+      "label": "Meta Business Help Center: Glossary of ad terms",
+      "url": "https://www.facebook.com/business/help/447834205249495"
+    },
+    {
+      "label": "ViralOwl Hook Analyzer",
+      "url": "https://viralowl.app/free-tools/hook-analyzer"
+    }
+  ],
+  "related": [
+    "glossary/hook",
+    "glossary/hold-rate",
+    "glossary/ctr",
+    "answers/what-is-a-good-hook-rate",
+    "guides/write-scroll-stopping-hooks"
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "status": "published",
+  "title": "What is CPA in advertising?",
+  "description": "CPA, or cost per acquisition, is ad spend divided by conversions. Learn how Meta and TikTok report it, break-even CPA math, and how to lower CPA safely.",
+  "answer": "CPA, or cost per acquisition, is what you pay in ad spend for each conversion, usually a purchase or a lead. The formula is amount spent divided by the number of conversions. If $900 brings 30 purchases, CPA is $30. Meta reports it as cost per result or cost per purchase, and TikTok as cost per conversion. Compare CPA with your break-even CPA before you scale.",
+  "updated": "2026-11-30",
+  "cover": {
+    "src": "/content/glossary/cpa-cover.webp",
+    "alt": "Parcel and shopping bag left on a front doorstep after an online order",
+    "width": 1600,
+    "height": 1066,
+    "credit": "Photo: RDNE Stock project / Pexels",
+    "creditUrl": "https://www.pexels.com/photo/brown-box-and-groceries-in-bag-beside-white-wooden-door-7362954/"
+  },
+  "sections": [
+    {
+      "heading": "How is CPA calculated?",
+      "paragraphs": [
+        "Formula: CPA = amount spent ÷ conversions. Meta's cost per result divides amount spent by the number of results for the optimization event you chose. Cost per purchase divides amount spent by purchases attributed to your ads. Meta notes that both can include estimated and modeled conversions.",
+        "TikTok uses the same idea. Its reporting shows cost per conversion, the average amount spent per conversion event your ads drove.",
+        "The acquisition depends on your goal. For a store it is a purchase. For a lead form it is a submitted lead. For an app it is an install or a first purchase. Always state which event you mean, because \"CPA\" alone is ambiguous in a team report."
+      ]
+    },
+    {
+      "heading": "What is break-even CPA?",
+      "paragraphs": [
+        "Break-even CPA is the most you can pay for one sale without losing money on that order. Formula: break-even CPA = average order value × contribution margin before ads.",
+        "Example: your average order is $48. Product, shipping, fees and average returns cost $27. Margin before ads is $48 − $27 = $21, or 43.75%. Break-even CPA = $21. Every purchase that costs more than $21 in ad spend loses money on the first order."
+      ]
+    },
+    {
+      "heading": "Worked example: where CPA comes from",
+      "paragraphs": [
+        "CPA is the product of three earlier numbers: CPM, CTR and conversion rate. CPA = CPM ÷ (1,000 × CTR × conversion rate).",
+        "Say your CPM is $12, link CTR is 1.2% and the landing page converts 2.5% of clicks. CPA = $12 ÷ (1,000 × 0.012 × 0.025) = $12 ÷ 0.3 = $40. That is $19 above the $21 break-even.",
+        "Which lever closes the gap? Raising CTR to 2% gives $12 ÷ 0.5 = $24. Raising conversion rate to 4% instead gives $12 ÷ 0.48 = $25. Doing both gives $12 ÷ 0.8 = $15, under break-even. Lowering CPM to $10 alone only gets you to $33.33. In most ecommerce accounts the creative and the page move CPA more than the auction does."
+      ],
+      "image": {
+        "src": "/content/glossary/cpa-store.webp",
+        "alt": "Laptop surrounded by shopping bags and boxes from online orders",
+        "width": 1600,
+        "height": 1066,
+        "credit": "Photo: Cup of  Couple / Pexels",
+        "creditUrl": "https://www.pexels.com/photo/macbook-pro-with-shopping-bags-and-boxes-on-blue-couch-6956903/"
+      }
+    },
+    {
+      "heading": "How to check CPA step by step",
+      "paragraphs": [
+        "Use the same order every time you review an ad set."
+      ],
+      "bullets": [
+        "Confirm the optimization event matches the result you count.",
+        "Check that the ad set has left the learning phase. Meta says it usually exits after about 50 results in the week after the last significant edit.",
+        "Compare Ads Manager purchases with store orders for the same dates.",
+        "Break CPA into CPM, CTR and conversion rate to find the weak step.",
+        "Compare CPA with break-even CPA, then with your target CPA."
+      ]
+    },
+    {
+      "heading": "How to lower CPA",
+      "paragraphs": [
+        "Work on the step with the biggest gap first."
+      ],
+      "bullets": [
+        "Weak CTR: test new hooks and clearer offers on the same body.",
+        "Weak conversion rate: match the landing page headline to the ad's promise and cut steps from checkout.",
+        "High CPM: broaden the audience and use more placements.",
+        "Low order value: add bundles or quantity breaks, which raises break-even CPA.",
+        "Rising CPA on an old ad: check frequency and creative fatigue, then refresh the creative."
+      ],
+      "image": {
+        "src": "/content/glossary/cpa-checkout.webp",
+        "alt": "Person entering card details on a laptop to complete an online purchase",
+        "width": 1600,
+        "height": 1068,
+        "credit": "Photo: Leeloo The First / Pexels",
+        "creditUrl": "https://www.pexels.com/photo/hand-holding-a-card-8938663/"
+      }
+    },
+    {
+      "heading": "Common CPA mistakes",
+      "paragraphs": [
+        "Each of these leads to scaling the wrong ad set or killing a good one."
+      ],
+      "bullets": [
+        "Judging CPA after 3 or 4 conversions. Fix: wait for a larger sample before you decide.",
+        "Editing ad sets daily. Fix: Meta treats significant edits as a reason to re-enter learning, so batch your changes.",
+        "Using one CPA target for every product. Fix: set break-even CPA per product or per average order.",
+        "Ignoring repeat purchases. Fix: if customers reorder, you can accept a higher first-order CPA, but track lifetime value to prove it.",
+        "Comparing modeled CPA with store CPA. Fix: note which source each number comes from."
+      ]
+    },
+    {
+      "heading": "When to use CPA vs ROAS",
+      "paragraphs": [
+        "Use CPA when each conversion has about the same value: one product, one price, or leads. Use ROAS when order values vary, since a $30 CPA on a $40 order and a $30 CPA on a $200 order are very different results. The two connect. With the 43.75% margin above, break-even ROAS is 1 ÷ 0.4375 = 2.29, and a $48 order ÷ 2.29 = $21, the same ceiling as the break-even CPA."
+      ]
+    },
+    {
+      "heading": "How to find creatives that bring CPA down",
+      "paragraphs": [
+        "Since CTR and conversion rate usually move CPA most, the fastest wins come from better ads. ViralOwl's Ad Search shows which Meta ads in your niche have run longest and have the most variants, and an AI teardown lists the hook, pain points, objections and offer behind each one. Use those to write the next test instead of guessing."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is CPA the same as cost per result?",
+      "a": "Cost per result is Meta's name for CPA on whatever result your ad set optimizes for. If that result is a purchase, cost per result and cost per purchase match."
+    },
+    {
+      "q": "What is a good CPA?",
+      "a": "Any CPA below your break-even CPA is profitable on the first order. There is no universal good CPA, because margins and prices differ."
+    },
+    {
+      "q": "Is CPA the same as CAC?",
+      "a": "Close. CAC, or customer acquisition cost, usually counts all marketing and sales costs per new customer. CPA usually counts only ad spend per conversion."
+    },
+    {
+      "q": "Why is my CPA higher on weekends?",
+      "a": "CPM, CTR and conversion rate all shift by day. Check them by day of week before you change budgets."
+    },
+    {
+      "q": "How many conversions do I need before I trust CPA?",
+      "a": "More is better. Meta uses about 50 results per week as the point where an ad set usually leaves learning, which is a sensible minimum before you judge a stable CPA."
+    },
+    {
+      "q": "Should I use cost cap bidding to control CPA?",
+      "a": "It can help hold CPA, but it can also limit delivery. Test it on one ad set while a control runs on the default bidding."
+    },
+    {
+      "q": "Does a lower CPA always mean a better ad?",
+      "a": "Not when order values differ. An ad with a $25 CPA on $80 orders beats one with a $20 CPA on $40 orders. Check ROAS or margin per order as well."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Meta Business Help Center: Cost per result",
+      "url": "https://www.facebook.com/business/help/762109693832964"
+    },
+    {
+      "label": "Meta Business Help Center: Cost per purchase",
+      "url": "https://www.facebook.com/business/help/2057725494492853"
+    },
+    {
+      "label": "Meta Business Help Center: About the learning phase",
+      "url": "https://www.facebook.com/business/help/112167992830700"
+    },
+    {
+      "label": "Meta Business Help Center: CPM (cost per 1,000 impressions)",
+      "url": "https://www.facebook.com/business/help/753932008002620"
+    },
+    {
+      "label": "TikTok Ads: Basic data metrics",
+      "url": "https://ads.tiktok.com/resources/help/article/basic-data?lang=en"
+    },
+    {
+      "label": "Meta Business Help Center: About creative fatigue recommendations",
+      "url": "https://www.facebook.com/business/help/1346816142327858"
+    }
+  ],
+  "related": [
+    "glossary/roas",
+    "glossary/cpm",
+    "glossary/ctr",
+    "glossary/creative-fatigue",
+    "guides/facebook-ad-creative-testing-framework"
+  ]
+}

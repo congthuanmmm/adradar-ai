@@ -1,0 +1,173 @@
+{
+  "status": "published",
+  "title": "What is creative fatigue in ads?",
+  "description": "Creative fatigue is when an audience sees one ad so often that results drop and costs rise. Learn Meta's fatigue statuses, the math and how to refresh ads.",
+  "answer": "Creative fatigue happens when an audience has seen the same ad so many times that people stop engaging and your cost per result rises. Meta shows a Creative fatigue status when an ad's cost per result is at least twice that of your past ads. The fix is a materially different creative or a larger audience, not small edits to the same ad.",
+  "updated": "2026-11-30",
+  "cover": {
+    "src": "/content/glossary/creative-fatigue-cover.webp",
+    "alt": "Woman lying on a couch looking at her phone in a dim room",
+    "width": 1600,
+    "height": 1066,
+    "credit": "Photo: RDNE Stock project / Pexels",
+    "creditUrl": "https://www.pexels.com/photo/a-woman-using-a-smartphone-6669811/"
+  },
+  "sections": [
+    {
+      "heading": "What is creative fatigue?",
+      "paragraphs": [
+        "Every ad wears out. The first time someone sees it, the hook is new. By the sixth time, they scroll past. Meta's definition: creative fatigue occurs when an audience has seen the same creative too many times, people may be less likely to engage, and that can lead to a higher cost per result.",
+        "Fatigue is about the creative and the audience together. The same video can be fatigued in a small retargeting audience and still fresh in a broad prospecting one."
+      ]
+    },
+    {
+      "heading": "How does Meta flag creative fatigue?",
+      "paragraphs": [
+        "Meta can show fatigue in the Delivery column of Ads Manager for eligible ad sets. It considers recent exposures of the ad's image or video, including exposures from other campaigns on your Page, plus the ad's cost per result."
+      ],
+      "bullets": [
+        "Creative limited: cost per result is higher than your past ads, but less than twice as high.",
+        "Creative fatigue: cost per result is at least twice as high as your past ads.",
+        "Before launch, Meta may warn you if fatigue is likely in the first 7 days.",
+        "The feature only covers ad sets with one creative and excludes Advantage+ catalog ads, dynamic creative and Advantage+ app campaigns."
+      ],
+      "image": {
+        "src": "/content/glossary/creative-fatigue-meta.webp",
+        "alt": "Meta Business Help Center article explaining creative fatigue and how it relates to cost per result",
+        "width": 1100,
+        "height": 900,
+        "caption": "Meta's own help article ties creative fatigue to rising cost per result when an audience sees the same creative too often."
+      }
+    },
+    {
+      "heading": "Worked example: spotting fatigue before Meta does",
+      "paragraphs": [
+        "Most accounts need to catch fatigue earlier, and many ad sets are not eligible for Meta's status. Track these numbers week by week for each ad.",
+        "Week 1: $1,400 spend, 70 purchases, so CPA = $1,400 ÷ 70 = $20. Frequency 1.6, link CTR 1.8%. Week 3: $1,400 spend, 50 purchases, CPA = $28. Frequency 2.9, link CTR 1.3%. Week 5: $1,400 spend, 35 purchases, CPA = $40. Frequency 4.1, link CTR 0.9%.",
+        "CPA doubled from $20 to $40, which would match Meta's Creative fatigue threshold if your past ads averaged $20. The warning signs came two weeks earlier: frequency climbed from 1.6 to 2.9 and CTR fell by more than a quarter, from 1.8% to 1.3%. That is the moment to launch the next creative."
+      ]
+    },
+    {
+      "heading": "What are the signs of creative fatigue?",
+      "paragraphs": [
+        "Look for these together. One metric moving alone can be noise."
+      ],
+      "bullets": [
+        "Frequency rising week over week. Meta defines frequency as impressions ÷ reach.",
+        "Link CTR falling while spend stays flat.",
+        "Thumb-stop rate dropping, which shows the opening has lost its pull.",
+        "CPM rising for the same audience.",
+        "Cost per result climbing for 3 or more days in a row.",
+        "Comments repeating \"I keep seeing this ad\"."
+      ]
+    },
+    {
+      "heading": "How to fix creative fatigue",
+      "paragraphs": [
+        "Meta's own recommendations are to create a new ad with an image or video that is materially different, expand the audience, or try Advantage+ creative where it applies. Meta also notes that keeping the original ad active instead of pausing it may maximize results."
+      ],
+      "bullets": [
+        "New hook, same body: the cheapest refresh. Change the first 3 seconds only.",
+        "New angle: same product, different reason to buy, such as price instead of results.",
+        "New creator or format: a fresh face or a switch from talking head to demo.",
+        "Broader audience: more people who have not seen the ad yet.",
+        "Rotate in a backlog: keep 3 to 5 tested creatives ready so fatigue never leaves you empty."
+      ],
+      "image": {
+        "src": "/content/glossary/creative-fatigue-scroll.webp",
+        "alt": "Hands holding a smartphone in a dim room, scrolling past content",
+        "width": 1600,
+        "height": 1066,
+        "credit": "Photo: Craig Adderley / Pexels",
+        "creditUrl": "https://www.pexels.com/photo/person-using-smartphone-1670035/"
+      }
+    },
+    {
+      "heading": "Common creative fatigue mistakes",
+      "paragraphs": [],
+      "bullets": [
+        "Changing the text and calling it new. Fix: Meta asks for a materially different image or video.",
+        "Pausing the old ad the day a new one launches. Fix: let both run and let delivery shift.",
+        "Launching dozens of tiny variations. Fix: Meta warns that too many active ads can reduce delivery per ad. Test fewer, more different creatives.",
+        "Blaming fatigue during the learning phase. Fix: early cost swings are normal in learning. Wait for stable delivery before you judge.",
+        "Ignoring retargeting frequency. Fix: small warm audiences tire fastest, so refresh them more often."
+      ]
+    },
+    {
+      "heading": "When to refresh vs when to replace",
+      "paragraphs": [
+        "Refresh with a new hook when CTR and thumb-stop rate drop but hold rate and conversion rate stay steady. The body still works, so only the opening is tired. Replace the whole creative when every metric falls together, or when Meta shows Creative fatigue. The angle has run its course in that audience.",
+        "Buyer convention: many teams plan a new creative every 2 to 4 weeks per active ad set at meaningful spend. That cadence is a rule of thumb, so set yours from your own fatigue curves."
+      ]
+    },
+    {
+      "heading": "How to keep a pipeline of fresh creatives",
+      "paragraphs": [
+        "The cure for fatigue is a steady supply of new angles. ViralOwl's Watchlist checks up to 3 competitors weekly and alerts you when a brand launches a burst of new variants, which often means they found a fresh angle. Save those ads to a swipe board, run an AI teardown and turn the hook variants into your next brief."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "What frequency causes creative fatigue?",
+      "a": "Meta publishes no single frequency limit. Fatigue depends on audience size, creative and offer. Watch the trend in frequency next to CTR and CPA."
+    },
+    {
+      "q": "Does creative fatigue happen on TikTok?",
+      "a": "Yes, the same idea applies. TikTok recommends running 3 to 5 creatives per ad group and refreshing them with materially different versions."
+    },
+    {
+      "q": "How long does a creative last?",
+      "a": "It varies with spend and audience size. A high-spend ad in a small audience can tire in days. An evergreen ad in a broad audience can last months."
+    },
+    {
+      "q": "Is creative fatigue the same as ad fatigue?",
+      "a": "Most buyers use the terms interchangeably. Meta's help pages use creative fatigue."
+    },
+    {
+      "q": "Does Advantage+ creative prevent fatigue?",
+      "a": "Meta lists it as one fix. It creates variations from a single image or video, and Meta says it applies to traffic or sales campaigns with a website destination."
+    },
+    {
+      "q": "Can an old creative come back?",
+      "a": "Often, after a break or in a new audience. Rest it for a few weeks and retest it against a current winner."
+    },
+    {
+      "q": "Should I raise the budget on a fatigued ad?",
+      "a": "No. More budget pushes the same creative to the same tired audience faster. Launch a materially different creative first, then shift budget to it."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Meta Business Help Center: About creative fatigue recommendations",
+      "url": "https://www.facebook.com/business/help/1346816142327858"
+    },
+    {
+      "label": "Meta Business Help Center: Frequency",
+      "url": "https://www.facebook.com/business/help/1546570362238584"
+    },
+    {
+      "label": "Meta Business Help Center: About ad volume",
+      "url": "https://www.facebook.com/business/help/2720085414702598"
+    },
+    {
+      "label": "Meta Business Help Center: About the learning phase",
+      "url": "https://www.facebook.com/business/help/112167992830700"
+    },
+    {
+      "label": "Meta Business Help Center: Cost per result",
+      "url": "https://www.facebook.com/business/help/762109693832964"
+    },
+    {
+      "label": "TikTok Ads: Creative best practices for performance ads",
+      "url": "https://ads.tiktok.com/resources/help/article/creative-best-practices"
+    }
+  ],
+  "related": [
+    "glossary/hook",
+    "glossary/cpa",
+    "glossary/swipe-file",
+    "guides/scale-winning-ads-with-new-hooks",
+    "answers/how-many-creatives-to-test-per-ad-set"
+  ]
+}
