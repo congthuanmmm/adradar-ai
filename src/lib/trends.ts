@@ -94,21 +94,22 @@ export const trendThumbKey = (id: string) => `trends/${id.replace(/[^\w-]/g, "_"
 async function backupThumbs(rows: { id: string; platform: string; data: { thumbnail?: string; thumbKey?: string } }[]) {
   if (!r2Enabled()) return;
   let used = await bucketBytes().catch(() => HARD_CAP_BYTES);
-  for (const r of rows) {
-    if (r.platform === "youtube" || !r.data.thumbnail) continue;
+  const todo = rows.filter((r) => r.platform !== "youtube" && r.data.thumbnail);
+  const one = async (r: (typeof todo)[number]) => {
     const key = trendThumbKey(r.id);
     try {
       if (!(await exists(key))) {
-        if (used >= HARD_CAP_BYTES) break;
-        const { bytes, type } = await download(r.data.thumbnail, { maxBytes: 3 * 1024 * 1024, timeoutMs: 20_000 });
-        await r2().send(new PutObjectCommand({ Bucket: BUCKET, Key: key, Body: bytes, ContentType: type.startsWith("image/") ? type : "image/jpeg" }));
+        const { bytes, type } = await download(r.data.thumbnail!, { maxBytes: 3 * 1024 * 1024, timeoutMs: 10_000 });
+        if (used + bytes.length > HARD_CAP_BYTES) return;
         used += bytes.length;
+        await r2().send(new PutObjectCommand({ Bucket: BUCKET, Key: key, Body: bytes, ContentType: type.startsWith("image/") ? type : "image/jpeg" }));
       }
       r.data.thumbKey = key;
     } catch {
       // keep the original CDN link; the card falls back to a placeholder if it has expired
     }
-  }
+  };
+  for (let i = 0; i < todo.length; i += 8) await Promise.all(todo.slice(i, i + 8).map(one));
 }
 
 type Row = { id: string; category: string; platform: string; kind: "selling" | "channel"; views: number; product: string | null; data: Omit<TrendVideo, "id" | "category" | "platform" | "kind" | "views" | "product" | "ads">; ads: TrendAds | null; scanned_at: string };
