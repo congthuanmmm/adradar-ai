@@ -13,7 +13,7 @@ import { APP_NAME, SITE_URL, TAGLINE } from "@/lib/site";
 
 const compare: [string, boolean, string][] = [
   ["Running Meta ads with days running and variants", true, "Yes"],
-  ["Breakout TikTok and YouTube Shorts from the last 14 days", true, "No"],
+  ["Breakout TikTok and YouTube Shorts from the last 7 days", true, "No"],
   ["AI teardown of hook, script and storyboard", true, "No"],
   ["Ready-to-shoot creative briefs", true, "No"],
   ["Swipe boards with public share links", true, "Sometimes"],
@@ -57,7 +57,7 @@ export default function Home() {
               </span>
             </h1>
             <p className="word-in mt-7 max-w-2xl text-lg text-zinc-500" style={{ "--d": "1.1s" } as React.CSSProperties}>
-              AdRadar finds <span className="text-ink">running Meta ads</span> and <span className="text-ink">14-day viral TikTok, Shorts and Reels</span> for any product, then turns them into <span className="text-ink">briefs you can shoot</span>.
+              AdRadar finds <span className="text-ink">running Meta ads</span> and <span className="text-ink">7-day viral TikTok, Shorts and Reels</span> for any product, then turns them into <span className="text-ink">briefs you can shoot</span>.
             </p>
             <div className="word-in mt-10 w-full" style={{ "--d": "1.3s" } as React.CSSProperties}>
               <HeroSearch />

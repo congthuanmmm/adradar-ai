@@ -183,7 +183,7 @@ export default function AgentDemo() {
             />
             <div className="sr-only">
               <p>ChatGPT called AdRadar and answered: Facebook ads worth studying, by days running: Family Christmas Pajamas – Schnauzer (48 days, family bonding), Capybara Christmas Lights (47 days), Maltese Matching Pajamas (42 days, 5 ad variations), Tipsy Elves (32 days, seasonal discounts). These are potential winners, not verified profitable ads.</p>
-              <p>Viral Instagram Reels from the last 14 days: Hello Kitty pajamas 376K views, Harry Potter pajamas 295K, Grinch pajamas 222K. The Harry Potter teardown formula: normal pajamas, clap, lights off, glowing pajamas, call to action.</p>
+              <p>Viral Instagram Reels from the last 7 days: Hello Kitty pajamas 376K views, Harry Potter pajamas 295K, Grinch pajamas 222K. The Harry Potter teardown formula: normal pajamas, clap, lights off, glowing pajamas, call to action.</p>
               <p>Three hooks to test: a curiosity reveal when the lights go off, a gift reaction when kids see the pajamas glow, and a humor hook where the room goes dark and the pajamas glow while dancing. Suggested test: three 12–15 second UGC videos at $20 per day each for 3 days.</p>
             </div>
             </div>
@@ -198,7 +198,7 @@ export default function AgentDemo() {
             {phase >= 2 && (
               <div className="animate-[fadeUp_.4s_ease-out] overflow-x-auto rounded-xl border border-white/10 bg-black/20">
                 <p className="px-4 pt-3 text-xs text-zinc-500">
-                  {D.search.results} results from {D.search.sources} sources · top viral, last 14 days
+                  {D.search.results} results from {D.search.sources} sources · top viral, last 7 days
                 </p>
                 <table className="mt-2 w-full min-w-[420px] text-left text-sm">
                   <thead className="text-xs text-zinc-500">

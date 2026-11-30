@@ -3,7 +3,7 @@ import Header from "@/components/Header";
 import { GUIDES } from "@/lib/marketing";
 
 const title = "Ad Research Guides for Media Buyers and Dropshippers";
-const description = "Practical guides on finding winning products in the Meta Ad Library, 14-day viral video research, writing hooks, creative briefs and competitor monitoring.";
+const description = "Practical guides on finding winning products in the Meta Ad Library, 7-day viral video research, writing hooks, creative briefs and competitor monitoring.";
 export const metadata = { title, description, alternates: { canonical: "/guides" }, openGraph: { title, description, url: "/guides" } };
 
 export default function Guides() {

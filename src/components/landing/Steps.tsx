@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import MacCursor from "@/components/landing/MacCursor";
 
 const STEPS = [
-  ["Find", "Running Meta ads and 14-day viral TikTok, Shorts and Reels for any product, in one feed scored for relevance.", "/images/walk-find.webp", "AdRadar search results with viral videos and running ads", 3484],
+  ["Find", "Running Meta ads and 7-day viral TikTok, Shorts and Reels for any product, in one feed scored for relevance.", "/images/walk-find.webp", "AdRadar search results with viral videos and running ads", 3484],
   ["Tear down", "AI watches the video and maps the hook, transcript, storyboard, pain points, objections and offer.", "/images/walk-teardown.webp", "AdRadar AI teardown with hook breakdown and storyboard", 3553],
   ["Brief", "Get hook variations, a shot-by-shot script, CTA and ad copy written for your own product.", "/images/walk-brief.webp", "AdRadar creative brief with hooks, script and ad copy", 2527],
 ] as const;

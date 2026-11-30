@@ -27,6 +27,7 @@ export type TrendVideo = {
   url: string;
   title: string;
   thumbnail?: string;
+  thumbKey?: string;
   creator: string;
   publishedAt: string;
   likes: number;

@@ -147,7 +147,7 @@ export default function SearchPage() {
               <h1 id="tool-title" className="mx-auto mt-3 max-w-2xl font-display text-[clamp(1.8rem,3.6vw,2.8rem)] font-bold leading-tight">
                 Find winning ads and <span className="text-grad">viral videos</span> for any product
               </h1>
-              <p className="mx-auto mt-3 max-w-xl text-sm text-zinc-600 md:text-base">One search scans Meta Ad Library, TikTok Creative Center and 14-day viral TikTok, Shorts and Reels.</p>
+              <p className="mx-auto mt-3 max-w-xl text-sm text-zinc-600 md:text-base">One search scans Meta Ad Library, TikTok Creative Center and 7-day viral TikTok, Shorts and Reels.</p>
             </>
           )}
           {run && <h1 id="tool-title" className="sr-only">Ad search</h1>}
@@ -179,7 +179,7 @@ export default function SearchPage() {
               ["Searches left", me ? String(me.search_credits) : "–"],
               ["Teardowns left", me ? String(me.teardown_credits) : "–"],
               ["Sources per search", "6"],
-              ["Viral window", "14 days"],
+              ["Viral window", "7 days"],
             ].map(([k, v]) => (
               <div key={k} className="lift rounded-2xl border border-white/10 bg-white/[0.03] p-4">
                 <dt className="text-xs text-zinc-500">{k}</dt>
@@ -195,7 +195,7 @@ export default function SearchPage() {
           <section aria-labelledby="start" className="mt-6 rounded-2xl border border-zinc-200 bg-surface p-5">
             <h2 id="start" className="font-display text-lg font-semibold">How it works</h2>
             <ol className="mt-3 grid gap-3 text-sm text-zinc-600 sm:grid-cols-3">
-              <li><span className="font-medium text-ink">1. Search a product.</span> One search scans Meta ads, TikTok Creative Center, and 14-day viral TikTok, Shorts and Reels. Uses 1 search credit.</li>
+              <li><span className="font-medium text-ink">1. Search a product.</span> One search scans Meta ads, TikTok Creative Center, and 7-day viral TikTok, Shorts and Reels. Uses 1 search credit.</li>
               <li><span className="font-medium text-ink">2. Tear down a winner.</span> Click AI teardown on any video for hook, transcript, storyboard and angles. Uses 1 teardown credit.</li>
               <li><span className="font-medium text-ink">3. Save and brief.</span> Save to a swipe board, generate a creative brief, or compare 3+ teardowns for shared patterns.</li>
             </ol>
@@ -205,7 +205,7 @@ export default function SearchPage() {
         <div className="mt-6 flex flex-wrap items-center gap-2 border-b border-zinc-200 text-sm">
           {(["viral", "ads", "tiktok_ads"] as Tab[]).map((t) => (
             <button key={t} onClick={() => (setTab(t), history.replaceState(null, "", `/app?tab=${t}`))} className={`-mb-px border-b-2 px-3 py-2 ${tab === t ? "border-ink font-medium" : "border-transparent text-zinc-500"}`}>
-              {t === "viral" ? `Viral Videos · 14 days (${viral.length})` : t === "ads" ? `Meta Ads (${ads.length})` : `TikTok Ads (${ttAds.length})`}
+              {t === "viral" ? `Viral Videos · 7 days (${viral.length})` : t === "ads" ? `Meta Ads (${ads.length})` : `TikTok Ads (${ttAds.length})`}
             </button>
           ))}
           <div className="ml-auto flex items-center gap-3 pb-2 text-xs text-zinc-600">

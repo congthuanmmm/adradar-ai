@@ -4,7 +4,7 @@ export type NavLink = { href: string; label: string; desc: string };
 
 export const PRODUCT_LINKS: NavLink[] = [
   { href: "/features/ad-search", label: "Ad Search", desc: "Running Meta & TikTok ads with days running and variants" },
-  { href: "/features/viral-finder", label: "Viral Finder", desc: "Breakout TikTok, Shorts and Reels from the last 14 days" },
+  { href: "/features/viral-finder", label: "Viral Finder", desc: "Breakout TikTok, Shorts and Reels from the last 7 days" },
   { href: "/features/ai-teardown", label: "AI Teardown", desc: "Hook, script, storyboard and angle of any video" },
   { href: "/features/creative-brief", label: "Creative Brief", desc: "Shoot-ready briefs and multi-video patterns" },
   { href: "/features/swipe-boards", label: "Swipe Boards", desc: "Save, tag, share and export your research" },

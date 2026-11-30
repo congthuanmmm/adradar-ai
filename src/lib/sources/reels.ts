@@ -10,7 +10,7 @@ type RawReel = {
   display_uri?: string; thumbnail_url?: string;
 };
 
-/** Instagram Reels from the last 14 days matching a keyword (Apify). */
+/** Instagram Reels from the last 7 days matching a keyword (Apify). */
 export async function searchReels(query: string) {
   const { items, costUsd } = await runActor<RawReel>("patient_discovery~instagram-search-reels", { query, maxPages: 1 }, 0.05, 150);
   const cutoff = Date.now() / 1000 - VIRAL_WINDOW_DAYS * 86400;

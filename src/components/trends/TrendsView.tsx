@@ -23,11 +23,22 @@ function Chip({ on, onClick, children }: { on: boolean; onClick: () => void; chi
   );
 }
 
+function Thumb({ src, title }: { src?: string; title: string }) {
+  const [broken, setBroken] = useState(false);
+  // eslint-disable-next-line @next/next/no-img-element
+  if (src && !broken) return <img src={src} alt="" loading="lazy" referrerPolicy="no-referrer" onError={() => setBroken(true)} className="h-full w-full object-cover" />;
+  return (
+    <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-cyan/15 via-white/[0.03] to-violet-500/15 p-6 text-center">
+      <p className="line-clamp-4 text-sm text-zinc-600">{title || "Preview unavailable"}</p>
+    </div>
+  );
+}
+
 function Card({ v }: { v: TrendVideo }) {
   return (
     <article className="flex flex-col overflow-hidden rounded-xl border border-white/10 bg-white/[0.03]">
       <a href={v.url} target="_blank" rel="noopener noreferrer" className="relative block aspect-[9/12] bg-white/5">
-        {v.thumbnail && <img src={v.thumbnail} alt="" loading="lazy" referrerPolicy="no-referrer" className="h-full w-full object-cover" />}
+        <Thumb src={v.thumbnail} title={v.title} />
         <span className="absolute left-2 top-2 rounded-full bg-black/70 px-2 py-0.5 text-xs">{PLATFORM_LABEL[v.platform] ?? v.platform}</span>
         <span className={`absolute right-2 top-2 rounded-full px-2 py-0.5 text-xs font-medium ${v.kind === "selling" ? "bg-lime-400/90 text-black" : "bg-violet-500/90 text-white"}`}>
           {v.kind === "selling" ? "Selling" : "Channel"}
@@ -89,7 +100,7 @@ export default function TrendsView({ initial }: { initial: Data }) {
         <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0" role="group" aria-label="Video type">
           {KINDS.map((k) => <Chip key={k.id} on={kind === k.id} onClick={() => setKind(k.id)}>{k.label}</Chip>)}
         </div>
-        {data.scannedAt && <p className="text-xs text-zinc-600">Updated {new Date(data.scannedAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}</p>}
+        {data.scannedAt && <p className="text-xs text-zinc-600">Updated {new Date(data.scannedAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })} · refreshed weekly</p>}
       </div>
 
       {groups.map(({ c, items }) => {
