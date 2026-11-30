@@ -44,19 +44,19 @@
       "heading": "Worked example: hook rate and hold rate together",
       "paragraphs": [
         "Say you test two hooks on the same 25-second body, each with 20,000 impressions.",
-        "Hook A gets 6,000 three-second plays, a 30% hook rate, and 900 ThruPlays, a 15% hold rate. Hook B gets 4,400 three-second plays, a 22% hook rate, and 1,540 ThruPlays, a 35% hold rate. A stops more people. B keeps more of the people it stops, and it ends with more viewers who saw the offer.",
-        "Read the gap as a diagnosis. A high hook rate with a low hold rate usually means the opening promises something the next scene does not deliver. A low hook rate with a high hold rate means the body works and the opening needs new first frames. Click-through rate and cost per purchase pick the final winner."
+        "Hook A gets 6,000 three-second plays, a 30% hook rate, and 900 ThruPlays, a 15% hold rate. Hook B gets 4,400 three-second plays, a 22% hook rate, and 1,540 ThruPlays, a 35% hold rate. A stops more people. B keeps more of them and ends with 1,540 viewers who watched at least 15 seconds, against A's 900.",
+        "The gap between the two rates points to the problem. A high hook rate with a low hold rate usually means the opening promises something the next scene does not deliver. A low hook rate with a high hold rate means the body works and the opening needs new first frames. Click-through rate and cost per purchase pick the final winner."
       ]
     },
     {
       "heading": "How to test video ad hooks",
       "paragraphs": [
         "Keep the body of the ad the same and swap only the first 3 seconds. One shoot can give you five or more hook variants, and you know any change in results came from the opening. TikTok suggests 3 to 5 creatives per ad group, which fits a test of 3 to 5 hooks.",
-        "On Meta, adding a new ad to an ad set is a significant edit that restarts the learning phase, which usually ends after about 50 results in the week after the last significant edit. Launch every variant at once."
+        "On Meta, adding a new ad to an ad set is a significant edit that restarts the learning phase, which usually ends after about 50 results in the week after the last significant edit. Launch every variant on the same day so you reset learning once."
       ],
       "bullets": [
         "Write 3 to 5 hooks of different types for one angle.",
-        "Edit each onto the same body and launch them together in one ad set.",
+        "Edit each onto the same body and put them in one ad set.",
         "Leave the ad set alone until it exits learning.",
         "Rank by hook rate, confirm with hold rate and cost per purchase, then write new hooks of the winning type."
       ]
@@ -66,10 +66,10 @@
       "bullets": [
         "Opening on a logo or a slow pan. Show the product or the problem in the first frame and move the logo to the end card.",
         "Text hidden under the app's buttons. TikTok tells advertisers to keep content inside the UI safe zone. Preview the export on a phone first.",
-        "Too many words on screen. TikTok recommends 5 to 10 words per second for text overlays, so a 3-second opener holds 15 to 30 words at most.",
+        "Too many words on screen. TikTok recommends 5 to 10 words per second for text overlays, so keep a 3-second opener under 30 words.",
         "A hook the body never pays off. Viewers who feel tricked drop off, and your hold rate shows it.",
         "Testing hooks that look alike. TikTok says creatives with big differences work better when testing, so change the hook type or first frame.",
-        "Running one hook until it wears out. Meta flags Creative fatigue when an ad's cost per result reaches twice that of your past ads. Have the next hooks ready."
+        "Running one hook until it wears out. Have the next hooks edited before Ads Manager shows Creative fatigue."
       ]
     },
     {
@@ -77,7 +77,7 @@
       "paragraphs": [
         "Long-running ads in the Meta Ad Library and the Top Ads page in TikTok Creative Center show you openings that already hold attention in your niche. Top Ads lists only ads that advertisers have authorized for display, so treat it as a sample of what works.",
         "ViralOwl's AI Teardown splits a video's hook into its visual, spoken and on-screen text layers, scores it and writes three alternative hooks. The free Hook Analyzer breaks down and scores the hook of one TikTok or YouTube Shorts link a day; sign in to see its rewritten hooks.",
-        "If you need a first draft, the free AI Hook Generator writes 10 opening lines, 3 marketing angles and 2 Meta ad copies for a product you describe, three times a day without an account."
+        "For a first draft, the free AI Hook Generator writes 10 opening lines, 3 marketing angles and 2 Meta ad copies for a product you describe, three times a day. Without an account you see 5 of the hooks and 1 ad copy; sign in to see all of them."
       ]
     }
   ],
@@ -100,7 +100,7 @@
     },
     {
       "q": "Why does a hook stop working after a few weeks?",
-      "a": "The audience has seen it too often. Meta calls this creative fatigue and flags it in Ads Manager when an ad's cost per result reaches twice that of your past ads. Swap in a new hook on the same body before you rebuild the whole ad."
+      "a": "The audience has seen it too often. Meta calls this creative fatigue. For ad sets with one creative, Ads Manager shows a Creative fatigue status when an ad's cost per result reaches twice that of your past ads. Swap in a new hook on the same body before you rebuild the whole ad."
     }
   ],
   "sources": [
