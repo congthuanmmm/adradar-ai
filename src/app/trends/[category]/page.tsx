@@ -50,7 +50,7 @@ export default async function Page({ params }: { params: Promise<{ category: str
         </div>
         <ol className="mt-10 space-y-3">
           {list.map((v, i) => (
-            <li key={v.id} className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+            <li key={v.id} className="min-w-0 rounded-2xl border border-white/10 bg-white/[0.03] p-5">
               <div className="flex flex-wrap items-baseline gap-x-3 text-sm text-zinc-500">
                 <span className="font-display text-cyan">#{i + 1}</span>
                 <span>{TREND_PLATFORMS.find((p) => p.id === v.platform)?.label}</span>
@@ -58,7 +58,7 @@ export default async function Page({ params }: { params: Promise<{ category: str
                 <span>{v.kind === "selling" ? "Selling a product" : "Channel growth"}</span>
                 {v.creator ? <span>@{v.creator}</span> : null}
               </div>
-              <a href={v.url} target="_blank" rel="nofollow noopener" className="mt-2 block font-medium text-ink hover:text-cyan">{v.title.slice(0, 160) || "Untitled video"}</a>
+              <a href={v.url} target="_blank" rel="nofollow noopener" className="mt-2 block break-words font-medium text-ink [overflow-wrap:anywhere] hover:text-cyan">{v.title.slice(0, 160) || "Untitled video"}</a>
               {i < FREE_TREND_PREVIEW && v.product ? <p className="mt-1 text-sm text-zinc-600">Product: {v.product}{v.ads?.active ? ` · ${v.ads.active} running Facebook ads from ${v.ads.stores} stores` : ""}</p> : null}
             </li>
           ))}
