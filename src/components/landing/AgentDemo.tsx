@@ -40,6 +40,8 @@ export default function AgentDemo() {
 
   const video = useRef<HTMLVideoElement>(null);
   const win = useRef<HTMLDivElement>(null);
+  const [paused, setPaused] = useState(true);
+  const toggle = () => { const v = video.current; if (!v) return; if (v.paused) v.play().catch(() => {}); else v.pause(); };
   const feed = useRef<HTMLDivElement>(null);
   const recorded = client.id === "chatgpt";
 
@@ -153,7 +155,12 @@ export default function AgentDemo() {
             <span className="h-3 w-3 rounded-full bg-[#FEBC2E]" />
             <span className="h-3 w-3 rounded-full bg-[#28C840]" />
             <span className="ml-3 text-xs text-zinc-500">{client.name} · AdRadar connected</span>
-            <button type="button" onClick={() => { play(); video.current?.play().catch(() => {}); }} className="ml-auto rounded-full border border-white/10 px-3 py-1 text-xs text-zinc-600 transition-colors hover:text-ink">
+            {recorded && (
+              <button type="button" onClick={toggle} className="ml-auto rounded-full border border-white/10 px-3 py-1 text-xs text-zinc-600 transition-colors hover:text-ink">
+                {paused ? "Play" : "Pause"}
+              </button>
+            )}
+            <button type="button" onClick={() => { play(); video.current?.play().catch(() => {}); }} className={`${recorded ? "" : "ml-auto "} rounded-full border border-white/10 px-3 py-1 text-xs text-zinc-600 transition-colors hover:text-ink`}>
               Replay
             </button>
           </div>
@@ -167,7 +174,9 @@ export default function AgentDemo() {
               muted
               playsInline
               preload="metadata"
-              onClick={(e) => { const v = e.currentTarget; if (v.paused) v.play().catch(() => {}); else v.pause(); }}
+              onClick={toggle}
+              onPlay={() => setPaused(false)}
+              onPause={() => setPaused(true)}
               aria-label="Screen recording: ChatGPT uses the AdRadar connector to find Facebook ads for light-up Christmas pajamas and suggest 3 hooks"
               className="block aspect-[1280/838] w-full cursor-pointer bg-white will-change-transform"
             />
@@ -178,7 +187,7 @@ export default function AgentDemo() {
             </div>
             </div>
           ) : (
-          <div ref={feed} tabIndex={0} aria-label="Assistant conversation" className="flex h-[260px] flex-col gap-4 overflow-y-auto p-4 [scrollbar-width:none] md:p-6 [&::-webkit-scrollbar]:hidden" aria-live="polite">
+          <div ref={feed} tabIndex={0} aria-label="Assistant conversation" className="flex h-[260px] flex-col [&>*]:shrink-0 gap-4 overflow-y-auto p-4 [scrollbar-width:none] md:p-6 [&::-webkit-scrollbar]:hidden" aria-live="polite">
             <div className={`ml-auto min-h-[3rem] max-w-xl self-end rounded-2xl px-4 py-3 text-[15px] text-ink ${client.font}`} style={{ background: client.bubble }}>
               {D.prompt.slice(0, Math.max(typed, 0))}
               {phase === 0 && typed < D.prompt.length && <span className="ml-0.5 inline-block h-4 w-[2px] translate-y-0.5 animate-pulse bg-ink" />}
@@ -240,8 +249,7 @@ export default function AgentDemo() {
         <code className="rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2 font-mono text-xs text-zinc-800">https://adradar-ai.vercel.app/api/mcp</code>
         <Link href="/developers" className="text-cyan hover:underline">Connect in 2 minutes ›</Link>
         <p className="text-xs text-zinc-500">
-          {recorded ? "Click the video to pause. " : ""}
-          {recorded
+                    {recorded
             ? "Real screen recording of ChatGPT with AdRadar connected over OAuth, Nov 30, 2026. Trimmed and sped up."
             : `Replay of a real AdRadar MCP session recorded ${D.recordedAt}. Live results change daily.`}
         </p>
