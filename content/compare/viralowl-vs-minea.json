@@ -21,6 +21,15 @@
       ]
     },
     {
+      "heading": "What does each AI analysis cost?",
+      "paragraphs": [
+        "Both tools meter AI work per month, so compare the allowance you will actually use.",
+        "Minea Starter costs $49 a month for 10 AI ad analyses and 10 AI transcripts, which works out to $4.90 per analysis if you use all ten. Premium raises that to 50 for $99, about $1.98 each, and Business removes the cap at $199.",
+        "ViralOwl's listed Starter plan is $29 a month for 150 searches and 40 AI teardowns, about $0.73 per teardown. Pro lists 400 searches and 120 teardowns for $59, and Agency lists 1,200 searches and 400 teardowns for $149. One ViralOwl teardown already includes the transcript, storyboard, hook, offer and angle, where Minea counts the AI analysis and the AI transcript separately.",
+        "Two caveats. ViralOwl's paid plans are on a waitlist, so today you can only use the free trial. And the per-unit math ignores what each price also buys: Minea's plans include shop data, supplier search and a free .store domain, and ViralOwl includes no product sourcing."
+      ]
+    },
+    {
       "heading": "Where Minea is stronger",
       "bullets": [
         "Product sourcing: Minea links products in ads to suppliers on AliExpress and Amazon. ViralOwl has no sourcing.",
@@ -38,6 +47,24 @@
         "Creative production: AI Teardown gives a scene-by-scene storyboard with timestamps and three rewritten hooks, and you can turn any teardown into a brief. Multi-Video Pattern finds the shared formula across 3 to 10 videos. Minea caps AI ad analysis and transcripts at 10 a month on Starter and 50 on Premium.",
         "Transparent signals: ViralOwl's Scaling, Testing and Evergreen labels come from run time, variants and Pages running, which you can check yourself in the Meta Ad Library.",
         "Teams and clients: team workspaces, read-only share links, CSV export, a REST API and an MCP server for Claude, ChatGPT or Cursor. Minea's FAQ forbids sharing one subscription."
+      ]
+    },
+    {
+      "heading": "How each tool fits a weekly workflow",
+      "paragraphs": [
+        "A dropshipper on Minea Premium might start the day with the daily niche lists, filter ads by activity or spend, open a shop to see its top ads, then follow the supplier link to AliExpress or Amazon. Minea's homepage also offers a one-click Shopify store build and an image search that finds ads from a product screenshot.",
+        "A media buyer on ViralOwl starts from the creative. The Watchlist checks up to three competitors every Monday and flags bursts of new ads and ads that pass 30 days. Ad Search sorts results by days running, Viral Finder adds TikTok, Shorts and Reels from the last 7 days, and the buyer runs an AI Teardown on the two strongest videos. Generate brief returns 8 hook variations, a 20 to 40 second shot-by-shot script and 3 ad copy variants, and a read-only board link goes to the client or editor.",
+        "ViralOwl's public Trends pages cover six categories, from beauty to Christmas gifts, and refresh weekly. Each lists the most-viewed short videos of the last 7 days, splits them into selling and channel videos, and shows the Facebook ads running for each product."
+      ]
+    },
+    {
+      "heading": "What to check during a free trial",
+      "bullets": [
+        "Search the same three products in both tools, in the country you sell in, and count the results you would actually use.",
+        "Open one ad in each tool and check the numbers against the Meta Ad Library. Run time and variants should match; spend estimates have no public source to check.",
+        "Run an AI analysis on the same video in both and ask your editor which output they could shoot from.",
+        "Plan your allowance. ViralOwl's trial gives 3 searches and 2 AI teardowns, and Minea deducts credits for searches, ad views and detail pages.",
+        "Read the cancellation terms. Minea's FAQ says it does not issue refunds."
       ]
     },
     {
@@ -123,6 +150,14 @@
     {
       "q": "Which is better for agencies?",
       "a": "ViralOwl has team workspaces, separate boards per client and read-only share links that clients open without a login. Minea's FAQ forbids sharing one subscription, so plan on one Minea account per person."
+    },
+    {
+      "q": "Does ViralOwl help you find products to sell?",
+      "a": "Partly. ViralOwl has no supplier search or store data. Its Trends pages flag which viral videos sell a product and how many Facebook ads run for it, and Ad Search shows how many Pages push the same ad copy."
+    },
+    {
+      "q": "Does ViralOwl have a Chrome extension?",
+      "a": "No. ViralOwl runs in the browser, and its three free tools work without an account. Minea offers a Chrome extension alongside its web app."
     }
   ],
   "sources": [
@@ -157,6 +192,18 @@
     {
       "label": "Facebook Help Center: What is the Meta Ad Library?",
       "url": "https://www.facebook.com/help/259468828226154"
+    },
+    {
+      "label": "ViralOwl video trends (weekly, by category)",
+      "url": "https://viralowl.app/trends"
+    },
+    {
+      "label": "ViralOwl Creative Brief feature",
+      "url": "https://viralowl.app/features/creative-brief"
+    },
+    {
+      "label": "ViralOwl Watchlist feature",
+      "url": "https://viralowl.app/features/watchlist"
     }
   ],
   "related": [
