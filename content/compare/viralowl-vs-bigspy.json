@@ -1,0 +1,231 @@
+{
+  "status": "published",
+  "title": "ViralOwl vs BigSpy: multi-platform ad library or creative research?",
+  "description": "ViralOwl vs BigSpy compared on price, ad platforms, quotas, AI video analysis, viral short videos, briefs and teams, using each tool's public pricing pages.",
+  "answer": "BigSpy is a multi-platform ad library covering up to 11 ad networks, with a free plan and paid plans from $69 a month ($49 billed yearly) as of November 30, 2026. ViralOwl ranks running Meta ads by days running and variants, finds short videos from the last 7 days and turns a video into a brief. Pick BigSpy for wide network coverage, ViralOwl for creative briefs.",
+  "updated": "2026-11-30",
+  "cover": {
+    "src": "/content/compare/viralowl-vs-bigspy-cover.webp",
+    "alt": "Illustration of a globe surrounded by floating ad cards from many channels, linked by thin network lines",
+    "width": 1376,
+    "height": 768
+  },
+  "sections": [
+    {
+      "heading": "What do BigSpy and ViralOwl do?",
+      "paragraphs": [
+        "BigSpy describes itself as an ad library covering 11 major platforms, including Facebook, Instagram, TikTok, YouTube, Google, X, Pinterest and AppLovin, plus product data from 40 ecommerce sites such as Shopify and Amazon. It says its database holds more than 1 billion creatives. Ad cards show popularity, impressions, duration and the date the ad was last seen. Paid plans add creative downloads, video copy recognition, AI video analysis, a Creative to AI Prompt tool, tracked creatives and followed Pages and domains.",
+        "ViralOwl covers fewer networks and goes deeper on each creative. Ad Search ranks running Facebook and Instagram ads from the Meta Ad Library by days running, with variant count and Pages running on each card, and a TikTok Ads tab lists TikTok Creative Center top ads. Viral Finder adds organic TikTok, YouTube Shorts, Instagram Reels and Facebook Reels from the last 7 days. A teardown explains a video's hook, storyboard, offer and angle, and Generate brief turns it into a script."
+      ]
+    },
+    {
+      "heading": "How much do BigSpy and ViralOwl cost?",
+      "paragraphs": [
+        "BigSpy's pricing page lists five plans as of November 30, 2026. Free covers Facebook ads with 10 searches a day, 5 video analyses a month and 20 tracked creatives. Starter is $69 a month for Facebook, Instagram and limited AppLovin ecommerce access. Growth is $159 and adds Google, YouTube, X, TikTok and Pangle. Scale is $399 for 5 seats with Growth quotas per seat. Ultimate is $499 and adds Pinterest, Yahoo and Unity for all 11 platforms. Yearly billing lowers these to $49, $119, $299 and $399 a month, paid up front.",
+        "ViralOwl's free option is a trial of 3 searches and 2 AI teardowns, with no card. Starter ($29 a month), Pro ($59) and Agency ($149) are listed but open only through a waitlist. Its Hook Generator, Hook Analyzer and Brand Ads Lookup work without an account."
+      ],
+      "image": {
+        "src": "/content/compare/viralowl-vs-bigspy-pricing.webp",
+        "alt": "BigSpy pricing page listing Starter at $69, Growth at $159, Scale at $399 and Ultimate at $499 per month with platform icons per plan",
+        "width": 1440,
+        "height": 1000,
+        "caption": "BigSpy pricing page, monthly billing, captured November 30, 2026."
+      }
+    },
+    {
+      "heading": "Which BigSpy plan do you actually need?",
+      "paragraphs": [
+        "Start from the networks you buy on. If you only run Facebook and Instagram, Starter covers both. If TikTok is part of your mix, you need Growth, because Starter does not include TikTok. That jump is $159 − $69 = $90 a month, or $119 − $49 = $70 a month on yearly billing.",
+        "Then check the AI quota. Starter includes 60 video analyses a month and Growth 150. At $69, Starter works out to $69 ÷ 60 = $1.15 per analysis if you use every one; Growth at $159 is $159 ÷ 150 = $1.06. ViralOwl's listed Starter is $29 for 40 teardowns, about $0.73 each, and Pro is $59 for 120, about $0.49 each.",
+        "These figures compare AI quotas only. BigSpy's searches are unlimited from Starter up, and its price also buys more ad networks. ViralOwl counts searches too, but each teardown includes the transcript, storyboard, hook score and rewritten hooks in one result."
+      ]
+    },
+    {
+      "heading": "Where BigSpy is stronger",
+      "bullets": [
+        "Network coverage: up to 11 ad platforms, including Google, YouTube, X, Pinterest, Pangle, AppLovin, Yahoo and Unity. ViralOwl covers Meta ads and TikTok Creative Center top ads.",
+        "A free plan with no paid subscription: 10 searches a day on Facebook ads, plus 5 video analyses a month.",
+        "Unlimited searches on every paid plan, and creative downloads from 50 a day on Starter.",
+        "App and game research: playable ads and pre-registration landing pages from Starter, plus TikTok mini app rankings and mini game ad charts from Growth.",
+        "Product and domain data: domain analysis, domain advertisers and TikTok Shop ads from Growth, plus product intelligence from 40 ecommerce sites.",
+        "Availability: you can buy BigSpy today, while ViralOwl's paid plans are on a waitlist."
+      ]
+    },
+    {
+      "heading": "Where ViralOwl is stronger",
+      "bullets": [
+        "Organic breakouts: Viral Finder searches four short-video platforms for the last 7 days and ranks by views per day. BigSpy's pricing page lists ad networks only.",
+        "Public weekly trend pages: six categories, from beauty to Christmas gifts, list the most-viewed short videos of the last 7 days and label each as selling a product or building a channel.",
+        "From research to brief: AI Teardown and Generate brief give an editor a storyboard and script, and Multi-Video Pattern finds what 3 to 10 saved videos share.",
+        "Teams and clients: team workspaces, read-only share links, CSV export, a REST API and an MCP server for Claude, ChatGPT or Cursor."
+      ],
+      "image": {
+        "src": "/content/compare/viralowl-vs-bigspy-trends.webp",
+        "alt": "ViralOwl public trends page filtered to Home and kitchen, showing the most-viewed short videos of the last 7 days with view counts and platform labels",
+        "width": 1440,
+        "height": 1000,
+        "caption": "ViralOwl's public weekly trends page, Home and kitchen category."
+      }
+    },
+    {
+      "heading": "How to judge an ad from any library",
+      "paragraphs": [
+        "BigSpy cards show popularity, impressions, duration and last-seen date; ViralOwl cards show days running, variants and Pages running. Neither shows spend for commercial Meta ads, because Meta publishes spend ranges only for ads about social issues, elections or politics. Buyers read these fields with a few conventions."
+      ],
+      "bullets": [
+        "Read impressions as reach. A big budget can buy them for an ad that loses money, so weigh run time more.",
+        "Read duration with the last-seen date. A long run that was seen this week is still live; one last seen months ago tells you what worked then.",
+        "Look for the same creative on more than one network. An angle that runs on both Facebook and TikTok has worked for more than one audience.",
+        "Cross-check the source. For any Meta ad, search the advertiser in the Meta Ad Library and confirm it is still active."
+      ]
+    },
+    {
+      "heading": "Common mistakes when you research across many networks",
+      "bullets": [
+        "Paying for networks you do not buy on. Growth adds five networks over Starter (Google, YouTube, X, TikTok and Pangle); if you never run Google or X, part of that $90 buys nothing.",
+        "Briefing from a different platform's format. A 30-second YouTube pre-roll and a 15-second TikTok need different hooks and pacing. Adapt the angle, then rebuild the edit for the placement.",
+        "Treating creative downloads as a finished asset. Reusing another brand's video can break platform rules and copyright. Use downloads as references for your own shoot.",
+        "Skipping organic research. Paid libraries show what advertisers bought. Organic Shorts and Reels show what viewers chose to watch this week, which is often where the next ad angle starts."
+      ]
+    },
+    {
+      "heading": "A weekly routine for a small team",
+      "paragraphs": [
+        "On Monday, open ViralOwl's Trends page for your category and the Watchlist alerts for your three main competitors. On Tuesday, search your two best-selling products in Ad Search, sort by days running, and save five ads to a board. On Wednesday, run Viral Finder on the same keywords and save the two videos with the most views per day. On Thursday, tear down the strongest two and generate briefs. On Friday, share the board link with your editor.",
+        "If you also need Google, YouTube or app network ads, add a BigSpy search on Tuesday for the same products. Saving everything to one board keeps the shortlist in a single place."
+      ],
+      "image": {
+        "src": "/content/compare/viralowl-vs-bigspy-team.webp",
+        "alt": "Three marketers planning digital advertising around a table with laptops",
+        "width": 1600,
+        "height": 1067,
+        "credit": "Photo: Cedric Fauntleroy / Pexels",
+        "creditUrl": "https://www.pexels.com/photo/a-people-having-a-meeting-together-8154578/"
+      }
+    },
+    {
+      "heading": "Which one should you choose?",
+      "paragraphs": [
+        "Choose BigSpy if you advertise on many networks, especially Google, YouTube, app networks or Pinterest, or if you research mobile apps and games. Its free plan is a low-risk start for Facebook ads.",
+        "Choose ViralOwl if your ads run on Meta and TikTok and your bottleneck is turning references into new creative each week. Try ViralOwl's free trial and BigSpy's free plan on the same product before paying for either."
+      ]
+    }
+  ],
+  "table": {
+    "columns": [
+      "",
+      "ViralOwl",
+      "BigSpy"
+    ],
+    "rows": [
+      [
+        "Price (as of 2026-11-30)",
+        "Free trial: 3 searches, 2 AI teardowns. Paid plans from $29/mo, waitlist only",
+        "Free; Starter $69/mo, Growth $159/mo, Scale $399/mo (5 seats), Ultimate $499/mo. Yearly: $49, $119, $299, $399/mo"
+      ],
+      [
+        "Ad networks",
+        "Meta (Facebook, Instagram) and TikTok Creative Center top ads",
+        "Up to 11: Facebook, Instagram, Google, YouTube, X, TikTok, Pangle, AppLovin, Pinterest, Yahoo, Unity"
+      ],
+      [
+        "TikTok",
+        "Creative Center top ads and organic TikTok from the last 7 days",
+        "From Growth"
+      ],
+      [
+        "Organic viral videos",
+        "TikTok, Shorts, Instagram and Facebook Reels from the last 7 days",
+        "Not listed"
+      ],
+      [
+        "Searches",
+        "Counted per plan (150 to 1,200 a month listed)",
+        "10 a day on Free, unlimited on paid plans"
+      ],
+      [
+        "AI analysis",
+        "AI Teardown (40 to 400 a month listed), Multi-Video Pattern",
+        "Video analysis: 5 (Free) to 500 (Ultimate) a month"
+      ],
+      [
+        "Briefs",
+        "Generate brief from a teardown or a pattern",
+        "Creative to AI Prompt"
+      ],
+      [
+        "Tracking",
+        "Watchlist: up to 3 brands, weekly",
+        "Tracked creatives (20 to 1,000); followed Pages and domains from Growth"
+      ],
+      [
+        "Teams and export",
+        "Team workspace, share links, CSV, REST API, MCP",
+        "Scale plan: 5 seats; creative downloads"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Is BigSpy free?",
+      "a": "Yes. BigSpy's Free plan covers Facebook ads with 10 searches a day, 5 video analyses a month, 3 Creative to AI Prompt uses a day and 20 tracked creatives, as of November 30, 2026."
+    },
+    {
+      "q": "Which BigSpy plan includes TikTok?",
+      "a": "Growth and above. Starter covers Facebook, Instagram and limited AppLovin ecommerce access; Growth adds TikTok, Google, YouTube, X and Pangle for $159 a month or $119 a month billed yearly."
+    },
+    {
+      "q": "Does ViralOwl cover Google or YouTube ads?",
+      "a": "No. ViralOwl covers Meta ads and TikTok Creative Center top ads. It does search organic YouTube Shorts from the last 7 days in Viral Finder."
+    },
+    {
+      "q": "Can BigSpy show ad spend?",
+      "a": "BigSpy's ad cards show popularity, impressions, duration and last-seen date, and its pricing page lists no spend data. Meta publishes spend ranges only for ads about social issues, elections or politics, so treat any spend figure for a commercial Meta ad as an estimate."
+    },
+    {
+      "q": "Which is better for an agency?",
+      "a": "BigSpy's Scale plan gives 5 seats with separate quotas. ViralOwl's listed Agency plan includes a shared team workspace, boards per client and read-only share links that clients open without a login."
+    }
+  ],
+  "sources": [
+    {
+      "label": "BigSpy pricing (plans and comparison)",
+      "url": "https://bigspy.com/pricing"
+    },
+    {
+      "label": "BigSpy homepage",
+      "url": "https://bigspy.com/"
+    },
+    {
+      "label": "Facebook Help Center: What is the Meta Ad Library?",
+      "url": "https://www.facebook.com/help/259468828226154"
+    },
+    {
+      "label": "Meta Ad Library",
+      "url": "https://www.facebook.com/ads/library/"
+    },
+    {
+      "label": "TikTok Creative Center Top Ads",
+      "url": "https://ads.tiktok.com/business/creativecenter/inspiration/topads/pc/en"
+    },
+    {
+      "label": "ViralOwl pricing",
+      "url": "https://viralowl.app/pricing"
+    },
+    {
+      "label": "ViralOwl video trends (weekly, by category)",
+      "url": "https://viralowl.app/trends"
+    },
+    {
+      "label": "ViralOwl Viral Finder",
+      "url": "https://viralowl.app/features/viral-finder"
+    }
+  ],
+  "related": [
+    "glossary/ad-spy-tool",
+    "guides/weekly-competitor-ad-review",
+    "answers/how-to-find-viral-youtube-shorts-in-your-niche",
+    "compare/viralowl-vs-adspy",
+    "glossary/creative-fatigue"
+  ]
+}

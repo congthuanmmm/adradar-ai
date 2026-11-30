@@ -1,0 +1,232 @@
+{
+  "status": "published",
+  "title": "ViralOwl vs AdSpy: which Facebook ad research tool fits you?",
+  "description": "ViralOwl vs AdSpy compared on price, Facebook and Instagram ad search, affiliate filters, viral videos, AI teardowns and team features, from public pages.",
+  "answer": "AdSpy is a searchable database of Facebook and Instagram ads with comment search, demographics and affiliate filters, listed at $149 a month as of November 30, 2026. ViralOwl ranks running Meta ads by days running and variants, adds TikTok and short videos from the last 7 days, and turns a video into a brief. Affiliates who search by offer should pick AdSpy; creative teams should pick ViralOwl.",
+  "updated": "2026-11-30",
+  "cover": {
+    "src": "/content/compare/viralowl-vs-adspy-cover.webp",
+    "alt": "Illustration of a magnifying glass over a grid of dark ad cards, with the card under the lens lit up",
+    "width": 1376,
+    "height": 768
+  },
+  "sections": [
+    {
+      "heading": "What do AdSpy and ViralOwl do?",
+      "paragraphs": [
+        "AdSpy calls itself the largest searchable database of Facebook and Instagram ads, with more than 215 million ads from over 30 million advertisers in 225 countries and 88 languages. You can search ad text, URL, Page name and the comments under an ad, sort by when an ad was last seen or how long it has run, and filter by affiliate network, affiliate ID, offer ID and landing page technologies. AdSpy also says it estimates targeting by location, gender and age range, and that it bypasses cloakers to show the real landing page.",
+        "ViralOwl keeps no ad archive of its own. Ad Search pulls running Facebook and Instagram ads from the Meta Ad Library and shows days running, variant count and how many Pages run the same creative, and a TikTok Ads tab adds TikTok Creative Center top ads. Viral Finder finds TikTok videos, YouTube Shorts, Instagram Reels and Facebook Reels posted in the last 7 days, sorted by views per day. AI Teardown explains a video's hook, storyboard, offer and angle, and Creative Brief turns it into a shoot-ready script."
+      ],
+      "image": {
+        "src": "/content/compare/viralowl-vs-adspy-home.webp",
+        "alt": "AdSpy homepage describing a searchable database of Facebook and Instagram ads with counts of ads, countries and advertisers",
+        "width": 1440,
+        "height": 900,
+        "caption": "AdSpy homepage, captured November 30, 2026."
+      }
+    },
+    {
+      "heading": "How much do AdSpy and ViralOwl cost?",
+      "paragraphs": [
+        "AdSpy's homepage lists one price as of November 30, 2026: virtually unlimited usage for $149 a month, described as an introductory offer. The subscribe page asks you to register before it shows any plan details, and the site does not mention a free trial. AdSpy's info page offers a full refund within 24 hours of purchase; after that, refunds are at its discretion.",
+        "ViralOwl's trial has 3 searches and 2 AI teardowns and needs no card. Starter ($29 a month), Pro ($59) and Agency ($149) are listed on its pricing page but open only through a waitlist. Brand Ads Lookup (one free lookup a day), the AI Hook Generator and the Hook Analyzer need no account.",
+        "The 24-hour refund window shapes how you should test AdSpy. Prepare your test keywords, offers and competitor Pages before you pay, then run the whole test on day one so you can still ask for a refund if it does not fit."
+      ]
+    },
+    {
+      "heading": "What a day of research costs on each, worked out",
+      "paragraphs": [
+        "Say you research 20 working days a month. On AdSpy at $149, each day costs $149 ÷ 20 = $7.45 no matter how many searches you run. If you run 30 searches a day, that is 600 searches and about $0.25 each.",
+        "ViralOwl's listed Agency plan is also $149 a month, with 1,200 searches and 400 AI teardowns. Spread over 20 days, that is 60 searches and 20 teardowns a day. Starter at $29 gives 150 searches, or 7 or 8 a day, plus 40 teardowns, about $0.73 each if you use them all.",
+        "Price per search is the wrong test on its own. AdSpy's search covers Facebook and Instagram only, and ViralOwl's covers Meta, TikTok Creative Center and four short-video platforms but caps the count. Pick the tool whose search answers your question in fewer steps."
+      ]
+    },
+    {
+      "heading": "Where AdSpy is stronger",
+      "bullets": [
+        "Affiliate research: filters by affiliate network, affiliate ID and offer ID let you see how other affiliates promote the same offer. ViralOwl has no affiliate filters.",
+        "Comment search: AdSpy searches the comments under ads, which helps you find complaints, objections and praise in your niche.",
+        "Ad history: AdSpy keeps ads in its own database and lets you sort by last seen. ViralOwl shows ads that are running now.",
+        "Targeting estimates: AdSpy says it shows the likely location, gender and age range an ad targets. ViralOwl shows no targeting data.",
+        "Landing page technology filters, and one flat price that AdSpy describes as virtually unlimited usage."
+      ]
+    },
+    {
+      "heading": "Where ViralOwl is stronger",
+      "bullets": [
+        "More than Meta: TikTok Creative Center top ads and organic TikTok, Shorts and Reels from the last 7 days. AdSpy's homepage describes Facebook and Instagram.",
+        "A free way to test: Brand Ads Lookup shows a brand's running Meta ads with Scaling, Testing and Evergreen labels once a day without an account. AdSpy's site lists no trial.",
+        "Creative output: AI Teardown and Generate brief give your editor hooks, a storyboard and a script. AdSpy shows ads but does not describe AI analysis or briefs on its homepage.",
+        "Team features: team workspaces, read-only share links for clients, CSV export, a REST API and an MCP server. The Agency plan lists a shared team workspace."
+      ],
+      "image": {
+        "src": "/content/compare/viralowl-vs-adspy-brand-lookup.webp",
+        "alt": "ViralOwl Brand Ads Lookup results for a posture corrector brand, showing 40 active ads, 3 Pages, 224 average days running and Scaling labels",
+        "width": 1440,
+        "height": 1000,
+        "caption": "ViralOwl's free Brand Ads Lookup, run without an account."
+      }
+    },
+    {
+      "heading": "How to research one affiliate offer in each tool",
+      "paragraphs": [
+        "Take a home security camera offer you were just approved for. In AdSpy, search the offer ID or the affiliate network, sort by longest running, and open the five oldest ads that are still live. Read their comments to see which claims people question, and note the landing page each one uses.",
+        "In ViralOwl, search the product type, such as \"security camera\", in Ad Search and sort by days running. Check how many Pages run the same copy. Then open Viral Finder with the same keyword to see which organic videos about the problem got the most views per day this week. Those videos show you the hooks and objections real viewers respond to before you spend on ads.",
+        "Both routes end in the same place: a shortlist of three angles. AdSpy gets you there through other affiliates' ads, ViralOwl through running ads plus organic videos."
+      ]
+    },
+    {
+      "heading": "How to check whether an ad is worth copying",
+      "paragraphs": [
+        "Whatever tool you use, run each candidate ad through the same four checks before you brief anything. Buyers treat these as conventions; Meta does not publish what makes an ad profitable."
+      ],
+      "bullets": [
+        "Days running. Under 7 days is usually a test. An ad still running after 30 days is likely paying for itself, because advertisers switch off losers.",
+        "Variants. Five or more versions of the same idea (new hooks, sizes or captions) suggest the advertiser is scaling it.",
+        "Pages running. When three or more Pages run the same creative, several stores or affiliates are pushing the product.",
+        "Landing page. Open it and note the price, offer and guarantee. If you cannot beat or match the offer, the creative will not save you."
+      ]
+    },
+    {
+      "heading": "Common mistakes affiliates and buyers make",
+      "bullets": [
+        "Skipping the comments. Complaints under a long-running ad show which claims buyers doubt, so prove or drop those claims in your version.",
+        "Swiping cloaked pages. If a tool shows a different page from the one reviewers see, the offer may break platform rules. Check Meta's Advertising Standards before you run anything similar.",
+        "Testing one hook. Keep the body of a winning video and swap only the first 3 seconds. Five hooks on one edit cost far less than five new shoots.",
+        "Buying before you plan the test. With a 24-hour refund window, an unplanned AdSpy test is an expensive one."
+      ]
+    },
+    {
+      "heading": "Which one should you choose?",
+      "paragraphs": [
+        "Choose AdSpy if you run affiliate offers on Facebook and Instagram and need to search by offer ID, network, comments or landing page technology. Its flat $149 price suits people who search all day.",
+        "Choose ViralOwl if you buy media for your own products or for clients and need new creative every week. Start with a free Brand Ads Lookup on your top competitor, run Viral Finder on your product keyword, then use one of your two trial teardowns on the strongest video and click Generate brief."
+      ],
+      "image": {
+        "src": "/content/compare/viralowl-vs-adspy-marketer.webp",
+        "alt": "Hands typing on a laptop that shows an analytics bar chart",
+        "width": 1600,
+        "height": 1064,
+        "credit": "Photo: Василь Вовк / Pexels",
+        "creditUrl": "https://www.pexels.com/photo/crop-analyst-typing-on-laptop-while-working-with-graphs-4405367/"
+      }
+    }
+  ],
+  "table": {
+    "columns": [
+      "",
+      "ViralOwl",
+      "AdSpy"
+    ],
+    "rows": [
+      [
+        "Price (as of 2026-11-30)",
+        "Free trial: 3 searches, 2 AI teardowns. Paid plans from $29/mo, waitlist only",
+        "$149/mo, introductory offer; plan details shown after registration"
+      ],
+      [
+        "Free trial",
+        "Yes, no card",
+        "None listed; full refund within 24 hours of purchase"
+      ],
+      [
+        "Meta ads",
+        "Running ads with days running, variants and Pages running",
+        "Facebook and Instagram ads database, 215M+ ads"
+      ],
+      [
+        "TikTok",
+        "Creative Center top ads and organic TikTok from the last 7 days",
+        "Not listed"
+      ],
+      [
+        "Short-video platforms",
+        "TikTok, YouTube Shorts, Instagram and Facebook Reels",
+        "Not listed"
+      ],
+      [
+        "Search options",
+        "Keyword, brand, domain or Page; country",
+        "Ad text, URL, Page name, comments, affiliate network, affiliate ID, offer ID, landing page tech"
+      ],
+      [
+        "Targeting data",
+        "None shown",
+        "Estimated location, gender and age range"
+      ],
+      [
+        "AI analysis and briefs",
+        "AI Teardown, Creative Brief, Multi-Video Pattern",
+        "Not listed"
+      ],
+      [
+        "Teams and export",
+        "Team workspaces, share links, CSV, REST API, MCP",
+        "Not listed"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "How much is AdSpy?",
+      "a": "AdSpy's homepage lists $149 a month as an introductory offer as of November 30, 2026. Its subscribe page requires registration before it shows plan details."
+    },
+    {
+      "q": "Does AdSpy offer a free trial or refunds?",
+      "a": "AdSpy's site does not mention a free trial. Its info page offers a full refund within 24 hours of purchase, and later refunds are at AdSpy's discretion."
+    },
+    {
+      "q": "Does AdSpy cover TikTok?",
+      "a": "AdSpy's homepage describes Facebook and Instagram ads. For TikTok, ViralOwl shows TikTok Creative Center top ads and organic TikTok videos from the last 7 days."
+    },
+    {
+      "q": "Can ViralOwl search by affiliate offer?",
+      "a": "No. ViralOwl searches by keyword, brand, store domain or Facebook Page. If you need offer ID or affiliate network filters, AdSpy has them."
+    },
+    {
+      "q": "Does ViralOwl show ad spend?",
+      "a": "No. Meta publishes spend ranges only for ads about social issues, elections or politics. ViralOwl shows days running, variants and Pages running instead, which you can check in the Meta Ad Library."
+    }
+  ],
+  "sources": [
+    {
+      "label": "AdSpy homepage (features and price)",
+      "url": "https://www.adspy.com/"
+    },
+    {
+      "label": "AdSpy info (contact and refund policy)",
+      "url": "https://www.adspy.com/info"
+    },
+    {
+      "label": "AdSpy subscribe page",
+      "url": "https://app.adspy.com/subscribe"
+    },
+    {
+      "label": "Facebook Help Center: What is the Meta Ad Library?",
+      "url": "https://www.facebook.com/help/259468828226154"
+    },
+    {
+      "label": "Meta Business Help Center: About the Meta Ad Library",
+      "url": "https://www.facebook.com/business/help/2405092116183307"
+    },
+    {
+      "label": "Meta Advertising Standards",
+      "url": "https://transparency.meta.com/policies/ad-standards/"
+    },
+    {
+      "label": "ViralOwl pricing",
+      "url": "https://viralowl.app/pricing"
+    },
+    {
+      "label": "ViralOwl Brand Ads Lookup",
+      "url": "https://viralowl.app/free-tools/brand-ads-lookup"
+    }
+  ],
+  "related": [
+    "glossary/ad-spy-tool",
+    "answers/how-to-see-competitors-facebook-ads",
+    "answers/how-to-tell-how-long-a-facebook-ad-has-been-running",
+    "compare/viralowl-vs-meta-ad-library",
+    "glossary/meta-ad-library"
+  ]
+}

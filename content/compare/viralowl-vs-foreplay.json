@@ -1,0 +1,241 @@
+{
+  "status": "published",
+  "title": "ViralOwl vs Foreplay: swipe file, ad spy and briefs compared",
+  "description": "ViralOwl vs Foreplay compared on price, swipe files, ad search, competitor tracking, AI briefs, organic video and team seats, from each tool's public pages.",
+  "answer": "Foreplay is a creative workflow platform with a swipe file, a 200M+ ad search, competitor tracking (Spyder), analytics on your own ads (Lens) and AI briefs, from $49 a month as of November 30, 2026. ViralOwl finds running Meta ads and breakout short videos from the last 7 days and turns any video into a teardown and brief. Pick Foreplay for an all-in-one team workflow, ViralOwl for momentum research.",
+  "updated": "2026-11-30",
+  "cover": {
+    "src": "/content/compare/viralowl-vs-foreplay-cover.webp",
+    "alt": "Illustration of a moodboard of saved video ad thumbnails pinned in columns above a storyboard strip of frames",
+    "width": 1376,
+    "height": 768
+  },
+  "sections": [
+    {
+      "heading": "What do Foreplay and ViralOwl do?",
+      "paragraphs": [
+        "Foreplay groups five products. Swipe File saves ads from the Facebook Ad Library, TikTok Creative Center, LinkedIn and more through a Chrome extension, so they stay saved after the original ad stops. Discovery is a search engine over ads that Foreplay users have saved, which Foreplay says passes 200 million ads, with AI search, sort by longest running, landing pages and transcripts. Spyder tracks competitors' Meta ads around the clock and keeps up to 3 years of history. Lens analyzes the performance of your own ads. Briefs writes scripts and storyboards with AI and shares them as branded pages.",
+        "ViralOwl focuses on what is working now. Ad Search pulls running Facebook and Instagram ads straight from the Meta Ad Library with days running, variants and Pages running, and a TikTok Ads tab shows TikTok Creative Center top ads. Viral Finder returns TikTok videos, YouTube Shorts, Instagram Reels and Facebook Reels posted in the last 7 days, sorted by views per day. AI Teardown explains a video's hook, storyboard, offer and angle, Creative Brief turns it into a script, and Multi-Video Pattern finds what 3 to 10 saved videos share."
+      ]
+    },
+    {
+      "heading": "How much do Foreplay and ViralOwl cost?",
+      "paragraphs": [
+        "Foreplay's pricing page lists, as of November 30, 2026: Basic at $49 a month for 1 user with Swipe File, Discovery and Briefs; Workflow at $149 a month for 5 users, adding Spyder for 15 brands, Lens for 1 brand, the Chrome extension and AI tool connections; and Agency at $389 a month for 10 users, Spyder for 50 brands and Lens for 10+ brands. Extra users cost $20 each. Annual billing saves about 15% and makes Spyder unlimited. Enterprise is custom.",
+        "Every Foreplay plan starts with a 7-day free trial that needs a card and bills automatically unless you cancel. Foreplay adds a 14-day money-back guarantee after the first charge, and annual plans have no pro-rated refunds.",
+        "ViralOwl's trial needs no card and covers 3 searches and 2 AI teardowns. Its pricing page lists Starter at $29 a month, Pro at $59 and Agency at $149, all behind a waitlist for now."
+      ],
+      "image": {
+        "src": "/content/compare/viralowl-vs-foreplay-pricing.webp",
+        "alt": "Foreplay pricing page listing Basic at $49, Workflow at $149 and Agency at $389 per month with users and features per plan",
+        "width": 1440,
+        "height": 1000,
+        "caption": "Foreplay pricing page, monthly billing, captured November 30, 2026."
+      }
+    },
+    {
+      "heading": "What a five-person team pays, worked out",
+      "paragraphs": [
+        "A team of five on Foreplay Basic pays $49 for the first seat plus 4 × $20 = $80 for the rest, or $129 a month, without Spyder or Lens. Workflow includes 5 users for $149, so for $20 more the team gets competitor tracking and analytics. Below five people, Basic with extra seats costs less: three users pay $49 + 2 × $20 = $89.",
+        "On ViralOwl, the listed Agency plan is $149 a month with a shared team workspace, 1,200 searches and 400 AI teardowns across the team. Split five ways, that is 240 searches and 80 teardowns per person a month.",
+        "The difference is in what the price measures. Foreplay states no usage limits on its plans and charges by seats and tracked brands. ViralOwl charges by searches and teardowns. A team that saves hundreds of ads a week but rarely needs AI analysis fits Foreplay's model; a small team that tears down a few videos a day fits ViralOwl's."
+      ]
+    },
+    {
+      "heading": "Where Foreplay is stronger",
+      "bullets": [
+        "Swipe file and history: ads you save stay in Foreplay after the advertiser turns them off. Spyder keeps up to 3 years of a tracked competitor's ads. ViralOwl works from ads that are running now, though it backs up media for teardowns.",
+        "Your own ad performance: Lens connects to your ad accounts for creative analytics and reports. ViralOwl does not read your ad account data.",
+        "Competitor tracking at scale: Spyder covers 15 brands on Workflow and 50 on Agency, with Slack and email updates. ViralOwl's Watchlist tracks up to 3 brands with weekly checks.",
+        "Brief production: brand profiles, storyboard images, asset collection, exports to PDF and Sheets, translation into 150+ languages and white-label share pages.",
+        "More places: a mobile app, a Chrome extension and LinkedIn ads. Foreplay lists Google Transparency Center as coming soon.",
+        "Availability: you can buy Foreplay today."
+      ]
+    },
+    {
+      "heading": "Where ViralOwl is stronger",
+      "bullets": [
+        "Live Meta search: ViralOwl's Ad Search queries the Meta Ad Library when you search. Foreplay's Discovery FAQ says it shows only ads that its users have saved, so a niche nobody saves can look empty.",
+        "Momentum on organic video: Viral Finder ranks the last 7 days of TikTok, Shorts and Reels by views per day. Foreplay supports TikTok organic, Instagram organic and YouTube Shorts in its swipe file, which you save by hand.",
+        "Pattern analysis: Multi-Video Pattern reads 3 to 10 saved videos at once and returns their shared hooks, angles and pacing plus three new brief ideas.",
+        "A trial with no card: 3 searches and 2 teardowns. Foreplay's trial needs a card and bills automatically after 7 days."
+      ],
+      "image": {
+        "src": "/content/compare/viralowl-vs-minea-pattern.webp",
+        "alt": "ViralOwl pattern analysis across three saved videos, listing shared hooks, angles, pacing and three new brief ideas",
+        "width": 1153,
+        "height": 860,
+        "caption": "ViralOwl Multi-Video Pattern across 3 saved videos on a swipe board."
+      }
+    },
+    {
+      "heading": "What a good creative brief contains",
+      "paragraphs": [
+        "Both tools generate briefs, so judge their output against the same checklist. A brief is a shot list for someone who has not seen your research.",
+        "A common failure is a brief that explains strategy for a page and then says \"film something like the reference\". Editors fill the gaps with guesses, and you lose a round of revisions. If a generated brief misses any item below, add it by hand before it goes out."
+      ],
+      "bullets": [
+        "One line on the goal and the audience.",
+        "Three to five hook options, each with the visual, the spoken line and the on-screen text.",
+        "A scene list with timestamps, shot type and the line for each scene.",
+        "B-roll and on-screen text, written out word for word.",
+        "The offer and call to action.",
+        "Links to the reference videos the brief is based on."
+      ],
+      "image": {
+        "src": "/content/answers/how-to-find-winning-facebook-ads-teardown.webp",
+        "alt": "ViralOwl AI teardown of a viral glow-in-the-dark pajama video with a replicable formula, the 3-second hook and a storyboard",
+        "width": 1135,
+        "height": 630,
+        "caption": "A ViralOwl teardown with the formula, the 3-second hook and the storyboard a brief is built from."
+      }
+    },
+    {
+      "heading": "How to test both in one week",
+      "bullets": [
+        "Day 1: pick one product and three competitors. Start ViralOwl's free trial and Foreplay's 7-day trial on the same day, and set a reminder to cancel Foreplay on day 6 if you do not want to be billed.",
+        "Day 2: search the product in Foreplay Discovery and ViralOwl Ad Search. Count the ads from the last 30 days that you would actually use.",
+        "Day 3: add the three competitors to Foreplay Spyder and to ViralOwl's Watchlist. Compare the number of active ads each tool finds with the Meta Ad Library.",
+        "Day 4: run Viral Finder on the product keyword and save the top two videos. Tear one down in ViralOwl and write a brief from the same video in Foreplay Briefs.",
+        "Day 5: give both briefs to your editor and ask which one they could shoot without asking you a question."
+      ]
+    },
+    {
+      "heading": "Which one should you choose?",
+      "paragraphs": [
+        "Choose Foreplay if your team saves ads every day, needs a long archive, wants analytics on its own ad accounts and briefs many brands. Workflow at $149 covers five people.",
+        "Choose ViralOwl if you need to know what is breaking out this week across TikTok, Shorts and Reels and want an AI teardown of why. Many teams can use both: Foreplay as the archive and briefing hub, ViralOwl for weekly momentum research and teardowns."
+      ]
+    }
+  ],
+  "table": {
+    "columns": [
+      "",
+      "ViralOwl",
+      "Foreplay"
+    ],
+    "rows": [
+      [
+        "Price (as of 2026-11-30)",
+        "Free trial: 3 searches, 2 AI teardowns. Paid plans from $29/mo, waitlist only",
+        "Basic $49/mo, Workflow $149/mo, Agency $389/mo, Enterprise custom; about 15% off annually"
+      ],
+      [
+        "Free trial",
+        "Yes, no card",
+        "7 days, card required, auto-bills; 14-day money-back after first charge"
+      ],
+      [
+        "Seats",
+        "Team workspace on the listed Agency plan",
+        "1, 5 or 10 users; $20 per extra user"
+      ],
+      [
+        "Ad search",
+        "Live Meta Ad Library search with days running, variants, Pages running; TikTok Creative Center top ads",
+        "Discovery: 200M+ ads saved by users, sort by longest running"
+      ],
+      [
+        "Organic short video",
+        "TikTok, Shorts, Instagram and Facebook Reels from the last 7 days, by views per day",
+        "Save TikTok organic, Instagram organic and YouTube Shorts to your swipe file"
+      ],
+      [
+        "Competitor tracking",
+        "Watchlist: up to 3 brands, weekly",
+        "Spyder: 15 brands (Workflow) or 50 (Agency), unlimited on annual"
+      ],
+      [
+        "AI analysis",
+        "AI Teardown, Multi-Video Pattern",
+        "Transcripts and AI emotional analysis in Discovery; top hooks in Spyder"
+      ],
+      [
+        "Briefs",
+        "Generate brief from a teardown or a pattern",
+        "AI scripts, storyboards, brand profiles, white-label pages"
+      ],
+      [
+        "Own ad analytics",
+        "Not offered",
+        "Lens, from Workflow"
+      ],
+      [
+        "Integrations",
+        "REST API, MCP, CSV export",
+        "API, MCP, Chrome extension, mobile app"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "How much does Foreplay cost?",
+      "a": "As of November 30, 2026, Foreplay lists Basic at $49 a month, Workflow at $149 and Agency at $389, with about 15% off on annual billing and $20 per extra user. Each plan has a 7-day free trial that needs a card."
+    },
+    {
+      "q": "Is Foreplay's ad library complete?",
+      "a": "No. Foreplay's Discovery FAQ says it shows ads that Foreplay users have saved, not every ad online. For a full list of a brand's running Meta ads, check the Meta Ad Library or a tool that searches it live."
+    },
+    {
+      "q": "Does ViralOwl have a swipe file?",
+      "a": "Yes. Swipe Boards save ads and videos with tags, share read-only links with clients and export to CSV. ViralOwl has no Chrome extension, so you save from inside the app."
+    },
+    {
+      "q": "Which tool writes better briefs?",
+      "a": "Test both on the same reference video. Foreplay's Briefs has more production features, such as brand profiles and storyboard images. ViralOwl builds the brief from an AI teardown of the video, so the hooks and scenes come from what the reference actually did."
+    },
+    {
+      "q": "Do both tools connect to Claude or ChatGPT?",
+      "a": "Yes. Foreplay lists an MCP connection for Claude and ChatGPT on Workflow and above. ViralOwl's MCP server works with Claude, ChatGPT and Cursor."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Foreplay pricing (plans, comparison and FAQ)",
+      "url": "https://www.foreplay.co/pricing"
+    },
+    {
+      "label": "Foreplay Discovery",
+      "url": "https://www.foreplay.co/discovery"
+    },
+    {
+      "label": "Foreplay Spyder",
+      "url": "https://www.foreplay.co/spyder-ad-spy"
+    },
+    {
+      "label": "Foreplay Briefs",
+      "url": "https://www.foreplay.co/briefs"
+    },
+    {
+      "label": "Foreplay Swipe File",
+      "url": "https://www.foreplay.co/swipe-file"
+    },
+    {
+      "label": "Foreplay MCP",
+      "url": "https://www.foreplay.co/mcp"
+    },
+    {
+      "label": "Meta Ad Library",
+      "url": "https://www.facebook.com/ads/library/"
+    },
+    {
+      "label": "ViralOwl pricing",
+      "url": "https://viralowl.app/pricing"
+    },
+    {
+      "label": "ViralOwl Creative Brief",
+      "url": "https://viralowl.app/features/creative-brief"
+    },
+    {
+      "label": "ViralOwl Swipe Boards",
+      "url": "https://viralowl.app/features/swipe-boards"
+    }
+  ],
+  "related": [
+    "glossary/swipe-file",
+    "glossary/creative-brief",
+    "answers/how-to-build-a-swipe-file",
+    "answers/how-to-write-a-creative-brief",
+    "guides/agency-creative-research-process"
+  ]
+}
