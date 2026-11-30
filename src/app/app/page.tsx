@@ -248,6 +248,11 @@ export default function SearchPage() {
           </div>
         )}
         {run && session && <SearchProgress steps={steps} started={run.started} ended={run.ended} summary={`${ads.length + ttAds.length} relevant ads of ${found.ads + found.tiktok_ads} found, ${viral.length} relevant videos of ${found.viral}`} />}
+        {run?.ended && session && !running && Object.values(status).some((x) => x === "error") && (
+          <button type="button" onClick={() => search(undefined, query)} className="mt-2 rounded-full border border-white/10 px-3 py-1 text-xs hover:border-cyan/60">
+            Retry failed sources (sources that answered come from cache; 1 credit, refunded if all fail again)
+          </button>
+        )}
         {keywords.length > 0 && <p className="mt-2 text-xs text-zinc-500">Related keywords: {keywords.join(", ")}</p>}
         {!run && !err && (
           <section aria-labelledby="start" className="mt-6 rounded-2xl border border-zinc-200 bg-surface p-5">
