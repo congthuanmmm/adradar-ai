@@ -2,6 +2,7 @@ import { FREE_TOOLS } from "@/lib/freeTools";
 import { FAQ } from "@/lib/faq";
 import { FEATURES, GUIDES, SOLUTIONS } from "@/lib/marketing";
 import { GROUPS, entries, type Group } from "@/lib/content";
+import { TREND_CATEGORIES } from "@/lib/trendCategories";
 import { APP_NAME, SITE_URL, TAGLINE } from "@/lib/site";
 
 export const dynamic = "force-static";
@@ -22,6 +23,7 @@ export function GET() {
     link("/", "Home", "What ViralOwl does, sources, how it works, FAQ"),
     ...FEATURES.map((f) => link(`/features/${f.slug}`, f.name, f.title)),
     link("/trends", "Viral video trends", "Weekly breakout videos by product category, refreshed every Sunday"),
+    ...TREND_CATEGORIES.map((c) => link(`/trends/${c.slug}`, `Viral ${c.name} videos this week`, `Top ${c.name.toLowerCase()} short videos from the last 7 days`)),
     link("/pricing", "Pricing", "Free trial with 3 searches and 2 AI teardowns, paid plans"),
     "",
     "## Solutions",
