@@ -6,6 +6,7 @@ import { Suspense, useEffect, useRef, useState } from "react";
 import { useMe } from "@/components/Header";
 import { supabase } from "@/lib/supabase/client";
 import { APP_NAME } from "@/lib/site";
+import { OwlMark } from "@/components/Logo";
 
 const I = {
   search: "M11 19a8 8 0 1 1 5.3-2L21 21.6",
@@ -54,10 +55,7 @@ function Icon({ d }: { d: string }) {
 function Logo() {
   return (
     <Link href="/" className="flex items-center gap-2 font-display text-xl font-bold tracking-tight">
-      <span className="relative flex h-3 w-3 items-center justify-center">
-        <span className="absolute h-3 w-3 rounded-full bg-gradient-to-br from-cyan to-violet blur-[3px]" />
-        <span className="h-2 w-2 rounded-full bg-gradient-to-br from-cyan to-violet" />
-      </span>
+      <OwlMark size={26} />
       {APP_NAME}
     </Link>
   );
@@ -132,8 +130,8 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const bump = () => setTick((n) => n + 1);
-    window.addEventListener("adradar:me", bump);
-    return () => window.removeEventListener("adradar:me", bump);
+    window.addEventListener("viralowl:me", bump);
+    return () => window.removeEventListener("viralowl:me", bump);
   }, []);
   useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {

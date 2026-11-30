@@ -31,7 +31,7 @@ async function productJson() {
   const u = `${DEMO_PRODUCT.url}.json`;
   for (const url of [u, `https://r.jina.ai/${u}`]) {
     try {
-      const t = await (await fetch(url, { signal: AbortSignal.timeout(20_000), headers: { "User-Agent": "Mozilla/5.0 AdRadarBot" } })).text();
+      const t = await (await fetch(url, { signal: AbortSignal.timeout(20_000), headers: { "User-Agent": "Mozilla/5.0 ViralOwlBot" } })).text();
       const i = t.indexOf('{"product"');
       if (i >= 0) return JSON.parse(t.slice(i)).product as { published_at: string; variants: { price: string; price_currency?: string }[] };
     } catch {}

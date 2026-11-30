@@ -1,6 +1,6 @@
-# AdRadar AI
+# ViralOwl
 
-Spot running Meta ads and 14-day breakout TikTok / YouTube Shorts videos for any product, get an AI teardown (hook, transcript, storyboard, angle, pain points, offer) and turn it into a ready-to-shoot creative brief. Save winners to swipe boards.
+Spot running Meta ads and 7-day breakout TikTok / YouTube Shorts videos for any product, get an AI teardown (hook, transcript, storyboard, angle, pain points, offer) and turn it into a ready-to-shoot creative brief. Save winners to swipe boards.
 
 Spec: v2.1 (Phase 1). Stack: Next.js 15 (App Router) · Supabase (Postgres + Auth) · Gemini · Apify · ScrapeCreators · YouTube Data API v3 · Cloudflare R2 · Vercel.
 

@@ -2,8 +2,8 @@ import Link from "next/link";
 import Header from "@/components/Header";
 import { SITE_URL } from "@/lib/site";
 
-const title = "AdRadar API & MCP: ad research for Claude, ChatGPT and Cursor";
-const description = "Connect AdRadar to Claude, ChatGPT or Cursor with MCP, or call the REST API to search running ads and viral videos, run AI teardowns and export swipe boards.";
+const title = "ViralOwl API & MCP: ad research for Claude, ChatGPT and Cursor";
+const description = "Connect ViralOwl to Claude, ChatGPT or Cursor with MCP, or call the REST API to search running ads and viral videos, run AI teardowns and export swipe boards.";
 export const metadata = { title, description, alternates: { canonical: "/developers" }, openGraph: { title, description, url: "/developers" } };
 
 const ENDPOINTS: [string, string, string][] = [
@@ -28,7 +28,7 @@ export default function Developers() {
       <main className="mx-auto max-w-4xl px-4 py-12">
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan">Developers</p>
         <h1 className="mt-3 text-[clamp(2.2rem,5vw,3.8rem)] font-bold leading-none">API & MCP</h1>
-        <p className="mt-4 max-w-2xl text-lg text-zinc-600">Ask your AI assistant “find winning ads for posture correctors and tear down the best one”. AdRadar does the research with your account and credits.</p>
+        <p className="mt-4 max-w-2xl text-lg text-zinc-600">Ask your AI assistant “find winning ads for posture correctors and tear down the best one”. ViralOwl does the research with your account and credits.</p>
         <Link href="/app/settings" className="mt-6 inline-block btn-grad rounded-full px-5 py-2.5 font-medium">Create an API key</Link>
 
         <h2 className="mt-14 text-2xl font-semibold">Connect with MCP</h2>
@@ -36,25 +36,25 @@ export default function Developers() {
         <h3 className="mt-6 font-semibold">ChatGPT (Plus, Pro, Business)</h3>
         <ol className="mt-2 list-decimal space-y-1 pl-5 text-zinc-600">
           <li>Settings → Apps &amp; Connectors → Advanced settings → turn on Developer mode.</li>
-          <li>Create connector: name it AdRadar, paste <code className="text-cyan">{mcp}</code>, choose OAuth.</li>
-          <li>Sign in to AdRadar and click Allow. Then pick AdRadar from the + menu in a chat.</li>
+          <li>Create connector: name it ViralOwl, paste <code className="text-cyan">{mcp}</code>, choose OAuth.</li>
+          <li>Sign in to ViralOwl and click Allow. Then pick ViralOwl from the + menu in a chat.</li>
         </ol>
         <h3 className="mt-6 font-semibold">Claude (claude.ai)</h3>
         <ol className="mt-2 list-decimal space-y-1 pl-5 text-zinc-600">
           <li>Settings → Connectors → Add custom connector.</li>
-          <li>Paste <code className="text-cyan">{mcp}</code>, then Connect, sign in to AdRadar and click Allow.</li>
+          <li>Paste <code className="text-cyan">{mcp}</code>, then Connect, sign in to ViralOwl and click Allow.</li>
         </ol>
         <h3 className="mt-6 font-semibold">Claude Desktop / Cursor (mcp.json)</h3>
         <Code>{`{
   "mcpServers": {
-    "adradar": {
+    "viralowl": {
       "url": "${mcp}",
       "headers": { "Authorization": "Bearer adr_YOUR_KEY" }
     }
   }
 }`}</Code>
         <h3 className="mt-6 font-semibold">Claude Code</h3>
-        <Code>{`claude mcp add --transport http adradar ${mcp} --header "Authorization: Bearer adr_YOUR_KEY"`}</Code>
+        <Code>{`claude mcp add --transport http viralowl ${mcp} --header "Authorization: Bearer adr_YOUR_KEY"`}</Code>
         <p className="mt-3 text-sm text-zinc-500">Tools: search_ads_and_videos, teardown_item, list_teardowns, get_teardown, list_boards, get_board, analyze_landing_page, get_watchlist, get_credits.</p>
 
         <h2 className="mt-14 text-2xl font-semibold">REST API</h2>

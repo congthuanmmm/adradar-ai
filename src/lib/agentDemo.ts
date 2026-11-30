@@ -1,4 +1,4 @@
-/** Recorded from a real AdRadar MCP session (tools/call against /api/mcp) on 2026-11-29. */
+/** Recorded from a real ViralOwl MCP session (tools/call against /api/mcp) on 2026-11-29. */
 export const AGENT_DEMO = {
   recordedAt: "Nov 29, 2026",
   prompt: "What's going viral for glow pajamas this week? Tear down WonderColor's top Reel.",

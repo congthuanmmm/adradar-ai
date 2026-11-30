@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { authFetch, useSession } from "@/lib/hooks/useSession";
 import { supabase } from "@/lib/supabase/client";
 import { APP_NAME } from "@/lib/site";
+import { OwlMark } from "@/components/Logo";
 import { FREE_TOOL_LINKS, PRODUCT_LINKS, SOLUTION_LINKS, TOP_LINKS, type NavLink } from "@/lib/nav";
 
 type Me = { email: string; admin: boolean; search_credits: number; teardown_credits: number };
@@ -112,7 +113,7 @@ export default function Header({ refreshKey = 0 }: { refreshKey?: number }) {
 
   const shell = pathname === "/app" || pathname?.startsWith("/app/");
   useEffect(() => {
-    if (shell && refreshKey) window.dispatchEvent(new Event("adradar:me"));
+    if (shell && refreshKey) window.dispatchEvent(new Event("viralowl:me"));
   }, [shell, refreshKey]);
 
   const muted = "text-zinc-600 transition-colors duration-150 hover:text-ink";
@@ -135,10 +136,7 @@ export default function Header({ refreshKey = 0 }: { refreshKey?: number }) {
       >
         <div ref={navRef} className={`mx-auto flex max-w-7xl items-center gap-4 px-4 text-sm transition-[padding] duration-300 ${scrolled ? "py-2.5" : "py-4"}`}>
           <Link href="/" className="flex shrink-0 items-center gap-2 font-display text-xl font-bold tracking-tight">
-            <span className="relative flex h-3 w-3 items-center justify-center">
-              <span className="absolute h-3 w-3 rounded-full bg-gradient-to-br from-cyan to-violet blur-[3px]" />
-              <span className="h-2 w-2 rounded-full bg-gradient-to-br from-cyan to-violet" />
-            </span>
+            <OwlMark size={26} />
             {APP_NAME}
           </Link>
 

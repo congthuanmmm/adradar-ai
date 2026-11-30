@@ -31,7 +31,7 @@ export default function FreeTools() {
         </div>
         <section className="mt-14 relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-cyan/10 via-violet/10 to-magenta/10 p-8">
           <h2 className="text-2xl font-semibold">Need the full picture?</h2>
-          <p className="mt-2 max-w-2xl text-zinc-600">AdRadar finds running Meta ads and 7-day viral TikTok & Shorts videos for any product, tears them down with AI and turns them into ready-to-shoot creative briefs.</p>
+          <p className="mt-2 max-w-2xl text-zinc-600">ViralOwl finds running Meta ads and 7-day viral TikTok & Shorts videos for any product, tears them down with AI and turns them into ready-to-shoot creative briefs.</p>
           <Link href="/login?mode=signup&next=/app" className="mt-5 inline-block btn-grad rounded-full px-5 py-2.5 font-medium">Start free – 3 searches</Link>
         </section>
       </main>

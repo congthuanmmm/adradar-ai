@@ -78,7 +78,7 @@ async function handle(m: Rpc, auth: string) {
   const err = (code: number, message: string) => ({ jsonrpc: "2.0", id: m.id ?? null, error: { code, message } });
   switch (m.method) {
     case "initialize":
-      return ok({ protocolVersion: (m.params?.protocolVersion as string) ?? "2025-06-18", capabilities: { tools: { listChanged: false } }, serverInfo: { name: "adradar", version: "1.0.0" }, instructions: "Ad and viral-video research. Search first, then tear down promising item ids." });
+      return ok({ protocolVersion: (m.params?.protocolVersion as string) ?? "2025-06-18", capabilities: { tools: { listChanged: false } }, serverInfo: { name: "viralowl", version: "1.0.0" }, instructions: "Ad and viral-video research. Search first, then tear down promising item ids." });
     case "ping": return ok({});
     case "tools/list": return ok({ tools: TOOLS });
     case "tools/call": {
@@ -96,7 +96,7 @@ async function handle(m: Rpc, auth: string) {
 export async function POST(req: Request) {
   const user = await getUser(req);
   if (!user)
-    return new Response(JSON.stringify({ jsonrpc: "2.0", id: null, error: { code: -32001, message: "Connect with OAuth or add your AdRadar API key as a Bearer token" } }), {
+    return new Response(JSON.stringify({ jsonrpc: "2.0", id: null, error: { code: -32001, message: "Connect with OAuth or add your ViralOwl API key as a Bearer token" } }), {
       status: 401,
       headers: { "Content-Type": "application/json", "WWW-Authenticate": `Bearer resource_metadata="${originOf(req)}/.well-known/oauth-protected-resource"`, ...CORS },
     });
@@ -120,7 +120,7 @@ function withCors(res: Response) {
 }
 
 export async function GET() {
-  return new Response("AdRadar MCP endpoint. POST JSON-RPC with Authorization: Bearer <OAuth token or API key>.", { status: 405, headers: { Allow: "POST", ...CORS } });
+  return new Response("ViralOwl MCP endpoint. POST JSON-RPC with Authorization: Bearer <OAuth token or API key>.", { status: 405, headers: { Allow: "POST", ...CORS } });
 }
 
 export const OPTIONS = () => new Response(null, { status: 204, headers: CORS });

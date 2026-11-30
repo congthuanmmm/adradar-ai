@@ -4,7 +4,7 @@ import ContactForm from "@/components/marketing/ContactForm";
 import { FAQ } from "@/lib/faq";
 
 const title = "Support and FAQ";
-const description = "Answers to common questions about AdRadar data sources, credits, teams and the API, plus a contact form for our team.";
+const description = "Answers to common questions about ViralOwl data sources, credits, teams and the API, plus a contact form for our team.";
 export const metadata = { title, description, alternates: { canonical: "/support" }, openGraph: { title, description, url: "/support" } };
 
 export default function Support() {

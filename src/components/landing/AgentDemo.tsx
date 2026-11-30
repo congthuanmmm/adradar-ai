@@ -19,7 +19,7 @@ function ToolCall({ name, args, done }: { name: string; args: string; done: bool
     <div className="flex items-center gap-2 rounded-lg border border-white/10 bg-black/30 px-3 py-2 font-mono text-[12px] text-zinc-600">
       <span aria-hidden className={`h-2 w-2 shrink-0 rounded-full ${done ? "bg-cyan" : "animate-pulse bg-amber-300"}`} />
       <span className="truncate">
-        <span className="text-zinc-800">adradar.{name}</span> {args}
+        <span className="text-zinc-800">viralowl.{name}</span> {args}
       </span>
       <span className="ml-auto shrink-0 text-[11px]">{done ? "done" : "running…"}</span>
     </div>
@@ -118,7 +118,7 @@ export default function AgentDemo() {
         Ask in plain English. <span className="text-grad">Get real ad data back.</span>
       </h2>
       <p className="mt-4 max-w-2xl text-zinc-600">
-        Connect AdRadar to ChatGPT or Claude over MCP. Your assistant searches live ads and viral videos, tears down the winner and writes the brief.
+        Connect ViralOwl to ChatGPT or Claude over MCP. Your assistant searches live ads and viral videos, tears down the winner and writes the brief.
       </p>
 
       <div role="tablist" aria-label="AI assistant" className="mt-8 inline-flex rounded-full border border-white/10 bg-white/[0.03] p-1">
@@ -154,7 +154,7 @@ export default function AgentDemo() {
             <span className="h-3 w-3 rounded-full bg-[#FF5F57]" />
             <span className="h-3 w-3 rounded-full bg-[#FEBC2E]" />
             <span className="h-3 w-3 rounded-full bg-[#28C840]" />
-            <span className="ml-3 text-xs text-zinc-500">{client.name} · AdRadar connected</span>
+            <span className="ml-3 text-xs text-zinc-500">{client.name} · ViralOwl connected</span>
             {recorded && (
               <button type="button" onClick={toggle} className="ml-auto rounded-full border border-white/10 px-3 py-1 text-xs text-zinc-600 transition-colors hover:text-ink">
                 {paused ? "Play" : "Pause"}
@@ -169,8 +169,8 @@ export default function AgentDemo() {
             <div ref={win} className="relative max-h-[390px] overflow-hidden bg-white">
             <video
               ref={video}
-              src="/demo/chatgpt-adradar.mp4"
-              poster="/demo/chatgpt-adradar.webp"
+              src="/demo/chatgpt-demo.mp4"
+              poster="/demo/chatgpt-demo.webp"
               muted
               playsInline
               preload="metadata"
@@ -178,11 +178,11 @@ export default function AgentDemo() {
               onLoadedMetadata={(e) => { e.currentTarget.defaultPlaybackRate = 1.5; e.currentTarget.playbackRate = 1.5; }}
               onPlay={() => setPaused(false)}
               onPause={() => setPaused(true)}
-              aria-label="Screen recording: ChatGPT uses the AdRadar connector to find Facebook ads for light-up Christmas pajamas and suggest 3 hooks"
+              aria-label="Screen recording: ChatGPT uses the ViralOwl connector to find Facebook ads for light-up Christmas pajamas and suggest 3 hooks"
               className="block aspect-[1280/838] w-full cursor-pointer bg-white will-change-transform"
             />
             <div className="sr-only">
-              <p>ChatGPT called AdRadar and answered: Facebook ads worth studying, by days running: Family Christmas Pajamas – Schnauzer (48 days, family bonding), Capybara Christmas Lights (47 days), Maltese Matching Pajamas (42 days, 5 ad variations), Tipsy Elves (32 days, seasonal discounts). These are potential winners, not verified profitable ads.</p>
+              <p>ChatGPT called ViralOwl and answered: Facebook ads worth studying, by days running: Family Christmas Pajamas – Schnauzer (48 days, family bonding), Capybara Christmas Lights (47 days), Maltese Matching Pajamas (42 days, 5 ad variations), Tipsy Elves (32 days, seasonal discounts). These are potential winners, not verified profitable ads.</p>
               <p>Viral Instagram Reels from the last 7 days: Hello Kitty pajamas 376K views, Harry Potter pajamas 295K, Grinch pajamas 222K. The Harry Potter teardown formula: normal pajamas, clap, lights off, glowing pajamas, call to action.</p>
               <p>Three hooks to test: a curiosity reveal when the lights go off, a gift reaction when kids see the pajamas glow, and a humor hook where the room goes dark and the pajamas glow while dancing. Suggested test: three 12–15 second UGC videos at $20 per day each for 3 days.</p>
             </div>
@@ -251,8 +251,8 @@ export default function AgentDemo() {
         <Link href="/developers" className="text-cyan hover:underline">Connect in 2 minutes ›</Link>
         <p className="text-xs text-zinc-500">
                     {recorded
-            ? "Real screen recording of ChatGPT with AdRadar connected over OAuth, Nov 30, 2026. Trimmed and sped up."
-            : `Replay of a real AdRadar MCP session recorded ${D.recordedAt}. Live results change daily.`}
+            ? "Real screen recording of ChatGPT with ViralOwl connected over OAuth, Nov 30, 2026. Trimmed and sped up."
+            : `Replay of a real ViralOwl MCP session recorded ${D.recordedAt}. Live results change daily.`}
         </p>
       </div>
     </section>

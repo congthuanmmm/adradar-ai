@@ -1,4 +1,4 @@
-export const APP_NAME = "AdRadar";
+export const APP_NAME = "ViralOwl";
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://adradar-ai.vercel.app";
 export const TAGLINE =
   "Spot winning ads and 7-day breakout viral videos for any product. Reverse-engineer why they convert and turn them into ready-to-shoot creative briefs.";

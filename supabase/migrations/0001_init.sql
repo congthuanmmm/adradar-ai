@@ -1,4 +1,4 @@
--- AdRadar core schema
+-- ViralOwl core schema
 create extension if not exists pgcrypto;
 
 create table if not exists public.profiles (

@@ -94,7 +94,7 @@ export const SOLUTIONS: Page[] = [
   },
   {
     slug: "agencies", name: "Agencies", title: "Client-ready research in hours, not days",
-    lead: "Shared team workspaces, swipe boards per client and public share links make AdRadar your agency's research department.",
+    lead: "Shared team workspaces, swipe boards per client and public share links make ViralOwl your agency's research department.",
     points: [
       ["Team workspaces", "Invite your strategists and editors with a link."],
       ["One board per client", "Keep research separated and easy to hand off."],
@@ -126,7 +126,7 @@ export const GUIDES: Guide[] = [
     body: [
       ["Why the Ad Library matters", ["Every active Facebook and Instagram ad is public in the Meta Ad Library. It does not show spend for commercial ads, but it does show when an ad started and how many versions exist.", "Advertisers turn off losing ads quickly. An ad that keeps running is a strong signal that it pays for itself."]],
       ["The three signals to read", ["Days running: under 7 days is a test; 14–60 days with several variants usually means the ad is scaling; 60+ days is evergreen.", "Variant count: brands duplicate winners into many versions (sizes, captions, hooks). Five or more variants is a strong scaling signal.", "Pages running: when three or more different Pages run the same creative, the product is being pushed by several stores."]],
-      ["A 10-minute workflow", ["Search your product keyword in AdRadar Ad Search and sort by days running.", "Open the landing page of the top three ads and compare price, offer and guarantee.", "Save the best ads to a board and run an AI Teardown on the strongest video."]],
+      ["A 10-minute workflow", ["Search your product keyword in ViralOwl Ad Search and sort by days running.", "Open the landing page of the top three ads and compare price, offer and guarantee.", "Save the best ads to a board and run an AI Teardown on the strongest video."]],
       ["Common mistakes", ["Copying a video one-to-one. Platforms penalise duplicate content and your audience has already seen it.", "Judging by likes. Ads can be boosted; run time and variants are harder to fake."]],
     ],
   },
@@ -136,7 +136,7 @@ export const GUIDES: Guide[] = [
     desc: "Momentum beats total views. How to use views per day to catch trends early.",
     body: [
       ["Old viral videos mislead", ["A video with 10M views from 2023 tells you what worked in 2023. Audiences, sounds and formats change every few weeks."]],
-      ["Use views per day", ["Divide views by days since posting. A 3-day-old video at 300K views (100K/day) is a stronger signal than a 300-day-old video at 3M (10K/day).", "AdRadar Viral Finder only returns TikTok, YouTube Shorts, Instagram and Facebook Reels from the last 7 days and sorts them by momentum."]],
+      ["Use views per day", ["Divide views by days since posting. A 3-day-old video at 300K views (100K/day) is a stronger signal than a 300-day-old video at 3M (10K/day).", "ViralOwl Viral Finder only returns TikTok, YouTube Shorts, Instagram and Facebook Reels from the last 7 days and sorts them by momentum."]],
       ["What to do with a breakout video", ["Save it, run an AI Teardown, and look at the hook and the first scene. Those are the parts to adapt.", "Check whether the same product already has paid ads running. Organic + paid together is the strongest demand signal."]],
     ],
   },
@@ -147,7 +147,7 @@ export const GUIDES: Guide[] = [
     body: [
       ["The first 3 seconds decide everything", ["Most viewers decide to keep watching within 1–3 seconds. A good hook combines a visual pattern interrupt, a spoken line and on-screen text that all say the same thing."]],
       ["8 hook types that work", ["Problem call-out (\"If your back hurts after work…\")", "Bold claim, curiosity gap, before/after, social proof, \"stop doing this\", demonstration, and \"POV\" storytelling."]],
-      ["Test hooks, not whole videos", ["Keep the body of the video the same and swap only the first 3 seconds. You can test 5 hooks for the cost of one shoot.", "Use the free AdRadar Hook Generator for ideas and the Hook Analyzer to score a hook you already have."]],
+      ["Test hooks, not whole videos", ["Keep the body of the video the same and swap only the first 3 seconds. You can test 5 hooks for the cost of one shoot.", "Use the free ViralOwl Hook Generator for ideas and the Hook Analyzer to score a hook you already have."]],
     ],
   },
   {
@@ -157,7 +157,7 @@ export const GUIDES: Guide[] = [
     body: [
       ["A brief is a shot list, not an essay", ["Editors and creators need to know what to film, in what order, and what text appears on screen. Strategy belongs in one sentence at the top."]],
       ["The 7 sections", ["Goal and audience in one line.", "Hook options (3–5).", "Scene list with timestamps, shot type and line.", "B-roll list.", "On-screen text.", "Call to action and offer.", "References: the winning videos this brief is based on."]],
-      ["Generate it from research", ["In AdRadar, open any teardown and click Generate brief, or select 3–10 teardowns in a board and run Multi-Video Pattern to get three briefs built on the shared formula."]],
+      ["Generate it from research", ["In ViralOwl, open any teardown and click Generate brief, or select 3–10 teardowns in a board and run Multi-Video Pattern to get three briefs built on the shared formula."]],
     ],
   },
   {
@@ -166,7 +166,7 @@ export const GUIDES: Guide[] = [
     desc: "Set up a watchlist that alerts you when a competitor launches or scales.",
     body: [
       ["What to watch for", ["New-variant bursts: five or more new ads in a week usually means a new offer, product or angle.", "30-day survivors: ads that pass a month are almost always profitable."]],
-      ["Set it up once", ["Add up to three competitors by domain or Facebook Page in the AdRadar Watchlist. We check them weekly and show alerts in your dashboard.", "Use Check now before a planning meeting to get the latest picture."]],
+      ["Set it up once", ["Add up to three competitors by domain or Facebook Page in the ViralOwl Watchlist. We check them weekly and show alerts in your dashboard.", "Use Check now before a planning meeting to get the latest picture."]],
       ["Turn alerts into tests", ["Tear down the new or long-running ad, generate a brief, and put your own version into testing the same week."]],
     ],
   },

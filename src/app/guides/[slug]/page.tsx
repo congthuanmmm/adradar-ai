@@ -18,7 +18,7 @@ export default async function Guide({ params }: { params: Promise<{ slug: string
   const { slug } = await params;
   const g = GUIDES.find((x) => x.slug === slug);
   if (!g) notFound();
-  const ld = { "@context": "https://schema.org", "@type": "Article", headline: g.title, description: g.desc, url: `${SITE_URL}/guides/${g.slug}`, publisher: { "@type": "Organization", name: "AdRadar" } };
+  const ld = { "@context": "https://schema.org", "@type": "Article", headline: g.title, description: g.desc, url: `${SITE_URL}/guides/${g.slug}`, publisher: { "@type": "Organization", name: "ViralOwl" } };
   const next = GUIDES.filter((x) => x.slug !== g.slug).slice(0, 3);
   return (
     <>

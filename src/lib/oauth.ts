@@ -10,7 +10,7 @@ export function originOf(req: Request) {
   const proto = req.headers.get("x-forwarded-proto") ?? (/^(localhost|127\.0\.0\.1)/.test(host) ? "http" : "https");
   return `${proto.split(",")[0]}://${host.split(",")[0]}`;
 }
-export const SCOPE = "adradar";
+export const SCOPE = "viralowl";
 const ACCESS_TTL = 7 * 864e5;
 const REFRESH_TTL = 90 * 864e5;
 const CODE_TTL = 5 * 6e4;
@@ -51,7 +51,7 @@ export function protectedResourceMetadata(issuer: string) {
     authorization_servers: [issuer],
     scopes_supported: [SCOPE],
     bearer_methods_supported: ["header"],
-    resource_name: "AdRadar AI",
+    resource_name: "ViralOwl",
   };
 }
 
