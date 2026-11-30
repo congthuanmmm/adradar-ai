@@ -1,0 +1,163 @@
+{
+  "status": "published",
+  "title": "How to use TikTok Creative Center",
+  "description": "Use TikTok Creative Center to research ads and trends: Top Ads filters, the interactive time analysis, trending hashtags and videos, plus a 30-minute weekly routine.",
+  "answer": "To use TikTok Creative Center, open its Top Ads dashboard, filter by region, industry, objective and period, and sort by reach or CTR to find ads worth studying. Open an ad to see its interactive time analysis, which shows second by second where clicks and viewers peak. Then check Trends for hashtags and videos rising in the last 7 days. It is free and works without login.",
+  "updated": "2026-11-30",
+  "cover": {
+    "src": "/content/answers/how-to-use-tiktok-creative-center-cover.webp",
+    "alt": "Illustration of an ad analytics dashboard showing a grid of vertical video ads with engagement curves",
+    "width": 1376,
+    "height": 768
+  },
+  "sections": [
+    {
+      "heading": "What is TikTok Creative Center?",
+      "paragraphs": [
+        "TikTok describes Creative Center as a free, public home for creative resources: trends, ad examples, best practices and tools for making TikTok ads. Its Inspiration area collects high-performing ads, keywords, patterns and products. Pages now carry TikTok One Creative Suite branding.",
+        "You do not need an account. TikTok says a login is not required, though it recommends logging in to see all features, data and insights. Logged out, the Top Ads grid shows a limited set and asks you to log in to access all Top Ads."
+      ]
+    },
+    {
+      "heading": "How to use the Top Ads dashboard",
+      "paragraphs": [
+        "Top Ads is TikTok's collection of high-performing ad creatives. TikTok says ads appear there only when advertisers authorize them, so treat the dashboard as a curated sample of the market."
+      ],
+      "bullets": [
+        "Set Region to the country you sell in.",
+        "Pick an Industry close to your product, then an Objective such as conversions or traffic.",
+        "Choose the period, for example Last 30 days, and narrow by ad language, ad format or likes if you need to.",
+        "Sort by For You, Reach or CTR. Reach shows what got wide distribution, and CTR shows what got people to click.",
+        "Read each card: likes, a CTR percentile such as Top 10%, and a budget level of low, medium or high.",
+        "Open the ads that match your product and note the hook, format and landing page.",
+        "Check Top Ads Spotlight too, where TikTok creative experts hand-pick standout ads each month."
+      ],
+      "image": {
+        "src": "/content/answers/how-to-use-tiktok-creative-center-top-ads.webp",
+        "alt": "TikTok Creative Center Top Ads Dashboard with filters for region, industry, objective, last 30 days, ad language, ad format and likes, plus ad cards showing likes, CTR percentile and budget level",
+        "width": 1440,
+        "height": 900,
+        "caption": "TikTok Creative Center Top Ads Dashboard, United States, last 30 days (logged out, November 2026)."
+      }
+    },
+    {
+      "heading": "How to read a Top Ads card",
+      "paragraphs": [
+        "Each card packs three numbers under the video: likes, a CTR percentile and a budget level. Read them together, because each one alone misleads.",
+        "Worked example from one logged-out view of the US dashboard: a toy ad showed 707 likes, Top 44% CTR and a Low budget. A haircare ad next to it showed 2 likes, Top 79% CTR and a Low budget. On likes the toy ad looks far stronger, and on CTR percentile it also ranks higher, since Top 44% sits closer to the top than Top 79%. Both spent at the low level, so neither result came from a big budget.",
+        "Reading the percentile this way is an interpretation of the label. TikTok's card says Top x% next to CTR, and the ad detail page defines CTR as clicks divided by impressions. Use the percentile to rank ads against each other on the same filter settings, never as an exact CTR you can plan a budget on."
+      ]
+    },
+    {
+      "heading": "How to read the interactive time analysis",
+      "paragraphs": [
+        "Each ad's detail page shows its region, industry, objective and landing page, plus likes, comments, shares, the CTR percentile and the budget level. Below that sits the interactive time analysis, a second-by-second graph with tabs for CTR, CVR, clicks, conversion and remain.",
+        "TikTok calls it a second-by-second, frame-by-frame graph. Each line is scaled to that video's own peak, shown as 100, so it gives you shape and timing instead of raw counts.",
+        "Worked example: in the CTR tab, an ad peaks at 100 at second 5, when the presenter first shows the product working. At second 12 the line reads 40, so clicks at that moment run at 40 / 100 = 40% of the peak. On the Remain tab, the line falls from 100 at the start to 55 by second 8, so about 45% of the starting audience has dropped by then, relative to the peak. You learn two things: the demo at second 5 drives clicks, and the intro before it costs viewers. Your version should show the demo sooner."
+      ]
+    },
+    {
+      "heading": "How to use Creative Center Trends",
+      "paragraphs": [
+        "Trends shows what is rising on TikTok in a chosen country. The Hashtag tab lists trending hashtags with post counts, views and a trend line. The Video tab lists trending videos and lets you sort by highest video views, highest engagement or highest 6-second views. A period filter covers windows such as the last 7 days. A Creator tab was marked as coming soon when we checked.",
+        "Use Trends for timing and Top Ads for execution. A hashtag rising in your category tells you what people watch this week. Top Ads tells you how advertisers turn that attention into clicks."
+      ],
+      "image": {
+        "src": "/content/answers/how-to-use-tiktok-creative-center-hashtags.webp",
+        "alt": "TikTok Creative Center Trends page for the United States with the Hashtag tab selected, a Last 7 days filter and the top of the trending hashtag table",
+        "width": 1440,
+        "height": 900,
+        "caption": "Trending hashtags in TikTok Creative Center, last 7 days (November 2026)."
+      }
+    },
+    {
+      "heading": "A 30-minute weekly Creative Center routine",
+      "paragraphs": [
+        "Run the same steps each week so changes stand out."
+      ],
+      "bullets": [
+        "Minutes 0 to 10: Top Ads, your region and industry, last 7 or 30 days, sorted by CTR. Save five ads.",
+        "Minutes 10 to 15: open each saved ad and write the second where the CTR line peaks and what happens on screen.",
+        "Minutes 15 to 25: Trends, Hashtag and Video tabs, last 7 days. Note anything in your category that is rising.",
+        "Minutes 25 to 30: write three hook ideas that combine a rising topic with a peak moment you saw in Top Ads."
+      ]
+    },
+    {
+      "heading": "Common mistakes and fixes",
+      "paragraphs": [
+        "Treating Top Ads as the whole market. It shows authorized ads only. Fix it by also checking organic search on TikTok and the Meta Ad Library.",
+        "Reading the time graph as raw numbers. A value of 100 is the video's own peak. Fix it by comparing shapes and timings, never heights across two ads.",
+        "Ignoring region. Trends and ads differ by country. Fix it by setting Region first every time.",
+        "Copying the ad outright. Fix it by reusing the structure, the timing of the demo and the hook type with your own product and footage.",
+        "Skipping the landing page. The page shows the offer that made the ad work. Fix it by opening it from the ad detail."
+      ]
+    },
+    {
+      "heading": "When to use Creative Center and when to use other tools",
+      "paragraphs": [
+        "Use Creative Center for TikTok ad formats, CTR timing and weekly trends in one country. It does not cover Meta ads, YouTube Shorts or Reels, and it keeps no history of what ranked in past weeks. For Facebook and Instagram ads, use the Meta Ad Library. For a single place to compare breakout videos across platforms, a research tool saves time."
+      ]
+    },
+    {
+      "heading": "How to research TikTok ads faster",
+      "paragraphs": [
+        "ViralOwl's Ad Search includes TikTok Creative Center top ads next to running Meta ads, and Viral Finder adds breakout TikTok, Shorts and Reels videos from the last 7 days ranked by views per day. Run an AI teardown on any of them to get the hook, transcript, storyboard and angles, then save it to a swipe board."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is TikTok Creative Center free?",
+      "a": "Yes. TikTok describes it as free and public. Login is optional, but TikTok recommends it to see all features and data."
+    },
+    {
+      "q": "Are Top Ads the best ads on TikTok?",
+      "a": "They are a curated set of high-performing ads that advertisers authorized for display, so many strong ads never appear there."
+    },
+    {
+      "q": "What does a 100 mean in the time analysis?",
+      "a": "It marks the peak moment for that video. Every other point is relative to that peak, so the graph shows shape and timing."
+    },
+    {
+      "q": "Can I see a TikTok ad's spend in Creative Center?",
+      "a": "No exact spend appears. Cards show a budget level of low, medium or high, along with likes and a CTR percentile."
+    },
+    {
+      "q": "How often does Creative Center update trends?",
+      "a": "Trends offers recent windows such as the last 7 days, so checking weekly keeps your research current."
+    },
+    {
+      "q": "Can I download ads from Creative Center?",
+      "a": "Creative Center is built for viewing and analysis. Saving to collections needs a login, and running another brand's footage in your own ads invites a copyright takedown."
+    }
+  ],
+  "sources": [
+    {
+      "label": "TikTok Business Help: About Creative Center",
+      "url": "https://ads.tiktok.com/resources/help/article/creative-center?lang=en"
+    },
+    {
+      "label": "TikTok Business Help: About Top Ads",
+      "url": "https://ads.tiktok.com/resources/help/article/top-ads?lang=en"
+    },
+    {
+      "label": "TikTok Creative Center: Top Ads Dashboard",
+      "url": "https://ads.tiktok.com/business/creativecenter/inspiration/topads/pc/en"
+    },
+    {
+      "label": "TikTok Creative Center: Top Ads Spotlight",
+      "url": "https://ads.tiktok.com/business/creativecenter/tiktok-topads-spotlight/pc/en"
+    },
+    {
+      "label": "TikTok Creative Center: Trends (Hashtag, last 7 days)",
+      "url": "https://ads.tiktok.com/creative/creativeCenter/trends/hashtag?region=US&period=7"
+    }
+  ],
+  "related": [
+    "answers/how-to-find-trending-tiktok-products",
+    "guides/tiktok-product-research-workflow",
+    "glossary/spark-ads",
+    "compare/viralowl-vs-pipiads",
+    "answers/how-to-write-a-video-ad-hook"
+  ]
+}
