@@ -1,6 +1,7 @@
 import { FREE_TOOLS } from "@/lib/freeTools";
 import { FAQ } from "@/lib/faq";
 import { FEATURES, GUIDES, SOLUTIONS } from "@/lib/marketing";
+import { GROUPS, entries, type Group } from "@/lib/content";
 import { APP_NAME, SITE_URL, TAGLINE } from "@/lib/site";
 
 export const dynamic = "force-static";
@@ -32,6 +33,7 @@ export function GET() {
     "## Guides",
     ...GUIDES.map((g) => link(`/guides/${g.slug}`, g.title, g.desc)),
     "",
+    ...(Object.keys(GROUPS) as Group[]).flatMap((g) => { const list = entries(g); return list.length ? [`## ${GROUPS[g].label}`, ...list.map((e) => link(`/${g}/${e.slug}`, e.title, e.answer.split(". ")[0])), ""] : []; }),
     "## Developers",
     link("/developers", "API and MCP", `REST API, CSV export and MCP server at ${SITE_URL}/api/mcp with OAuth 2.1`),
     "",
