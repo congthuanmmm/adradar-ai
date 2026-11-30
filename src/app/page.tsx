@@ -49,7 +49,7 @@ export default function Home() {
           </div>
           <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col items-center justify-center px-4 pb-10 pt-32 text-center">
             <h1 className="max-w-5xl text-[clamp(1.9rem,4.5vw,4.1rem)] leading-[1.05] tracking-tight">
-              <span className="block font-[470] text-zinc-500">
+              <span className="block font-semibold text-zinc-500">
                 {words("Find the ads that win.", 0)}
               </span>
               <span className="block font-serif text-ink">
@@ -72,7 +72,7 @@ export default function Home() {
         <AgentDemo />
 
         <section className="mx-auto max-w-6xl px-4 py-16">
-          <h2 className="reveal max-w-3xl text-4xl font-[470] md:text-5xl">From viral video to <span className="text-grad">a brief your creator can shoot</span></h2>
+          <h2 className="reveal max-w-3xl text-4xl font-semibold md:text-5xl">From viral video to <span className="text-grad">a brief your creator can shoot</span></h2>
           <div className="mt-12">
             <Steps />
           </div>
@@ -80,7 +80,7 @@ export default function Home() {
 
         <section className="mx-auto grid max-w-6xl gap-12 px-4 py-16 md:grid-cols-2">
           <div className="reveal">
-            <h2 className="text-3xl font-[470] md:text-4xl">Built for creative teams, <span className="text-grad">not just ad counters</span></h2>
+            <h2 className="text-3xl font-semibold md:text-4xl">Built for creative teams, <span className="text-grad">not just ad counters</span></h2>
             <p className="mt-3 text-zinc-600">Meta-only spy tools tell you an ad exists. ViralOwl tells you why it works and what to shoot next.</p>
             <div className="mt-6 overflow-x-auto rounded-2xl border border-white/10 bg-white/[0.03] px-5 backdrop-blur">
               <table className="w-full text-left text-sm">
@@ -104,7 +104,7 @@ export default function Home() {
             </div>
           </div>
           <div className="reveal">
-            <h2 className="text-3xl font-[470] md:text-4xl">Try it free, <span className="text-grad">right now</span></h2>
+            <h2 className="text-3xl font-semibold md:text-4xl">Try it free, <span className="text-grad">right now</span></h2>
             <p className="mt-3 text-zinc-600">Three tools that work without an account.</p>
             <ul className="mt-6 divide-y divide-white/10 border-y border-white/10">
               {FREE_TOOLS.map((t) => (
@@ -124,7 +124,7 @@ export default function Home() {
         </section>
 
         <section id="faq" className="mx-auto max-w-3xl scroll-mt-24 px-4 py-16">
-          <h2 className="reveal text-4xl font-[470] md:text-5xl">Questions</h2>
+          <h2 className="reveal text-4xl font-semibold md:text-5xl">Questions</h2>
           <div className="reveal mt-8 divide-y divide-white/10 border-y border-white/10">
             {faq.map(([q, a]) => (
               <details key={q} className="group py-5">

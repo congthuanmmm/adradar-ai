@@ -38,7 +38,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(ld) }} />
         <div className={p.hero ? "grid items-center gap-10 lg:grid-cols-[1.05fr_1fr]" : ""}>
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan">Solutions · {p.name}</p>
+            <p className="eyebrow text-cyan">Solutions · {p.name}</p>
             <h1 className="mt-4 max-w-4xl text-[clamp(2.2rem,5vw,4rem)] font-bold leading-[1.02] text-ink">{p.title}</h1>
             <p className="mt-5 max-w-2xl text-lg text-zinc-600">{p.lead}</p>
             <div className="mt-8 flex flex-wrap gap-3">
@@ -96,7 +96,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
 
         {p.example && (
           <section className="mx-auto mt-20 max-w-3xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan">Worked example</p>
+            <p className="eyebrow text-cyan">Worked example</p>
             <h2 className="mt-3 text-3xl font-semibold">{p.example.heading}</h2>
             <div className="mt-5 space-y-4 text-lg leading-relaxed text-zinc-700">
               {p.example.paragraphs.map((t) => <p key={t}>{t}</p>)}
@@ -144,7 +144,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
 
         {p.sources?.length ? (
           <section className="mx-auto mt-14 max-w-3xl">
-            <h2 className="text-sm font-semibold uppercase tracking-[0.16em] text-zinc-500">Sources</h2>
+            <h2 className="eyebrow text-zinc-500">Sources</h2>
             <ul className="mt-3 space-y-1 text-sm text-zinc-500">
               {p.sources.map((s) => <li key={s.url}><a href={s.url} rel="nofollow noopener" target="_blank" className="underline-offset-2 hover:text-cyan hover:underline">{s.label}</a></li>)}
             </ul>

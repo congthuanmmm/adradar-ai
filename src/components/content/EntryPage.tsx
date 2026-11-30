@@ -54,12 +54,13 @@ export function EntryPage({ group, slug }: { group: Group; slug: string }) {
           <Link href="/" className="hover:text-cyan">Home</Link> / <Link href={`/${group}`} className="hover:text-cyan">{g.label}</Link>
         </nav>
         <h1 className="mt-4 text-[clamp(2rem,4.5vw,3.2rem)] font-semibold leading-[1.08] text-ink">{e.title}</h1>
-        <p className="mt-3 text-sm text-zinc-500">Updated <time dateTime={e.updated}>{new Date(e.updated).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}</time></p>
+        <p className="mt-4 font-mono text-[13px] text-zinc-500">Updated <time dateTime={e.updated}>{new Date(e.updated).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}</time></p>
         <p className="mt-8 text-xl leading-relaxed text-ink">{e.answer}</p>
         {e.cover ? <Figure img={e.cover} priority /> : null}
         <article className="mt-10 space-y-10">
-          {e.sections.map((s) => (
+          {e.sections.map((s, i) => (
             <section key={s.heading}>
+              {i === Math.floor(e.sections.length / 2) && i > 0 ? <InlineCta /> : null}
               <h2 className="text-2xl font-semibold">{s.heading}</h2>
               {s.paragraphs?.map((p) => <p key={p} className="mt-3 text-lg leading-relaxed text-zinc-700">{p}</p>)}
               {s.bullets?.length ? <ul className="mt-3 list-disc space-y-2 pl-5 text-lg leading-relaxed text-zinc-700">{s.bullets.map((b) => <li key={b}>{b}</li>)}</ul> : null}
@@ -101,7 +102,7 @@ export function EntryPage({ group, slug }: { group: Group; slug: string }) {
         </div>
         {related.length ? (
           <div className="mt-12">
-            <p className="text-sm font-semibold text-zinc-500">Related</p>
+            <p className="eyebrow text-zinc-500">Related</p>
             <ul className="mt-3 space-y-2">{related.map((r) => <li key={r.href}><Link href={r.href} className="text-ink hover:text-cyan">{r.title}</Link></li>)}</ul>
           </div>
         ) : null}
@@ -117,7 +118,7 @@ export function GroupIndex({ group }: { group: Group }) {
       <Header />
       <main className="mx-auto max-w-6xl px-4 py-14">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson([{ "@context": "https://schema.org", "@type": group === "glossary" ? "DefinedTermSet" : "CollectionPage", name: `${g.label} · ViralOwl`, url: abs(`/${group}`), description: g.intro }, breadcrumbLd([["Home", "/"], [g.label, `/${group}`]])]) }} />
-        <Link href="/resources" className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan hover:underline">Resources</Link>
+        <Link href="/resources" className="eyebrow text-cyan hover:underline">Resources</Link>
         <h1 className="mt-3 text-[clamp(2.2rem,5vw,3.6rem)] font-semibold leading-[1.05] text-ink">{g.label}</h1>
         <p className="mt-4 max-w-2xl text-lg text-zinc-600">{g.intro}</p>
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -132,4 +133,16 @@ export function groupMetadata(group: Group): Metadata {
   const g = GROUPS[group];
   const img = ogImage(g.label, "ViralOwl");
   return { title: g.label, description: g.intro, alternates: { canonical: `/${group}` }, openGraph: { title: `${g.label} · ViralOwl`, description: g.intro, url: `/${group}`, images: [img] } };
+}
+
+function InlineCta() {
+  return (
+    <aside className="relative mb-10 overflow-hidden rounded-[22px] border border-white/10 bg-surface p-8 text-center">
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_80%_at_50%_0%,rgba(56,232,208,0.16),transparent)]" />
+      <p className="eyebrow relative text-cyan">Try ViralOwl free</p>
+      <p className="relative mx-auto mt-3 max-w-md text-2xl font-semibold leading-tight text-ink">Find running ads and 7-day viral videos for your product</p>
+      <Link href="/login?mode=signup&next=/app" className="btn-grad relative mt-5 inline-block rounded-full px-7 py-3.5 font-semibold">Start free →</Link>
+      <p className="relative mt-3 text-xs text-zinc-500">3 free searches + 2 AI teardowns. No card required.</p>
+    </aside>
+  );
 }

@@ -7,7 +7,7 @@ export default function PageView({ page, kicker, related }: { page: Page; kicker
     <>
       <Header />
       <main className="mx-auto max-w-6xl px-4 py-14">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan">{kicker} · {page.name}</p>
+        <p className="eyebrow text-cyan">{kicker} · {page.name}</p>
         <h1 className="mt-4 max-w-4xl text-[clamp(2.2rem,5vw,4.2rem)] font-bold leading-[1.02] text-ink">{page.title}</h1>
         <p className="mt-5 max-w-2xl text-lg text-zinc-600">{page.lead}</p>
         <div className="mt-8 flex flex-wrap gap-3">

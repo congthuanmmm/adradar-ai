@@ -27,7 +27,7 @@ export default function Resources() {
       <Header />
       <main className="mx-auto max-w-6xl px-4 py-14">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson([ld, breadcrumbLd([["Home", "/"], ["Resources", "/resources"]])]) }} />
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan">Resources</p>
+        <p className="eyebrow text-cyan">Resources</p>
         <h1 className="mt-4 max-w-3xl text-[clamp(2.2rem,5vw,4rem)] font-bold leading-[1.02]">Learn ad research that works</h1>
         <p className="mt-4 max-w-2xl text-lg text-zinc-600">{all.length} playbooks, answers, definitions and comparisons for finding winning products, reading competitor ads and briefing better creatives.</p>
         <nav aria-label="Resource sections" className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
@@ -40,7 +40,7 @@ export default function Resources() {
         </nav>
         {featured && (
           <section aria-labelledby="featured" className="mt-12">
-            <h2 id="featured" className="text-sm font-semibold uppercase tracking-[0.16em] text-zinc-500">Start here</h2>
+            <h2 id="featured" className="eyebrow text-zinc-500">Start here</h2>
             <div className="mt-4"><ResourceCard r={featured} large /></div>
           </section>
         )}

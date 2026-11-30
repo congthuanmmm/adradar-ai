@@ -27,7 +27,7 @@ export default function Developers() {
     <>
       <Header />
       <main className="mx-auto max-w-4xl px-4 py-12">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan">Developers</p>
+        <p className="eyebrow text-cyan">Developers</p>
         <h1 className="mt-3 text-[clamp(2.2rem,5vw,3.8rem)] font-bold leading-none">API & MCP</h1>
         <p className="mt-4 max-w-2xl text-lg text-zinc-600">Ask your AI assistant “find winning ads for posture correctors and tear down the best one”. ViralOwl does the research with your account and credits.</p>
         <Link href="/app/settings" className="mt-6 inline-block btn-grad rounded-full px-5 py-2.5 font-medium">Create an API key</Link>

@@ -71,7 +71,7 @@ function NavLinks({ admin, onNavigate }: { admin: boolean; onNavigate?: () => vo
     <nav aria-label="App" className="space-y-6">
       {groups.map((g) => (
         <div key={g.title}>
-          <p className="px-3 pb-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-zinc-500">{g.title}</p>
+          <p className="px-3 pb-2 eyebrow text-zinc-500">{g.title}</p>
           <ul className="space-y-0.5">
             {g.items.map((it) => (
               <li key={it.href}>
@@ -106,7 +106,7 @@ function Credits({ me, signedIn }: { me: ReturnType<typeof useMe>["me"]; signedI
     );
   return (
     <div className="rounded-2xl border border-white/10 bg-gradient-to-b from-violet/[0.12] to-white/[0.02] p-4 text-sm">
-      <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-zinc-500">Credits</p>
+      <p className="eyebrow text-zinc-500">Credits</p>
       <dl className="mt-2 grid grid-cols-2 gap-2">
         <div><dt className="text-xs text-zinc-500">Searches</dt><dd className="font-display text-2xl font-bold">{me?.search_credits ?? "–"}</dd></div>
         <div><dt className="text-xs text-zinc-500">Teardowns</dt><dd className="font-display text-2xl font-bold">{me?.teardown_credits ?? "–"}</dd></div>

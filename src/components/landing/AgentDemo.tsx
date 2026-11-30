@@ -115,8 +115,8 @@ export default function AgentDemo() {
 
   return (
     <section aria-labelledby="agent-title" className="mx-auto flex max-w-6xl flex-col items-center px-4 py-24 text-center">
-      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan">Works inside your AI assistant</p>
-      <h2 id="agent-title" className="mt-3 max-w-3xl text-[clamp(2rem,4.2vw,3.4rem)] font-[470] leading-[1.05]">
+      <p className="eyebrow text-cyan">Works inside your AI assistant</p>
+      <h2 id="agent-title" className="mt-3 max-w-3xl text-[clamp(2rem,4.2vw,3.4rem)] font-semibold leading-[1.05]">
         Ask in plain English. <span className="text-grad">Get real ad data back.</span>
       </h2>
       <p className="mt-4 max-w-2xl text-zinc-600">
