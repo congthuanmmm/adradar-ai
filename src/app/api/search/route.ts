@@ -13,6 +13,14 @@ import { COUNTRIES } from "@/lib/site";
 import { viewsPerDay } from "@/lib/scaling";
 import type { AdData, Item, Platform, VideoData } from "@/lib/types";
 
+/** Plain-language reason for a failed source, so a quota limit does not look like a broken feature. */
+function sourceError(msg: string) {
+  if (msg.includes("quota")) return "YouTube daily quota reached, try again tomorrow";
+  if (msg === "Source took too long") return "Source took too long, try again in a minute";
+  if (/credits at floor|monthly usage|usage hard limit|fallback/i.test(msg)) return "Today's live data capacity for this source is used up. Saved searches still work; try again tomorrow";
+  return "Source temporarily unavailable, try again in a few minutes";
+}
+
 export const runtime = "nodejs";
 export const maxDuration = 300;
 
@@ -98,7 +106,7 @@ export async function POST(req: Request) {
           // Live results already went out (scoring ran late); keep them rather than replacing with saved ones.
           const saved = delivered.has(p) ? null : await readCache(p, query, country, true).catch(() => null);
           if (saved?.items.length) send("items", { platform: p, items: saved.items, cached: true, stale: saved.savedAt });
-          else if (!delivered.has(p)) send("error", { platform: p, error: msg.includes("quota") ? "YouTube daily quota reached" : msg === "Source took too long" ? "Source took too long, try again in a minute" : "Source temporarily unavailable" });
+          else if (!delivered.has(p)) send("error", { platform: p, error: sourceError(msg) });
         } finally {
           clearTimeout(timer);
         }
