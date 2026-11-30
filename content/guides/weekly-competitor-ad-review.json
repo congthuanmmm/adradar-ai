@@ -1,0 +1,213 @@
+{
+  "status": "published",
+  "title": "Weekly competitor ad review: a 30-minute routine and template",
+  "description": "Run a weekly competitor ad review in 30 minutes: pull the same snapshot, diff it against last week, classify new ads and turn what you find into three tests.",
+  "answer": "A weekly competitor ad review is a 30-minute routine where you pull the same snapshot of each competitor's running ads, compare it with last week, classify every new ad by angle, hook and offer, and leave with three test ideas. The value comes from the weekly diff: new launches, stopped ads and ads that keep running.",
+  "updated": "2026-11-30",
+  "cover": {
+    "src": "/content/guides/weekly-competitor-ad-review-cover.webp",
+    "alt": "A radar sweep glowing behind a row of empty ad slots, with a few new ad cards appearing in the slots",
+    "width": 1376,
+    "height": 768
+  },
+  "sections": [
+    {
+      "heading": "What a weekly competitor ad review is",
+      "paragraphs": [
+        "Most teams look at competitor ads when they run out of ideas. That gives you a pile of screenshots with no context. A weekly review asks a narrower question: what changed since last week, and what does the change tell you?",
+        "Three changes matter. New ads show what a competitor is testing. Stopped ads show what probably failed. Ads still running after weeks show what probably works. You can only see the first two if you saved last week's snapshot, which is why the routine matters more than any single look.",
+        "This guide covers the recurring review. For the first deep dive on a competitor, start with the guide on how to spy on competitor ads, then use this routine every week after it."
+      ]
+    },
+    {
+      "heading": "Step 1: Choose 3 to 5 competitors and freeze the list",
+      "paragraphs": [
+        "A short, fixed list gives you a trend line. A list that changes every week gives you noise. Pick from three groups:"
+      ],
+      "bullets": [
+        "Direct: sells the same product to the same buyer.",
+        "Adjacent: sells to the same buyer with a different product, so its angles transfer.",
+        "Aspirational: a bigger brand in your category whose creative team tests constantly.",
+        "For each one, record the Facebook Page, the store domain and any TikTok account. Change the list once a quarter at most."
+      ]
+    },
+    {
+      "heading": "Step 2: Pull the same snapshot every week",
+      "paragraphs": [
+        "Use the same filters every time, or your diff will compare different things. In the Meta Ad Library, search each competitor's Page, set the country you sell in, filter to active ads and keep the media type the same. Meta lists active ads across its products and adds a new ad within 24 hours of its first impression, so a weekly pull shows the launches from the past seven days. Each card shows the date the ad started running.",
+        "Record four numbers per competitor: total active ads, ads new since last week, ads that disappeared, and the start date of the oldest ad. On TikTok, the TikTok Ad Library lets you search by advertiser name or keyword with a target country and a publish date range. Set the range to the last 7 days."
+      ],
+      "image": {
+        "src": "/content/answers/how-to-find-winning-facebook-ads-library.webp",
+        "alt": "Meta Ad Library search for dog collar filtered to active video ads in the United States, showing each ad's start date and platforms",
+        "width": 1425,
+        "height": 900,
+        "caption": "Meta Ad Library: use the same country, status and media filters every week so the diff is fair."
+      }
+    },
+    {
+      "heading": "Step 3: Diff this week against last week",
+      "paragraphs": [
+        "Sort every ad into one of four buckets. The day cutoffs below are buyer conventions, and ViralOwl uses the same ones for its labels. Meta publishes no thresholds."
+      ],
+      "bullets": [
+        "New: started in the last 7 days. The competitor is testing it.",
+        "Stopped: was in last week's snapshot and is gone. Treat it as a probable loser.",
+        "Survivor: crossed 30 days this week. A likely winner worth a full teardown.",
+        "Evergreen: running 60 days or more. A proven ad, so study its structure closely.",
+        "Also count duplicates. Five or more near-identical versions of one ad, or the same copy on three or more Pages, means the competitor is scaling it."
+      ]
+    },
+    {
+      "heading": "Step 4: Classify every new ad with the same tags",
+      "paragraphs": [
+        "Tag each new ad with five fields. Consistent tags let you count patterns across weeks instead of relying on memory."
+      ],
+      "bullets": [
+        "Angle: the reason to buy, such as saving time, saving money or avoiding a problem.",
+        "Hook type: problem, curiosity, social proof, before and after, or callout.",
+        "Format: UGC talking head, demo, unboxing, static image, carousel or founder video.",
+        "Offer: discount, bundle, free shipping, guarantee or none.",
+        "Landing page: product page, quiz, listicle or collection page."
+      ]
+    },
+    {
+      "heading": "Step 5: Run the 30-minute meeting",
+      "paragraphs": [
+        "Keep the agenda fixed and timed. The person who pulled the snapshot shares the sheet:"
+      ],
+      "bullets": [
+        "Minutes 0 to 5: the numbers. Active, new, stopped and oldest ad per competitor.",
+        "Minutes 5 to 15: new ads. Watch the first 3 seconds of each and confirm the tags.",
+        "Minutes 15 to 22: survivors and evergreens. What do they have in common?",
+        "Minutes 22 to 30: pick three test ideas, assign owners and set the launch date."
+      ],
+      "image": {
+        "src": "/content/guides/weekly-competitor-ad-review-meeting.webp",
+        "alt": "A marketing team planning on a whiteboard covered with sticky notes",
+        "width": 1600,
+        "height": 1066,
+        "credit": "Photo: Alena Darmel / Pexels",
+        "creditUrl": "https://www.pexels.com/photo/photo-of-a-woman-pointing-at-a-whiteboard-with-sticky-notes-7710049/"
+      }
+    },
+    {
+      "heading": "What to put in the review sheet",
+      "paragraphs": [
+        "Use one spreadsheet with one tab per week and the same columns on every tab. Copy last week's tab, then update it. These columns cover everything the meeting needs:"
+      ],
+      "bullets": [
+        "Competitor, Page and country filter used.",
+        "Ad ID or Ad Library link, so anyone can open the exact ad.",
+        "Start date and days running on the day of the pull.",
+        "Number of near-identical versions and number of Pages running it.",
+        "Bucket: new, stopped, survivor or evergreen.",
+        "The five tags from Step 4.",
+        "One-line note on the hook, written as what the viewer sees and hears in the first 3 seconds.",
+        "Action: ignore, save to swipe file, full teardown or test idea."
+      ]
+    },
+    {
+      "heading": "Step 6: Turn findings into three tests",
+      "paragraphs": [
+        "Every review should end with exactly three test ideas, each written as a hypothesis. Borrow the structure of what you saw, such as the angle, the hook mechanic or the offer type. Never copy a competitor's words, footage or claims.",
+        "Write each idea as one line: \"Competitor X launched 7 bundle ads this week. We test a 2-pack bundle against our single-unit offer, same creative.\" Then add it to your creative testing backlog with a launch date."
+      ]
+    },
+    {
+      "heading": "Worked example: reading one competitor's week",
+      "paragraphs": [
+        "Last week, a competitor had 22 active ads. This week it has 31, and 3 of last week's ads are gone. New ads are 31 - 22 + 3 = 12. That is a burst, so something changed.",
+        "Tagging the 12 new ads shows that 7 use a bundle offer. That is 7 / 12 = 58% of new ads, up from 2 of 22, or 9%, of last week's active ads. The competitor is testing bundles hard.",
+        "One ad that was 26 days old last week is now 33 days old and has 6 versions. It crossed 30 days and passes the five-version scaling convention. It gets a full teardown. The oldest ad started 64 days ago and is still running, so it is evergreen.",
+        "The three test ideas: a 2-pack bundle offer on your best ad, a new hook modeled on the structure of the 33-day ad, and a static version of the evergreen ad's main claim, rewritten for your product."
+      ]
+    },
+    {
+      "heading": "How to read patterns across weeks",
+      "paragraphs": [
+        "One week shows what a competitor tried. Four weeks show what it believes. Once a month, add up the tags from the last four tabs and look for three patterns.",
+        "First, angles that keep coming back in new ads even after earlier versions stopped. The competitor thinks the angle works and is still hunting for the right execution. Second, offers that spread from one competitor to another, such as a bundle that two brands adopt within a month. Third, formats that survive: if most of a competitor's 30-day survivors are demos, demos are probably carrying its account.",
+        "Write the monthly summary in three lines and attach it to your next creative brief."
+      ]
+    },
+    {
+      "heading": "Common mistakes and how to fix them",
+      "bullets": [
+        "Changing filters between weeks. Fix: save the exact country, status and media settings in the sheet.",
+        "Reading a stopped ad as a failure for sure. A competitor may pause a winner for stock or season. Fix: call it a probable loser and check if it returns.",
+        "Treating ad count as spend. The Meta Ad Library shows no spend for commercial ads. Fix: track run time and duplicates instead.",
+        "Leaving without decisions. Fix: the meeting ends only when three tests have owners and dates."
+      ]
+    },
+    {
+      "heading": "When to use what",
+      "bullets": [
+        "First look at a new competitor: a full deep dive, then add it to the weekly list.",
+        "Weekly cadence: the snapshot, diff and 30-minute meeting above.",
+        "A sudden burst of new ads: tag them the same day, because a burst often means a new offer or product.",
+        "An ad crossing 30 days: run a full teardown and save it to your swipe file."
+      ]
+    },
+    {
+      "heading": "How to do this faster with a Watchlist",
+      "paragraphs": [
+        "Pulling snapshots by hand is the slow part. In ViralOwl's Watchlist you add up to three competitors by store domain or Facebook Page. It checks them weekly and raises in-app alerts when a competitor launches three or more new ads since the last check or when an ad passes 30 days. Use Check now before the meeting for a fresh snapshot."
+      ],
+      "image": {
+        "src": "/content/answers/how-to-find-winning-facebook-ads-watchlist.webp",
+        "alt": "ViralOwl competitor watchlist tracking a brand's 15 active Meta ads with days running for each creative",
+        "width": 1000,
+        "height": 480,
+        "caption": "ViralOwl Watchlist: active ads per tracked brand, with days running on each creative."
+      }
+    }
+  ],
+  "faq": [
+    {
+      "q": "How often should I review competitor ads?",
+      "a": "Weekly. Meta adds new ads to the Ad Library within 24 hours of their first impression, so a weekly pull shows the past week's launches while keeping the work to about 30 minutes."
+    },
+    {
+      "q": "Can I see a competitor's ad spend?",
+      "a": "No. The Meta Ad Library shows spend ranges only for ads about social issues, elections or politics. For commercial ads, use run time and the number of duplicate versions as signals."
+    },
+    {
+      "q": "How many competitors should I track?",
+      "a": "Three to five. Fewer gives you too little to compare, and more turns the 30-minute review into a half-day task."
+    },
+    {
+      "q": "Is it legal to copy a competitor's ad?",
+      "a": "Copying their footage, words or claims can break copyright and platform rules. Borrow the structure, such as the angle or hook type, and make your own creative."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Meta Ad Library (scope and 24-hour listing)",
+      "url": "https://www.facebook.com/ads/library/"
+    },
+    {
+      "label": "Facebook Help Center: What is the Meta Ad Library and how do I search it?",
+      "url": "https://www.facebook.com/help/259468828226154"
+    },
+    {
+      "label": "Meta Business Help Center: About the Meta Ad Library",
+      "url": "https://www.facebook.com/business/help/2405092116183307"
+    },
+    {
+      "label": "TikTok Ad Library",
+      "url": "https://library.tiktok.com/ads"
+    },
+    {
+      "label": "ViralOwl Watchlist feature page",
+      "url": "https://viralowl.app/features/watchlist"
+    }
+  ],
+  "related": [
+    "answers/how-to-see-competitors-facebook-ads",
+    "glossary/meta-ad-library",
+    "answers/how-to-tell-how-long-a-facebook-ad-has-been-running",
+    "glossary/swipe-file",
+    "guides/spy-on-competitor-ads"
+  ]
+}

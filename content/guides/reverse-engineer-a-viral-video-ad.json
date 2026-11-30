@@ -1,0 +1,216 @@
+{
+  "status": "published",
+  "title": "How to reverse-engineer a viral video ad in 8 steps",
+  "description": "Reverse-engineer a viral video ad step by step: choose the right video, timestamp every beat, break down the hook, map pacing and write a formula you can reuse.",
+  "answer": "To reverse-engineer a viral video ad, watch it three times, timestamp every shot, split the first 3 seconds into visual, spoken line and on-screen text, and map the beats from problem to proof to call to action. Then write the structure as a fill-in-the-blank formula and apply it to your own product with your own words and footage.",
+  "updated": "2026-11-30",
+  "cover": {
+    "src": "/content/guides/reverse-engineer-a-viral-video-ad-cover.webp",
+    "alt": "A stack of translucent video frames floating above a glowing audio waveform, illustrating a video being taken apart layer by layer",
+    "width": 1376,
+    "height": 768
+  },
+  "sections": [
+    {
+      "heading": "What reverse-engineering a video ad means",
+      "paragraphs": [
+        "Reverse-engineering a video ad means turning a finished video back into its blueprint. You end up with a formula that says what happens in each second and why, written so you could brief a creator with it tomorrow.",
+        "The output is structure, never content. You keep the angle, the hook mechanic, the order of beats and the pacing. You throw away the creator, the footage, the exact words and any claims. That keeps your ad original and keeps you clear of copyright and platform rules."
+      ]
+    },
+    {
+      "heading": "Step 1: Choose a video worth taking apart",
+      "paragraphs": [
+        "A teardown takes 20 to 40 minutes by hand, so spend it on videos with real evidence behind them. Use one of these filters:"
+      ],
+      "bullets": [
+        "Organic breakout: posted in the last 7 days with high views per day, ideally from an account with far fewer followers than views.",
+        "Long-running ad: a Meta Ad Library card whose start date is 30 or more days ago. Advertisers rarely keep paying for ads that lose money, though this is an inference, not proof.",
+        "Top Ad in your industry: TikTok Creative Center Top Ads include a second-by-second engagement graph that shows where viewers react.",
+        "Label check: on Instagram and Facebook, branded content shows a Paid partnership label. Note whether the video is an ad, a creator partnership or a purely organic post, because each has different goals."
+      ]
+    },
+    {
+      "heading": "Step 2: Watch it three different ways",
+      "paragraphs": [
+        "Each pass shows you a different layer, and it is hard to see all of them at once."
+      ],
+      "bullets": [
+        "Pass 1, as a viewer: watch once at normal speed and write down the moment you would have scrolled away, if any.",
+        "Pass 2, muted: watch with the sound off. You see the visual story and the on-screen text on their own. This shows you what a viewer gets if their sound is off.",
+        "Pass 3, audio only: look away and listen. You hear the script, the music and the sound effects that carry the pace.",
+        "After each pass, write one line on what that layer does on its own."
+      ]
+    },
+    {
+      "heading": "Step 3: Timestamp every shot in a beat sheet",
+      "paragraphs": [
+        "Scrub through the video and log every cut. Use one row per shot with four columns:"
+      ],
+      "bullets": [
+        "Time: start and end second, such as 0.0 to 2.4.",
+        "Shot: what the camera shows, such as close-up of muddy paw on a white floor.",
+        "Line: the spoken words and the on-screen text, quoted.",
+        "Purpose: why the shot is there. Use a short list of purposes: hook, problem, agitate, demo, proof, objection, offer, call to action."
+      ],
+      "image": {
+        "src": "/content/guides/reverse-engineer-a-viral-video-ad-timeline.webp",
+        "alt": "Filmstrip illustration of a product video split into six frames, from a surprised face in the hook to a hand tapping a button at the end",
+        "width": 1376,
+        "height": 768
+      }
+    },
+    {
+      "heading": "Step 4: Break the hook into three layers",
+      "paragraphs": [
+        "The first 3 seconds carry most of the weight. TikTok's creative best practices advise putting the hook in the first 6 seconds and introducing the content proposition in the first 3. Split the opening into three layers and write each one down separately:"
+      ],
+      "bullets": [
+        "Visual: what the first frame shows, and what changes in the first second.",
+        "Spoken line: the first sentence, word for word.",
+        "Text overlay: the words on screen, and when they appear.",
+        "Why it works: in one line, name the mechanic, such as a visible problem, a surprising result, a direct callout or an unanswered question."
+      ],
+      "image": {
+        "src": "/content/glossary/hook-teardown.webp",
+        "alt": "ViralOwl AI teardown of a viral pajama video, splitting its 3-second hook into visual, spoken line and text overlay, followed by a shot-by-shot storyboard",
+        "width": 1135,
+        "height": 630,
+        "caption": "A teardown splits the first 3 seconds into visual, spoken line and on-screen text."
+      }
+    },
+    {
+      "heading": "Step 5: Measure the pacing",
+      "paragraphs": [
+        "Pacing is the part people copy least and the part that matters most to the feel of an ad. Measure it with three numbers: total length, number of cuts and the second at which the product first appears. Divide length by cuts to get the average shot length. Divide the product's first appearance by total length to see how early the ad shows what it sells.",
+        "Also count the words per second in the on-screen text. TikTok suggests 5 to 10 words per second when using text, which is a useful check on whether your version will be readable."
+      ]
+    },
+    {
+      "heading": "Step 6: Name the angle, pains, objections and offer",
+      "paragraphs": [
+        "Now step back from the shots and write the strategy in four lines. The angle is the single reason to buy. The pain points are the problems the video shows or names. The objections are the doubts it answers, such as price, difficulty or whether it really works. The offer is what the viewer gets if they act now, such as a discount, a bundle or free shipping. If one of these is missing, write \"none\". A missing offer is information too."
+      ]
+    },
+    {
+      "heading": "Step 7: Write the replicable formula",
+      "paragraphs": [
+        "Compress everything into one fill-in-the-blank line plus the beat sheet. A formula is good when someone who never saw the original could brief a creator from it. A template:"
+      ],
+      "bullets": [
+        "Hook (0 to 3 s): [visual of the problem] plus [spoken callout to the person who has it].",
+        "Agitate (3 to 7 s): [the cost of the problem in their day].",
+        "Demo (7 to 20 s): [product solving it in one continuous shot].",
+        "Proof (20 to 26 s): [result, reaction or side-by-side].",
+        "Call to action (26 to 30 s): [one line with the offer]."
+      ],
+      "image": {
+        "src": "/content/answers/how-to-find-winning-facebook-ads-teardown.webp",
+        "alt": "ViralOwl AI teardown of a viral glow-in-the-dark pajama video with a replicable formula, the 3-second hook and a storyboard",
+        "width": 1135,
+        "height": 630,
+        "caption": "The formula at the top of a teardown is the part you reuse for your own product."
+      }
+    },
+    {
+      "heading": "Step 8: Adapt the formula to your product",
+      "paragraphs": [
+        "Fill the formula with your product, your audience and your proof. Write new lines and film new footage. Then check the result against the original beat sheet: same beats, similar timing, different everything else. If your product cannot show its result on camera, swap the demo beat for a testimonial or a comparison rather than forcing it."
+      ]
+    },
+    {
+      "heading": "Checklist before you brief a creator",
+      "paragraphs": [
+        "Run this check on your finished teardown. If any line is empty, go back to the video before you write the brief, because a gap in the teardown becomes a guess in the shoot."
+      ],
+      "bullets": [
+        "The beat sheet covers every second, with no gaps between shots.",
+        "Each shot has one purpose from the fixed list.",
+        "The hook has all three layers written down, plus the mechanic.",
+        "You have the three pacing numbers: length, cuts and the second the product appears.",
+        "Angle, pains, objections and offer each have a line, even if it says none.",
+        "The formula fits on five lines and names no brand, creator or exact quote.",
+        "Your adapted version keeps the beats and timing but uses your own words, footage and proof."
+      ]
+    },
+    {
+      "heading": "Worked example: timing a 32-second ad",
+      "paragraphs": [
+        "A pet product ad runs 32 seconds and has 14 cuts. Average shot length is 32 / 14 = 2.3 seconds, which tells you the ad is fast and your version needs at least a dozen shots.",
+        "The product first appears at 6 seconds. That is 6 / 32 = 19% of the way in, so the first fifth of the ad is all problem. The text overlay in the first 3 seconds has 18 words, or 18 / 3 = 6 words per second, inside TikTok's suggested 5 to 10.",
+        "The video was posted 5 days ago and has 2,400,000 views, so views per day are 2,400,000 / 5 = 480,000. The formula you take away: problem close-up, callout line, 6 seconds of agitation, one continuous demo and a before-and-after to close."
+      ]
+    },
+    {
+      "heading": "Common mistakes and how to fix them",
+      "bullets": [
+        "Copying the script. Fix: keep the beat purposes and write new lines.",
+        "Studying only the hook. The body decides whether people click. Fix: log every shot to the end of the video.",
+        "Picking videos by total views. Fix: use views per day or ad run time.",
+        "Ignoring sound-off viewing. Fix: always do the muted pass and make sure the story still works."
+      ]
+    },
+    {
+      "heading": "When to use what",
+      "bullets": [
+        "One strong reference: a full eight-step teardown.",
+        "Three or more similar winners: compare their beat sheets and keep only the beats they share.",
+        "A quick hook check: the three-layer hook breakdown alone.",
+        "A Top Ad on TikTok: read the second-by-second graph first, then tear down the moments around the peaks."
+      ]
+    },
+    {
+      "heading": "How to do this faster",
+      "paragraphs": [
+        "ViralOwl's AI Teardown watches the whole video and returns the hook split into visual, spoken and text overlay, the transcript, a shot-by-shot storyboard, pain points, objections, offer, angle, pacing and a replicable formula. For a quick check on one link, the free Hook Analyzer scores the first 3 seconds of a public TikTok or YouTube Shorts video."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is it legal to reverse-engineer a competitor's ad?",
+      "a": "Studying an ad's structure is standard practice. Reusing its footage, exact script, music or claims is where copyright and platform rules come in, so make your own creative from the formula."
+    },
+    {
+      "q": "How long does a manual teardown take?",
+      "a": "Plan on 20 to 40 minutes for a 30-second video if you log every shot. Most of that time goes into the beat sheet."
+    },
+    {
+      "q": "Does this work for YouTube Shorts?",
+      "a": "Yes. Shorts can run up to 3 minutes, so for longer Shorts focus the beat sheet on the first 30 seconds and the call to action."
+    },
+    {
+      "q": "What if the video has no clear offer?",
+      "a": "Write \"none\" in the offer line. Many organic breakouts sell through curiosity and comments, so your ad version will need an offer added at the end."
+    }
+  ],
+  "sources": [
+    {
+      "label": "TikTok Business Help Center: Creative best practices for performance ads",
+      "url": "https://ads.tiktok.com/help/article/creative-best-practices"
+    },
+    {
+      "label": "TikTok Business Help Center: About Top Ads",
+      "url": "https://ads.tiktok.com/help/article/top-ads"
+    },
+    {
+      "label": "Meta Business Help Center: About labels on paid partnership posts",
+      "url": "https://www.facebook.com/business/help/213764212711862"
+    },
+    {
+      "label": "Meta Ad Library (scope and 24-hour listing)",
+      "url": "https://www.facebook.com/ads/library/"
+    },
+    {
+      "label": "YouTube Help: Get started creating YouTube Shorts",
+      "url": "https://support.google.com/youtube/answer/10059070"
+    }
+  ],
+  "related": [
+    "glossary/hook",
+    "answers/how-to-write-a-video-ad-hook",
+    "glossary/hold-rate",
+    "guides/agency-creative-research-process",
+    "guides/7-day-viral-video-research"
+  ]
+}

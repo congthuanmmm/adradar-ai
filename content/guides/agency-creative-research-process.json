@@ -1,0 +1,224 @@
+{
+  "status": "published",
+  "title": "Agency creative research process: a weekly system for every client",
+  "description": "A repeatable agency creative research process: client intake, a weekly research sprint, one swipe board per client, pattern analysis, briefs and client reports.",
+  "answer": "An agency creative research process is a fixed weekly system that turns market research into briefs for every client. Run a one-time intake, then each week collect references into one swipe board per client, tear down the best ones, find patterns across at least three, write briefs from those patterns and send the client a short research report.",
+  "updated": "2026-11-30",
+  "cover": {
+    "src": "/content/guides/agency-creative-research-process-cover.webp",
+    "alt": "Pipeline illustration where a grid of saved ads flows through a magnifying glass and a filmstrip into a finished phone ad",
+    "width": 1376,
+    "height": 768
+  },
+  "sections": [
+    {
+      "heading": "What an agency creative research process is",
+      "paragraphs": [
+        "In a single brand, one buyer can keep the research in their head. In an agency, five strategists serve fifteen clients, people go on holiday and clients ask why you chose an angle. Research has to live in a shared system that anyone on the team can pick up.",
+        "A good process has three properties. It is repeatable: every client gets the same steps in the same order. It is traceable: every brief links back to the references that inspired it. It is visible: the client can see the research, which makes your recommendations easier to approve."
+      ]
+    },
+    {
+      "heading": "Who does what",
+      "paragraphs": [
+        "Assign each step to a role, even if one person holds several roles in a small agency."
+      ],
+      "bullets": [
+        "Researcher: pulls references and competitor snapshots every week.",
+        "Strategist: runs teardowns, finds patterns and writes the briefs.",
+        "Editor or creator lead: checks that each brief can be shot with the client's product and budget.",
+        "Account lead: sends the weekly report and brings client feedback back to the strategist.",
+        "Media buyer: shares test results, so next week's research starts from data."
+      ]
+    },
+    {
+      "heading": "Step 1: Run a one-time client intake",
+      "paragraphs": [
+        "Research is only as good as the questions behind it. Collect these answers once per client and store them at the top of the client's board:"
+      ],
+      "bullets": [
+        "Products in scope, with price, margin and the one feature to show.",
+        "Target buyer, written as one person in one situation.",
+        "3 to 5 competitors: Facebook Pages, domains and TikTok accounts.",
+        "Approved claims, banned claims and any legal review rules.",
+        "Current best ad and its numbers, if the client shares them.",
+        "Brand limits: tone, words to avoid, footage the client already owns."
+      ]
+    },
+    {
+      "heading": "Step 2: Run the weekly research sprint",
+      "paragraphs": [
+        "Give each client a fixed research block on the same day each week. In that block the researcher collects three kinds of references:"
+      ],
+      "bullets": [
+        "Competitor ads: new launches and ads past 30 days in the Meta Ad Library, using the same country and filters every week.",
+        "Category winners: TikTok Creative Center Top Ads filtered by the client's industry and region. TikTok notes these ads were authorized by their advertisers, so treat them as a sample.",
+        "Organic breakouts: short videos from the last 7 days in the client's niche, ranked by views per day, across TikTok, Reels and YouTube Shorts.",
+        "Aim for 10 to 15 references per client per week. More than that and nobody reviews them."
+      ]
+    },
+    {
+      "heading": "Step 3: Keep one swipe board per client",
+      "paragraphs": [
+        "Save every reference to a board named after the client. Tag each item the same way across all clients: angle, hook type, format, offer and source. Shared tags let a strategist who has never worked on an account find the five best problem hooks for that client in a minute.",
+        "Keep boards separate by client. Mixing them causes confusion at best and leaks one client's research to another at worst."
+      ],
+      "image": {
+        "src": "/content/guides/agency-creative-research-process-team.webp",
+        "alt": "An agency team brainstorming around a table covered with design work",
+        "width": 1600,
+        "height": 1066,
+        "credit": "Photo: Karolina Grabowska / Pexels",
+        "creditUrl": "https://www.pexels.com/photo/working-in-a-group-6224/"
+      }
+    },
+    {
+      "heading": "Step 4: Tear down the top references",
+      "paragraphs": [
+        "Pick the 3 to 5 strongest references of the week and tear each one down: hook split into visual, spoken line and text overlay, a timestamped beat sheet, the angle, the pain points, the objections and the offer. Write a one-line formula for each. The guide on reverse-engineering a viral video ad covers the full method."
+      ]
+    },
+    {
+      "heading": "Step 5: Find patterns across at least three teardowns",
+      "paragraphs": [
+        "One reference is an anecdote. Three that share a structure are a pattern. Put three or more teardowns side by side and look for what they have in common:"
+      ],
+      "bullets": [
+        "The same angle from different advertisers.",
+        "The same hook type, such as a visible problem in the first frame.",
+        "Similar pacing: number of cuts and when the product first appears.",
+        "The same proof device, such as a side-by-side or a reaction shot.",
+        "Write the pattern in one sentence, then list which references support it."
+      ],
+      "image": {
+        "src": "/content/compare/viralowl-vs-minea-pattern.webp",
+        "alt": "ViralOwl pattern analysis across three saved videos, listing shared hooks, angles, pacing and three new brief ideas",
+        "width": 1153,
+        "height": 860,
+        "caption": "Pattern analysis across three saved videos: shared hooks, angles and pacing, plus new brief ideas."
+      }
+    },
+    {
+      "heading": "Step 6: Write briefs and send the weekly report",
+      "paragraphs": [
+        "Turn each pattern into a brief for the client's product. Every brief links to the references behind it, so anyone can check the reasoning. Reuse structure, never another advertiser's words, footage or claims.",
+        "Then send the client a short report. Keep it to one page:"
+      ],
+      "bullets": [
+        "What changed: competitor launches, stopped ads and new 30-day survivors.",
+        "Patterns found this week, one line each, with links to the references.",
+        "Briefs proposed, with the hypothesis for each.",
+        "Last week's test results from the media buyer.",
+        "Decisions needed from the client, such as approving a claim or a creator."
+      ]
+    },
+    {
+      "heading": "How to set the research calendar",
+      "paragraphs": [
+        "Fix the week so research arrives before the team needs it. A schedule that works for most performance agencies:"
+      ],
+      "bullets": [
+        "Monday: the media buyer shares last week's test results for every client.",
+        "Tuesday: research sprints. Each client gets its block, in the same order every week.",
+        "Wednesday: teardowns and pattern analysis, with briefs drafted by end of day.",
+        "Thursday: the editor or creator lead checks briefs, and the account lead sends reports.",
+        "Friday: creators receive approved briefs, so footage arrives early the following week.",
+        "Move the calendar to fit your launch day, but keep the order: results, research, patterns, briefs, report."
+      ]
+    },
+    {
+      "heading": "Worked example: capacity for a six-client agency",
+      "paragraphs": [
+        "An agency has one strategist with 30 research hours a week. Each client needs 1 hour of collection, 1.5 hours of teardowns and patterns and 0.5 hours for briefs and the report. That is 1 + 1.5 + 0.5 = 3 hours per client per week.",
+        "Capacity is 30 / 3 = 10 clients. With six clients, the strategist uses 6 x 3 = 18 hours and has 12 hours left for new pitches and deeper teardowns.",
+        "If each client gets 3 briefs a week, the team ships 6 x 3 = 18 briefs a week, or about 78 a month over 4.33 weeks. Signing a seventh client adds 3 hours and keeps the strategist at 21 of 30 hours, so the agency can grow to 10 clients before it needs a second strategist."
+      ]
+    },
+    {
+      "heading": "Quality check before a brief leaves the agency",
+      "paragraphs": [
+        "Run every brief through the same check before it goes to the client or a creator. It takes two minutes and catches most problems that would cost a reshoot."
+      ],
+      "bullets": [
+        "It links to at least three references that support the pattern.",
+        "The angle and buyer match the client intake.",
+        "Every claim is on the approved list, and nothing is on the banned list.",
+        "The hook, shot list and call to action can be shot with the client's product and budget.",
+        "No line, shot or claim is copied from another advertiser.",
+        "It states a hypothesis the media buyer can test and read."
+      ]
+    },
+    {
+      "heading": "Common mistakes and how to fix them",
+      "bullets": [
+        "Research that lives in one person's head. Fix: every reference goes on the client board with tags.",
+        "Briefs with no references. Clients push back on angles they cannot see. Fix: link each brief to its sources.",
+        "One giant board for all clients. Fix: one board per client, with shared tag names.",
+        "Ignoring test results. Fix: the media buyer's results open each weekly sprint.",
+        "Reports nobody reads. Fix: one page, decisions at the bottom."
+      ]
+    },
+    {
+      "heading": "When to use what",
+      "bullets": [
+        "New client: full intake, then a first sprint with a deep competitor review.",
+        "Established client: the weekly sprint and a one-page report.",
+        "Client with a fatiguing winner: hook swaps on the winner plus one new pattern-based concept.",
+        "Pitch: one board and one pattern analysis on the prospect's category."
+      ]
+    },
+    {
+      "heading": "How to run this process faster",
+      "paragraphs": [
+        "ViralOwl's Agency plan, listed at $149 per month on the pricing page, where paid plans are marked as launching soon, includes a team workspace with shared boards and competitor watchlists. Keep one swipe board per client, run pattern analysis on 3 to 10 saved videos to get shared hooks, angles and three new brief ideas, and send clients read-only share links. Export boards to CSV or pull them through the REST API or MCP server."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "How much research does each client need per week?",
+      "a": "Plan on 10 to 15 references, 3 to 5 teardowns and at least one pattern. That gives enough material for about three briefs without overloading the team."
+    },
+    {
+      "q": "Should clients see the research?",
+      "a": "Yes. Sharing the references behind each brief makes angles easier to approve and shows the work behind your fee."
+    },
+    {
+      "q": "How many teardowns do you need to call something a pattern?",
+      "a": "At least three that share the same structure, ideally from different advertisers. One or two can be coincidence."
+    },
+    {
+      "q": "When does an agency need a second strategist?",
+      "a": "When weekly research hours per client, multiplied by the number of clients, approach the strategist's available hours. In the example above, that point is about 10 clients at 3 hours each."
+    },
+    {
+      "q": "How do agencies keep client research separate?",
+      "a": "Use one swipe board per client with the same tag names across all boards, and share each client only their own board."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Meta Ad Library (scope and 24-hour listing)",
+      "url": "https://www.facebook.com/ads/library/"
+    },
+    {
+      "label": "TikTok Business Help Center: About Top Ads",
+      "url": "https://ads.tiktok.com/help/article/top-ads"
+    },
+    {
+      "label": "TikTok Creative Center: Top Ads dashboard",
+      "url": "https://ads.tiktok.com/business/creativecenter/inspiration/topads/pc/en"
+    },
+    {
+      "label": "ViralOwl pricing",
+      "url": "https://viralowl.app/pricing"
+    }
+  ],
+  "related": [
+    "glossary/swipe-file",
+    "answers/how-to-build-a-swipe-file",
+    "glossary/creative-brief",
+    "guides/weekly-competitor-ad-review",
+    "guides/reverse-engineer-a-viral-video-ad"
+  ]
+}
