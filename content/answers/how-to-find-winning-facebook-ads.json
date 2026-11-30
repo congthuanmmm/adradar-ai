@@ -1,54 +1,54 @@
 {
   "status": "published",
   "title": "How to find winning Facebook ads",
-  "description": "Find winning Facebook ads in the Meta Ad Library by reading days running, variant count and Pages running. Step-by-step workflow, thresholds and mistakes.",
-  "answer": "To find winning Facebook ads, search the Meta Ad Library for your product, niche or competitor and look for ads that have kept running for weeks with several versions. Advertisers switch off ads that lose money, so a long run time plus multiple variants is the strongest public signal of a winner. Meta does not publish spend or sales for commercial ads, so confirm what you find with your own tests.",
+  "description": "Find winning Facebook ads in the Meta Ad Library by reading days running, variant count and Pages running. A step-by-step workflow, rules of thumb and mistakes.",
+  "answer": "To find winning Facebook ads, search the Meta Ad Library for your product, niche or competitor and look for ads that have run for weeks with several versions. Advertisers tend to switch off ads that lose money, so a long run time plus multiple variants is the strongest public signal of a winner. Meta does not publish spend or sales for commercial ads, so confirm what you find with your own tests.",
   "updated": "2026-11-30",
   "sections": [
     {
       "heading": "What counts as a winning Facebook ad?",
       "paragraphs": [
-        "A winning ad makes the advertiser more money than it costs. You can't see that number for another brand, so you read the signals Meta makes public instead.",
-        "The Meta Ad Library contains every active ad shown across Meta technologies, including Facebook and Instagram. Each ad card shows the date it started running, the platforms it runs on and a note when the ad has multiple versions. Meta shows spend and reach ranges only for ads about social issues, elections or politics, plus extra transparency data for ads delivered in the EU and UK."
+        "A winning ad makes the advertiser more money than it costs. You can't see that number for another brand, so you read the signals Meta makes public.",
+        "The Meta Ad Library contains all active ads shown across Meta technologies, including Facebook and Instagram. Each ad card shows the date the ad started running, the platforms it runs on and a note when the ad has multiple versions. Meta shows spend and reach ranges only for ads about social issues, elections or politics, and adds extra transparency details for ads delivered in the EU and UK."
       ]
     },
     {
-      "heading": "Which signals should you read?",
+      "heading": "Which signals show a Facebook ad is working?",
       "paragraphs": [
-        "Read three signals together. Any one of them alone can mislead you.",
-        "These cutoffs are rules of thumb. ViralOwl uses them for its Testing, Scaling and Evergreen labels, and Meta publishes no thresholds of its own."
+        "Read three signals together, because any one of them alone can mislead you.",
+        "Treat these cutoffs as rules of thumb. Meta publishes no thresholds, and ViralOwl uses these numbers for its Testing, Scaling and Evergreen labels."
       ],
       "bullets": [
-        "Days running: an ad under 7 days old is usually still a test. At 14 days or more with two or more versions, the advertiser is likely scaling it. Past 60 days, treat it as an evergreen winner.",
+        "Days running: an ad 7 days old or younger is usually still a test. At 14 days or more with two or more versions, the advertiser is likely scaling it. Past 60 days, treat it as an evergreen winner.",
         "Variant count: brands duplicate a winning ad into new sizes, captions and hooks. Five or more versions of the same ad is a strong scaling signal.",
-        "Pages running the same creative: when three or more different Pages run the same ad copy, several stores are pushing the same product."
+        "Pages running the same creative: if three or more Pages run the same ad copy, several stores are pushing the same product."
       ]
     },
     {
       "heading": "How to search the Meta Ad Library, step by step",
+      "paragraphs": [
+        "Meta adds a new ad to the Library within 24 hours of its first impression, so an ad that launched today may not appear until tomorrow."
+      ],
       "bullets": [
         "Open facebook.com/ads/library, pick the country you sell in and set the ad category to All ads.",
-        "Search a product name, a problem phrase your buyers use, or a competitor's name. Meta returns ads that contain your term and ads from Pages whose name contains it, so an advertiser search gives cleaner results than a keyword search.",
+        "Search a product name, a problem phrase your buyers use, or a competitor's name. Meta returns ads that contain your term plus ads from Pages whose name contains it, so a search for one advertiser gives you a tighter list than a broad keyword.",
         "Filter to active ads and, if you make video creative, to videos.",
-        "On each card, note the \"Started running on\" date and subtract it from today to get days running. Open \"This ad has multiple versions\" to count variants.",
-        "Click through to the landing page. Write down the price, the offer, the guarantee and any bundle.",
-        "Save the Library ID of each strong ad so you can find it again and check whether it is still running next week."
-      ],
-      "paragraphs": [
-        "Meta says a new ad appears in the Library within 24 hours of its first impression, so run time is accurate to about a day."
+        "On each card, subtract the \"Started running on\" date from today to get days running. Open \"This ad has multiple versions\" to count variants.",
+        "Click through to the landing page. Write down the price, offer, guarantee and any bundle.",
+        "Save the Library ID of each strong ad so you can find it again next week and see if it is still running."
       ]
     },
     {
       "heading": "Check the funnel and the demand behind the ad",
       "paragraphs": [
-        "A long-running ad tells you the funnel works, and the landing page shows you why. Compare the price, the discount framing, the reviews and the guarantee against the top three ads for the same product.",
-        "Then check organic demand. Search the product on TikTok, YouTube Shorts and Instagram Reels and look at videos posted in the last 7 days. Divide views by days since posting: a 2-day-old video at 200K views (100K per day) is a stronger signal than a year-old video at 2M. Paid ads that keep running plus fresh organic videos is a strong sign the product has real demand."
+        "A long-running ad suggests the funnel converts, and the landing page shows you how. Compare the price, discount framing, reviews and guarantee against the top three ads for the same product.",
+        "Then check organic demand. Search the product on TikTok, YouTube Shorts and Instagram Reels and look at videos posted in the last 7 days. Divide views by days since posting: a 2-day-old video with 200K views (100K a day) beats a year-old video with 2M (about 5K a day). Paid ads that keep running plus fresh organic videos point to demand you can sell into."
       ]
     },
     {
       "heading": "Mistakes that waste research time",
       "bullets": [
-        "Judging by likes and comments. Ads collect engagement from paid reach, so a big number can mean a big budget. Run time and variant count are harder to fake.",
+        "Judging by likes and comments. Paid reach brings engagement, so a big number can mean a big budget. Run time and variant count are harder to fake.",
         "Trusting one long-running ad. Retargeting and brand ads can run for months on a small budget. Look for long run time together with many variants or many Pages.",
         "Copying the video frame for frame. Viewers who saw the original will scroll past, and you skip the step that teaches you why the ad worked.",
         "Ignoring the country filter. An ad that wins in the US may not run in your market at all."
@@ -57,32 +57,32 @@
     {
       "heading": "How to speed this up with ViralOwl",
       "paragraphs": [
-        "ViralOwl Ad Search pulls running ads from the Meta Ad Library and shows days running, variant count and Pages running on every card, with Testing, Scaling and Evergreen labels. It shows no spend numbers, because Meta does not publish them for commercial ads.",
-        "From a result you can open AI Landing Page Analysis, run an AI Teardown of the video, or save the ad to a swipe board. The Watchlist checks up to three competitors every week and alerts you when they launch a burst of new ads or keep an ad running past 30 days. The free Brand Ads Lookup shows any brand's running Meta ads by domain or Facebook Page without an account."
+        "ViralOwl Ad Search pulls running ads from the Meta Ad Library and shows days running and variant count on each card, plus a Pages count when more than one Page runs the same copy. Each card carries a Testing, Scaling or Evergreen label. ViralOwl shows no spend numbers, because Meta does not publish them for commercial ads.",
+        "From a result you can open AI Landing Page Analysis, run an AI Teardown of the video or save the ad to a swipe board. The Watchlist checks up to three competitors each week and alerts you when they launch a burst of new ads or keep an ad running past 30 days. The free Brand Ads Lookup shows a brand's running Meta ads by domain or Facebook Page, one lookup a day, with no account."
       ]
     }
   ],
   "faq": [
     {
       "q": "Can you see how much a competitor spends on Facebook ads?",
-      "a": "No. The Meta Ad Library shows spend ranges only for ads about social issues, elections or politics. Any tool that shows spend for commercial ads is showing an estimate."
+      "a": "No. The Meta Ad Library shows spend ranges only for ads about social issues, elections or politics. Any tool that shows spend for a commercial ad is giving you an estimate."
     },
     {
       "q": "How long should an ad run before you call it a winner?",
-      "a": "As a rule of thumb, 14 days or more with two or more versions suggests the advertiser is scaling it, 30 days is a strong signal, and 60 days or more marks an evergreen ad. Check variants and Pages running too."
+      "a": "As a rule of thumb, 14 days or more with two or more versions suggests the advertiser is scaling it, 30 days is a strong signal, and 60 days or more marks an evergreen ad. Check variants and Pages running too, since retargeting ads can run for months on small budgets."
     },
     {
       "q": "Do I need a Facebook account to use the Ad Library?",
-      "a": "No. Meta says anyone can view and search the Ad Library. You need to log in only to download search results, and some age-restricted ad creative stays hidden from people who are not logged in."
+      "a": "No. Meta says anyone can explore the Ad Library with or without an account. You need to log in to download search results or report an ad, and Meta hides some age-restricted creative, such as alcohol or gambling ads, from people who are not logged in."
     },
     {
       "q": "Can I see ads that stopped running?",
-      "a": "For most commercial ads, the Library shows active ads only. Meta keeps inactive ads about social issues, elections or politics for seven years, and shows ads that ran in the EU or UK in the past year."
+      "a": "For most commercial ads, no. The Library shows active ads only. Meta keeps inactive ads about social issues, elections or politics for seven years, and keeps ads that ran in the EU or UK for one year (UK ads from July 1, 2025 onward)."
     }
   ],
   "sources": [
     {
-      "label": "Meta Ad Library",
+      "label": "Meta Ad Library (scope, 24-hour listing, FAQ)",
       "url": "https://www.facebook.com/ads/library/"
     },
     {
