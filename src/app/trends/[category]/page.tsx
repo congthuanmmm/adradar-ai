@@ -28,10 +28,10 @@ export default async function Page({ params }: { params: Promise<{ category: str
   const list = videos.filter((v) => v.category === c.slug).slice(0, 10);
   const byPlatform = TREND_PLATFORMS.map((p) => [p.label, list.filter((v) => v.platform === p.id).length] as const).filter(([, n]) => n);
   const selling = list.filter((v) => v.kind === "selling");
-  const withAds = selling.filter((v) => v.ads && v.ads.active > 0);
+  const withAds = list.slice(0, FREE_TREND_PREVIEW).filter((v) => v.kind === "selling" && v.ads && v.ads.active > 0);
   const date = scannedAt ? new Date(scannedAt).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" }) : null;
   const answer = list.length
-    ? `The top ${c.name.toLowerCase()} video this week has ${fmt(list[0].views)} views on ${TREND_PLATFORMS.find((p) => p.id === list[0].platform)?.label ?? list[0].platform}. Of the top ${list.length}, ${selling.length} sell a product and ${withAds.length} of those products also have running Facebook ads.`
+    ? `The top ${c.name.toLowerCase()} video this week has ${fmt(list[0].views)} views on ${TREND_PLATFORMS.find((p) => p.id === list[0].platform)?.label ?? list[0].platform}. Of the top ${list.length}, ${selling.length} sell a product. ${withAds.length} of the top ${Math.min(FREE_TREND_PREVIEW, list.length)} also have running Facebook ads.`
     : `No ${c.name.toLowerCase()} videos from the last 7 days are stored yet. The scan runs every Sunday.`;
   const ld = [
     { "@context": "https://schema.org", "@type": "ItemList", name: `Viral ${c.name} videos this week`, url: abs(`/trends/${c.slug}`), itemListElement: list.map((v, i) => ({ "@type": "ListItem", position: i + 1, url: v.url, name: v.title.slice(0, 110) })) },
