@@ -2,7 +2,7 @@ import Link from "next/link";
 import Header from "@/components/Header";
 import ContactForm from "@/components/marketing/ContactForm";
 import { FAQ } from "@/lib/faq";
-import { ldJson } from "@/lib/seo";
+import { ldJson, ogImage } from "@/lib/seo";
 
 const title = "Support and FAQ";
 const description = "Answers to common questions about ViralOwl data sources, credits, teams and the API, plus a contact form for our team.";
