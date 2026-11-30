@@ -16,8 +16,9 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
   const { itemId, tags } = await req.json().catch(() => ({}));
   const { data: item } = await supabaseAdmin.from("items").select("id, platform, data").eq("id", itemId).maybeSingle();
   if (!item) return json({ error: "Item not found" }, 404);
-  const cleanTags = Array.isArray(tags) ? tags.map((t: unknown) => String(t).slice(0, 30)).slice(0, 8) : [];
-  const { error } = await supabaseAdmin.from("board_items").upsert({ board_id: id, item_id: itemId, tags: cleanTags });
+  // Omitted tags keep the existing ones when an item is saved again.
+  const cleanTags = Array.isArray(tags) ? { tags: tags.map((t: unknown) => String(t).slice(0, 30)).slice(0, 8) } : {};
+  const { error } = await supabaseAdmin.from("board_items").upsert({ board_id: id, item_id: itemId, ...cleanTags });
   if (error) return json({ error: error.message }, 500);
 
   if (r2Enabled()) {
