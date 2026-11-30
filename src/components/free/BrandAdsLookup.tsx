@@ -21,7 +21,7 @@ export default function BrandAdsLookup() {
           {COUNTRIES.map((c) => <option key={c.code} value={c.code}>{c.name}</option>)}
         </select>
         <button disabled={loading || query.trim().length < 2} className="rounded-md btn-grad px-5 py-2 font-medium disabled:opacity-50">
-          {loading ? "Stalking… 🕵️" : "Look up ads"}
+          {loading ? "Looking up…" : "Look up ads"}
         </button>
       </form>
       {loading && <p className="text-sm text-zinc-500">Scanning the Meta Ad Library. This usually takes 30–90s.</p>}
