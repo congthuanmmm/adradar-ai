@@ -2,7 +2,7 @@ import { getUser, json } from "@/lib/auth";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { addSpend, fallbackGuard, logProviderError, overDailyCap } from "@/lib/spend";
 import { readCache, upsertItems, writeCache } from "@/lib/store";
-import { searchMetaAds } from "@/lib/sources/meta";
+import { META_BUDGET_MS, searchMetaAds } from "@/lib/sources/meta";
 import { searchYouTubeShorts } from "@/lib/sources/youtube";
 import { searchTikTok } from "@/lib/sources/tiktok";
 import { searchReels } from "@/lib/sources/reels";
@@ -85,7 +85,7 @@ export async function POST(req: Request) {
 
       const tasks = (capped ? [] : missing).map(async (p) => {
         let timer: ReturnType<typeof setTimeout> | undefined;
-        const tooSlow = new Promise<never>((_, rej) => { timer = setTimeout(() => rej(new Error("Source took too long")), SOURCE_TIMEOUT_MS); });
+        const tooSlow = new Promise<never>((_, rej) => { timer = setTimeout(() => rej(new Error("Source took too long")), p === "meta" ? META_BUDGET_MS : SOURCE_TIMEOUT_MS); });
         try {
           await Promise.race([fetchSource(p), tooSlow]);
         } catch (e) {

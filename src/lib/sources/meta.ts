@@ -27,20 +27,25 @@ type RawAd = {
   };
 };
 
+/** Exact plus fallback runs must finish inside the search route's per-source limit. */
+const EXACT_TIMEOUT_SECS = 45;
+const LOOSE_TIMEOUT_SECS = 60;
+export const META_BUDGET_MS = (EXACT_TIMEOUT_SECS + LOOSE_TIMEOUT_SECS + 30) * 1000;
+
 export async function searchMetaAds(query: string, country: string, max = 30, pageId?: string, exact = true) {
   const loose = () =>
     runActor<RawAd>(
       "igolaizola~facebook-ad-library-scraper",
       { ...(pageId ? { pageId } : { query }), country, activeStatus: "active", mediaType: "all", sortBy: "impressions", maxItems: max },
       0.1,
-      120,
+      LOOSE_TIMEOUT_SECS,
     );
   let items: RawAd[] = [];
   let costUsd = 0;
   if (!pageId && exact) {
     // Ad Library's default keyword search matches the words anywhere in long ad copy (mostly novels and quizzes), so the exact phrase goes first.
     const url = `https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=${country}&q=${encodeURIComponent(`"${query}"`)}&search_type=keyword_exact_phrase&media_type=all`;
-    const exact = await runActor<RawAd>("curious_coder~facebook-ads-library-scraper", { urls: [{ url }], count: max, scrapeAdDetails: false }, 0.06, 120).catch(() => null);
+    const exact = await runActor<RawAd>("curious_coder~facebook-ads-library-scraper", { urls: [{ url }], count: max, scrapeAdDetails: false }, 0.06, EXACT_TIMEOUT_SECS).catch(() => null);
     if (exact) ({ items, costUsd } = exact);
   }
   const exactIds = new Set(items.map((a) => a?.ad_archive_id));
