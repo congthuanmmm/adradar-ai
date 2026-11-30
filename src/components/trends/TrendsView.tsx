@@ -29,14 +29,14 @@ function Thumb({ src, title }: { src?: string; title: string }) {
   if (src && !broken) return <img src={src} alt="" loading="lazy" referrerPolicy="no-referrer" onError={() => setBroken(true)} className="h-full w-full object-cover" />;
   return (
     <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-cyan/15 via-white/[0.03] to-violet-500/15 p-6 text-center">
-      <p className="line-clamp-4 text-sm text-zinc-600">{title || "Preview unavailable"}</p>
+      <p className="line-clamp-4 text-sm text-zinc-600 [overflow-wrap:anywhere]">{title || "Preview unavailable"}</p>
     </div>
   );
 }
 
 function Card({ v }: { v: TrendVideo }) {
   return (
-    <article className="flex flex-col overflow-hidden rounded-xl border border-white/10 bg-white/[0.03]">
+    <article className="flex min-w-0 flex-col overflow-hidden rounded-xl border border-white/10 bg-white/[0.03]">
       <a href={v.url} target="_blank" rel="noopener noreferrer" className="relative block aspect-[9/12] bg-white/5">
         <Thumb src={v.thumbnail} title={v.title} />
         <span className="absolute left-2 top-2 rounded-full bg-black/70 px-2 py-0.5 text-xs">{PLATFORM_LABEL[v.platform] ?? v.platform}</span>
@@ -46,8 +46,8 @@ function Card({ v }: { v: TrendVideo }) {
         <span className="absolute bottom-2 left-2 rounded bg-black/70 px-2 py-0.5 text-sm font-semibold">{fmt(v.views)} views</span>
       </a>
       <div className="flex flex-1 flex-col gap-2 p-3 text-sm">
-        <p className="line-clamp-2 text-ink">{v.title || "(no caption)"}</p>
-        <p className="text-xs text-zinc-600">@{v.creator} · {ago(v.publishedAt)} · {fmt(v.likes)} likes</p>
+        <p className="line-clamp-2 break-words text-ink [overflow-wrap:anywhere]">{v.title || "(no caption)"}</p>
+        <p className="text-xs text-zinc-600 [overflow-wrap:anywhere]">@{v.creator} · {ago(v.publishedAt)} · {fmt(v.likes)} likes</p>
         {v.product && <p className="text-xs text-zinc-600">Product: <span className="text-ink">{v.product}</span></p>}
         {v.ads && (
           <div className="mt-auto rounded-lg border border-cyan/30 bg-cyan/5 p-2 text-xs">

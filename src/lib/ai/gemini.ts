@@ -108,7 +108,7 @@ export async function scoreRelevance(query: string, items: { id: string; text: s
 
 export type Teardown = {
   summary: string;
-  hook: { visual: string; verbal: string; text_overlay: string; why_it_works: string };
+  hook: { visual: string; verbal: string; text_overlay: string; why_it_works: string; score?: number; rewrites?: string[] };
   transcript: { t: string; text: string }[];
   storyboard: { t: string; shot: string; dialogue: string; purpose: string }[];
   pain_points: string[];
@@ -122,11 +122,17 @@ export type Teardown = {
 
 const str = { type: Type.STRING };
 const strArr = { type: Type.ARRAY, items: str };
+const hookProps = {
+  visual: str, verbal: str, text_overlay: str, why_it_works: str,
+  score: { type: Type.INTEGER, description: "0-100 strength of the first 3 seconds at stopping the scroll" },
+  rewrites: { type: Type.ARRAY, items: str, description: "Exactly 3 alternative opening hooks (spoken line, max 14 words) that keep the same mechanic" },
+};
+const HOOK_RULES = "Score the hook honestly (most hooks land 40-75) and write 3 rewritten hooks that keep the same mechanic with new words.";
 const teardownSchema: Schema = {
   type: Type.OBJECT,
   properties: {
     summary: str,
-    hook: { type: Type.OBJECT, properties: { visual: str, verbal: str, text_overlay: str, why_it_works: str }, required: ["visual", "verbal", "text_overlay", "why_it_works"] },
+    hook: { type: Type.OBJECT, properties: hookProps, required: ["visual", "verbal", "text_overlay", "why_it_works", "score", "rewrites"] },
     transcript: { type: Type.ARRAY, items: { type: Type.OBJECT, properties: { t: str, text: str }, required: ["t", "text"] } },
     storyboard: { type: Type.ARRAY, items: { type: Type.OBJECT, properties: { t: str, shot: str, dialogue: str, purpose: str }, required: ["t", "shot", "dialogue", "purpose"] } },
     pain_points: strArr, objections: strArr, selling_points: strArr, offer: str,
@@ -171,8 +177,19 @@ function generateTeardown(media: Part, context: string) {
     MODEL,
     [media, { text: `Context about this video/ad:\n${context}` }],
     teardownSchema,
-    "You are a senior performance-marketing creative strategist. Tear down this short-form video ad/organic video so another brand can learn the winning structure. Be specific to what is actually seen and heard; timestamps as m:ss. Transcript must be the real spoken words (empty array if no speech). Write in English.",
+    `You are a senior performance-marketing creative strategist. Tear down this short-form video ad/organic video so another brand can learn the winning structure. Be specific to what is actually seen and heard; timestamps as m:ss. Transcript must be the real spoken words (empty array if no speech). ${HOOK_RULES} Write in English.`,
   );
+}
+
+/** Adds score + rewrites to teardowns created before the hook schema had them, from the saved text only. */
+export async function scoreHook(t: Teardown) {
+  const { data } = await generate<{ score: number; rewrites: string[] }>(
+    MODEL,
+    [{ text: JSON.stringify({ summary: t.summary, hook: t.hook, angle: t.angle, transcript: t.transcript.slice(0, 4) }) }],
+    { type: Type.OBJECT, properties: { score: hookProps.score, rewrites: hookProps.rewrites }, required: ["score", "rewrites"] },
+    `You are a senior performance-marketing creative strategist reviewing the first 3 seconds of a short-form video from its teardown. ${HOOK_RULES} English.`,
+  );
+  return { score: Math.max(0, Math.min(100, Math.round(data.score))), rewrites: data.rewrites.slice(0, 3) };
 }
 
 export type Brief = {
@@ -200,7 +217,7 @@ export async function writeBrief(t: Teardown, product: { name: string; benefits:
       },
       required: ["concept", "hooks", "script", "cta", "ad_copy", "creator_notes"],
     },
-    "Write a ready-to-shoot creative brief for MY PRODUCT that reuses the STRUCTURE (angle, hook mechanics, pacing, proof) of the winning reference, never its exact words or claims. Give 8 hook variations, a 20-40s shot-by-shot script for a UGC creator with the real product, and 3 ad copy variants for Meta/TikTok. No unverifiable medical or income claims. English.",
+    "Write a ready-to-shoot creative brief for MY PRODUCT that reuses the STRUCTURE (angle, hook mechanics, pacing, proof) of the winning reference, never its exact words or claims. Give 8 hook variations, a 20-40s shot-by-shot script for a UGC creator with the real product, and 3 ad copy variants for Meta/TikTok. Product facts (features, materials, numbers, durations, prices, results) may only come from MY PRODUCT; never invent or exaggerate them and never reuse the reference product's claims. If a detail is missing, write around it or use a [placeholder]. No unverifiable medical or income claims. English.",
   );
 }
 

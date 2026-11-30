@@ -1,5 +1,8 @@
 export const APP_NAME = "ViralOwl";
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://viralowl.app";
+export const PROD_URL = "https://viralowl.app";
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? PROD_URL;
+/** Staging and preview deployments must stay out of search indexes. */
+export const INDEXABLE = SITE_URL === PROD_URL;
 export const TAGLINE =
   "Spot winning ads and 7-day breakout viral videos for any product. Reverse-engineer why they convert and turn them into ready-to-shoot creative briefs.";
 export const COUNTRIES = [

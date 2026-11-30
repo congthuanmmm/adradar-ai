@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import Footer from "@/components/Footer";
-import { APP_NAME, SITE_URL, TAGLINE } from "@/lib/site";
+import { APP_NAME, INDEXABLE, SITE_URL, TAGLINE } from "@/lib/site";
 import { ORG_LD, WEBSITE_LD, ldJson, ogImage } from "@/lib/seo";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     google: process.env.GOOGLE_SITE_VERIFICATION,
     other: process.env.BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION } : undefined,
   },
-  robots: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+  robots: { index: INDEXABLE, follow: INDEXABLE, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

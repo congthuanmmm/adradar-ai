@@ -3,7 +3,7 @@ import { ipHash as hashIp } from "@/lib/ip";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 
 export const runtime = "nodejs";
-const PER_IP_PER_DAY = 2;
+const PER_IP_PER_DAY = 5;
 
 export async function POST(req: Request) {
   const { email, password } = await req.json().catch(() => ({}));

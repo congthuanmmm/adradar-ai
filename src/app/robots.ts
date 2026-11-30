@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { SITE_URL } from "@/lib/site";
+import { INDEXABLE, SITE_URL } from "@/lib/site";
 
 // Private pages send noindex, so crawlers must be allowed to fetch them to see it.
 const PRIVATE = ["/api/", "/admin"];
@@ -14,6 +14,7 @@ const AI_BOTS = [
 ];
 
 export default function robots(): MetadataRoute.Robots {
+  if (!INDEXABLE) return { rules: [{ userAgent: "*", disallow: "/" }] };
   return {
     rules: [
       { userAgent: "*", allow: "/", disallow: PRIVATE },

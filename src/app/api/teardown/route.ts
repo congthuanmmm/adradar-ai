@@ -1,7 +1,7 @@
 import { getUser, json } from "@/lib/auth";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { overDailyCap } from "@/lib/spend";
-import { teardownVideo } from "@/lib/ai/gemini";
+import { scoreHook, teardownVideo, type Teardown } from "@/lib/ai/gemini";
 import { fetchVideoBytes } from "@/lib/media";
 import { memberIds } from "@/lib/teams";
 import { canAccessBoard } from "@/lib/boards";
@@ -67,4 +67,18 @@ export async function POST(req: Request) {
     await supabaseAdmin.rpc("refund_credit", { p_user: user.id, p_kind: "teardown" });
     return json({ error: (e as Error).message || "Teardown failed" }, 502);
   }
+}
+
+/** Backfills hook score + rewrites on teardowns saved before they were part of the schema. Text-only, no credit. */
+export async function PATCH(req: Request) {
+  const user = await getUser(req);
+  if (!user) return json({ error: "Unauthorized" }, 401);
+  const { id } = await req.json().catch(() => ({}));
+  const { data: row } = await supabaseAdmin.from("teardowns").select("id, result").eq("id", id).in("user_id", await memberIds(user.id)).maybeSingle();
+  if (!row) return json({ error: "Teardown not found" }, 404);
+  const t = row.result as Teardown;
+  if (t.hook.score != null && t.hook.rewrites?.length) return json({ hook: t.hook });
+  const hook = { ...t.hook, ...(await scoreHook(t)) };
+  await supabaseAdmin.from("teardowns").update({ result: { ...t, hook } }).eq("id", row.id);
+  return json({ hook });
 }

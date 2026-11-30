@@ -61,7 +61,7 @@ export default function Home() {
             </p>
             <div className="word-in mt-10 w-full" style={{ "--d": "1.3s" } as React.CSSProperties}>
               <HeroSearch />
-              <p className="mt-3 text-sm text-zinc-600">Free, no signup needed.</p>
+              <p className="mt-3 text-sm text-zinc-600">Try demo results with no signup. Live search: free account, 3 searches included.</p>
             </div>
           </div>
           <div className="word-in" style={{ "--d": "1.5s" } as React.CSSProperties}>

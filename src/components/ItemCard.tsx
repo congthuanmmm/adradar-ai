@@ -52,7 +52,7 @@ export default function ItemCard({ item, onTeardown, onSave, busy, pagesRunning 
                 </div>
               </>
             ) : (<>
-            <div className="text-xs text-zinc-500">@{v!.creator} · {ago(v!.publishedAt)} · {v!.duration}s</div>
+            <div className="text-xs text-zinc-500">@{v!.creator} · {ago(v!.publishedAt)} · {Math.round(v!.duration)}s</div>
             <div className="flex gap-3 text-xs text-zinc-700">
               <span>▶ {fmt(v!.views)}</span>{v!.platform !== "facebook" && <><span>♥ {fmt(v!.likes)}</span><span>💬 {fmt(v!.comments)}</span></>}{v!.shares != null && <span>↗ {fmt(v!.shares)}</span>}
             </div>

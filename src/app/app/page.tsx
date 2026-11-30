@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import Header, { useMe } from "@/components/Header";
 import ItemCard from "@/components/ItemCard";
 import SaveDialog from "@/components/SaveDialog";
+import WorkingNote from "@/components/WorkingNote";
 import SearchProgress, { type Step, type StepState } from "@/components/SearchProgress";
 import { authFetch } from "@/lib/hooks/useSession";
 import { pagesRunningMap, viewsPerDay } from "@/lib/scaling";
@@ -32,6 +33,7 @@ export default function SearchPage() {
   const [saving, setSaving] = useState<string | null>(null);
   const [hideLow, setHideLow] = useState(true);
   const [hideSponsored, setHideSponsored] = useState(false);
+  const [demo, setDemo] = useState<{ savedAt: string | null; queries: string[] } | null>(null);
   const [platformFilter, setPlatformFilter] = useState<"all" | "tiktok" | "youtube" | "reels" | "facebook">("all");
 
   useEffect(() => {
@@ -42,12 +44,34 @@ export default function SearchPage() {
     const q = new URLSearchParams(location.search).get("q");
     if (q) setQuery(q.slice(0, 120));
   }, []);
+  useEffect(() => {
+    const q = new URLSearchParams(location.search).get("q");
+    if (ready && !session && q) void search(undefined, q.slice(0, 80));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ready, session]);
+
+  async function demoSearch(q: string) {
+    setErr(""); setErrors({}); setKeywords([]);
+    const r = await fetch(`/api/search/demo?q=${encodeURIComponent(q)}`);
+    const j = await r.json().catch(() => ({}));
+    setDemo({ savedAt: j.savedAt ?? null, queries: j.queries ?? [] });
+    const empty = { meta: [], tiktok: [], youtube: [], reels: [], facebook: [], tiktok_ads: [] };
+    if (!j.items) {
+      setItems(empty); setRun(null);
+      setStatus({ meta: "idle", tiktok: "idle", youtube: "idle", reels: "idle", facebook: "idle", tiktok_ads: "idle" });
+      return;
+    }
+    setItems({ ...empty, ...j.items });
+    setStatus({ meta: "done", tiktok: "done", youtube: "done", reels: "done", facebook: "done", tiktok_ads: "done" });
+    const now = Date.now();
+    setRun({ started: now, ended: now, kw: "done", ai: "done", cached: Object.keys(j.items) as Platform[] });
+  }
 
   async function search(e?: React.FormEvent, override?: string) {
     e?.preventDefault();
-    if (!session) return (location.href = "/login?next=/app");
     const q = override ?? query;
     if (override) setQuery(override);
+    if (!session) return demoSearch(q);
     setErr(""); setErrors({}); setKeywords([]); setRunning(true);
     setItems({ meta: [], tiktok: [], youtube: [], reels: [], facebook: [], tiktok_ads: [] });
     setStatus({ meta: "loading", tiktok: "loading", youtube: "loading", reels: "loading", facebook: "loading", tiktok_ads: "loading" });
@@ -93,7 +117,7 @@ export default function SearchPage() {
   }
 
   async function teardown(item: Item) {
-    if (!session) return;
+    if (!session) return (location.href = "/login?next=/app");
     setBusy(item.id);
     const r = await authFetch(session.access_token, "/api/teardown", { method: "POST", body: JSON.stringify({ itemId: item.id }) });
     const j = await r.json();
@@ -119,6 +143,10 @@ export default function SearchPage() {
   );
   const ttOffTopic = items.tiktok_ads.length > 0 && items.tiktok_ads.every((i) => i.relevance != null && i.relevance < 40);
   const list = tab === "ads" ? ads : tab === "tiktok_ads" ? ttAds : viral;
+  const found = { ads: items.meta.length, tiktok_ads: items.tiktok_ads.length, viral: items.tiktok.length + items.youtube.length + items.reels.length + items.facebook.length };
+  const shown = { ads: ads.length, tiktok_ads: ttAds.length, viral: viral.length };
+  const hidden = hideLow ? found[tab] - shown[tab] : 0;
+  const tabCount = (t: Tab) => (hideLow && found[t] > shown[t] ? `${shown[t]} of ${found[t]}` : `${shown[t]}`);
   const pages = useMemo(() => pagesRunningMap(items.meta.map((i) => i.data as AdData)), [items.meta]);
   const steps: Step[] = run
     ? [
@@ -158,7 +186,7 @@ export default function SearchPage() {
             <select id="country" value={country} onChange={(e) => setCountry(e.target.value)} className="rounded-xl border border-white/10 bg-white/[0.03] px-3 py-3 text-sm">
               {COUNTRIES.map((c) => <option key={c.code} value={c.code}>{c.name}</option>)}
             </select>
-            <button disabled={running || query.trim().length < 2 || !ready} className="btn-grad rounded-xl px-6 py-3 font-semibold disabled:opacity-50">
+            <button disabled={running || query.trim().length < 2} className="btn-grad rounded-xl px-6 py-3 font-semibold disabled:opacity-50">
               {running ? "Searching…" : "Search"}
             </button>
           </form>
@@ -166,7 +194,7 @@ export default function SearchPage() {
             <div className="relative mt-4 flex flex-wrap justify-center gap-2 text-sm">
               <span className="py-1 text-zinc-500">Try:</span>
               {["glow pajama", "spin scrubber", "portable car vacuum", "posture corrector"].map((s) => (
-                <button key={s} type="button" disabled={running || !ready} onClick={() => search(undefined, s)} className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 transition-colors hover:border-cyan/60 hover:text-ink disabled:opacity-50">
+                <button key={s} type="button" disabled={running} onClick={() => search(undefined, s)} className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 transition-colors hover:border-cyan/60 hover:text-ink disabled:opacity-50">
                   {s}
                 </button>
               ))}
@@ -176,8 +204,8 @@ export default function SearchPage() {
         {!run && (
           <dl className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
             {[
-              ["Searches left", me ? String(me.search_credits) : "–"],
-              ["Teardowns left", me ? String(me.teardown_credits) : "–"],
+              ["Searches left", me ? String(me.search_credits) : session || !ready ? "…" : "Demo"],
+              ["Teardowns left", me ? String(me.teardown_credits) : session || !ready ? "…" : "Sign up"],
               ["Sources per search", "6"],
               ["Viral window", "7 days"],
             ].map(([k, v]) => (
@@ -189,7 +217,20 @@ export default function SearchPage() {
           </dl>
         )}
         {err && <p className="mt-3 text-sm text-red-400">{err}{err.includes("credits") && <> · <a href="/pricing" className="underline">Upgrade</a></>}</p>}
-        {run && <SearchProgress steps={steps} started={run.started} ended={run.ended} summary={`${viral.length} videos, ${items.meta.length + items.tiktok_ads.length} ads`} />}
+        {demo && !session && (
+          <div className="mt-4 rounded-2xl border border-cyan/30 bg-cyan/5 p-4 text-sm">
+            {demo.savedAt
+              ? <p><b className="text-ink">Demo results</b> from a saved search on {new Date(demo.savedAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}. Live searches, AI teardowns and briefs need a free account.</p>
+              : <p><b className="text-ink">No saved results for “{query}” yet.</b> Live searches need a free account (3 searches and 2 teardowns included), or try a saved demo:</p>}
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+              <a href="/login?next=/app" className="btn-grad rounded-full px-4 py-1.5 font-medium">Create free account</a>
+              {demo.queries.filter((x) => x !== query.trim().toLowerCase()).slice(0, 5).map((x) => (
+                <button key={x} type="button" onClick={() => search(undefined, x)} className="rounded-full border border-white/10 px-3 py-1 hover:border-cyan/60">{x}</button>
+              ))}
+            </div>
+          </div>
+        )}
+        {run && session && <SearchProgress steps={steps} started={run.started} ended={run.ended} summary={`${ads.length + ttAds.length} relevant ads of ${found.ads + found.tiktok_ads} found, ${viral.length} relevant videos of ${found.viral}`} />}
         {keywords.length > 0 && <p className="mt-2 text-xs text-zinc-500">Related keywords: {keywords.join(", ")}</p>}
         {!run && !err && (
           <section aria-labelledby="start" className="mt-6 rounded-2xl border border-zinc-200 bg-surface p-5">
@@ -205,7 +246,7 @@ export default function SearchPage() {
         <div className="mt-6 flex flex-wrap items-center gap-2 border-b border-zinc-200 text-sm">
           {(["viral", "ads", "tiktok_ads"] as Tab[]).map((t) => (
             <button key={t} onClick={() => (setTab(t), history.replaceState(null, "", `/app?tab=${t}`))} className={`-mb-px border-b-2 px-3 py-2 ${tab === t ? "border-ink font-medium" : "border-transparent text-zinc-500"}`}>
-              {t === "viral" ? `Viral Videos · 7 days (${viral.length})` : t === "ads" ? `Meta Ads (${ads.length})` : `TikTok Ads (${ttAds.length})`}
+              {t === "viral" ? `Viral Videos · 7 days (${tabCount(t)})` : t === "ads" ? `Meta Ads (${tabCount(t)})` : `TikTok Ads (${tabCount(t)})`}
             </button>
           ))}
           <div className="ml-auto flex items-center gap-3 pb-2 text-xs text-zinc-600">
@@ -223,6 +264,12 @@ export default function SearchPage() {
         {Object.entries(errors).length > 0 && (
           <p className="mt-2 text-xs text-amber-400">{Object.entries(errors).map(([p, e]) => `${p}: ${e}`).join(" · ")}</p>
         )}
+        {hidden > 0 && !running && !(tab === "tiktok_ads" && ttOffTopic) && (
+          <p className="mt-2 text-xs text-zinc-600">
+            {hidden} low-relevance {tab === "viral" ? "videos" : "ads"} hidden (AI scored them as a different product or not in English).{" "}
+            <button onClick={() => setHideLow(false)} className="text-cyan underline">Show all {found[tab]}</button>
+          </p>
+        )}
         {tab === "tiktok_ads" && ttOffTopic && (
           <p className="mt-2 rounded-lg border border-amber-400/30 bg-amber-400/10 px-3 py-2 text-xs text-amber-200">
             TikTok Creative Center has no top ads matching this keyword. {hideLow ? "Untick “Hide low relevance” to browse this month’s overall top ads instead." : "Showing this month’s overall top ads instead."}
@@ -232,11 +279,12 @@ export default function SearchPage() {
         {tab === "ads" && list.length > 0 && <p className="mt-2 text-xs text-zinc-500">Days running and variant count are signals of a scaling ad, not proof of profitability. Spend and ROAS are not public.</p>}
         <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
           {list.map((i) => (
-            <ItemCard key={i.id} item={i} pagesRunning={pages.get((i.data as AdData).externalId)} busy={busy === i.id} onTeardown={() => teardown(i)} onSave={() => setSaving(i.id)} />
+            <ItemCard key={i.id} item={i} pagesRunning={pages.get((i.data as AdData).externalId)} busy={busy === i.id} onTeardown={() => teardown(i)} onSave={() => (session ? setSaving(i.id) : (location.href = "/login?next=/app"))} />
           ))}
           {loadingTab && Array.from({ length: 5 }).map((_, k) => <div key={k} className="aspect-[9/14] animate-pulse rounded-lg bg-zinc-100" />)}
         </div>
         {!loadingTab && !running && list.length === 0 && status.meta !== "idle" && !(tab === "tiktok_ads" && ttOffTopic) && <p className="mt-8 text-center text-sm text-zinc-500">No results for this tab.</p>}
+        {busy && <div className="fixed inset-x-4 bottom-4 z-50 mx-auto max-w-md shadow-2xl"><WorkingNote stages={["Downloading the video", "Watching the first 3 seconds", "Transcribing and mapping the storyboard", "Scoring the hook and writing rewrites"]} typical={35} /></div>}
         {saving && session && <SaveDialog token={session.access_token} itemId={saving} onClose={() => setSaving(null)} />}
       </main>
     </>

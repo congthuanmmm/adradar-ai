@@ -41,3 +41,26 @@ export async function writeCache(platform: Platform, query: string, country: str
     expires_at: new Date(Date.now() + TTL_HOURS[platform] * 3600_000).toISOString(),
   });
 }
+
+/** Latest saved results for a query on every platform, ignoring expiry: powers the no-signup demo search without any data spend. */
+export async function readDemo(query: string) {
+  const { data } = await supabaseAdmin.from("search_cache").select("platform, item_ids, meta, created_at").eq("query", query.trim().toLowerCase()).order("created_at", { ascending: false }).limit(30);
+  const latest = new Map<Platform, { item_ids: string[]; meta: { scores?: Record<string, number> } | null; created_at: string }>();
+  for (const r of data ?? []) if (!latest.has(r.platform as Platform)) latest.set(r.platform as Platform, r);
+  const ids = [...latest.values()].flatMap((r) => r.item_ids);
+  if (!ids.length) return null;
+  const { data: rows } = await supabaseAdmin.from("items").select("id, kind, platform, data").in("id", ids);
+  const byId = new Map((rows ?? []).map((r) => [r.id, r as Item]));
+  const items: Partial<Record<Platform, Item[]>> = {};
+  for (const [p, r] of latest) items[p] = r.item_ids.map((id) => byId.get(id)).filter((x): x is Item => !!x).map((i) => ({ ...i, relevance: r.meta?.scores?.[i.id] }));
+  const savedAt = [...latest.values()].map((r) => r.created_at).sort().pop()!;
+  return { items, savedAt };
+}
+
+/** Queries with saved results on at least 4 platforms, most recent first. */
+export async function demoQueries(limit = 6) {
+  const { data } = await supabaseAdmin.from("search_cache").select("query, platform").order("created_at", { ascending: false }).limit(600);
+  const seen = new Map<string, Set<string>>();
+  for (const r of data ?? []) (seen.get(r.query) ?? seen.set(r.query, new Set()).get(r.query)!).add(r.platform);
+  return [...seen].filter(([, s]) => s.size >= 4).map(([q]) => q).slice(0, limit);
+}

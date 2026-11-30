@@ -68,12 +68,22 @@ export function EntryPage({ group, slug }: { group: Group; slug: string }) {
             </section>
           ))}
           {e.table ? (
-            <div className="overflow-x-auto rounded-2xl border border-white/10">
+            <>
+            <div className="space-y-3 sm:hidden">
+              {e.table.rows.map((r) => (
+                <dl key={r[0]} className="rounded-2xl border border-white/10 p-4 text-sm">
+                  <dt className="font-semibold text-ink">{r[0]}</dt>
+                  {r.slice(1).map((c, i) => <dd key={i} className="mt-1 text-zinc-600"><span className="text-zinc-500">{e.table!.columns[i + 1]}: </span>{c}</dd>)}
+                </dl>
+              ))}
+            </div>
+            <div className="hidden overflow-x-auto rounded-2xl border border-white/10 sm:block">
               <table className="w-full min-w-[520px] text-left text-sm">
                 <thead className="bg-white/[0.04]"><tr>{e.table.columns.map((c) => <th key={c} className="px-4 py-3 font-semibold">{c}</th>)}</tr></thead>
                 <tbody>{e.table.rows.map((r) => <tr key={r[0]} className="border-t border-white/10">{r.map((c, i) => <td key={i} className={`px-4 py-3 ${i ? "text-zinc-600" : "font-medium"}`}>{c}</td>)}</tr>)}</tbody>
               </table>
             </div>
+            </>
           ) : null}
           {e.faq?.length ? (
             <section>
