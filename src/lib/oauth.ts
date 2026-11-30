@@ -10,7 +10,9 @@ export function originOf(req: Request) {
   const proto = req.headers.get("x-forwarded-proto") ?? (/^(localhost|127\.0\.0\.1)/.test(host) ? "http" : "https");
   return `${proto.split(",")[0]}://${host.split(",")[0]}`;
 }
-export const SCOPE = "adradar";
+/** voa_ access tokens; adro_ tokens issued before the rename stay valid until they expire. */
+export const isOAuthToken = (t: string) => t.startsWith("voa_") || t.startsWith("adro_");
+export const SCOPE = "viralowl";
 const ACCESS_TTL = 7 * 864e5;
 const REFRESH_TTL = 90 * 864e5;
 const CODE_TTL = 5 * 6e4;
@@ -66,7 +68,7 @@ export function validRedirect(u: string) {
 }
 
 export async function registerClient(name: string, redirectUris: string[]) {
-  const client_id = rand("adrc_");
+  const client_id = rand("voc_");
   const { error } = await supabaseAdmin.from("oauth_clients").insert({ client_id, client_name: name.slice(0, 100) || "MCP client", redirect_uris: redirectUris });
   if (error) throw error;
   return client_id;
@@ -89,8 +91,8 @@ export async function createCode(p: { clientId: string; userId: string; redirect
 }
 
 async function issueTokens(userId: string, clientId: string) {
-  const access = rand("adro_");
-  const refresh = rand("adrr_");
+  const access = rand("voa_");
+  const refresh = rand("vor_");
   const now = Date.now();
   const { error } = await supabaseAdmin.from("oauth_tokens").insert({
     user_id: userId, client_id: clientId, access_hash: sha(access), refresh_hash: sha(refresh),
@@ -125,7 +127,7 @@ export async function refreshTokens(refresh: string, clientId: string) {
 }
 
 export async function oauthUser(token: string): Promise<{ id: string; email?: string } | null> {
-  if (!token.startsWith("adro_")) return null;
+  if (!isOAuthToken(token)) return null;
   const { data } = await supabaseAdmin.from("oauth_tokens").select("id, user_id, access_expires_at").eq("access_hash", sha(token)).is("revoked_at", null).maybeSingle();
   if (!data || new Date(data.access_expires_at).getTime() < Date.now()) return null;
   await supabaseAdmin.from("oauth_tokens").update({ last_used_at: new Date().toISOString() }).eq("id", data.id);

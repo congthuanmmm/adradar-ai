@@ -1,19 +1,19 @@
 import "server-only";
 import { supabaseAdmin } from "@/lib/supabase/admin";
-import { apiKeyUser } from "@/lib/apiKeys";
-import { oauthUser } from "@/lib/oauth";
+import { apiKeyUser, isApiKey } from "@/lib/apiKeys";
+import { isOAuthToken, oauthUser } from "@/lib/oauth";
 
 export type AuthUser = { id: string; email?: string; viaKey?: boolean; oauth?: boolean };
 
-/** Supabase session token, or a personal API key (`adr_...`) for the REST API and MCP. */
+/** Supabase session token, or a personal API key (`vo_...`) for the REST API and MCP. */
 export async function getUser(req: Request): Promise<AuthUser | null> {
   const token = req.headers.get("authorization")?.replace(/^Bearer\s+/i, "").trim() || req.headers.get("x-api-key")?.trim();
   if (!token) return null;
-  if (token.startsWith("adr_")) {
+  if (isApiKey(token)) {
     const u = await apiKeyUser(token);
     return u && { ...u, viaKey: true };
   }
-  if (token.startsWith("adro_")) {
+  if (isOAuthToken(token)) {
     const u = await oauthUser(token);
     return u && { ...u, viaKey: true, oauth: true };
   }
