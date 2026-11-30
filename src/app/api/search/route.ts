@@ -85,6 +85,7 @@ export async function POST(req: Request) {
         }
       };
 
+      const delivered = new Set<Platform>();
       const tasks = (capped ? [] : missing).map(async (p) => {
         let timer: ReturnType<typeof setTimeout> | undefined;
         const tooSlow = new Promise<never>((_, rej) => { timer = setTimeout(() => rej(new Error("Source took too long")), p === "meta" ? META_BUDGET_MS : SOURCE_TIMEOUT_MS); });
@@ -94,9 +95,10 @@ export async function POST(req: Request) {
           const msg = (e as Error).message;
           sources[p] = { error: msg };
           await logProviderError(p, msg).catch(() => {});
-          const saved = await readCache(p, query, country, true).catch(() => null);
+          // Live results already went out (scoring ran late); keep them rather than replacing with saved ones.
+          const saved = delivered.has(p) ? null : await readCache(p, query, country, true).catch(() => null);
           if (saved?.items.length) send("items", { platform: p, items: saved.items, cached: true, stale: saved.savedAt });
-          else send("error", { platform: p, error: msg.includes("quota") ? "YouTube daily quota reached" : msg === "Source took too long" ? "Source took too long, try again in a minute" : "Source temporarily unavailable" });
+          else if (!delivered.has(p)) send("error", { platform: p, error: msg.includes("quota") ? "YouTube daily quota reached" : msg === "Source took too long" ? "Source took too long, try again in a minute" : "Source temporarily unavailable" });
         } finally {
           clearTimeout(timer);
         }
@@ -152,6 +154,7 @@ export async function POST(req: Request) {
           if (p !== "meta" && p !== "tiktok_ads") list = [...(list as VideoData[])].sort((a, b) => viewsPerDay(b) - viewsPerDay(a));
           const items = await upsertItems(p, list.slice(0, 40));
           send("items", { platform: p, items, cached: false, provider });
+          delivered.add(p);
           const scores = await score(p, items);
           await writeCache(p, query, country, items, cost, { ...meta, scores, provider, keywords });
           sources[p] = { provider, count: items.length, cost };
