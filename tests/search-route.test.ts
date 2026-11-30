@@ -9,6 +9,10 @@ const state = {
   saved: false,
   score: async () => new Map<string, number>(),
   capAfterExpansion: false,
+  extra: "",
+  youtubePrimary: false,
+  youtubeRelated: false,
+  writes: [] as string[],
 };
 Object.assign(globalThis, { searchTestState: state });
 
@@ -25,7 +29,7 @@ const mocks: Record<string, string> = {
     export const readCache = async (p, _q, _c, stale) => stale && p === "meta" && globalThis.searchTestState.saved
       ? { items: [{ id: "saved" }], savedAt: "2026-01-01T00:00:00Z" } : null;
     export const upsertItems = async (_p, items) => items.map((item) => ({ id: "live", kind: "ad", data: item }));
-    export const writeCache = async () => {};
+    export const writeCache = async (p) => { globalThis.searchTestState.writes.push(p); };
   `,
   "lib/sources/meta": `
     export const META_BUDGET_MS = 25;
@@ -34,7 +38,11 @@ const mocks: Record<string, string> = {
       return { ads: [{ title: "Live ad" }], costUsd: 0 };
     };
   `,
-  "lib/sources/youtube": `export const searchYouTubeShorts = async () => { throw new Error("Offline fixture"); };`,
+  "lib/sources/youtube": `export const searchYouTubeShorts = async (q) => {
+    const s = globalThis.searchTestState;
+    if (q === s.extra ? !s.youtubeRelated : !s.youtubePrimary) throw new Error("Offline fixture");
+    return { videos: [], units: 100 };
+  };`,
   "lib/sources/tiktok": `export const searchTikTok = async () => { throw new Error("Offline fixture"); };`,
   "lib/sources/reels": `export const searchReels = async () => { throw new Error("Offline fixture"); };`,
   "lib/sources/facebook": `export const searchFacebookVideos = async () => { throw new Error("Offline fixture"); };`,
@@ -42,7 +50,7 @@ const mocks: Record<string, string> = {
   "lib/ai/gemini": `
     export const expandKeywords = async () => {
       if (globalThis.searchTestState.capAfterExpansion) globalThis.searchTestState.capped = true;
-      return [];
+      return globalThis.searchTestState.extra ? [globalThis.searchTestState.extra] : [];
     };
     export const scoreRelevance = () => globalThis.searchTestState.score();
   `,
@@ -63,6 +71,7 @@ hook.deregister();
 
 async function search() {
   state.calls.length = 0;
+  state.writes.length = 0;
   return POST(new Request("https://example.test/api/search", { method: "POST", body: JSON.stringify({ query: "dog collar" }) }));
 }
 
@@ -105,4 +114,23 @@ test("refund the held credit if the budget is reached while preparing the search
   assert.match(stream, /"id":"saved"/);
   assert.match(stream, /"refunded":true/);
   assert.deepEqual(state.calls, ["consume_credit", "refund_credit"]);
+});
+
+test("a related YouTube query alone cannot populate the cache for a failed primary query", async () => {
+  state.capped = false;
+  state.capAfterExpansion = false;
+  state.score = async () => new Map();
+  state.extra = "dog accessories";
+  state.youtubeRelated = true;
+  const stream = await (await search()).text();
+  assert.match(stream, /event: error\ndata: {"platform":"youtube"/);
+  assert.ok(!state.writes.includes("youtube"));
+});
+
+test("an optional YouTube query failure does not discard a successful primary query", async () => {
+  state.youtubeRelated = false;
+  state.youtubePrimary = true;
+  const stream = await (await search()).text();
+  assert.match(stream, /event: items\ndata: {"platform":"youtube"/);
+  assert.ok(state.writes.includes("youtube"));
 });

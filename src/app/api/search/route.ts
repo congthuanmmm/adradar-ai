@@ -132,13 +132,13 @@ export async function POST(req: Request) {
             list = r.ads; cost = r.costUsd; provider = "apify-meta";
             await addSpend(provider, cost);
           } else if (p === "youtube") {
-            const runs = await Promise.allSettled([query, extra].filter(Boolean).map((k) => searchYouTubeShorts(k!, country)));
-            const primary = runs[0];
-            const successes = runs.flatMap((r) => r.status === "fulfilled" ? [r.value] : []);
-            if (!successes.length && primary.status === "rejected") throw primary.reason;
+            const [primary, related] = await Promise.all([
+              searchYouTubeShorts(query, country),
+              extra && extra.toLowerCase() !== query.toLowerCase() ? searchYouTubeShorts(extra, country).catch(() => null) : null,
+            ]);
             const seen = new Set<string>();
-            list = successes.flatMap((r) => r.videos).filter((v) => !seen.has(v.externalId) && seen.add(v.externalId)).sort((a, b) => b.views - a.views);
-            await addSpend("youtube", 0, successes.reduce((s, r) => s + r.units, 0));
+            list = [...primary.videos, ...(related?.videos ?? [])].filter((v) => !seen.has(v.externalId) && seen.add(v.externalId));
+            await addSpend("youtube", 0, primary.units + (related?.units ?? 0));
           } else if (p === "reels") {
             const r = await searchReels(query);
             list = r.videos; cost = r.costUsd; provider = "apify-reels";
