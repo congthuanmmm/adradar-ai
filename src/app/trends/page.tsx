@@ -3,6 +3,7 @@ import TrendsView from "@/components/trends/TrendsView";
 import Link from "next/link";
 import { loadTrends } from "@/lib/trends";
 import { TREND_CATEGORIES } from "@/lib/trendCategories";
+import { ogImage } from "@/lib/seo";
 
 export const revalidate = 3600;
 
@@ -12,8 +13,8 @@ export const metadata = {
   title,
   description,
   alternates: { canonical: "/trends" },
-  openGraph: { title, description, url: "/trends" },
-  twitter: { card: "summary", title, description },
+  openGraph: { title, description, url: "/trends", images: [ogImage(title)] },
+  twitter: { card: "summary_large_image", title, description, images: [ogImage(title)] },
 };
 
 export default async function Trends() {

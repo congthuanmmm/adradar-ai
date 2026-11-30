@@ -1,10 +1,11 @@
 import Link from "next/link";
 import Header from "@/components/Header";
 import { SITE_URL } from "@/lib/site";
+import { ogImage } from "@/lib/seo";
 
 const title = "ViralOwl API & MCP: ad research for Claude, ChatGPT and Cursor";
 const description = "Connect ViralOwl to Claude, ChatGPT or Cursor with MCP, or call the REST API to search running ads and viral videos, run AI teardowns and export swipe boards.";
-export const metadata = { title, description, alternates: { canonical: "/developers" }, openGraph: { title, description, url: "/developers" } };
+export const metadata = { title, description, alternates: { canonical: "/developers" }, openGraph: { title, description, url: "/developers", images: [ogImage(title)] } };
 
 const ENDPOINTS: [string, string, string][] = [
   ["GET", "/api/v1/me", "Plan and remaining credits"],

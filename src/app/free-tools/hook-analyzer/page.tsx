@@ -2,6 +2,7 @@ import Header from "@/components/Header";
 import HookAnalyzer from "@/components/free/HookAnalyzer";
 import { Faq, ToolHeader } from "@/components/free/shared";
 import { FAQ } from "@/app/free-tools/faq";
+import { ogImage } from "@/lib/seo";
 
 const title = "Free Video Hook Analyzer for TikTok & YouTube Shorts";
 const description = "Paste a TikTok or YouTube Shorts link and get an AI breakdown of the first 3 seconds";
@@ -9,8 +10,8 @@ export const metadata = {
   title,
   description,
   alternates: { canonical: "/free-tools/hook-analyzer" },
-  openGraph: { title, description, url: "/free-tools/hook-analyzer" },
-  twitter: { card: "summary", title, description },
+  openGraph: { title, description, url: "/free-tools/hook-analyzer", images: [ogImage(title)] },
+  twitter: { card: "summary_large_image", title, description, images: [ogImage(title)] },
 };
 
 export default function Page() {

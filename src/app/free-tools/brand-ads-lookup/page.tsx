@@ -2,6 +2,7 @@ import Header from "@/components/Header";
 import BrandAdsLookup from "@/components/free/BrandAdsLookup";
 import { Faq, ToolHeader } from "@/components/free/shared";
 import { FAQ } from "@/app/free-tools/faq";
+import { ogImage } from "@/lib/seo";
 
 const title = "Free Facebook Ads Lookup by Domain or Page";
 const description = "See which Facebook and Instagram ads any brand is running right now, how long each has run, variant counts and Testing / Scaling labels. Free, no signup.";
@@ -9,8 +10,8 @@ export const metadata = {
   title,
   description,
   alternates: { canonical: "/free-tools/brand-ads-lookup" },
-  openGraph: { title, description, url: "/free-tools/brand-ads-lookup" },
-  twitter: { card: "summary", title, description },
+  openGraph: { title, description, url: "/free-tools/brand-ads-lookup", images: [ogImage(title)] },
+  twitter: { card: "summary_large_image", title, description, images: [ogImage(title)] },
 };
 
 export default function Page() {
