@@ -30,9 +30,9 @@ function Card({ step, n }: { step: (typeof STEPS)[number]; n: number }) {
       c.style.transform = `translate3d(${58 + 16 * Math.sin(p * Math.PI * 2 + n)}cqw, ${30 + 34 * p}cqh, 0)`;
       raf = requestAnimationFrame(draw);
     };
-    let visible = false, held = false;
+    let visible = false, hovered = false, focused = false;
     const sync = () => {
-      const run = visible && !held;
+      const run = visible && !hovered && !focused;
       if (run && !raf) {
         t0 = performance.now();
         raf = requestAnimationFrame(draw);
@@ -45,17 +45,17 @@ function Card({ step, n }: { step: (typeof STEPS)[number]; n: number }) {
     const io = new IntersectionObserver(([en]) => { visible = en.isIntersecting; sync(); }, { threshold: 0.4 });
     io.observe(f);
     // Hover or keyboard focus pauses the preview so it can be read.
-    const hold = (h: boolean) => () => { held = h; sync(); };
-    const on = hold(true), off = hold(false);
-    f.addEventListener("pointerenter", on);
-    f.addEventListener("pointerleave", off);
+    const enter = () => { hovered = true; sync(); }, leave = () => { hovered = false; sync(); };
+    const on = () => { focused = true; sync(); }, off = () => { focused = false; sync(); };
+    f.addEventListener("pointerenter", enter);
+    f.addEventListener("pointerleave", leave);
     f.addEventListener("focusin", on);
     f.addEventListener("focusout", off);
     return () => {
       io.disconnect();
       cancelAnimationFrame(raf);
-      f.removeEventListener("pointerenter", on);
-      f.removeEventListener("pointerleave", off);
+      f.removeEventListener("pointerenter", enter);
+      f.removeEventListener("pointerleave", leave);
       f.removeEventListener("focusin", on);
       f.removeEventListener("focusout", off);
     };
