@@ -1,6 +1,6 @@
 import { APP_NAME } from "@/lib/site";
 
-export const metadata = { title: "Terms of Service" };
+export const metadata = { title: "Terms of Service", description: "The terms for using ViralOwl, its free tools, REST API and MCP server.", alternates: { canonical: "/terms" } };
 
 export default function Terms() {
   return (

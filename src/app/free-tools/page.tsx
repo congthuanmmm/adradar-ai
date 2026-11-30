@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Header from "@/components/Header";
 import { FREE_TOOLS } from "@/lib/freeTools";
+import { ogImage } from "@/lib/seo";
 
 const title = "Free Ad Research Tools: Hook Generator, Hook Analyzer, Ads Lookup";
 const description = "Free tools for media buyers and creative teams: generate video ad hooks, analyze TikTok and Shorts hooks, and look up any brand's running Facebook ads. No signup needed.";
@@ -8,8 +9,8 @@ export const metadata = {
   title,
   description,
   alternates: { canonical: "/free-tools" },
-  openGraph: { title, description, url: "/free-tools" },
-  twitter: { card: "summary", title, description },
+  openGraph: { title, description, url: "/free-tools", images: [ogImage(title)] },
+  twitter: { card: "summary_large_image", title, description, images: [ogImage(title)] },
 };
 
 export default function FreeTools() {

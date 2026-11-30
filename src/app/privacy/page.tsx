@@ -1,6 +1,6 @@
 import { APP_NAME } from "@/lib/site";
 
-export const metadata = { title: "Privacy Policy" };
+export const metadata = { title: "Privacy Policy", description: "What data ViralOwl stores, which processors it uses, and how to delete your account.", alternates: { canonical: "/privacy" } };
 
 export default function Privacy() {
   return (

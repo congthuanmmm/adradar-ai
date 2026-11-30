@@ -1,6 +1,25 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
 
+// Private pages send noindex, so crawlers must be allowed to fetch them to see it.
+const PRIVATE = ["/api/", "/admin"];
+
+// Search, AI answer engines and user-triggered agents may read every public page.
+const AI_BOTS = [
+  "OAI-SearchBot", "ChatGPT-User", "GPTBot",
+  "Claude-SearchBot", "Claude-User", "ClaudeBot",
+  "PerplexityBot", "Perplexity-User",
+  "Google-Extended", "Applebot", "Applebot-Extended",
+  "Bingbot", "DuckAssistBot", "meta-externalagent", "MistralAI-User", "CCBot",
+];
+
 export default function robots(): MetadataRoute.Robots {
-  return { rules: [{ userAgent: "*", allow: "/", disallow: ["/api/", "/admin", "/app", "/share/"] }], sitemap: `${SITE_URL}/sitemap.xml` };
+  return {
+    rules: [
+      { userAgent: "*", allow: "/", disallow: PRIVATE },
+      { userAgent: AI_BOTS, allow: ["/", "/llms.txt"], disallow: PRIVATE },
+    ],
+    sitemap: `${SITE_URL}/sitemap.xml`,
+    host: SITE_URL,
+  };
 }
