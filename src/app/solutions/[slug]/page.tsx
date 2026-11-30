@@ -50,6 +50,8 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           {p.hero && <Figure img={p.hero} priority />}
         </div>
 
+        {p.answer && <p className="mx-auto mt-20 max-w-3xl text-xl leading-relaxed text-ink">{p.answer}</p>}
+
         {p.pains ? (
           <section className="mt-20">
             <h2 className="max-w-3xl text-3xl font-semibold">{p.pains.heading}</h2>
@@ -137,6 +139,15 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
                 </details>
               ))}
             </div>
+          </section>
+        ) : null}
+
+        {p.sources?.length ? (
+          <section className="mx-auto mt-14 max-w-3xl">
+            <h2 className="text-sm font-semibold uppercase tracking-[0.16em] text-zinc-500">Sources</h2>
+            <ul className="mt-3 space-y-1 text-sm text-zinc-500">
+              {p.sources.map((s) => <li key={s.url}><a href={s.url} rel="nofollow noopener" target="_blank" className="underline-offset-2 hover:text-cyan hover:underline">{s.label}</a></li>)}
+            </ul>
           </section>
         ) : null}
 

@@ -18,6 +18,8 @@ export type Solution = {
   features?: string[];
   reads?: string[];
   faq?: { q: string; a: string }[];
+  answer?: string;
+  sources?: { label: string; url: string }[];
   points?: [string, string][];
 };
 
