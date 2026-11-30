@@ -1,6 +1,7 @@
 import { FREE_TOOLS } from "@/lib/freeTools";
 import { FAQ } from "@/lib/faq";
-import { FEATURES, GUIDES, SOLUTIONS } from "@/lib/marketing";
+import { FEATURES, SOLUTIONS } from "@/lib/marketing";
+import { legacyGuides } from "@/lib/resources";
 import { GROUPS, entries, type Group } from "@/lib/content";
 import { TREND_CATEGORIES } from "@/lib/trendCategories";
 import { APP_NAME, SITE_URL, TAGLINE } from "@/lib/site";
@@ -32,9 +33,12 @@ export function GET() {
     "## Free tools",
     ...FREE_TOOLS.map((t) => link(`/free-tools/${t.slug}`, t.name, t.short)),
     "",
+    "## Resources",
+    link("/resources", "All resources", "Guides, answers, glossary and tool comparisons in one place"),
+    "",
     "## Guides",
     ...entries("guides").map((e) => link(`/guides/${e.slug}`, e.title, e.description)),
-    ...GUIDES.map((g) => link(`/guides/${g.slug}`, g.title, g.desc)),
+    ...legacyGuides().map((g) => link(`/guides/${g.slug}`, g.title, g.desc)),
     "",
     ...(Object.keys(GROUPS) as Group[]).filter((g) => g !== "guides").flatMap((g) => { const list = entries(g); return list.length ? [`## ${GROUPS[g].label}`, ...list.map((e) => link(`/${g}/${e.slug}`, e.title, e.answer.split(". ")[0])), ""] : []; }),
     "## Developers",

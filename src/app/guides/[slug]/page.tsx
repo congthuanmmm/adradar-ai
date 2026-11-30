@@ -3,17 +3,17 @@ import { notFound } from "next/navigation";
 import Header from "@/components/Header";
 import { EntryPage, entryMetadata, entryParams } from "@/components/content/EntryPage";
 import { entry } from "@/lib/content";
-import { GUIDES } from "@/lib/marketing";
+import { legacyGuides } from "@/lib/resources";
 import { SITE_URL } from "@/lib/site";
 import { ORG_LD, breadcrumbLd, ldJson, ogImage } from "@/lib/seo";
 
-export const generateStaticParams = () => [...GUIDES.map((g) => ({ slug: g.slug })), ...entryParams("guides")];
+export const generateStaticParams = () => [...legacyGuides().map((g) => ({ slug: g.slug })), ...entryParams("guides")];
 export const dynamicParams = false;
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   if (entry("guides", slug)) return entryMetadata("guides", slug);
-  const g = GUIDES.find((x) => x.slug === slug);
+  const g = legacyGuides().find((x) => x.slug === slug);
   if (!g) return {};
   return { title: g.title, description: g.desc, alternates: { canonical: `/guides/${g.slug}` }, openGraph: { type: "article", title: g.title, description: g.desc, url: `/guides/${g.slug}`, images: [ogImage(g.title, "Guide")] }, twitter: { card: "summary_large_image", images: [ogImage(g.title, "Guide")] } };
 }
@@ -21,11 +21,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function Guide({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   if (entry("guides", slug)) return <EntryPage group="guides" slug={slug} />;
-  const g = GUIDES.find((x) => x.slug === slug);
+  const g = legacyGuides().find((x) => x.slug === slug);
   if (!g) notFound();
   const ld = { "@context": "https://schema.org", "@type": "Article", headline: g.title, description: g.desc, url: `${SITE_URL}/guides/${g.slug}`, inLanguage: "en", image: `${SITE_URL}${ogImage(g.title, "Guide")}`, mainEntityOfPage: `${SITE_URL}/guides/${g.slug}`, author: { "@id": ORG_LD["@id"] }, publisher: { "@id": ORG_LD["@id"] } };
   const crumbs = breadcrumbLd([["Home", "/"], ["Guides", "/guides"], [g.title, `/guides/${g.slug}`]]);
-  const next = GUIDES.filter((x) => x.slug !== g.slug).slice(0, 3);
+  const next = legacyGuides().filter((x) => x.slug !== g.slug).slice(0, 3);
   return (
     <>
       <Header />

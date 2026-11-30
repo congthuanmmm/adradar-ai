@@ -7,7 +7,7 @@ import { authFetch, useSession } from "@/lib/hooks/useSession";
 import { supabase } from "@/lib/supabase/client";
 import { APP_NAME } from "@/lib/site";
 import { OwlMark } from "@/components/Logo";
-import { FREE_TOOL_LINKS, PRODUCT_LINKS, SOLUTION_LINKS, TOP_LINKS, type NavLink } from "@/lib/nav";
+import { FREE_TOOL_LINKS, PRODUCT_LINKS, RESOURCE_LINKS, SOLUTION_LINKS, TOP_LINKS, type NavLink } from "@/lib/nav";
 
 type Me = { email: string; admin: boolean; search_credits: number; teardown_credits: number };
 
@@ -35,6 +35,7 @@ const MENUS: { label: string; links: NavLink[]; all?: [string, string] }[] = [
   { label: "Product", links: PRODUCT_LINKS },
   { label: "Solutions", links: SOLUTION_LINKS },
   { label: "Free tools", links: FREE_TOOL_LINKS, all: ["/free-tools", "All free tools →"] },
+  { label: "Resources", links: RESOURCE_LINKS, all: ["/resources", "All resources →"] },
 ];
 
 function Dropdown({ label, links, all, open, setOpen }: (typeof MENUS)[number] & { open: boolean; setOpen: (v: string | null) => void }) {

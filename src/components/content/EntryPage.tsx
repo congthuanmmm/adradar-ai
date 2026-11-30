@@ -19,6 +19,8 @@ function Figure({ img, priority = false }: { img: Img; priority?: boolean }) {
   );
 }
 import { ORG_LD, abs, breadcrumbLd, ldJson, ogImage } from "@/lib/seo";
+import { resources } from "@/lib/resources";
+import ResourceCard from "@/components/resources/ResourceCard";
 
 export const entryParams = (group: Group) => entries(group).map((e) => ({ slug: e.slug }));
 
@@ -114,18 +116,13 @@ export function GroupIndex({ group }: { group: Group }) {
   return (
     <>
       <Header />
-      <main className="mx-auto max-w-5xl px-4 py-14">
+      <main className="mx-auto max-w-6xl px-4 py-14">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson([{ "@context": "https://schema.org", "@type": group === "glossary" ? "DefinedTermSet" : "CollectionPage", name: `${g.label} · ViralOwl`, url: abs(`/${group}`), description: g.intro }, breadcrumbLd([["Home", "/"], [g.label, `/${group}`]])]) }} />
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan">{g.label}</p>
+        <Link href="/resources" className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan hover:underline">Resources</Link>
         <h1 className="mt-3 text-[clamp(2.2rem,5vw,3.6rem)] font-semibold leading-[1.05] text-ink">{g.label}</h1>
         <p className="mt-4 max-w-2xl text-lg text-zinc-600">{g.intro}</p>
-        <div className="mt-10 grid gap-4 sm:grid-cols-2">
-          {list.map((e) => (
-            <Link key={e.slug} href={`/${group}/${e.slug}`} className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 transition-colors duration-150 hover:border-cyan/50">
-              <h2 className="text-lg font-semibold text-ink">{e.title}</h2>
-              <p className="mt-2 line-clamp-3 text-sm text-zinc-600">{e.answer}</p>
-            </Link>
-          ))}
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {resources([group]).map((r) => <ResourceCard key={r.href} r={r} />)}
         </div>
       </main>
     </>

@@ -8,7 +8,7 @@ const COLUMNS: [string, [string, string][]][] = [
   ["Product", [...PRODUCT_LINKS.map((l) => [l.href, l.label] as [string, string]), ["/pricing", "Pricing"]]],
   ["Solutions", SOLUTION_LINKS.map((l) => [l.href, l.label] as [string, string])],
   ["Free Tools", [...FREE_TOOLS.map((t) => [`/free-tools/${t.slug}`, t.name] as [string, string]), ["/free-tools", "All free tools"]]],
-  ["Resources", [["/guides", "Guides"], ["/trends", "Viral video trends"], ["/answers", "Answers"], ["/glossary", "Glossary"], ["/compare", "Compare tools"], ["/support", "Support & FAQ"], ["/support#contact", "Contact us"], ["/developers", "API & MCP"], ["/privacy", "Privacy Policy"], ["/terms", "Terms of Service"]]],
+  ["Resources", [["/resources", "All resources"], ["/guides", "Guides"], ["/trends", "Viral video trends"], ["/answers", "Answers"], ["/glossary", "Glossary"], ["/compare", "Compare tools"], ["/support", "Support & FAQ"], ["/support#contact", "Contact us"], ["/developers", "API & MCP"], ["/privacy", "Privacy Policy"], ["/terms", "Terms of Service"]]],
 ];
 
 export default function Footer() {
