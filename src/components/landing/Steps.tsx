@@ -97,7 +97,10 @@ export default function Steps() {
         className="grid grid-cols-3 gap-2 md:flex md:flex-col"
         onKeyDown={(e) => {
           const d = e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : e.key === "ArrowUp" || e.key === "ArrowLeft" ? -1 : 0;
-          if (d) { e.preventDefault(); pick((active + d + STEPS.length) % STEPS.length, true); }
+          if (!d) return;
+          e.preventDefault();
+          const cur = tabs.current.indexOf(document.activeElement as HTMLButtonElement);
+          pick(((cur >= 0 ? cur : active) + d + STEPS.length) % STEPS.length, true);
         }}
       >
         {STEPS.map(([title, desc], n) => (
