@@ -21,7 +21,7 @@ export async function POST(req: Request) {
     back.searchParams.set("error", "access_denied");
     return json({ redirect: back.toString() });
   }
-  if (b.response_type !== "code" || b.code_challenge_method !== "S256" || !b.code_challenge || !/^[A-Za-z0-9_-]{43,128}$/.test(b.code_challenge))
+  if (b.response_type !== "code" || b.code_challenge_method !== "S256" || typeof b.code_challenge !== "string" || !/^[A-Za-z0-9_-]{43}$/.test(b.code_challenge))
     return json({ error: "This app must use PKCE (S256)" }, 400);
   const code = await createCode({ clientId: c.client_id, userId: user.id, redirectUri: b.redirect_uri, codeChallenge: b.code_challenge, scope: b.scope });
   back.searchParams.set("code", code);

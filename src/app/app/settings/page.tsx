@@ -36,13 +36,21 @@ export default function Settings() {
   }
   async function revoke(id: string) {
     if (!session || !confirm("Revoke this key? Apps using it stop working immediately.")) return;
-    await authFetch(session.access_token, `/api/keys?id=${id}`, { method: "DELETE" });
-    load(session.access_token);
+    await removeAccess(session.access_token, `/api/keys?id=${id}`, "Could not revoke the key. Try again.");
   }
   async function disconnect(id: string) {
     if (!session || !confirm("Disconnect this app? It loses access to your ViralOwl account.")) return;
-    await authFetch(session.access_token, `/api/oauth/connections?client_id=${encodeURIComponent(id)}`, { method: "DELETE" });
-    load(session.access_token);
+    await removeAccess(session.access_token, `/api/oauth/connections?client_id=${encodeURIComponent(id)}`, "Could not disconnect the app. Try again.");
+  }
+  async function removeAccess(token: string, url: string, message: string) {
+    setErr("");
+    try {
+      const r = await authFetch(token, url, { method: "DELETE" });
+      if (!r.ok) throw new Error(message);
+      load(token);
+    } catch {
+      setErr(message);
+    }
   }
   return (
     <>

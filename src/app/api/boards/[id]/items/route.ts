@@ -40,6 +40,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
 export async function DELETE(req: Request, { params }: { params: Promise<{ id: string }> }) {
   const user = await getUser(req);
   if (!user) return json({ error: "Unauthorized" }, 401);
+  if (user.oauth) return json({ error: "Connected apps can't remove board items" }, 403);
   const { id } = await params;
   if (!(await canAccessBoard(user.id, id))) return json({ error: "Not found" }, 404);
   const itemId = new URL(req.url).searchParams.get("itemId");

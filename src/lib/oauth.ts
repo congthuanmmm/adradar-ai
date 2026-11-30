@@ -104,12 +104,12 @@ async function issueTokens(userId: string, clientId: string) {
 }
 
 export async function exchangeCode(p: { code: string; clientId: string; redirectUri: string; verifier: string }) {
-  const { data } = await supabaseAdmin.from("oauth_codes").update({ used_at: new Date().toISOString() })
-    .eq("code_hash", sha(p.code)).is("used_at", null).select("client_id, user_id, redirect_uri, code_challenge, expires_at").maybeSingle();
-  if (!data) return null;
   const challenge = createHash("sha256").update(p.verifier).digest("base64url");
-  if (data.client_id !== p.clientId || data.redirect_uri !== p.redirectUri || data.code_challenge !== challenge || new Date(data.expires_at).getTime() < Date.now()) return null;
-  return issueTokens(data.user_id, data.client_id);
+  const now = new Date().toISOString();
+  const { data } = await supabaseAdmin.from("oauth_codes").update({ used_at: now })
+    .eq("code_hash", sha(p.code)).eq("client_id", p.clientId).eq("redirect_uri", p.redirectUri)
+    .eq("code_challenge", challenge).gt("expires_at", now).is("used_at", null).select("client_id, user_id").maybeSingle();
+  return data ? issueTokens(data.user_id, data.client_id) : null;
 }
 
 export async function refreshTokens(refresh: string, clientId: string) {

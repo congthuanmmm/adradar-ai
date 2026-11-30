@@ -51,8 +51,15 @@ export default function BoardPage({ params }: { params: Promise<{ id: string }> 
   if (!session || !board) return (<><Header /><main className="p-8 text-sm text-zinc-500">Loading…</main></>);
   const token = session.access_token;
   const share = async (enabled: boolean) => {
-    const j = await (await authFetch(token, `/api/boards/${id}/share`, { method: "POST", body: JSON.stringify({ enabled }) })).json();
-    setBoard({ ...board, share_slug: j.share_slug });
+    setMsg("");
+    try {
+      const r = await authFetch(token, `/api/boards/${id}/share`, { method: "POST", body: JSON.stringify({ enabled }) });
+      if (!r.ok) throw new Error("Public link update failed");
+      const { share_slug } = await r.json();
+      setBoard((b) => b && { ...b, share_slug });
+    } catch {
+      setMsg("Could not update the public link. Try again.");
+    }
   };
   const teamShare = async (shared: boolean) => {
     const r = await authFetch(token, `/api/boards/${id}`, { method: "PATCH", body: JSON.stringify({ shared }) });
