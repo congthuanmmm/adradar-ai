@@ -43,6 +43,7 @@ export async function searchMetaAds(query: string, country: string, max = 30, pa
     const exact = await runActor<RawAd>("curious_coder~facebook-ads-library-scraper", { urls: [{ url }], count: max, scrapeAdDetails: false }, 0.06, 120).catch(() => null);
     if (exact) ({ items, costUsd } = exact);
   }
+  const exactIds = new Set(items.map((a) => a?.ad_archive_id));
   if (items.filter((a) => a?.ad_archive_id).length < Math.min(8, max)) {
     const more = await loose();
     items = [...items, ...more.items];
@@ -85,6 +86,6 @@ export async function searchMetaAds(query: string, country: string, max = 30, pa
       reachEstimate: a.reach_estimate,
     });
   }
-  ads.sort((x, y) => y.daysRunning - x.daysRunning || y.variantCount - x.variantCount);
+  ads.sort((x, y) => Number(exactIds.has(y.externalId)) - Number(exactIds.has(x.externalId)) || y.daysRunning - x.daysRunning || y.variantCount - x.variantCount);
   return { ads: ads.slice(0, max), costUsd };
 }
