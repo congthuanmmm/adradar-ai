@@ -78,6 +78,7 @@ export async function PATCH(req: Request) {
   if (!row) return json({ error: "Teardown not found" }, 404);
   const t = row.result as Teardown;
   if (t.hook.score != null && t.hook.rewrites?.length) return json({ hook: t.hook });
+  if (await overDailyCap()) return json({ error: "Daily AI budget reached. Please try again tomorrow." }, 429);
   const hook = { ...t.hook, ...(await scoreHook(t)) };
   await supabaseAdmin.from("teardowns").update({ result: { ...t, hook } }).eq("id", row.id);
   return json({ hook });
