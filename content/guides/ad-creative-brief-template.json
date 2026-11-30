@@ -1,0 +1,191 @@
+{
+  "status": "published",
+  "title": "The ad creative brief template that editors actually follow",
+  "description": "A copy-paste ad creative brief template for video editors: goal, angle, hooks, timed shot list, edit spec, export sizes, version naming and a review checklist.",
+  "answer": "An ad creative brief editors follow fits on one page and answers five things: the goal and one angle, the exact hooks to cut, a timed shot list, an edit spec with captions, safe zones and export sizes, and a version naming rule. Editors skip vague briefs. They follow briefs that remove every decision they would otherwise guess.",
+  "cover": {
+    "src": "/content/guides/ad-creative-brief-template-cover.webp",
+    "alt": "Creator recording a video ad on a smartphone mounted on a tripod",
+    "width": 1600,
+    "height": 1068,
+    "credit": "Photo: Kampus Production / Pexels",
+    "creditUrl": "https://www.pexels.com/photo/an-influencer-using-his-smartphone-on-a-tripod-7514834/"
+  },
+  "sections": [
+    {
+      "heading": "Why editors ignore most creative briefs",
+      "paragraphs": [
+        "Most briefs describe a mood and leave the real decisions open: which clip opens the ad, how long each beat lasts, where the text goes, how many versions to export and what to call them. Each open question costs a message, a guess or a revision round. After a few rounds, the editor starts working from the reference video and the brief becomes decoration.",
+        "This guide gives you a template built for the edit. It assumes you already know your angle and audience. If you need the strategy side first, read how to write a creative brief. If you are briefing a UGC creator to film, the UGC ad brief guide covers filming, rights and disclosure. This page picks up where the footage lands on the editor's desk."
+      ]
+    },
+    {
+      "heading": "What the editor needs to know before the first cut",
+      "paragraphs": [
+        "Give the editor answers they can act on. \"Make it punchy\" means nothing on a timeline. \"Cut every 1.5 to 2 seconds in the body, no shot over 3 seconds\" is something an editor can do and you can check."
+      ],
+      "bullets": [
+        "Goal: the one action the ad should drive, such as a purchase or a sign-up.",
+        "Angle: one sentence on who it is for and why they should care.",
+        "Reference: one link, plus what to copy from it (structure, pacing, text style) and what to avoid.",
+        "Hooks: the exact opening lines and first frames to cut, numbered.",
+        "Body: the timed shot list with the clip file names.",
+        "Edit spec: captions, text style, music or sound, safe zones and pacing rules.",
+        "Deliverables: aspect ratios, lengths, number of versions and the naming rule."
+      ]
+    },
+    {
+      "heading": "The copy-paste brief template",
+      "paragraphs": [
+        "Paste this into a doc and fill every line. Leave nothing blank; write \"editor's choice\" where you genuinely do not care."
+      ],
+      "bullets": [
+        "1. Product and offer: name, price, offer, landing page URL.",
+        "2. Goal and KPI: what you will judge the ad on, such as cost per purchase.",
+        "3. Angle: [audience] who [problem] get [result] because [mechanism].",
+        "4. Hooks to cut: H1, H2, H3, each with first frame, spoken line and text overlay.",
+        "5. Shot list: 0-3s hook; 3-8s problem; 8-18s demo; 18-25s proof; 25-30s offer and call to action.",
+        "6. Clip map: file name for each beat, with in and out timecodes if the take is long.",
+        "7. Text and captions: font, size, color, position and whether burned-in captions are required.",
+        "8. Sound: original audio, voiceover or a licensed track, and the level for music under speech.",
+        "9. Deliverables: ratios, maximum length, number of versions, file format.",
+        "10. Naming: product, angle, hook, ratio and version joined by underscores, for example LINT_sweater_H2_9x16_v1.",
+        "11. Deadline and review: first cut date, who reviews, how many revision rounds are included."
+      ],
+      "image": {
+        "src": "/content/guides/ad-creative-brief-template-notes.webp",
+        "alt": "Person writing in a notebook beside a laptop and a printed sheet of charts",
+        "width": 1600,
+        "height": 1060,
+        "credit": "Photo: Lukas Blazek / Pexels",
+        "creditUrl": "https://www.pexels.com/photo/person-writing-on-notebook-669615/"
+      }
+    },
+    {
+      "heading": "How to write a shot list an editor can cut from",
+      "paragraphs": [
+        "Time every beat. A 30-second ad with five beats leaves about six seconds per beat on average, but the hook and offer usually need less and the demo needs more. Write the purpose of each beat, the clip to use and what must be on screen.",
+        "Keep the hook boundary clean. The first body shot should work after any of your hooks, so the editor can swap openings without recutting the body. That one rule makes later hook tests cheap. The guide on scaling winning ads with new hooks shows how to use it when a proven ad starts to fade."
+      ],
+      "image": {
+        "src": "/content/guides/ad-creative-brief-template-editing.webp",
+        "alt": "Close-up of a video editing timeline with stacked video and audio tracks",
+        "width": 1600,
+        "height": 1066,
+        "credit": "Photo: Abdulkadir Emiroğlu / Pexels",
+        "creditUrl": "https://www.pexels.com/photo/video-editing-software-interface-close-up-29505140/"
+      }
+    },
+    {
+      "heading": "How to hand off footage so the editor can find it",
+      "paragraphs": [
+        "A clean handoff saves the first hour of every edit. Put all raw clips in one shared folder per brief, with subfolders for hooks, body, product close-ups and b-roll. Rename the best takes before you send them, for example HOOK_H2_take3 or DEMO_sweater_closeup, and list those names in the clip map.",
+        "Mark the takes you want with timecodes when a clip runs longer than 30 seconds. Flag anything the editor must not use, such as a take with a wrong price or an unreleased color. Add the logo, font files and any approved product claims to the same folder, so nobody has to ask for them halfway through the cut."
+      ]
+    },
+    {
+      "heading": "What to put in the edit spec",
+      "paragraphs": [
+        "The edit spec is the part most briefs skip and most revisions come from. Use the platform's own guidance for anything technical, and label your house style as house style."
+      ],
+      "bullets": [
+        "Aspect ratio: TikTok in-feed ads support 9:16, 1:1 and 16:9; TikTok's specs list a recommended 9:16 resolution of at least 540 x 960. Meta's Facebook Feed video spec recommends 4:5 at 1440 x 1800.",
+        "Safe zones: TikTok publishes UI safe zone guidance; keep key text and the product away from caption and button areas.",
+        "Resolution: TikTok's creative best practices recommend shooting at 720p or higher.",
+        "Sound: TikTok recommends using sound. For music, TikTok says businesses should use the Commercial Music Library, not the general library.",
+        "Captions: burned-in captions for every spoken line is a common house rule for sound-off viewing.",
+        "Pacing: your house rule, for example a cut every 1.5 to 2 seconds in the body."
+      ]
+    },
+    {
+      "heading": "Worked example: planning versions and editor time",
+      "paragraphs": [
+        "You brief one lint remover ad with 3 hooks, 2 bodies (a 20-second and a 30-second cut) and 2 ratios (9:16 for TikTok and Reels, 4:5 for Facebook and Instagram feeds). Total exports: 3 x 2 x 2 = 12 files.",
+        "Your editor estimates 90 minutes for the master 30-second cut, 30 minutes to cut the 20-second version, 10 minutes per extra hook and 5 minutes per reframe to a second ratio. Time: 90 + 30 = 120 minutes for the two bodies. Hooks: 2 extra hooks x 2 bodies x 10 = 40 minutes. Reframes: 6 versions x 5 = 30 minutes. Total: 120 + 40 + 30 = 190 minutes, a little over three hours.",
+        "Now you can decide with numbers. If the budget only covers two hours, drop the 20-second body: 90 + (2 x 10) + (3 x 5) = 125 minutes for 6 files. The brief names those 6 files up front, from LINT_sweater_H1_9x16_v1 to LINT_sweater_H3_4x5_v1, so nothing gets lost in review."
+      ]
+    },
+    {
+      "heading": "Review checklist before you approve a cut",
+      "paragraphs": [
+        "Review against the brief. If the cut matches the brief and you still dislike it, the brief needs fixing."
+      ],
+      "bullets": [
+        "The first frame matches the hook in the brief, and the product or result appears within the first seconds.",
+        "Every beat lands within one second of its planned time.",
+        "No text or product sits under the platform UI areas.",
+        "Captions match the spoken words exactly, with no typos in prices or offers.",
+        "Claims match what the product and landing page can support.",
+        "Music is licensed for commercial use, or the audio is original.",
+        "File names, ratios and lengths match the deliverables list."
+      ]
+    },
+    {
+      "heading": "Common brief mistakes and fixes",
+      "paragraphs": [],
+      "bullets": [
+        "A mood board with no timings. Fix: add a timed shot list with clip names.",
+        "Raw clips with camera file names. Fix: rename the best takes to match the shot list (BEAT1_A, BEAT2_B) before handoff.",
+        "Approval by taste. Fix: review every cut against the checklist above and send notes that point to a beat or a spec line.",
+        "No naming rule. Fix: set the naming pattern in the brief so results can be traced to versions.",
+        "Unlimited revisions. Fix: state how many rounds are included and what counts as a new request."
+      ]
+    },
+    {
+      "heading": "When to use the full template and when a short one works",
+      "paragraphs": [
+        "Use the full template for new concepts, new editors and any shoot with several hooks or ratios. Use a short brief, just hooks, shot list and deliverables, for iterations on a proven ad with an editor who already knows your house style. If you brief creators and editors in one go, send the creator the UGC brief and send the editor this template once footage arrives."
+      ]
+    },
+    {
+      "heading": "How to do this faster with ViralOwl",
+      "paragraphs": [
+        "ViralOwl turns an AI teardown of a reference video into a creative brief for your product. You enter the product name and benefits, with price and audience optional, and the brief comes back with 8 hook variations, a 20 to 40 second shot-by-shot script, 3 ad copy variants and creator notes. Paste that into the template above, add the edit spec and deliverables, and the editor has everything on one page."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "How long should a creative brief for an editor be?",
+      "a": "One page for the brief plus a shot list. If it runs longer, split the angles into separate briefs."
+    },
+    {
+      "q": "Should I send a reference video?",
+      "a": "Yes, one reference with notes on what to copy and what to avoid. Several references without notes create mixed signals and more revisions."
+    },
+    {
+      "q": "Which aspect ratios should I ask for?",
+      "a": "Ask for 9:16 for TikTok and Reels and 4:5 for Meta feeds, then check each platform's current specs. TikTok in-feed also accepts 1:1 and 16:9."
+    },
+    {
+      "q": "Who writes the hooks, the editor or the strategist?",
+      "a": "The strategist should write them, because hooks carry the angle. The editor can propose extra openings from the footage, labelled as editor's options."
+    }
+  ],
+  "sources": [
+    {
+      "label": "TikTok Ads: Auction In-Feed Ads specifications",
+      "url": "https://ads.tiktok.com/help/article/video-ads-specifications"
+    },
+    {
+      "label": "TikTok Ads: Creative best practices for performance ads",
+      "url": "https://ads.tiktok.com/help/article/creative-best-practices"
+    },
+    {
+      "label": "TikTok Ads: About the Commercial Music Library",
+      "url": "https://ads.tiktok.com/help/article/commercial-music-library"
+    },
+    {
+      "label": "Meta Ads Guide: Video ads in Feed",
+      "url": "https://www.facebook.com/business/ads-guide/update/video"
+    }
+  ],
+  "related": [
+    "glossary/creative-brief",
+    "answers/how-to-write-a-creative-brief",
+    "guides/ugc-ad-brief-for-creators",
+    "guides/scale-winning-ads-with-new-hooks",
+    "guides/write-scroll-stopping-hooks"
+  ],
+  "updated": "2026-11-30"
+}

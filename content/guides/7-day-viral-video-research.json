@@ -1,0 +1,178 @@
+{
+  "status": "published",
+  "title": "Why the last 7 days of viral videos matter: a views-per-day research method",
+  "description": "Total views reward old videos. Learn to research short videos posted in the last 7 days, rank them by views per day and turn breakouts into ad tests.",
+  "answer": "Seven-day viral research means looking only at short videos posted in the last seven days and ranking them by views per day instead of total views. Total views reward age, so old videos crowd out new ideas. Views per day shows momentum while a format, sound or product is still early enough for you to test it.",
+  "cover": {
+    "src": "/content/guides/7-day-viral-video-research-cover.webp",
+    "alt": "Close-up of a hand with red nails tapping a smartphone screen",
+    "width": 1600,
+    "height": 1066,
+    "credit": "Photo: cottonbro studio / Pexels",
+    "creditUrl": "https://www.pexels.com/photo/a-person-holding-a-touchscreen-cellphone-6963611/"
+  },
+  "sections": [
+    {
+      "heading": "What 7-day viral video research is",
+      "paragraphs": [
+        "Seven-day research is a filter plus a ranking. The filter keeps only short videos published in the last seven days on TikTok, YouTube Shorts, Instagram Reels or Facebook Reels. The ranking sorts them by views per day: total views divided by the number of days since the video went live.",
+        "The goal is early detection. Media buyers, dropshippers and creative teams want to see a format or product while it is still climbing, when testing it is cheap and few competitors have copied it. A video with 3 million views from last spring is proof that something worked once. A video with 400,000 views from yesterday is a signal about what is working now."
+      ]
+    },
+    {
+      "heading": "Why total views mislead product and creative research",
+      "paragraphs": [
+        "Total views grow with time. Sort any library by views and the top rows belong to videos that have had months to collect them. If you research from those lists, you study last season's ideas and walk into crowded angles.",
+        "View counts also differ between platforms. YouTube says that since March 31, 2025, a Shorts view counts each time a Short starts to play or replay, and the older metric now appears as engaged views in YouTube Analytics. Other platforms count in their own ways. A raw view count from one app is a rough size signal, so compare videos within one platform and one niche whenever you can.",
+        "Momentum fixes most of this. When every video in your sample is under a week old, age stops dominating the ranking, and views per day tells you which ideas are pulling attention fastest right now."
+      ]
+    },
+    {
+      "heading": "How to calculate views per day",
+      "paragraphs": [
+        "Views per day = total views / days since posting. Use hours for very fresh videos and treat anything under one day as one day, so a video posted three hours ago does not get an absurd score. ViralOwl's code uses the same one-day floor.",
+        "A second ratio helps you spot real breakouts: the outlier ratio. Divide a video's views by the creator's typical views on recent posts. A creator who usually gets 20,000 views and suddenly gets 300,000 has a 15x outlier. That points to the idea, hook or product, because the audience size did not change. Buyers often treat 5x and above as worth a closer look. That threshold is a buyer convention."
+      ]
+    },
+    {
+      "heading": "Step-by-step: a weekly 7-day research session",
+      "paragraphs": [
+        "Block 60 to 90 minutes once a week. Run the same steps every time so this week's notes compare cleanly with last week's."
+      ],
+      "bullets": [
+        "1. Pick two or three niches and write 5 search terms for each, mixing product nouns and problem phrases.",
+        "2. Search each term on TikTok and YouTube. On YouTube, use Filters and choose Shorts as the result type. On TikTok, open the search filters from the More options menu.",
+        "3. Keep only videos posted in the last seven days. Aim for 20 to 30 per niche.",
+        "4. Record views, posting date and the creator's typical views, then calculate views per day and the outlier ratio.",
+        "5. Sort by views per day and keep the top 10 per niche.",
+        "6. Tag each keeper with format (demo, problem-solution, list, reaction, before-after), hook type and whether a product appears.",
+        "7. For product videos, search the product in the Meta Ad Library to see whether advertisers already run it.",
+        "8. Pick two ideas to brief this week and park the rest in your swipe file."
+      ]
+    },
+    {
+      "heading": "Worked example: three videos, one winner",
+      "paragraphs": [
+        "You find three home-gadget videos on November 30. Video A has 2,400,000 views and was posted 60 days ago: 2,400,000 / 60 = 40,000 views per day. It is outside your seven-day window, so it goes in the archive. Video B has 300,000 views and was posted 2 days ago: 300,000 / 2 = 150,000 views per day. Video C has 90,000 views and was posted 6 hours ago. Using the one-day floor, it scores 90,000 / 1 = 90,000 views per day.",
+        "Now the outlier check. Video B's creator averages 20,000 views, so 300,000 / 20,000 = 15x. Video C's creator averages 150,000 views, so 90,000 / 150,000 = 0.6x, which is below that creator's normal. Video A looks biggest by total views and is the least useful. Video B is the breakout: high momentum and a 15x jump on a normal-sized account. Brief Video B's format first and check Video C again in two days."
+      ]
+    },
+    {
+      "heading": "What to record for every breakout video",
+      "paragraphs": [
+        "A consistent template turns a scroll session into research you can reuse. Copy these fields into a sheet or swipe board:"
+      ],
+      "bullets": [
+        "Link, platform, posting date and the date you checked it.",
+        "Views, views per day and outlier ratio against the creator's recent average.",
+        "Hook: the first line spoken, the first on-screen text and the first visual.",
+        "Format and length, plus whether it uses a trending sound or original audio.",
+        "Product shown, if any, and whether it already runs as a Meta ad.",
+        "Your test idea in one sentence: what you would change for your product."
+      ]
+    },
+    {
+      "heading": "How weekly trend snapshots speed up the first pass",
+      "paragraphs": [
+        "You do not have to start every session from a blank search box. ViralOwl publishes free weekly trend pages for six categories, refreshed every Sunday. Each lists the most-viewed videos posted in the previous seven days with platform, view count and a count of how many top videos sell a product. Signed-out visitors see product and ad details for the top three videos per category. Use the pages to choose which niche deserves your 90 minutes this week, then run the full method above on that niche."
+      ],
+      "image": {
+        "src": "/content/guides/7-day-viral-video-research-trends.webp",
+        "alt": "ViralOwl weekly trend page for home and kitchen showing the top Shorts posted in the previous 7 days with view counts",
+        "width": 1440,
+        "height": 900,
+        "caption": "ViralOwl's public Home & kitchen trend page, scanned November 30, 2026: the most-viewed videos posted in the previous 7 days."
+      }
+    },
+    {
+      "heading": "How to turn a breakout into an ad test",
+      "paragraphs": [
+        "A trending organic video gives you a format and a hook. Your ad still needs your product, your offer and a call to action. TikTok's creative best practices advise advertisers to lean into trends and to make content that fits TikTok. They also recommend getting the core message across early.",
+        "Rebuild the format with your own footage. Keep the structure: the opening visual, the pacing and the payoff. Swap in your product and one clear benefit. Shoot two or three hook variations so you can learn which opening carries the idea. Original audio or properly licensed sound is safer for ads than a trending track you have no rights to. For a full breakdown method, read how to reverse-engineer a viral video ad."
+      ],
+      "image": {
+        "src": "/content/guides/7-day-viral-video-research-creator.webp",
+        "alt": "Creator filming himself on a gimbal-mounted phone while rolling a bottle across the floor",
+        "width": 1600,
+        "height": 1066,
+        "credit": "Photo: Ron Lach / Pexels",
+        "creditUrl": "https://www.pexels.com/photo/man-filming-himself-using-a-smartphone-8360497/"
+      }
+    },
+    {
+      "heading": "Common mistakes and fixes",
+      "paragraphs": [],
+      "bullets": [
+        "Sorting by total views. Fix: filter to the last seven days first, then sort by views per day.",
+        "Comparing a giant account with a small one. Fix: use the outlier ratio against each creator's own average.",
+        "Mixing platforms in one ranking. Fix: rank within each platform, then compare the top ideas side by side.",
+        "Copying the video one-to-one. Fix: copy the structure and film it for your product and audience.",
+        "Researching once and stopping. Fix: repeat weekly so you can see which formats keep breaking out."
+      ]
+    },
+    {
+      "heading": "When to use 7-day research and when to look further back",
+      "paragraphs": [
+        "Use the seven-day window when you want new formats, hooks or products before competitors pile in. Look back 30 to 90 days when you want proof that a format lasts, for example before you commit a full shoot budget. Use the Meta Ad Library when you want evidence that advertisers keep paying for an idea, which organic views cannot show you. The strongest picks pass all three: a fresh organic breakout, a format with a track record and paid ads that keep running."
+      ]
+    },
+    {
+      "heading": "How to do this faster with ViralOwl",
+      "paragraphs": [
+        "ViralOwl's Viral Finder searches TikTok, YouTube Shorts, Instagram Reels and Facebook Reels for videos posted in the last seven days and ranks them by views per day, so steps 2 to 5 take one search. Open any result in an AI teardown to get the hook, transcript and storyboard, then turn it into a creative brief for your product."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Why seven days and not 30?",
+      "a": "Seven days keeps the sample young enough that views per day reflects current momentum. Thirty days lets slower, older videos back into the ranking. Use 30 to 90 days when you want proof that a format lasts."
+    },
+    {
+      "q": "Are views comparable between TikTok and YouTube Shorts?",
+      "a": "Only roughly. YouTube counts a Shorts view each time a Short starts or replays, and each platform defines views in its own way. Rank within one platform first."
+    },
+    {
+      "q": "What views-per-day number counts as viral?",
+      "a": "No platform defines one. It depends on the niche and audience size. The outlier ratio against the creator's own average is a fairer test than a fixed number."
+    },
+    {
+      "q": "Can I use a trending sound in my ad?",
+      "a": "Check the rights first. TikTok says businesses cannot use its general music library for commercial use and points them to the Commercial Music Library."
+    }
+  ],
+  "sources": [
+    {
+      "label": "YouTube Help: Get started with YouTube Shorts",
+      "url": "https://support.google.com/youtube/answer/10059070?hl=en"
+    },
+    {
+      "label": "YouTube Help: How engagement metrics are counted",
+      "url": "https://support.google.com/youtube/answer/2991785?hl=en"
+    },
+    {
+      "label": "YouTube Help: Advanced search (Filters)",
+      "url": "https://support.google.com/youtube/answer/111997?hl=en"
+    },
+    {
+      "label": "TikTok Support: Discover and search",
+      "url": "https://support.tiktok.com/en/using-tiktok/exploring-videos/discover-and-search"
+    },
+    {
+      "label": "TikTok Ads: Creative best practices for performance ads",
+      "url": "https://ads.tiktok.com/help/article/creative-best-practices"
+    },
+    {
+      "label": "TikTok Ads: About the Commercial Music Library",
+      "url": "https://ads.tiktok.com/help/article/commercial-music-library"
+    }
+  ],
+  "related": [
+    "answers/how-to-find-viral-youtube-shorts-in-your-niche",
+    "answers/how-to-find-trending-tiktok-products",
+    "guides/reverse-engineer-a-viral-video-ad",
+    "glossary/swipe-file",
+    "guides/find-winning-products-with-meta-ad-library"
+  ],
+  "updated": "2026-11-30"
+}
