@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import Header from "@/components/Header";
 import Crossfade from "@/components/landing/Crossfade";
@@ -41,6 +40,13 @@ const toolImages = [
 
 export const revalidate = 3600;
 
+const words = (text: string, start: number) =>
+  text.split(" ").map((w, i) => (
+    <span key={i} className="word-in" style={{ "--d": `${start + i * 0.08}s` } as React.CSSProperties}>
+      {w}&nbsp;
+    </span>
+  ));
+
 export default function Home() {
   return (
     <>
@@ -48,25 +54,30 @@ export default function Home() {
       <RevealObserver />
       <Header />
       <main>
-        <section className="relative isolate -mt-[72px] flex min-h-[100dvh] flex-col overflow-hidden">
-          <Image src="/images/hero-grid.webp" alt="" fill priority sizes="100vw" className="-z-10 scale-105 object-cover opacity-55 blur-[3px]" />
-          <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,rgba(7,7,12,0.92)_0%,rgba(7,7,12,0.7)_45%,rgba(7,7,12,0.45)_70%,rgba(7,7,12,0.9)_100%)]" />
-          <div className="absolute inset-x-0 bottom-0 -z-10 h-48 bg-gradient-to-b from-transparent to-paper" />
-          <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col items-center justify-center px-4 pb-16 pt-32 text-center">
-            <h1 className="max-w-5xl text-balance text-[clamp(2.5rem,6.5vw,6rem)] font-[470] leading-[0.98]">
-              Find the ads that win. Know <span className="text-grad">why</span> they work.
+        <section className="relative isolate -mt-[72px] flex min-h-[100dvh] flex-col">
+          <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col items-center justify-center px-4 pb-10 pt-32 text-center">
+            <h1 className="max-w-5xl text-[clamp(2.6rem,6.8vw,6.2rem)] leading-[1.02] tracking-tight">
+              <span className="block font-[470] text-zinc-500">
+                {words("Find the ads that win.", 0)}
+              </span>
+              <span className="block font-serif text-ink">
+                {words("Know why they work.", 0.45)}
+              </span>
             </h1>
-            <p className="mt-6 max-w-2xl text-lg text-zinc-700">Running Meta ads and 14-day viral TikTok and Shorts for any product, torn down by AI into briefs you can shoot.</p>
-            <div className="mt-10 w-full">
+            <p className="word-in mt-7 max-w-2xl text-lg text-zinc-500" style={{ "--d": "1.1s" } as React.CSSProperties}>
+              AdRadar finds <span className="text-ink">running Meta ads</span> and <span className="text-ink">14-day viral TikTok, Shorts and Reels</span> for any product, then turns them into <span className="text-ink">briefs you can shoot</span>.
+            </p>
+            <div className="word-in mt-10 w-full" style={{ "--d": "1.3s" } as React.CSSProperties}>
               <HeroSearch />
               <p className="mt-3 text-sm text-zinc-600">Free, no signup needed.</p>
             </div>
           </div>
+          <div className="word-in" style={{ "--d": "1.5s" } as React.CSSProperties}>
+            <Marquee />
+          </div>
         </section>
 
         <AgentDemo />
-
-        <Marquee />
 
         <section className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-28 md:grid-cols-[5fr_6fr]">
           <div className="reveal">

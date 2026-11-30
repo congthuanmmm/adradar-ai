@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { Inter, Instrument_Serif, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import Footer from "@/components/Footer";
 import { APP_NAME, SITE_URL, TAGLINE } from "@/lib/site";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const grotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-grotesk" });
+const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", variable: "--font-instrument" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body className={`${inter.variable} ${grotesk.variable} flex min-h-screen flex-col bg-paper font-sans text-zinc-900 antialiased`}>
+      <body className={`${inter.variable} ${grotesk.variable} ${serif.variable} flex min-h-screen flex-col bg-paper font-sans text-zinc-900 antialiased`}>
         <div aria-hidden className="bg-fx">
           <div className="blob left-[-10%] top-[-10%] h-[560px] w-[560px] bg-violet" />
           <div className="blob right-[-12%] top-[20%] h-[520px] w-[520px] bg-[#119c9a] [animation-delay:-7s]" />

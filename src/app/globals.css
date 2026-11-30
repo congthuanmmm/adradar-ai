@@ -3,6 +3,7 @@
 @theme inline {
   --font-sans: var(--font-inter);
   --font-display: var(--font-grotesk);
+  --font-serif: var(--font-instrument);
 }
 
 @theme {
@@ -259,4 +260,14 @@ select option {
   .rail-pin { position: static; height: auto; padding: 6rem 0; }
   .rail-view { overflow-x: auto; scroll-snap-type: x mandatory; }
   [class*="mg-"] { animation: none !important; }
+}
+
+@keyframes wordIn {
+  from { opacity: 0; filter: blur(14px); transform: translateY(45%); }
+  to { opacity: 1; filter: blur(0); transform: none; }
+}
+.word-in {
+  display: inline-block;
+  animation: wordIn 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--d, 0s);
 }
