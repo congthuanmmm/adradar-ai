@@ -9,7 +9,7 @@ export type CaseStudy = {
   query: string;
   scanned: string;
   metrics: { label: string; value: string }[];
-  video: { platform: string; creator: string; views: string; posted: string; hook: string; url: string };
+  video: { platform: string; creator: string; views: string; posted: string; hook: string; url?: string };
   ads: { page: string; days: number; url: string }[];
   findings: string[];
   play: string[];
@@ -32,7 +32,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       { label: "New ads, last 7 days", value: "24" },
       { label: "Reel views, 14 days", value: "14.6M" },
     ],
-    video: { platform: "Instagram Reels", creator: "Top of 19 Reels", views: "2.9M", posted: "Nov 2026", hook: "RUN to…", url: "/app?q=light%20up%20christmas%20pajamas" },
+    video: { platform: "Instagram Reels", creator: "Top of 19 Reels", views: "2.9M", posted: "Nov 2026", hook: "RUN to…" },
     ads: [
       { page: "Oldest ad in the niche", days: 123, url: "https://www.facebook.com/ads/library/?q=light%20up%20christmas%20pajamas" },
     ],

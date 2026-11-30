@@ -48,7 +48,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                 <p className="mt-2 text-3xl font-semibold">{c.video.views} views</p>
                 <p className="mt-4 text-xs text-zinc-500">Hook</p>
                 <p className="mt-1 text-lg">“{c.video.hook}”</p>
-                <a href={c.video.url} target="_blank" rel="noopener noreferrer" className="mt-4 inline-block text-sm text-cyan hover:underline">Open video ›</a>
+                {c.video.url && <a href={c.video.url} target="_blank" rel="noopener noreferrer" className="mt-4 inline-block text-sm text-cyan hover:underline">Open video ›</a>}
               </div>
             </div>
             <h2 className="mt-14 text-2xl font-semibold">Ads still running</h2>
