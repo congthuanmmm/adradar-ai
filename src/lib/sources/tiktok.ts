@@ -83,7 +83,8 @@ async function apifySearch(query: string) {
   const { items, costUsd } = await runActor<ApifyTT>(
     "clockworks~tiktok-scraper",
     { searchQueries: [query], resultsPerPage: 30, searchSection: "/video", videoSearchDateFilter: "PAST_MONTH", shouldDownloadVideos: false, shouldDownloadCovers: false },
-    0.3,
+    // Apify rejects caps under $0.50 for this actor; it bills per result, so 30 results cost far less.
+    0.5,
     240,
   );
   const vids: VideoData[] = items.filter((x) => x?.id).map((x) => ({
