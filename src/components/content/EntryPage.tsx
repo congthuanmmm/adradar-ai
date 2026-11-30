@@ -53,10 +53,7 @@ export function EntryPage({ group, slug }: { group: Group; slug: string }) {
         </nav>
         <h1 className="mt-4 text-[clamp(2rem,4.5vw,3.2rem)] font-semibold leading-[1.08] text-ink">{e.title}</h1>
         <p className="mt-3 text-sm text-zinc-500">Updated <time dateTime={e.updated}>{new Date(e.updated).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}</time></p>
-        <div className="mt-8 rounded-2xl border border-cyan/30 bg-cyan/[0.06] p-6">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan">Short answer</p>
-          <p className="mt-2 text-lg leading-relaxed text-ink">{e.answer}</p>
-        </div>
+        <p className="mt-8 text-xl leading-relaxed text-ink">{e.answer}</p>
         {e.cover ? <Figure img={e.cover} priority /> : null}
         <article className="mt-10 space-y-10">
           {e.sections.map((s) => (

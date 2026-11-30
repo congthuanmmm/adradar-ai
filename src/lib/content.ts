@@ -4,6 +4,7 @@ import path from "node:path";
 export const GROUPS = {
   glossary: { label: "Glossary", kicker: "Glossary", intro: "Plain definitions of the ad and short-video terms media buyers, dropshippers and creative teams use every day." },
   compare: { label: "Compare", kicker: "Comparison", intro: "How ViralOwl compares with other ad spy and creative research tools, based on each tool's public pages." },
+  guides: { label: "Guides", kicker: "Guide", intro: "Practical playbooks from finding a product to briefing your creators." },
   answers: { label: "Answers", kicker: "Answer", intro: "Short, direct answers to common questions about finding winning ads and viral product videos." },
 } as const;
 export type Group = keyof typeof GROUPS;
