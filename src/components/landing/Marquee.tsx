@@ -10,7 +10,7 @@ const PLATFORMS = [
 export default function Marquee() {
   const items = [...PLATFORMS, ...PLATFORMS];
   return (
-    <section aria-label="Data sources" className="mx-auto w-full max-w-4xl px-4 py-10">
+    <section aria-label="Data sources" className="mx-auto w-full max-w-6xl px-4 py-10">
       <p className="text-center font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-500">Live data from</p>
       <div className="marquee mt-5">
       <ul className="marquee-track">

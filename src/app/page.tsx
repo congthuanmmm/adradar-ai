@@ -40,7 +40,7 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <RevealObserver />
       <Header />
-      <main>
+      <main className="overflow-x-clip">
         <section className="relative isolate -mt-[72px] flex min-h-[100dvh] flex-col">
           <div aria-hidden className="scan-beams">
             <span style={{ top: "34%", "--t": "7s", "--d": "0.6s" } as React.CSSProperties} />
