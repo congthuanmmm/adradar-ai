@@ -52,7 +52,7 @@ export default function SearchPage() {
 
   async function demoSearch(q: string) {
     setErr(""); setErrors({}); setKeywords([]);
-    const r = await fetch(`/api/search/demo?q=${encodeURIComponent(q)}`);
+    const r = await fetch(`/api/search/demo?q=${encodeURIComponent(q)}&country=${country}`);
     const j = await r.json().catch(() => ({}));
     setDemo({ savedAt: j.savedAt ?? null, queries: j.queries ?? [] });
     const empty = { meta: [], tiktok: [], youtube: [], reels: [], facebook: [], tiktok_ads: [] };
@@ -145,8 +145,8 @@ export default function SearchPage() {
   const list = tab === "ads" ? ads : tab === "tiktok_ads" ? ttAds : viral;
   const found = { ads: items.meta.length, tiktok_ads: items.tiktok_ads.length, viral: items.tiktok.length + items.youtube.length + items.reels.length + items.facebook.length };
   const shown = { ads: ads.length, tiktok_ads: ttAds.length, viral: viral.length };
-  const hidden = hideLow ? found[tab] - shown[tab] : 0;
-  const tabCount = (t: Tab) => (hideLow && found[t] > shown[t] ? `${shown[t]} of ${found[t]}` : `${shown[t]}`);
+  const hidden = found[tab] - shown[tab];
+  const tabCount = (t: Tab) => (found[t] > shown[t] ? `${shown[t]} of ${found[t]}` : `${shown[t]}`);
   const pages = useMemo(() => pagesRunningMap(items.meta.map((i) => i.data as AdData)), [items.meta]);
   const steps: Step[] = run
     ? [
@@ -266,8 +266,8 @@ export default function SearchPage() {
         )}
         {hidden > 0 && !running && !(tab === "tiktok_ads" && ttOffTopic) && (
           <p className="mt-2 text-xs text-zinc-600">
-            {hidden} low-relevance {tab === "viral" ? "videos" : "ads"} hidden (AI scored them as a different product or not in English).{" "}
-            <button onClick={() => setHideLow(false)} className="text-cyan underline">Show all {found[tab]}</button>
+            {hidden} {tab === "viral" ? "videos" : "ads"} hidden{hideLow ? " (filters, or AI scored them as a different product or not in English)" : " by filters"}.{" "}
+            <button onClick={() => { setHideLow(false); setPlatformFilter("all"); setHideSponsored(false); }} className="text-cyan underline">Show all {found[tab]}</button>
           </p>
         )}
         {tab === "tiktok_ads" && ttOffTopic && (
