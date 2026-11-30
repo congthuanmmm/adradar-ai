@@ -1,4 +1,5 @@
 import { getUser, json } from "@/lib/auth";
+import { CORS, originOf } from "@/lib/oauth";
 import { call, collectSearch } from "@/lib/api/internal";
 import { GET as meGET } from "@/app/api/me/route";
 import { GET as boardsGET } from "@/app/api/boards/route";
@@ -12,7 +13,7 @@ export const maxDuration = 300;
 
 const obj = (properties: Record<string, unknown>, required: string[] = []) => ({ type: "object", properties, required });
 const TOOLS = [
-  { name: "search_ads_and_videos", description: "Search running Meta ads, TikTok Creative Center ads and viral TikTok/YouTube Shorts/Instagram Reels (last 14 days) for a product or niche. Uses 1 search credit unless cached.", inputSchema: obj({ query: { type: "string", description: "Product or niche, e.g. 'posture corrector'" }, country: { type: "string", description: "ISO country code, default US" }, limit: { type: "integer", description: "Max results per source, 1-50, default 10" } }, ["query"]) },
+  { name: "search_ads_and_videos", description: "Search running Meta ads, TikTok Creative Center ads and viral TikTok/YouTube Shorts/Instagram Reels/Facebook Reels (last 14 days) for a product or niche. Uses 1 search credit unless cached.", inputSchema: obj({ query: { type: "string", description: "Product or niche, e.g. 'posture corrector'" }, country: { type: "string", description: "ISO country code, default US" }, limit: { type: "integer", description: "Max results per source, 1-50, default 10" } }, ["query"]) },
   { name: "teardown_item", description: "AI teardown (hook, transcript, storyboard, angle, formula) of an item id returned by search. Uses 1 teardown credit.", inputSchema: obj({ item_id: { type: "string" } }, ["item_id"]) },
   { name: "list_teardowns", description: "List your recent teardowns with summaries.", inputSchema: obj({}) },
   { name: "get_teardown", description: "Full teardown by id.", inputSchema: obj({ id: { type: "string" } }, ["id"]) },
@@ -24,6 +25,26 @@ const TOOLS = [
 ];
 
 const slim = (v: unknown) => JSON.stringify(v, (k, x) => (["videoUrl", "pageAvatar", "reachEstimate", "publisherPlatforms"].includes(k) ? undefined : x));
+const MAX_TEXT = 90_000;
+const LIST_KEYS = ["items", "boards", "teardowns", "analyses", "watches"];
+
+/** Serializes a tool result under MAX_TEXT by dropping trailing entries of known lists (search results, board items, list_* tools) instead of cutting JSON mid-string. */
+function toText(body: unknown): { text: string; tooLarge?: true } {
+  let text = slim(body);
+  if (text.length <= MAX_TEXT || !body || typeof body !== "object") return text.length <= MAX_TEXT ? { text } : { text: JSON.stringify({ error: "Result too large" }), tooLarge: true };
+  const b = body as Record<string, unknown>;
+  const nested = b.results && typeof b.results === "object" && !Array.isArray(b.results);
+  const lists = { ...((nested ? b.results : b) as Record<string, unknown>) };
+  const keys = Object.keys(lists).filter((k) => Array.isArray(lists[k]) && (nested || LIST_KEYS.includes(k)));
+  const build = () => slim(nested ? { ...b, results: lists, truncated: true } : { ...lists, truncated: true });
+  while (text.length > MAX_TEXT) {
+    const longest = keys.sort((x, y) => (lists[y] as unknown[]).length - (lists[x] as unknown[]).length)[0];
+    if (!longest || (lists[longest] as unknown[]).length === 0) return { text: JSON.stringify({ error: "Result too large" }), tooLarge: true };
+    lists[longest] = (lists[longest] as unknown[]).slice(0, -1);
+    text = build();
+  }
+  return { text };
+}
 
 async function runTool(name: string, a: Record<string, string>, auth: string) {
   const read = async (r: Response) => ({ status: r.status, body: await r.json() });
@@ -64,7 +85,8 @@ async function handle(m: Rpc, auth: string) {
       const p = m.params as { name: string; arguments?: Record<string, string> };
       const r = await runTool(p?.name, p?.arguments ?? {}, auth);
       if (!r) return err(-32602, `Unknown tool ${p?.name}`);
-      return ok({ content: [{ type: "text", text: slim(r.body).slice(0, 90_000) }], isError: r.status >= 400 });
+      const t = toText(r.body);
+      return ok({ content: [{ type: "text", text: t.text }], isError: r.status >= 400 || !!t.tooLarge });
     }
     default:
       return m.method?.startsWith("notifications/") ? null : err(-32601, "Method not found");
@@ -73,21 +95,32 @@ async function handle(m: Rpc, auth: string) {
 
 export async function POST(req: Request) {
   const user = await getUser(req);
-  if (!user) return json({ jsonrpc: "2.0", id: null, error: { code: -32001, message: "Add your AdRadar API key as a Bearer token" } }, 401);
+  if (!user)
+    return new Response(JSON.stringify({ jsonrpc: "2.0", id: null, error: { code: -32001, message: "Connect with OAuth or add your AdRadar API key as a Bearer token" } }), {
+      status: 401,
+      headers: { "Content-Type": "application/json", "WWW-Authenticate": `Bearer resource_metadata="${originOf(req)}/.well-known/oauth-protected-resource"`, ...CORS },
+    });
   const auth = req.headers.get("authorization") ?? `Bearer ${req.headers.get("x-api-key")}`;
   const body = await req.json().catch(() => null);
-  if (!body) return json({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } }, 400);
-  if (Array.isArray(body) && body.length > 20) return json({ jsonrpc: "2.0", id: null, error: { code: -32600, message: "Batch too large (max 20)" } }, 400);
+  if (!body) return withCors(json({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } }, 400));
+  if (Array.isArray(body) && body.length > 20) return withCors(json({ jsonrpc: "2.0", id: null, error: { code: -32600, message: "Batch too large (max 20)" } }, 400));
   let out;
   if (Array.isArray(body)) {
     out = [];
     for (const m of body as Rpc[]) out.push(await handle(m, auth));
     out = out.filter(Boolean);
   } else out = await handle(body, auth);
-  if (!out || (Array.isArray(out) && !out.length)) return new Response(null, { status: 202 });
-  return json(out);
+  if (!out || (Array.isArray(out) && !out.length)) return new Response(null, { status: 202, headers: CORS });
+  return withCors(json(out));
+}
+
+function withCors(res: Response) {
+  for (const [k, v] of Object.entries(CORS)) res.headers.set(k, v);
+  return res;
 }
 
 export async function GET() {
-  return new Response("AdRadar MCP endpoint. POST JSON-RPC with Authorization: Bearer <API key>.", { status: 405, headers: { Allow: "POST" } });
+  return new Response("AdRadar MCP endpoint. POST JSON-RPC with Authorization: Bearer <OAuth token or API key>.", { status: 405, headers: { Allow: "POST", ...CORS } });
 }
+
+export const OPTIONS = () => new Response(null, { status: 204, headers: CORS });

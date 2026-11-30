@@ -26,8 +26,8 @@ export default function Boards() {
   return (
     <>
       <Header />
-      <main className="mx-auto max-w-5xl px-4 py-6">
-        <h1 className="mb-4 text-xl font-bold">Swipe boards</h1>
+      <main className="mx-auto max-w-5xl px-4 py-6 md:px-8 md:py-10">
+        <h1 className="mb-4 font-display text-[clamp(1.6rem,3vw,2.2rem)] font-bold tracking-tight">Swipe boards</h1>
         <form onSubmit={create} className="mb-4 flex gap-2">
           <input value={name} onChange={(e) => setName(e.target.value)} placeholder="New board, e.g. Car accessories – hooks" className="flex-1 rounded border px-3 py-2 text-sm" />
           <button disabled={!name} className="rounded btn-grad px-4 text-sm disabled:opacity-50">Create</button>

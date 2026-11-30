@@ -22,7 +22,7 @@ export async function GET(req: Request) {
     searches: s,
     cacheHitRate: s.length ? s.filter((x) => x.cached).length / s.length : 0,
     scrapecreatorsRemaining: sc?.remaining ?? null,
-    dailyCapUsd: Number(process.env.DAILY_SPEND_CAP_USD ?? "2"),
+    dailyCapUsd: Number(process.env.DAILY_SPEND_CAP_USD ?? "4"),
     r2Bytes,
     contacts: contacts.data ?? [],
     fallback: await getState("fallback_guard"),

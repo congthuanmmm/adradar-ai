@@ -6,6 +6,7 @@ import { ownBoard } from "@/lib/boards";
 export async function POST(req: Request, { params }: { params: Promise<{ id: string }> }) {
   const user = await getUser(req);
   if (!user) return json({ error: "Unauthorized" }, 401);
+  if (user.oauth) return json({ error: "Connected apps can't change public links" }, 403);
   const { id } = await params;
   const board = await ownBoard(user.id, id);
   if (!board) return json({ error: "Not found" }, 404);

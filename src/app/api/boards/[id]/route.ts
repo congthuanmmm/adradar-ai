@@ -16,6 +16,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
 export async function DELETE(req: Request, { params }: { params: Promise<{ id: string }> }) {
   const user = await getUser(req);
   if (!user) return json({ error: "Unauthorized" }, 401);
+  if (user.oauth) return json({ error: "Connected apps can't delete boards" }, 403);
   const { id } = await params;
   await supabaseAdmin.from("boards").delete().eq("id", id).eq("user_id", user.id);
   return json({ ok: true });
@@ -25,6 +26,7 @@ export async function DELETE(req: Request, { params }: { params: Promise<{ id: s
 export async function PATCH(req: Request, { params }: { params: Promise<{ id: string }> }) {
   const user = await getUser(req);
   if (!user) return json({ error: "Unauthorized" }, 401);
+  if (user.oauth) return json({ error: "Connected apps can't change board sharing" }, 403);
   const { id } = await params;
   const { shared } = await req.json().catch(() => ({}));
   const team = shared ? await myTeam(user.id) : null;

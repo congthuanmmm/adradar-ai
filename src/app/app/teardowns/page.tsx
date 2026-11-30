@@ -18,8 +18,8 @@ export default function Teardowns() {
   return (
     <>
       <Header />
-      <main className="mx-auto max-w-5xl px-4 py-6">
-        <h1 className="mb-4 text-xl font-bold">Your teardowns</h1>
+      <main className="mx-auto max-w-5xl px-4 py-6 md:px-8 md:py-10">
+        <h1 className="mb-4 font-display text-[clamp(1.6rem,3vw,2.2rem)] font-bold tracking-tight">Your teardowns</h1>
         {rows.length === 0 && <p className="text-sm text-zinc-500">No teardowns yet. Run a search and click “AI Teardown”.</p>}
         <div className="space-y-2">
           {rows.map((r) => (

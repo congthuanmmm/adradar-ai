@@ -110,8 +110,15 @@ export default function Header({ refreshKey = 0 }: { refreshKey?: number }) {
   }, []);
   useEffect(() => setMobile(false), [pathname]);
 
+  const shell = pathname === "/app" || pathname?.startsWith("/app/");
+  useEffect(() => {
+    if (shell && refreshKey) window.dispatchEvent(new Event("adradar:me"));
+  }, [shell, refreshKey]);
+
   const muted = "text-zinc-600 transition-colors duration-150 hover:text-ink";
   const signOut = () => supabase.auth.signOut().then(() => (location.href = "/"));
+
+  if (shell) return null;
 
   return (
     <>

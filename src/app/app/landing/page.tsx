@@ -31,8 +31,8 @@ export default function LandingPages() {
   return (
     <>
       <Header refreshKey={refresh} />
-      <main className="mx-auto max-w-5xl px-4 py-6">
-        <h1 className="text-xl font-bold">Landing page analysis</h1>
+      <main className="mx-auto max-w-5xl px-4 py-6 md:px-8 md:py-10">
+        <h1 className="font-display text-[clamp(1.6rem,3vw,2.2rem)] font-bold tracking-tight">Landing page analysis</h1>
         <p className="mt-1 text-sm text-zinc-500">Paste the page an ad sends traffic to. AI reads the offer, price, page structure and trust signals, and lists what is missing. Uses 1 teardown credit{me ? ` · ${me.teardown_credits ?? 0} left` : ""}.</p>
         <form onSubmit={analyze} className="mt-4 flex flex-wrap gap-2">
           <label htmlFor="lp-url" className="sr-only">Landing page URL</label>

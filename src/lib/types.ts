@@ -1,4 +1,4 @@
-export type Platform = "meta" | "tiktok" | "youtube" | "reels" | "tiktok_ads";
+export type Platform = "meta" | "tiktok" | "youtube" | "reels" | "facebook" | "tiktok_ads";
 export type VideoPlatform = Exclude<Platform, "meta">;
 
 export type AdData = {

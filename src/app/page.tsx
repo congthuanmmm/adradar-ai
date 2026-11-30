@@ -1,13 +1,12 @@
-import Image from "next/image";
 import Link from "next/link";
 import Header from "@/components/Header";
-import Crossfade from "@/components/landing/Crossfade";
 import HeroSearch from "@/components/landing/HeroSearch";
 import MagneticLink from "@/components/landing/Magnetic";
 import Marquee from "@/components/landing/Marquee";
-import ProductDemo from "@/components/landing/ProductDemo";
+import AgentDemo from "@/components/landing/AgentDemo";
 import RevealObserver from "@/components/landing/Reveal";
 import Steps from "@/components/landing/Steps";
+import MergeHeadline from "@/components/landing/MergeHeadline";
 import { FAQ as faq } from "@/lib/faq";
 import { FREE_TOOLS } from "@/lib/freeTools";
 import { APP_NAME, SITE_URL, TAGLINE } from "@/lib/site";
@@ -26,19 +25,14 @@ const jsonLd = [
   { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
 ];
 
-const feedImages = [
-  { src: "/images/feed-1.webp", alt: "Hand scrolling a short-form video ad on a phone" },
-  { src: "/images/feed-2.webp", alt: "Laptop showing a grid of running video ads and charts" },
-  { src: "/images/feed-3.webp", alt: "Phone on a stand playing a viral creator video" },
-];
-
-const toolImages = [
-  { src: "/images/tool-1.webp", alt: "Creator filming a product hook with a ring light" },
-  { src: "/images/tool-2.webp", alt: "Editor reviewing the first seconds of a video on a tablet" },
-  { src: "/images/tool-3.webp", alt: "Marketer browsing running ad creatives on two monitors" },
-];
-
 export const revalidate = 3600;
+
+const words = (text: string, start: number) =>
+  text.split(" ").map((w, i) => (
+    <span key={i} className="word-in" style={{ "--d": `${start + i * 0.08}s` } as React.CSSProperties}>
+      {w}&nbsp;
+    </span>
+  ));
 
 export default function Home() {
   return (
@@ -47,87 +41,72 @@ export default function Home() {
       <RevealObserver />
       <Header />
       <main>
-        <section className="relative isolate -mt-[72px] flex min-h-[100dvh] flex-col overflow-hidden">
-          <Image src="/images/hero-grid.webp" alt="" fill priority sizes="100vw" className="-z-10 scale-105 object-cover opacity-55 blur-[3px]" />
-          <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,rgba(7,7,12,0.92)_0%,rgba(7,7,12,0.7)_45%,rgba(7,7,12,0.45)_70%,rgba(7,7,12,0.9)_100%)]" />
-          <div className="absolute inset-x-0 bottom-0 -z-10 h-48 bg-gradient-to-b from-transparent to-paper" />
-          <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col items-center justify-center px-4 pb-16 pt-32 text-center">
-            <h1 className="max-w-5xl text-balance text-[clamp(2.5rem,6.5vw,6rem)] font-bold leading-[0.98]">
-              Find the ads that win. Know <span className="text-grad">why</span> they work.
+        <section className="relative isolate -mt-[72px] flex min-h-[100dvh] flex-col">
+          <div aria-hidden className="scan-beams">
+            <span style={{ top: "34%", "--t": "7s", "--d": "0.6s" } as React.CSSProperties} />
+            <span style={{ top: "58%", "--t": "9s", "--d": "3.4s" } as React.CSSProperties} />
+            <span style={{ top: "79%", "--t": "11s", "--d": "6s" } as React.CSSProperties} />
+          </div>
+          <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col items-center justify-center px-4 pb-10 pt-32 text-center">
+            <h1 className="max-w-5xl text-[clamp(1.9rem,4.5vw,4.1rem)] leading-[1.05] tracking-tight">
+              <span className="block font-[470] text-zinc-500">
+                {words("Find the ads that win.", 0)}
+              </span>
+              <span className="block font-serif text-ink">
+                {words("Know why they work.", 0.45)}
+              </span>
             </h1>
-            <p className="mt-6 max-w-2xl text-lg text-zinc-700">Running Meta ads and 14-day viral TikTok and Shorts for any product, torn down by AI into briefs you can shoot.</p>
-            <div className="mt-10 w-full">
+            <p className="word-in mt-7 max-w-2xl text-lg text-zinc-500" style={{ "--d": "1.1s" } as React.CSSProperties}>
+              AdRadar finds <span className="text-ink">running Meta ads</span> and <span className="text-ink">14-day viral TikTok, Shorts and Reels</span> for any product, then turns them into <span className="text-ink">briefs you can shoot</span>.
+            </p>
+            <div className="word-in mt-10 w-full" style={{ "--d": "1.3s" } as React.CSSProperties}>
               <HeroSearch />
               <p className="mt-3 text-sm text-zinc-600">Free, no signup needed.</p>
             </div>
           </div>
-        </section>
-
-        <ProductDemo />
-
-        <Marquee />
-
-        <section className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-28 md:grid-cols-[5fr_6fr]">
-          <div className="reveal">
-            <Crossfade images={feedImages} />
-          </div>
-          <div className="reveal">
-            <h2 className="text-4xl font-bold md:text-5xl">Three platforms, one search</h2>
-            <p className="mt-4 max-w-prose text-lg text-zinc-600">Type a product once. AdRadar pulls what brands are paying to run and what creators are breaking out with, ranked and filtered for relevance.</p>
-            <dl className="mt-8 divide-y divide-white/10 border-y border-white/10">
-              {[
-                ["Meta Ad Library", "Active Facebook and Instagram ads with days running, variants and a Scaling, Testing or Evergreen signal."],
-                ["TikTok", "Videos posted in the last 14 days, sorted by views, with sponsored posts flagged."],
-                ["YouTube Shorts", "Breakout Shorts from the last 14 days for the same keywords."],
-              ].map(([k, v]) => (
-                <div key={k} className="py-4">
-                  <dt className="font-semibold">{k}</dt>
-                  <dd className="mt-1 text-zinc-600">{v}</dd>
-                </div>
-              ))}
-            </dl>
+          <div className="word-in" style={{ "--d": "1.5s" } as React.CSSProperties}>
+            <Marquee />
           </div>
         </section>
 
-        <section className="mx-auto max-w-6xl px-4 py-20">
-          <h2 className="reveal max-w-3xl text-4xl font-bold md:text-5xl">From viral video to a brief your creator can shoot</h2>
+        <AgentDemo />
+
+        <section className="mx-auto max-w-6xl px-4 py-16">
+          <h2 className="reveal max-w-3xl text-4xl font-[470] md:text-5xl">From viral video to <span className="text-grad">a brief your creator can shoot</span></h2>
           <div className="mt-12">
             <Steps />
           </div>
         </section>
 
-        <section className="mx-auto max-w-5xl px-4 py-28">
+        <section className="mx-auto grid max-w-6xl gap-12 px-4 py-16 md:grid-cols-2">
           <div className="reveal">
-            <h2 className="text-4xl font-bold md:text-5xl">Built for creative teams, not just ad counters</h2>
-            <p className="mt-4 max-w-prose text-lg text-zinc-600">Meta-only spy tools tell you an ad exists. AdRadar tells you why it works and what to shoot next.</p>
-          </div>
-          <div className="reveal mt-10 overflow-x-auto rounded-2xl border border-white/10 bg-white/[0.03] px-6 backdrop-blur">
-            <table className="w-full min-w-[520px] text-left">
-              <thead className="text-sm text-zinc-500">
-                <tr className="border-b border-white/10">
-                  <th className="py-4 font-medium">Capability</th>
-                  <th className="py-4 font-medium text-cyan">{APP_NAME}</th>
-                  <th className="py-4 font-medium">Meta-only spy tools</th>
-                </tr>
-              </thead>
-              <tbody>
-                {compare.map(([k, , other]) => (
-                  <tr key={k} className="border-b border-white/10 last:border-0">
-                    <td className="py-4 pr-4">{k}</td>
-                    <td className="py-4 pr-4 font-semibold text-cyan">Yes</td>
-                    <td className="py-4 text-zinc-500">{other}</td>
+            <h2 className="text-3xl font-[470] md:text-4xl">Built for creative teams, <span className="text-grad">not just ad counters</span></h2>
+            <p className="mt-3 text-zinc-600">Meta-only spy tools tell you an ad exists. AdRadar tells you why it works and what to shoot next.</p>
+            <div className="mt-6 overflow-x-auto rounded-2xl border border-white/10 bg-white/[0.03] px-5 backdrop-blur">
+              <table className="w-full text-left text-sm">
+                <thead className="text-zinc-500">
+                  <tr className="border-b border-white/10">
+                    <th className="py-3 pr-3 font-medium">Capability</th>
+                    <th className="py-3 pr-3 font-medium text-cyan">{APP_NAME}</th>
+                    <th className="py-3 font-medium">Meta-only tools</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {compare.map(([k, , other]) => (
+                    <tr key={k} className="border-b border-white/10 last:border-0">
+                      <td className="py-3 pr-3">{k}</td>
+                      <td className="py-3 pr-3 font-semibold text-cyan">Yes</td>
+                      <td className="py-3 text-zinc-500">{other}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
-        </section>
-
-        <section className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 md:grid-cols-[6fr_5fr]">
           <div className="reveal">
-            <h2 className="text-4xl font-bold md:text-5xl">Try it free, right now</h2>
-            <p className="mt-4 max-w-prose text-lg text-zinc-600">Three tools that work without an account.</p>
-            <ul className="mt-8 divide-y divide-white/10 border-y border-white/10">
+            <h2 className="text-3xl font-[470] md:text-4xl">Try it free, <span className="text-grad">right now</span></h2>
+            <p className="mt-3 text-zinc-600">Three tools that work without an account.</p>
+            <ul className="mt-6 divide-y divide-white/10 border-y border-white/10">
               {FREE_TOOLS.map((t) => (
                 <li key={t.slug}>
                   <Link href={`/free-tools/${t.slug}`} className="group flex items-start gap-4 py-5">
@@ -136,35 +115,33 @@ export default function Home() {
                       <span className="font-semibold transition-colors duration-150 group-hover:text-cyan">{t.name}</span>
                       <span className="mt-1 block text-zinc-600">{t.short}</span>
                     </span>
-                    <span className="text-sm text-zinc-500">{t.limit}</span>
+                    <span className="whitespace-nowrap text-sm text-zinc-500">{t.limit}</span>
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
-          <div className="reveal">
-            <Crossfade images={toolImages} />
-          </div>
         </section>
 
-        <section id="faq" className="mx-auto max-w-3xl scroll-mt-24 px-4 py-28">
-          <h2 className="reveal text-4xl font-bold md:text-5xl">Questions</h2>
-          <dl className="reveal mt-8 divide-y divide-white/10 border-y border-white/10">
+        <section id="faq" className="mx-auto max-w-3xl scroll-mt-24 px-4 py-16">
+          <h2 className="reveal text-4xl font-[470] md:text-5xl">Questions</h2>
+          <div className="reveal mt-8 divide-y divide-white/10 border-y border-white/10">
             {faq.map(([q, a]) => (
-              <div key={q} className="py-5">
-                <dt className="font-semibold">{q}</dt>
-                <dd className="mt-2 text-zinc-600">{a}</dd>
-              </div>
+              <details key={q} className="group py-5">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold [&::-webkit-details-marker]:hidden">
+                  {q}
+                  <span aria-hidden className="text-xl text-zinc-500 transition-transform duration-200 group-open:rotate-45">+</span>
+                </summary>
+                <p className="mt-3 text-zinc-600">{a}</p>
+              </details>
             ))}
-          </dl>
+          </div>
         </section>
 
         <section className="relative isolate overflow-hidden border-t border-white/10 py-28">
           <div className="absolute left-1/2 top-1/2 -z-10 h-[420px] w-[720px] max-w-full -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-r from-cyan/25 via-violet/30 to-magenta/25 blur-[100px]" />
-          <div className="reveal mx-auto flex max-w-6xl flex-col items-center gap-8 px-4 text-center">
-            <h2 className="max-w-3xl text-balance text-[clamp(2.25rem,5vw,4.5rem)] font-bold leading-none">
-              Your next winning creative is <span className="text-grad">already running</span>
-            </h2>
+          <div className="mx-auto flex max-w-6xl flex-col items-center gap-8 px-4 text-center">
+            <MergeHeadline white="Your next winning creative is" color="already running" />
             <MagneticLink href="/login?mode=signup&next=/app" className="btn-grad rounded-full px-8 py-4 text-lg font-semibold">
               Start free with 3 searches
             </MagneticLink>

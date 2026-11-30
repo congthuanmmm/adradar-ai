@@ -13,10 +13,10 @@ export const FEATURES: Page[] = [
     cta: ["/app", "Search ads free"],
   },
   {
-    slug: "viral-finder", name: "Viral Finder", title: "Breakout TikTok, Shorts and Reels from the last 14 days",
+    slug: "viral-finder", name: "Viral Finder", title: "Breakout TikTok, Shorts, Instagram and Facebook Reels from the last 14 days",
     lead: "Old viral videos tell you what worked last year. Viral Finder only shows short videos published in the last 14 days, sorted by views per day.",
     points: [
-      ["TikTok, YouTube Shorts and Instagram Reels", "Three sources in one search, streamed in as each one finishes."],
+      ["TikTok, YouTube Shorts, Instagram and Facebook Reels", "Four sources in one search, streamed in as each one finishes."],
       ["Views per day, not just views", "A 2-day-old video with 400K views beats a 2-year-old video with 4M. We rank by momentum."],
       ["AI relevance filter", "Gemini removes results that only match a keyword by accident, so you see the product, not noise."],
       ["Save to a board in one click", "Keep the winners and tear them down later."],
@@ -136,7 +136,7 @@ export const GUIDES: Guide[] = [
     desc: "Momentum beats total views. How to use views per day to catch trends early.",
     body: [
       ["Old viral videos mislead", ["A video with 10M views from 2023 tells you what worked in 2023. Audiences, sounds and formats change every few weeks."]],
-      ["Use views per day", ["Divide views by days since posting. A 3-day-old video at 300K views (100K/day) is a stronger signal than a 300-day-old video at 3M (10K/day).", "AdRadar Viral Finder only returns TikTok, YouTube Shorts and Instagram Reels from the last 14 days and sorts them by momentum."]],
+      ["Use views per day", ["Divide views by days since posting. A 3-day-old video at 300K views (100K/day) is a stronger signal than a 300-day-old video at 3M (10K/day).", "AdRadar Viral Finder only returns TikTok, YouTube Shorts, Instagram and Facebook Reels from the last 14 days and sorts them by momentum."]],
       ["What to do with a breakout video", ["Save it, run an AI Teardown, and look at the hook and the first scene. Those are the parts to adapt.", "Check whether the same product already has paid ads running. Organic + paid together is the strongest demand signal."]],
     ],
   },

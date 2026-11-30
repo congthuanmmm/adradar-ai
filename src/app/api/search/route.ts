@@ -6,6 +6,7 @@ import { searchMetaAds } from "@/lib/sources/meta";
 import { searchYouTubeShorts } from "@/lib/sources/youtube";
 import { searchTikTok } from "@/lib/sources/tiktok";
 import { searchReels } from "@/lib/sources/reels";
+import { searchFacebookVideos } from "@/lib/sources/facebook";
 import { searchTikTokAds } from "@/lib/sources/tiktokAds";
 import { expandKeywords, scoreRelevance } from "@/lib/ai/gemini";
 import { COUNTRIES } from "@/lib/site";
@@ -14,7 +15,7 @@ import type { AdData, Item, Platform, VideoData } from "@/lib/types";
 export const runtime = "nodejs";
 export const maxDuration = 300;
 
-const PLATFORMS: Platform[] = ["youtube", "meta", "tiktok", "reels", "tiktok_ads"];
+const PLATFORMS: Platform[] = ["youtube", "meta", "tiktok", "reels", "facebook", "tiktok_ads"];
 
 export async function POST(req: Request) {
   const user = await getUser(req);
@@ -98,6 +99,10 @@ export async function POST(req: Request) {
           } else if (p === "reels") {
             const r = await searchReels(query);
             list = r.videos; cost = r.costUsd; provider = "apify-reels";
+            await addSpend(provider, cost);
+          } else if (p === "facebook") {
+            const r = await searchFacebookVideos(query);
+            list = r.videos; cost = r.costUsd; provider = "apify-facebook";
             await addSpend(provider, cost);
           } else if (p === "tiktok_ads") {
             const r = await searchTikTokAds(query, country);

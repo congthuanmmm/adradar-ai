@@ -49,8 +49,8 @@ export default function Watchlist() {
   return (
     <>
       <Header />
-      <main className="mx-auto max-w-5xl px-4 py-6">
-        <h1 className="text-xl font-bold">Competitor watchlist</h1>
+      <main className="mx-auto max-w-5xl px-4 py-6 md:px-8 md:py-10">
+        <h1 className="font-display text-[clamp(1.6rem,3vw,2.2rem)] font-bold tracking-tight">Competitor watchlist</h1>
         <p className="mt-1 text-sm text-zinc-500">Track up to {max} brands. We check their Meta ads every week and alert you here when they launch a burst of new creatives or an ad passes 30 days running. Free, no credits used.</p>
         <form onSubmit={add} className="mt-4 flex flex-wrap gap-2">
           <label htmlFor="watch-target" className="sr-only">Domain, Facebook Page or keyword</label>
