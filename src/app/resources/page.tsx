@@ -21,7 +21,6 @@ const SECTIONS = [
 export default function Resources() {
   const all = resources();
   const featured = all.find((r) => r.href === `/${FEATURED}`) ?? all[0];
-  const rest = all.filter((r) => r !== featured);
   const ld = { "@context": "https://schema.org", "@type": "CollectionPage", name: "ViralOwl Resources", url: abs("/resources"), description, hasPart: all.map((r) => ({ "@type": "Article", headline: r.title, url: abs(r.href) })) };
   return (
     <>
@@ -47,7 +46,7 @@ export default function Resources() {
         )}
         <section aria-labelledby="browse" className="mt-14">
           <h2 id="browse" className="text-2xl font-semibold">Browse everything</h2>
-          <ResourceGrid items={rest} topics={TOPICS} types={["Guide", "Answer", "Comparison", "Glossary"]} />
+          <ResourceGrid items={all} topics={TOPICS} types={["Guide", "Answer", "Comparison", "Glossary"]} />
         </section>
       </main>
     </>
