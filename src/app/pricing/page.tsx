@@ -10,7 +10,7 @@ const plans = [
   { name: "Free trial", price: "$0", items: ["3 searches", "2 AI teardowns", "Unlimited briefs from your teardowns", "1 swipe board"] },
   { name: "Starter", price: "$29/mo", items: ["150 searches / month", "40 AI teardowns", "Unlimited swipe boards", "Share links"] },
   { name: "Pro", price: "$59/mo", items: ["400 searches / month", "120 AI teardowns", "Media backup", "Priority sources"] },
-  { name: "Agency", price: "$149/mo", items: ["1,200 searches / month", "400 AI teardowns", "Team seats (soon)", "Watchlists (soon)"] },
+  { name: "Agency", price: "$149/mo", items: ["1,200 searches / month", "400 AI teardowns", "Team workspace with shared boards", "Competitor watchlists"] },
 ];
 
 export default function Pricing() {
