@@ -54,11 +54,11 @@ export default async function ProductDemo() {
             <Stat label="Stores advertising" value={s ? String(s.pages) : "—"} hint="Distinct Facebook Pages" />
             <Stat label="New ads, last 7 days" value={s ? String(s.new7d) : "—"} />
             <Stat label="Oldest ad still running" value={nicheAge === null ? "—" : `${nicheAge} days`} hint="A proven, scaling niche" />
-            <Stat label="Niche Reels views, 14 days" value={s?.social ? compact(s.social.views) : "—"} hint={s?.social ? `${s.social.videos} public Reels · top ${compact(s.social.top)}` : undefined} />
+            <Stat label="Niche Reels views, 7 days" value={s?.social ? compact(s.social.views) : "—"} hint={s?.social ? `${s.social.videos} public Reels · top ${compact(s.social.top)}` : undefined} />
           </div>
 
           <div className="mt-5 rounded-2xl border border-white/10 bg-white/[0.02] p-4">
-            <p className="text-xs text-zinc-500">New ads per day in this niche (14 days)</p>
+            <p className="text-xs text-zinc-500">New ads per day in this niche (7 days)</p>
             <div className="mt-3 flex h-24 items-end gap-1.5" role="img" aria-label={`New ads per day: ${(s?.daily ?? []).map((d) => d.n).join(", ")}`}>
               {(s?.daily ?? Array.from({ length: 14 }, () => ({ day: "", n: 0 }))).map((d, i) => (
                 <div key={d.day || i} className="flex h-full flex-1 flex-col items-center justify-end gap-1">

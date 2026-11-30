@@ -9,6 +9,9 @@ import { searchYouTubeShorts } from "@/lib/sources/youtube";
 import { searchMetaAds } from "@/lib/sources/meta";
 import { FREE_TREND_PREVIEW, TREND_CATEGORIES, type TrendAds, type TrendVideo } from "@/lib/trendCategories";
 import type { VideoData } from "@/lib/types";
+import { PutObjectCommand } from "@aws-sdk/client-s3";
+import { BUCKET, bucketBytes, exists, HARD_CAP_BYTES, r2, r2Enabled } from "@/lib/r2";
+import { download } from "@/lib/download";
 
 const PER_PLATFORM = 10;
 const CROSSREF = 2;
@@ -74,6 +77,7 @@ export async function scanCategory(slug: string) {
     data: { url: v.url, title: v.title, thumbnail: v.thumbnail, creator: v.creator, publishedAt: v.publishedAt, likes: v.likes, comments: v.comments },
     ads: ads.get(l.id) ?? null,
   }));
+  await backupThumbs(rows);
   const scannedAt = new Date().toISOString();
   if (rows.length) {
     const { error } = await supabaseAdmin.from("trend_videos").upsert(rows.map((r) => ({ ...r, scanned_at: scannedAt })));
@@ -82,6 +86,29 @@ export async function scanCategory(slug: string) {
   // Drop stale rows only for platforms that answered this time, so a failed source keeps its last results.
   if (ok.length) await supabaseAdmin.from("trend_videos").delete().eq("category", cat.slug).in("platform", ok).lt("scanned_at", scannedAt);
   return { category: cat.slug, scanned: byId.size, kept: rows.length, crossRefs: picks.length, errors };
+}
+
+export const trendThumbKey = (id: string) => `trends/${id.replace(/[^\w-]/g, "_")}.jpg`;
+
+/** TikTok and Meta CDN thumbnail links expire within days, so copy them to R2 and serve via /api/trends/thumb. */
+async function backupThumbs(rows: { id: string; platform: string; data: { thumbnail?: string; thumbKey?: string } }[]) {
+  if (!r2Enabled()) return;
+  let used = await bucketBytes().catch(() => HARD_CAP_BYTES);
+  for (const r of rows) {
+    if (r.platform === "youtube" || !r.data.thumbnail) continue;
+    const key = trendThumbKey(r.id);
+    try {
+      if (!(await exists(key))) {
+        if (used >= HARD_CAP_BYTES) break;
+        const { bytes, type } = await download(r.data.thumbnail, { maxBytes: 3 * 1024 * 1024, timeoutMs: 20_000 });
+        await r2().send(new PutObjectCommand({ Bucket: BUCKET, Key: key, Body: bytes, ContentType: type.startsWith("image/") ? type : "image/jpeg" }));
+        used += bytes.length;
+      }
+      r.data.thumbKey = key;
+    } catch {
+      // keep the original CDN link; the card falls back to a placeholder if it has expired
+    }
+  }
 }
 
 type Row = { id: string; category: string; platform: string; kind: "selling" | "channel"; views: number; product: string | null; data: Omit<TrendVideo, "id" | "category" | "platform" | "kind" | "views" | "product" | "ads">; ads: TrendAds | null; scanned_at: string };
@@ -95,7 +122,7 @@ export async function loadTrends(full: boolean) {
   for (const r of rows) {
     totals[r.category] = (totals[r.category] ?? 0) + 1;
     if (!full && totals[r.category] > FREE_TREND_PREVIEW) continue;
-    videos.push({ id: r.id, category: r.category, platform: r.platform, kind: r.kind, views: r.views, product: r.product, ads: r.ads, ...r.data });
+    videos.push({ id: r.id, category: r.category, platform: r.platform, kind: r.kind, views: r.views, product: r.product, ads: r.ads, ...r.data, thumbnail: r.data.thumbKey ? `/api/trends/thumb?k=${encodeURIComponent(r.data.thumbKey)}` : r.data.thumbnail });
   }
   const scannedAt = rows.reduce((m, r) => (r.scanned_at > m ? r.scanned_at : m), "");
   return { videos, totals, scannedAt, full };

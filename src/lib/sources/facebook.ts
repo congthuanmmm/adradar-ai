@@ -11,7 +11,7 @@ type RawFbVideo = {
 
 const seconds = (s?: string) => (s ?? "").split(":").reduce((a, x) => a * 60 + (Number(x) || 0), 0);
 
-/** Organic Facebook videos and Reels from the last 14 days matching a keyword (Apify). */
+/** Organic Facebook videos and Reels from the last 7 days matching a keyword (Apify). */
 export async function searchFacebookVideos(query: string, limit = 30) {
   const { items, costUsd } = await runActor<RawFbVideo>("apify~facebook-video-search-scraper", { searchTerm: query, resultsLimit: limit }, 0.25, 180);
   const cutoff = Date.now() - VIRAL_WINDOW_DAYS * 864e5;

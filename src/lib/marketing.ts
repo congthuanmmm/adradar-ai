@@ -13,8 +13,8 @@ export const FEATURES: Page[] = [
     cta: ["/app", "Search ads free"],
   },
   {
-    slug: "viral-finder", name: "Viral Finder", title: "Breakout TikTok, Shorts, Instagram and Facebook Reels from the last 14 days",
-    lead: "Old viral videos tell you what worked last year. Viral Finder only shows short videos published in the last 14 days, sorted by views per day.",
+    slug: "viral-finder", name: "Viral Finder", title: "Breakout TikTok, Shorts, Instagram and Facebook Reels from the last 7 days",
+    lead: "Old viral videos tell you what worked last year. Viral Finder only shows short videos published in the last 7 days, sorted by views per day.",
     points: [
       ["TikTok, YouTube Shorts, Instagram and Facebook Reels", "Four sources in one search, streamed in as each one finishes."],
       ["Views per day, not just views", "A 2-day-old video with 400K views beats a 2-year-old video with 4M. We rank by momentum."],
@@ -75,7 +75,7 @@ export const SOLUTIONS: Page[] = [
     lead: "See how many stores are already running ads for a product, how long those ads survive, and which videos are pulling free traffic this week.",
     points: [
       ["Product demand signals", "Active ads, Pages running and new ads in the last 7 days for any product keyword."],
-      ["Free-traffic proof", "14-day viral TikTok, Shorts and Reels show whether organic demand is real."],
+      ["Free-traffic proof", "7-day viral TikTok, Shorts and Reels show whether organic demand is real."],
       ["Steal the angle, not the video", "Teardowns tell you why a video works so you can shoot your own."],
       ["Landing page benchmarks", "Compare price, offer and trust elements against stores that are already scaling."],
     ],
@@ -131,12 +131,12 @@ export const GUIDES: Guide[] = [
     ],
   },
   {
-    slug: "14-day-viral-video-research", minutes: 5,
-    title: "Why only the last 14 days of viral videos matter",
+    slug: "7-day-viral-video-research", minutes: 5,
+    title: "Why only the last 7 days of viral videos matter",
     desc: "Momentum beats total views. How to use views per day to catch trends early.",
     body: [
       ["Old viral videos mislead", ["A video with 10M views from 2023 tells you what worked in 2023. Audiences, sounds and formats change every few weeks."]],
-      ["Use views per day", ["Divide views by days since posting. A 3-day-old video at 300K views (100K/day) is a stronger signal than a 300-day-old video at 3M (10K/day).", "AdRadar Viral Finder only returns TikTok, YouTube Shorts, Instagram and Facebook Reels from the last 14 days and sorts them by momentum."]],
+      ["Use views per day", ["Divide views by days since posting. A 3-day-old video at 300K views (100K/day) is a stronger signal than a 300-day-old video at 3M (10K/day).", "AdRadar Viral Finder only returns TikTok, YouTube Shorts, Instagram and Facebook Reels from the last 7 days and sorts them by momentum."]],
       ["What to do with a breakout video", ["Save it, run an AI Teardown, and look at the hook and the first scene. Those are the parts to adapt.", "Check whether the same product already has paid ads running. Organic + paid together is the strongest demand signal."]],
     ],
   },

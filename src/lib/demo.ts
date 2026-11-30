@@ -39,7 +39,7 @@ async function productJson() {
   return null;
 }
 
-/** Public Instagram Reels for the niche, last 14 days (views are what Instagram reports). */
+/** Public Instagram Reels for the niche, last 7 days (views are what Instagram reports). */
 async function socialViews() {
   try {
     const { videos, costUsd } = await searchReels(DEMO_PRODUCT.queries[0]);
