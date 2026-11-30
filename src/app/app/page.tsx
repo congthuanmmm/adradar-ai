@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
@@ -255,6 +256,7 @@ export default function SearchPage() {
               <li><span className="font-medium text-ink">2. Tear down a winner.</span> Click AI teardown on any video for hook, transcript, storyboard and angles. Uses 1 teardown credit.</li>
               <li><span className="font-medium text-ink">3. Save and brief.</span> Save to a swipe board, generate a creative brief, or compare 3+ teardowns for shared patterns.</li>
             </ol>
+            {session && <p className="mt-3 text-xs text-zinc-500">New accounts start with a sample <Link href="/app/boards" className="underline hover:text-ink">starter board</Link> and a finished <Link href="/app/teardowns" className="underline hover:text-ink">teardown</Link>, built from saved data and free of credits.</p>}
           </section>
         )}
 

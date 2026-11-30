@@ -1,6 +1,7 @@
 import { isAdmin, json } from "@/lib/auth";
 import { ipHash as hashIp } from "@/lib/ip";
 import { supabaseAdmin } from "@/lib/supabase/admin";
+import { seedStarterWorkspace } from "@/lib/starter";
 
 export const runtime = "nodejs";
 const PER_IP_PER_DAY = 5;
@@ -23,10 +24,11 @@ export async function POST(req: Request) {
     return json({ error: "Too many new accounts from this network today. Please sign in instead." }, 429);
   }
 
-  const { error } = await supabaseAdmin.auth.admin.createUser({ email: mail, password, email_confirm: true });
+  const { data: created, error } = await supabaseAdmin.auth.admin.createUser({ email: mail, password, email_confirm: true });
   if (error) {
     const taken = /already|registered|exists/i.test(error.message);
     return json({ error: taken ? "An account with this email already exists. Please sign in." : "Could not create account" }, taken ? 409 : 500);
   }
+  if (created.user) await seedStarterWorkspace(created.user.id).catch(() => {});
   return json({ ok: true });
 }
