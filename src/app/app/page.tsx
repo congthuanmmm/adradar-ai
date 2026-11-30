@@ -251,7 +251,7 @@ export default function SearchPage() {
           </div>
         )}
         {run && session && <SearchProgress steps={steps} started={run.started} ended={run.ended} summary={`${ads.length + ttAds.length} relevant ads of ${found.ads + found.tiktok_ads} found, ${viral.length} relevant videos of ${found.viral}`} />}
-        {run?.ended && session && !running && Object.values(status).some((x) => x === "error") && (
+        {run?.ended && session && !running && (me?.search_credits ?? 0) > 0 && Object.values(status).some((x) => x === "error") && (
           <button type="button" onClick={() => lastReq && search(undefined, lastReq.q, lastReq.c)} className="mt-2 rounded-full border border-white/10 px-3 py-1 text-xs hover:border-cyan/60">
             Retry failed sources (sources that answered come from cache; 1 credit, refunded if all fail again)
           </button>
