@@ -10,7 +10,7 @@ export function originOf(req: Request) {
   const proto = req.headers.get("x-forwarded-proto") ?? (/^(localhost|127\.0\.0\.1)/.test(host) ? "http" : "https");
   return `${proto.split(",")[0]}://${host.split(",")[0]}`;
 }
-export const SCOPE = "viralowl";
+export const SCOPE = "adradar";
 const ACCESS_TTL = 7 * 864e5;
 const REFRESH_TTL = 90 * 864e5;
 const CODE_TTL = 5 * 6e4;
