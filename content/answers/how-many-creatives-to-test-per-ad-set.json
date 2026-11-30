@@ -16,13 +16,13 @@
       "paragraphs": [
         "TikTok's creative best practices suggest 3 to 5 different creatives per ad group and 3 to 5 diversified ad groups per campaign. TikTok also recommends refreshing creatives when results show a consistent decline, and adding new creatives to an existing ad group instead of starting a new one.",
         "Meta frames the question around learning. Its guidance on ad volume says that when you run too many ads at once, each ad gets less delivery and fewer ad sets exit the learning phase. Meta's advice is to decrease ads per ad set while keeping diverse creative assets, and it notes that one ad can hold up to 10 creative assets. An ad set usually exits learning after about 50 results in the week after its last significant edit.",
-        "Both platforms point the same way: a small number of clearly different creatives, each with enough spend to read."
+        "Both platforms want a few clearly different creatives, each with enough spend to read."
       ]
     },
     {
       "heading": "Why more creatives can slow you down",
       "paragraphs": [
-        "Every creative you add splits the same budget. With 10 ads in a $100 per day ad set, the average ad gets $10. Delivery is uneven, so in practice two or three ads take most of the spend and the rest get almost nothing. You end up with untested ads you think you tested.",
+        "Every creative you add splits the same budget. With 10 ads in a $100 per day ad set, the average ad gets $10. Delivery is uneven, so two or three ads often take most of the spend and the rest get almost nothing. You end up with untested ads you think you tested.",
         "Adding ads has a second cost on Meta. Meta lists adding a new ad as a significant edit that can send an ad set back into learning. Drip-feeding one new creative every few days keeps resetting the ad set."
       ]
     },
@@ -84,7 +84,7 @@
     {
       "heading": "When to add more creatives and when to start a new ad set",
       "paragraphs": [
-        "Add new creatives to an existing ad set when results decline and the audience still fits. TikTok recommends this directly, and on Meta a batch of new ads beats a stream of single additions. Watch for creative fatigue: Meta shows a creative fatigue warning when cost per result is at least two times the historical value for comparable ads.",
+        "Add new creatives to an existing ad set when results decline and the audience still fits. TikTok recommends this directly, and on Meta a batch of new ads beats a stream of single additions. Watch the Delivery column: Meta shows Creative fatigue when an ad's cost per result reaches twice that of ads you ran before, and Creative limited below that.",
         "Start a new ad set when you change the audience, the optimization event or the offer, since those make a different test. Also keep account limits in mind. Meta caps the number of ads a Page can run at once by spend tier, starting at 250 ads for advertisers whose highest monthly spend is under $100,000."
       ]
     },
@@ -103,7 +103,7 @@
     },
     {
       "q": "How long should I run a creative test?",
-      "a": "Run until each creative reaches the spend threshold you set, often 3 to 7 days. Avoid edits during the test, since significant edits can reset learning."
+      "a": "Run until each creative reaches the spend threshold you set. Buyers commonly allow 3 to 7 days. Avoid edits during the test, since significant edits can reset learning."
     },
     {
       "q": "How many creatives per ad group on TikTok?",

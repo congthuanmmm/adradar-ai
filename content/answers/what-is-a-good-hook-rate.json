@@ -15,7 +15,7 @@
       "heading": "What is hook rate?",
       "paragraphs": [
         "Hook rate, often called thumb-stop rate, measures how well the first seconds of a video ad stop the scroll. It is a buyer metric built from platform columns. Meta reports 3-second video plays and impressions, and you divide one by the other.",
-        "Meta counts a 3-second video play when your video plays for at least 3 seconds, or for 97% of its length if it is shorter. The count is per impression and excludes time spent replaying. That definition matters: a viewer who replays the first two seconds twice does not count."
+        "Meta counts a 3-second video play when your video plays for at least 3 seconds, or for 97% of its length if it is shorter. Replays within one impression do not count, so a viewer who watches the first two seconds twice adds nothing."
       ]
     },
     {
@@ -50,7 +50,7 @@
       "heading": "How to set your own hook rate benchmark",
       "paragraphs": [
         "Your account's history beats any rule of thumb. Pull every video ad from the last 90 days with at least a few thousand impressions, calculate hook rate for each and sort the list.",
-        "Worked example: you have 9 ads with hook rates of 14%, 17%, 19%, 21%, 23%, 24%, 26%, 29% and 33%. The middle value, the 5th of 9, is 23%, so your median is 23%. Call anything above 26%, the top third, a strong opening for your account. Call anything under 19%, the bottom third, a rewrite.",
+        "Worked example: you have 9 ads with hook rates of 14%, 17%, 19%, 21%, 23%, 24%, 26%, 29% and 33%. The middle value, the 5th of 9, is 23%, so your median is 23%. Call 26% or higher, the top third, a strong opening for your account. Call 19% or lower, the bottom third, a rewrite.",
         "Rerun the numbers each quarter. Your benchmark moves as your creative improves and as placements shift."
       ]
     },
@@ -58,7 +58,7 @@
       "heading": "Why hook rate alone can mislead you",
       "paragraphs": [
         "A hook stops people, and the rest of the ad has to sell. Read hook rate with hold rate, click-through rate and cost per result before you call a winner.",
-        "Hold rate shows whether the body keeps the people the hook stopped. A common version is ThruPlays divided by 3-second video plays. Meta counts a ThruPlay when someone watches at least 15 seconds, or to 97% completion if the video is shorter. Some buyers use 6-second ThruPlays instead for short ads.",
+        "Hold rate shows whether the body keeps the people the hook stopped. A common version is ThruPlays divided by 3-second video plays. Meta counts a 15-second ThruPlay when someone watches at least 15 seconds, or to 97% completion if the video is shorter. Some buyers use the 6-second version instead for short ads.",
         "Worked example with two hooks on the same body, each with 20,000 impressions. Hook A: 6,400 3-second plays, so 6,400 / 20,000 = 32% hook rate, then 960 ThruPlays, so 960 / 6,400 = 15% hold rate. Hook B: 4,800 3-second plays, so 24% hook rate, then 1,200 ThruPlays, so 1,200 / 4,800 = 25% hold rate.",
         "Hook A stops more people but loses them. Hook B stops fewer and keeps more, with 1,200 completed views against 960. If hook B also has the lower cost per purchase, it is the better ad despite the lower hook rate."
       ]
@@ -105,7 +105,7 @@
     {
       "heading": "When to use hook rate and when to use other metrics",
       "paragraphs": [
-        "Use hook rate to compare openings on the same body and to spot fatigue early, since a falling hook rate often comes before rising costs. Use hold rate to judge the script. Use click-through rate and cost per result to decide budget. For organic research, TikTok's Creative Center lets you sort trending videos by 6-second views, a rough public proxy for openings that hold."
+        "Use hook rate to compare openings on the same body and to spot fatigue early, since a falling hook rate can show up before costs rise. Use hold rate to judge the script. Use click-through rate and cost per result to decide budget. For organic research, TikTok's Creative Center lets you sort trending videos by 6-second views, a rough public proxy for openings that hold."
       ]
     },
     {

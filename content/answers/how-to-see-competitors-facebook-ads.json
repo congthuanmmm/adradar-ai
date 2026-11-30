@@ -14,7 +14,7 @@
     {
       "heading": "Where Facebook shows a competitor's ads",
       "paragraphs": [
-        "Meta publishes all active ads in the Meta Ad Library, a public search tool that anyone can use without an account. Meta says an ad appears in the library within 24 hours of its first impression. For commercial ads you see the ads that are running now. Ads about social issues, elections or politics stay in the library for seven years and come with spend and reach ranges, and ads delivered in the EU and UK carry extra transparency details.",
+        "Meta publishes every active ad in the Meta Ad Library, and anyone can search it with or without a Facebook account. For commercial ads you see what is running now. Ads about social issues, elections or politics stay for seven years with spend and reach ranges, and ads that ran in the EU or UK stay for a year after their last impression.",
         "You can reach a Page's ads two ways. Search the Page in the Ad Library, or go to the Page itself. On a computer, click the Page name below the cover photo, choose Transparency and privacy policy, then select Go to Ad Library below Ads From This Page. Both routes land on the same list, and Meta lets you switch the country to see what the Page runs elsewhere."
       ]
     },
@@ -78,33 +78,33 @@
       "paragraphs": [
         "Reading keyword results as one brand. A brand name search mixes in resellers, affiliates and fans. Fix it by selecting the Page from the suggestions.",
         "Checking one country. Many brands run different ads per market. Fix it by switching the country selector for each market you care about.",
-        "Missing a brand's other Pages. Large advertisers run ads from several Pages, regional Pages or creator partnership ads. Fix it by searching the website domain as a keyword to find other Pages that link to the same store.",
+        "Missing a brand's other Pages. Large advertisers run ads from several Pages, regional Pages or creator partnership ads. Fix it by searching the store's domain as a keyword, which surfaces ads from other Pages that mention it in their text.",
         "Copying the newest ad. New ads are tests and most will be switched off. Fix it by studying long runners with several versions first.",
-        "Expecting spend data. Commercial ads show no spend or reach outside the EU and UK transparency fields. Use time and versions as your proxy."
+        "Expecting spend data. Meta shows no spend for commercial ads, in any country. Use time and versions as your proxy."
       ]
     },
     {
       "heading": "When to use the Ad Library and when to use a tool",
       "paragraphs": [
-        "The Ad Library is free and complete for active ads, so it is the right tool for spot checks and one-off research. It does not save history across visits, alert you to new ads or rank creatives, so weekly tracking across many brands gets slow by hand.",
+        "The Ad Library is free and complete for active ads, so it is the right tool for spot checks and one-off research. It does not save history across visits, alert you to new ads or sort creatives by run time, so weekly tracking across many brands gets slow by hand.",
         "A paid research tool adds tracking, sorting and alerts on top of the same public data. Use one when you review more than a handful of competitors or need a team to share the work."
       ]
     },
     {
       "heading": "How to see competitor ads faster",
       "paragraphs": [
-        "ViralOwl's Watchlist tracks competitor brands and alerts you when a tracked brand launches three or more new ads or when one of its ads passes 30 days running. Ad Search ranks running Meta ads by days running and variant count, and the free Brand Ads Lookup tool shows a brand's ads with one free lookup per day."
+        "ViralOwl's Watchlist tracks up to three competitor brands by domain or Facebook Page, checks them weekly and alerts you when one launches three or more new ads since the last check or keeps an ad running past 30 days. Ad Search ranks running Meta ads by days running and variant count, and the free Brand Ads Lookup shows a brand's running Meta ads with Testing, Scaling and Evergreen labels, one lookup a day without an account."
       ]
     }
   ],
   "faq": [
     {
       "q": "Do I need a Facebook account to use the Ad Library?",
-      "a": "No. Meta says anyone can view and search the Ad Library. You need to log in to download results, and some age-restricted ads are hidden from people who are not logged in."
+      "a": "No. Meta says anyone can explore the Ad Library with or without an account. You need to log in to download results or report an ad, and Meta hides age-restricted creative, such as alcohol or gambling ads, from logged-out visitors."
     },
     {
       "q": "Can I see a competitor's ad spend on Facebook?",
-      "a": "Only for ads about social issues, elections or politics, which show spend ranges. For commercial ads, Meta shows no spend outside the extra EU and UK transparency fields."
+      "a": "Only for ads about social issues, elections or politics, which show spend ranges. Meta shows no spend for commercial ads."
     },
     {
       "q": "Why can't I find a competitor's ads?",

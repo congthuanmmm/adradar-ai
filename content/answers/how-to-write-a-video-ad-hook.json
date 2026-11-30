@@ -2,7 +2,7 @@
   "status": "published",
   "title": "How to write a video ad hook",
   "description": "Write video ad hooks that stop the scroll: the three layers of a hook, eight proven formulas, a step-by-step method, worked examples and mistakes to avoid.",
-  "answer": "To write a video ad hook, name one specific viewer problem or desire and show it in the first 1 to 3 seconds with three layers working together: a visual that moves, a spoken line under 14 words and on-screen text for sound-off viewers. Write 10 versions with different formulas, cut the weakest, and test the best three against each other.",
+  "answer": "To write a video ad hook, name one specific viewer problem or desire and show it in the first 1 to 3 seconds with three layers working together: a visual that moves, a spoken line of about 7 words and on-screen text for sound-off viewers. Write 10 versions with different formulas, cut the weakest, and test the best three against each other.",
   "updated": "2026-11-30",
   "cover": {
     "src": "/content/answers/how-to-write-a-video-ad-hook-cover.webp",
@@ -51,7 +51,7 @@
         "Write down one viewer and one moment: who is scrolling, and what they feel just before they would buy.",
         "Collect their words from reviews, comments and support emails. Copy phrases exactly.",
         "Pick the single strongest proof you can show on camera: a result, a demo or a reaction.",
-        "Draft 10 spoken lines across at least four formulas. Keep each under 14 words so it fits in about 3 seconds.",
+        "Draft 10 spoken lines across at least four formulas. Keep each to about 7 words so it fits in 3 seconds.",
         "For each line, write the matching first frame and a 3 to 6 word text overlay.",
         "Read every hook aloud with a timer. Cut any that run past 3 seconds.",
         "Remove hooks that promise something the ad cannot prove.",
@@ -65,7 +65,7 @@
         "Problem callout: \"Neck sore by 3 pm every workday?\" Visual: a person rubbing their neck at a laptop. Overlay: \"Desk neck by 3 pm?\"",
         "Result first: \"Same desk, same chair, look at my shoulders now.\" Visual: side-profile cut from hunched to upright. Overlay: \"Day 1 vs day 14\".",
         "Callout: \"If you live on video calls, check your posture right now.\" Visual: a webcam view of a slumped person straightening up. Overlay: \"Check your posture\".",
-        "Timing check: the first line has 6 words. At a natural pace of about 2.5 words per second, 6 / 2.5 = 2.4 seconds, inside the 3-second window. The callout line has 10 words, so 10 / 2.5 = 4 seconds. Trim it to \"Live on video calls? Check your posture\", which is 7 words and about 2.8 seconds."
+        "Timing check: the first line has 7 words. At a conversational pace of roughly 2.5 words per second, 7 / 2.5 = 2.8 seconds, inside the 3-second window. The callout line has 11 words, so 11 / 2.5 = 4.4 seconds. Trim it to \"Live on video calls? Check your posture\", which is 7 words and about 2.8 seconds."
       ],
       "image": {
         "src": "/content/glossary/hook-teardown.webp",
@@ -78,7 +78,7 @@
     {
       "heading": "How do you know if a hook works?",
       "paragraphs": [
-        "Measure the hook on its own. Buyers commonly use hook rate, also called thumb-stop rate: 3-second video plays divided by impressions. Meta counts a 3-second video play when the video plays for at least 3 seconds, or for nearly its full length if it is shorter, and excludes replays.",
+        "Measure the hook on its own with hook rate, a buyer-made metric: 3-second video plays divided by impressions. The full method and buyer benchmarks are in our guide to a good hook rate.",
         "Example: hook A gets 4,200 3-second plays from 15,000 impressions, so 4,200 / 15,000 = 28%. Hook B gets 2,700 from 15,000, so 18%. Hook A stops more people. If hook A's click-through rate and cost per purchase hold up too, it wins. A high hook rate with weak sales means the opening attracts the wrong viewer or promises something the rest of the ad does not deliver.",
         "Treat any target number as a buyer convention. Neither Meta nor TikTok publishes a universal good hook rate, and results vary by niche, placement and audience."
       ]
@@ -89,7 +89,7 @@
         "Slow intros. Logos, greetings and \"Hey guys\" burn the first second. Fix it by starting mid-action on the problem or the result.",
         "Mismatch between layers. A spoken problem over a lifestyle shot confuses the viewer. Fix it by making the first frame show exactly what the line says.",
         "Clickbait that the ad cannot back up. People who stop for a false promise drop off and do not buy. Fix it by hooking on a real, provable benefit.",
-        "No text overlay. Many people watch with sound off. Fix it with a short overlay that carries the message alone.",
+        "No text overlay. Sound-off viewers miss the line. Fix it with a short overlay that carries the message alone; TikTok suggests 5 to 10 words per second of on-screen text at most.",
         "Testing hooks on different bodies. You cannot tell which part won. Fix it by keeping the body identical and swapping only the first 3 seconds."
       ]
     },
@@ -140,7 +140,7 @@
     },
     {
       "q": "Can I reuse a competitor's hook?",
-      "a": "Reuse the structure and the formula, then write your own line with your proof. Copying exact wording or footage creates legal and brand risk."
+      "a": "Reuse the structure and the formula, then write your own line with your proof. Copying exact wording or footage risks a copyright complaint, and viewers who saw the original scroll past."
     }
   ],
   "sources": [

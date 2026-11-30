@@ -41,7 +41,7 @@
       "paragraphs": [
         "Start from evidence. Find an ad in your category that has run for weeks, then break down why it works: the hook, the order of beats, the proof and the offer. Your brief reuses that structure with your product.",
         "Write the angle next, in one sentence. If you cannot, the brief will wander. Then draft the hooks, build the script beat by beat, and add timings. Read the script aloud with a stopwatch before you send it.",
-        "Finish with specs taken from the platform. TikTok's creative best practices recommend 9:16 vertical video, at least 720p, sound on, and a structure of hook, selling points and a clear call to action. Meta's guidance asks you to capture attention in the first three seconds.",
+        "Finish with specs taken from the platform. TikTok's creative best practices recommend 9:16 vertical video, at least 720p, sound on, and a structure of hook, selling points and a clear call to action. TikTok also suggests 5 to 10 words per second at most for on-screen text, and Meta's guidance asks you to capture attention in the first three seconds.",
         "Send the brief with the reference ad and a sample of the product. A creator who has held the product writes better lines than one working from photos."
       ],
       "image": {
@@ -58,7 +58,7 @@
       "paragraphs": [
         "Objective: purchases. Audience: a cat owner who just noticed hair all over a dark sofa before guests arrive. Angle: it clears a whole couch in under a minute with no refills to buy.",
         "Script with timings: 0 to 3 seconds, hook. Close-up of a hand dragging the roller across a hairy cushion, line: \"Guests in 10 minutes and my couch looks like this.\" 3 to 10 seconds, problem: lint roller sheets running out. 10 to 22 seconds, demo: three passes, then empty the chamber on camera. 22 to 27 seconds, proof: the full sofa, clean. 27 to 30 seconds, call to action with the offer.",
-        "Check the math: 3 + 7 + 12 + 5 + 3 = 30 seconds. The demo gets 12 / 30 = 40% of the runtime because the demo is the proof. The hook line has 10 words. At about 2.5 spoken words per second, 10 / 2.5 = 4 seconds, which overruns the 3-second hook slot, so trim it to \"Guests in 10 minutes. Look at my couch.\" That is 8 words and about 3.2 seconds, close enough when the visual starts at frame one.",
+        "Check the math: 3 + 7 + 12 + 5 + 3 = 30 seconds. The demo gets 12 / 30 = 40% of the runtime because the demo is the proof. The hook line has 10 words, about 4 seconds at a conversational pace, so it overruns the 3-second slot. Trim it to \"Guests in 10 minutes. Look at my couch.\" (8 words) and start the visual at frame one.",
         "Budget the variants: three hooks on one body gives three ads from one shoot. If the creator also films a second demo location, you get 3 x 2 = 6 combinations."
       ],
       "image": {
@@ -107,7 +107,7 @@
     {
       "heading": "How to write briefs faster",
       "paragraphs": [
-        "In ViralOwl, run an AI teardown on a reference ad, then turn it into a creative brief for your product. The brief reuses the reference's structure, never its exact words or claims, and gives you 8 hook variations, a 20 to 40 second shot-by-shot script for a UGC creator, 3 ad copy variants, a call to action and creator notes."
+        "In ViralOwl, run an AI teardown on a reference ad, then turn it into a creative brief for your product. The brief reuses the reference's structure, never its exact words or claims, and gives you 8 hook variations (visual, spoken and overlay), a 20 to 40 second shot-by-shot script for a UGC creator, 3 ad copy variants, a call to action and creator notes."
       ]
     }
   ],

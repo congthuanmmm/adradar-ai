@@ -35,7 +35,7 @@
     {
       "heading": "How to check saturation in 20 minutes",
       "paragraphs": [
-        "Run the same routine for every candidate so the scores are comparable."
+        "Run the same routine for every candidate so the scores are comparable. It scores the five public signals; your own account numbers come later."
       ],
       "bullets": [
         "Search the product name as a keyword in the Meta Ad Library, set your target country and filter to active ads.",
@@ -80,7 +80,7 @@
     {
       "heading": "Is a saturated product always a bad choice?",
       "paragraphs": [
-        "No. A crowded product proves that demand exists and that ads can sell it. The question is whether you can stand out. Three ways tend to work.",
+        "No. A crowded product proves that demand exists and that ads can sell it. The question is whether you can stand out. You have three levers.",
         "A new audience. A posture corrector sold to gamers or nurses speaks to a different moment than the generic office-worker demo.",
         "A new angle. If every ad sells the before and after, try a myth-busting hook or a creator who explains why the cheap version broke.",
         "A better offer. Bundles, a longer guarantee or faster shipping change the comparison when the product itself looks the same in every ad."
@@ -92,8 +92,8 @@
         "Counting results only. A big result count can include unrelated ads that mention the keyword. Fix it by counting distinct advertisers in a sample.",
         "Treating age as saturation. Long-running ads from one brand show a durable winner. Saturation shows up when many sellers copy that winner. Fix it by looking at the spread across Pages.",
         "Checking one market. A product crowded in the US can be quiet in Germany or Australia. Fix it by running the check per country.",
-        "Using one signal. Falling Google Trends alone can be seasonal. Fix it by scoring all five signals and reading the total.",
-        "Keep your scores in one sheet with the date. Rerun the check monthly on products you sell, because a product that scored 3 in spring can reach 7 by autumn as copycats arrive, and the sheet shows you the trend before your costs do."
+        "Using one signal. Falling Google Trends alone can be seasonal. Fix it by scoring all five public signals and reading the total.",
+        "Never rechecking. Copycats arrive fast, so a product that scored 3 in spring can reach 7 by autumn. Fix it by logging dated scores in one sheet and rerunning the check monthly."
       ]
     },
     {
@@ -105,7 +105,7 @@
     {
       "heading": "How to check saturation faster",
       "paragraphs": [
-        "ViralOwl's Ad Search ranks running Meta ads by days running and variant count and labels them Testing, Scaling or Evergreen. Its Scaling label also fires when three or more Pages run the same creative, which is the copied-creative signal from this checklist, flagged for you."
+        "ViralOwl's Ad Search ranks running Meta ads by days running and variant count and labels them Testing, Scaling or Evergreen. Its Scaling label also fires when three or more Pages in your results run the same ad copy, the copied-creative signal from this checklist."
       ]
     }
   ],

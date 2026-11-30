@@ -14,7 +14,7 @@
     {
       "heading": "What is TikTok Creative Center?",
       "paragraphs": [
-        "TikTok describes Creative Center as a free, public home for creative resources: trends, ad examples, best practices and tools for making TikTok ads. Its Inspiration area collects high-performing ads, keywords, patterns and products. The site now carries TikTok One Creative Suite branding, and older Creative Center links redirect to it.",
+        "TikTok describes Creative Center as a free, public home for creative resources: trends, ad examples, best practices and tools for making TikTok ads. Its Inspiration area collects high-performing ads, keywords, patterns and products. Pages now carry TikTok One Creative Suite branding.",
         "You do not need an account. TikTok says a login is not required, though it recommends logging in to see all features, data and insights. Logged out, the Top Ads grid shows a limited set and asks you to log in to access all Top Ads."
       ]
     },
@@ -52,7 +52,7 @@
       "heading": "How to read the interactive time analysis",
       "paragraphs": [
         "Each ad's detail page shows its region, industry, objective and landing page, plus likes, comments, shares, the CTR percentile and the budget level. Below that sits the interactive time analysis, a second-by-second graph with tabs for CTR, CVR, clicks, conversion and remain.",
-        "TikTok explains that each data point compares the volume at that moment with the peak volume of the whole video, and a value of 100 marks the peak. The graph shows relative shape, never raw counts.",
+        "TikTok calls it a second-by-second, frame-by-frame graph. Each line is scaled to that video's own peak, shown as 100, so it gives you shape and timing instead of raw counts.",
         "Worked example: in the CTR tab, an ad peaks at 100 at second 5, when the presenter first shows the product working. At second 12 the line reads 40, so clicks at that moment run at 40 / 100 = 40% of the peak. On the Remain tab, the line falls from 100 at the start to 55 by second 8, so about 45% of the starting audience has dropped by then, relative to the peak. You learn two things: the demo at second 5 drives clicks, and the intro before it costs viewers. Your version should show the demo sooner."
       ]
     },
@@ -95,7 +95,7 @@
     {
       "heading": "When to use Creative Center and when to use other tools",
       "paragraphs": [
-        "Use Creative Center for TikTok ad formats, CTR timing and weekly trends in one country. It does not cover Meta ads, YouTube Shorts or Reels, and it does not save searches across weeks. For Facebook and Instagram ads, use the Meta Ad Library. For a single place to compare breakout videos across platforms, a research tool saves time."
+        "Use Creative Center for TikTok ad formats, CTR timing and weekly trends in one country. It does not cover Meta ads, YouTube Shorts or Reels, and it keeps no history of what ranked in past weeks. For Facebook and Instagram ads, use the Meta Ad Library. For a single place to compare breakout videos across platforms, a research tool saves time."
       ]
     },
     {
@@ -128,7 +128,7 @@
     },
     {
       "q": "Can I download ads from Creative Center?",
-      "a": "Creative Center is built for viewing and analysis. Saving to collections needs a login, and reusing another brand's footage in your own ads creates legal and brand risk."
+      "a": "Creative Center is built for viewing and analysis. Saving to collections needs a login, and running another brand's footage in your own ads invites a copyright takedown."
     }
   ],
   "sources": [

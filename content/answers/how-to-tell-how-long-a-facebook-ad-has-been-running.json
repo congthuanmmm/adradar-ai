@@ -14,8 +14,8 @@
     {
       "heading": "Where Facebook shows an ad's start date",
       "paragraphs": [
-        "Every ad card in the Meta Ad Library shows a Library ID, a status, the platforms it runs on and a line that reads Started running on, followed by a date. Meta says ads appear in the library within 24 hours of their first impression and that it shows all active ads across Meta technologies, including Facebook and Instagram.",
-        "For commercial ads, the library shows ads that are active now. Ads about social issues, elections or politics stay in the library for seven years, including inactive ones. In the EU and UK, Meta keeps additional ad records under its transparency rules."
+        "Every ad card in the Meta Ad Library shows a Library ID, a status, the platforms it runs on and a line that reads Started running on, followed by a date. Meta adds an ad within 24 hours of its first impression, so a brand-new ad may be missing for a day.",
+        "For commercial ads, the library shows ads that are active now. Ads about social issues, elections or politics stay in the library for seven years, including inactive ones. Ads that ran in the EU, or in the UK from July 1, 2025, stay for one year after their last impression, so for those markets you can also see recently stopped ads."
       ]
     },
     {
@@ -58,13 +58,13 @@
     {
       "heading": "What days running tells you",
       "paragraphs": [
-        "Advertisers usually switch off ads that lose money, so time is a filter. These bands are rules of thumb that ViralOwl also uses for its labels. Meta publishes no thresholds."
+        "Advertisers usually switch off ads that lose money, so time is a filter. These bands are buyer rules of thumb, and ViralOwl uses the same cutoffs for its labels. Meta publishes no thresholds."
       ],
       "bullets": [
         "7 days or fewer with one or two versions: likely a test. Too early to judge.",
-        "8 to 13 days: active, still proving itself.",
-        "14 days or more with two or more versions: likely scaling.",
-        "60 days or more: an evergreen ad that has kept earning its budget."
+        "8 to 59 days with a single version: active, still proving itself.",
+        "14 days or more with two or more versions, or five or more versions at any age: likely scaling.",
+        "60 days or more: evergreen, an ad that has kept earning its budget."
       ],
       "image": {
         "src": "/content/answers/how-to-tell-how-long-a-facebook-ad-has-been-running-timeline.webp",
@@ -77,7 +77,7 @@
       "heading": "What the start date cannot tell you",
       "paragraphs": [
         "The card shows one date. It does not show spend, results or whether the ad paused for a while and resumed. Meta shows spend ranges only for social issue, election and political ads.",
-        "Date fields can also differ for developers. In Meta's Ad Library API, the ad_delivery_start_time field is the date and time the advertiser wanted delivery to start, and ad_creation_time is when the ad was created, which can be different. A card's date reflects delivery, not creation.",
+        "Date fields can also differ for developers. In Meta's Ad Library API, the ad_delivery_start_time field is the date and time the advertiser wanted delivery to start, and ad_creation_time is when the ad was created, which can be different. Read the card date as the delivery start.",
         "Versions matter as much as dates. A 90-day ad with one version may run on a small budget. A 30-day ad with eight versions shows a brand cutting new hooks and sizes from a concept it believes in."
       ]
     },
@@ -101,7 +101,7 @@
     {
       "heading": "When to check run time and when to track it",
       "paragraphs": [
-        "A one-off check is enough when you judge a single ad. Track run time when you follow competitors: log the Library ID and start date each week, and note when an ad disappears. An ad that vanishes after 10 days was a test that lost. An ad still live at 60 days is worth studying."
+        "A one-off check is enough when you judge a single ad. Track run time when you follow competitors: log the Library ID and start date each week, and note when an ad disappears. An ad that vanishes after 10 days was most likely a test that lost. An ad still live at 60 days is worth studying."
       ]
     },
     {
@@ -114,7 +114,7 @@
   "faq": [
     {
       "q": "Does the Meta Ad Library show when an ad stopped?",
-      "a": "For commercial ads, the library shows active ads, so stopped ads drop out of results. For political and social issue ads, Meta keeps inactive ads for seven years."
+      "a": "For most commercial ads, no: stopped ads drop out of results. Meta keeps inactive political and social issue ads for seven years, and ads that ran in the EU or UK for one year."
     },
     {
       "q": "Can I see how long an Instagram ad has been running?",
@@ -130,7 +130,7 @@
     },
     {
       "q": "Do I need to log in to see start dates?",
-      "a": "No. Meta says anyone can view and search the Ad Library without logging in."
+      "a": "No. Meta says anyone can explore the Ad Library with or without a Facebook account."
     },
     {
       "q": "Is days running the same as how long an ad has been profitable?",
