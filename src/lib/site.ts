@@ -13,3 +13,7 @@ export const COUNTRIES = [
 export type Country = (typeof COUNTRIES)[number]["code"];
 export const VIRAL_WINDOW_DAYS = 7;
 export const MAX_SHORT_SECONDS = 180;
+
+/** Legal identity used on policy, about, contact and security pages. */
+export const LEGAL = { entity: "ViralOwl", operator: "Pham Cong Thuan", country: "Vietnam", email: "support@viralowl.app", governingLaw: "Vietnam" } as const;
+export const LEGAL_UPDATED = "2026-12-01";
