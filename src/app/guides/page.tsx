@@ -1,10 +1,11 @@
 import Link from "next/link";
 import Header from "@/components/Header";
 import { GUIDES } from "@/lib/marketing";
+import { ogImage } from "@/lib/seo";
 
 const title = "Ad Research Guides for Media Buyers and Dropshippers";
 const description = "Practical guides on finding winning products in the Meta Ad Library, 7-day viral video research, writing hooks, creative briefs and competitor monitoring.";
-export const metadata = { title, description, alternates: { canonical: "/guides" }, openGraph: { title, description, url: "/guides" } };
+export const metadata = { title, description, alternates: { canonical: "/guides" }, openGraph: { title, description, url: "/guides", images: [ogImage(title)] } };
 
 export default function Guides() {
   return (
