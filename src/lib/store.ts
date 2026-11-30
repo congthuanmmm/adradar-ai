@@ -42,9 +42,14 @@ export async function writeCache(platform: Platform, query: string, country: str
   });
 }
 
-/** Latest saved results for a query on every platform, ignoring expiry: powers the no-signup demo search without any data spend. */
-export async function readDemo(query: string) {
-  const { data } = await supabaseAdmin.from("search_cache").select("platform, item_ids, meta, created_at").eq("query", query.trim().toLowerCase()).order("created_at", { ascending: false }).limit(30);
+/** Queries ViralOwl ran itself; the guest demo never reveals what customers searched. */
+export const DEMO_QUERIES = ["led dog collar", "glow in the dark pajamas", "posture corrector", "magnetic phone mount", "light up christmas pajamas", "glow pajama"];
+export const isDemoQuery = (q: string) => DEMO_QUERIES.includes(q.trim().toLowerCase());
+
+/** Latest saved results for a curated demo query on every platform, ignoring expiry: powers the no-signup demo search without any data spend. */
+export async function readDemo(query: string, country: string) {
+  if (!isDemoQuery(query)) return null;
+  const { data } = await supabaseAdmin.from("search_cache").select("platform, item_ids, meta, created_at").eq("query", query.trim().toLowerCase()).eq("country", country).order("created_at", { ascending: false }).limit(30);
   const latest = new Map<Platform, { item_ids: string[]; meta: { scores?: Record<string, number> } | null; created_at: string }>();
   for (const r of data ?? []) if (!latest.has(r.platform as Platform)) latest.set(r.platform as Platform, r);
   const ids = [...latest.values()].flatMap((r) => r.item_ids);
@@ -57,10 +62,10 @@ export async function readDemo(query: string) {
   return { items, savedAt };
 }
 
-/** Queries with saved results on at least 4 platforms, most recent first. */
-export async function demoQueries(limit = 6) {
-  const { data } = await supabaseAdmin.from("search_cache").select("query, platform").order("created_at", { ascending: false }).limit(600);
+/** Curated demo queries with saved results on at least 4 platforms in this country. */
+export async function demoQueries(country: string, limit = 6) {
+  const { data } = await supabaseAdmin.from("search_cache").select("query, platform").in("query", DEMO_QUERIES).eq("country", country).limit(600);
   const seen = new Map<string, Set<string>>();
   for (const r of data ?? []) (seen.get(r.query) ?? seen.set(r.query, new Set()).get(r.query)!).add(r.platform);
-  return [...seen].filter(([, s]) => s.size >= 4).map(([q]) => q).slice(0, limit);
+  return DEMO_QUERIES.filter((q) => (seen.get(q)?.size ?? 0) >= 4).slice(0, limit);
 }
