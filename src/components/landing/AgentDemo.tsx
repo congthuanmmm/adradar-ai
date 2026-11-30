@@ -126,7 +126,7 @@ export default function AgentDemo() {
             <span className="h-3 w-3 rounded-full bg-[#FEBC2E]" />
             <span className="h-3 w-3 rounded-full bg-[#28C840]" />
             <span className="ml-3 text-xs text-zinc-500">{client.name} · AdRadar connected</span>
-            <button type="button" onClick={play} className="ml-auto rounded-full border border-white/10 px-3 py-1 text-xs text-zinc-600 transition-colors hover:text-ink">
+            <button type="button" onClick={() => { play(); video.current?.play().catch(() => {}); }} className="ml-auto rounded-full border border-white/10 px-3 py-1 text-xs text-zinc-600 transition-colors hover:text-ink">
               Replay
             </button>
           </div>
