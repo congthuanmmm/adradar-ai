@@ -17,7 +17,7 @@ export default function ItemCard({ item, onTeardown, onSave, busy, pagesRunning 
           <img src={thumb} alt="" className="h-full w-full object-cover" loading="lazy" referrerPolicy="no-referrer" />
         )}
         <span className="absolute left-2 top-2 rounded bg-black/70 px-2 py-0.5 text-xs text-white">
-          {{ meta: "Meta Ad", tiktok: "TikTok", youtube: "YT Shorts", reels: "IG Reels", tiktok_ads: "TikTok Ad" }[item.platform]}
+          {{ meta: "Meta Ad", tiktok: "TikTok", youtube: "YT Shorts", reels: "IG Reels", facebook: "FB Reels", tiktok_ads: "TikTok Ad" }[item.platform]}
         </span>
         {ad && (
           <span className={`absolute right-2 top-2 rounded px-2 py-0.5 text-xs font-medium ${SCALE_STYLE[scaleLabel(ad, pagesRunning)]}`} title="Signal from days running, variants and Pages using the same copy">
@@ -54,13 +54,15 @@ export default function ItemCard({ item, onTeardown, onSave, busy, pagesRunning 
             ) : (<>
             <div className="text-xs text-zinc-500">@{v!.creator} · {ago(v!.publishedAt)} · {v!.duration}s</div>
             <div className="flex gap-3 text-xs text-zinc-700">
-              <span>▶ {fmt(v!.views)}</span><span>♥ {fmt(v!.likes)}</span><span>💬 {fmt(v!.comments)}</span>{v!.shares != null && <span>↗ {fmt(v!.shares)}</span>}
+              <span>▶ {fmt(v!.views)}</span>{v!.platform !== "facebook" && <><span>♥ {fmt(v!.likes)}</span><span>💬 {fmt(v!.comments)}</span></>}{v!.shares != null && <span>↗ {fmt(v!.shares)}</span>}
             </div>
             </>)}
           </>
         )}
         <div className="mt-auto flex gap-2 pt-2">
-          {onTeardown && (
+          {onTeardown && v && v.platform !== "youtube" && !v.videoUrl ? (
+            <a href={v.url} target="_blank" rel="noreferrer" className="flex-1 rounded-md border border-zinc-300 px-2 py-1.5 text-center text-xs">Open on Facebook ↗</a>
+          ) : onTeardown && (
             <button disabled={busy} onClick={onTeardown} className="flex-1 rounded-md btn-grad px-2 py-1.5 text-xs font-medium disabled:opacity-50">
               {busy ? "Analyzing…" : "AI Teardown"}
             </button>

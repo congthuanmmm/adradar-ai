@@ -23,6 +23,7 @@ export const FREE_TOOL_LINKS: NavLink[] = [
 ];
 
 export const TOP_LINKS = [
+  { href: "/trends", label: "Trends" },
   { href: "/pricing", label: "Pricing" },
   { href: "/guides", label: "Guides" },
   { href: "/support", label: "Support" },

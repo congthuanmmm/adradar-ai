@@ -315,3 +315,30 @@ export async function synthesizePatterns(teardowns: { label: string; t: Teardown
     "You compare several winning short-form video teardowns and extract what they share: recurring hook patterns (cite video numbers as examples), angles with how many videos use each, typical pacing, one reusable creative formula, and notable differences. Then write exactly 3 new brief ideas that combine the strongest shared elements, each with a hook and a 4-6 step outline. English, concise.",
   );
 }
+
+export type TrendLabel = { id: string; relevance: number; kind: "selling" | "channel"; product: string };
+
+/** Splits trend videos into "selling" (pushes a buyable product) vs "channel" (audience-building) and extracts the product. */
+export async function classifyTrends(category: string, items: { id: string; text: string }[]) {
+  if (!items.length) return [] as TrendLabel[];
+  const { data } = await generate<{ labels: TrendLabel[] }>(
+    FAST,
+    [{ text: `Category: "${category}".\n\n${items.map((i) => `[${i.id}] ${i.text.slice(0, 260).replace(/\s+/g, " ")}`).join("\n")}` }],
+    {
+      type: Type.OBJECT,
+      properties: {
+        labels: {
+          type: Type.ARRAY,
+          items: {
+            type: Type.OBJECT,
+            properties: { id: { type: Type.STRING }, relevance: { type: Type.INTEGER }, kind: { type: Type.STRING, enum: ["selling", "channel"] }, product: { type: Type.STRING } },
+            required: ["id", "relevance", "kind", "product"],
+          },
+        },
+      },
+      required: ["labels"],
+    },
+    "For each short video caption: relevance 0-100 to the category for an ecommerce researcher (score < 30 if not English or off-topic). kind = \"selling\" if it promotes a specific product people can buy (shop link, product demo, haul, 'link in bio', discount, TikTok Shop), else \"channel\" (entertainment, tips, vlog, audience building). product = 2-4 word generic English product name for selling videos (e.g. \"led dog collar\"), empty string for channel. Return every id.",
+  );
+  return data.labels;
+}

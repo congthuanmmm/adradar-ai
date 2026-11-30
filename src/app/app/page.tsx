@@ -21,8 +21,8 @@ export default function SearchPage() {
   const [query, setQuery] = useState("");
   const [country, setCountry] = useState("US");
   const [tab, setTab] = useState<Tab>("viral");
-  const [items, setItems] = useState<Record<Platform, Item[]>>({ meta: [], tiktok: [], youtube: [], reels: [], tiktok_ads: [] });
-  const [status, setStatus] = useState<Status>({ meta: "idle", tiktok: "idle", youtube: "idle", reels: "idle", tiktok_ads: "idle" });
+  const [items, setItems] = useState<Record<Platform, Item[]>>({ meta: [], tiktok: [], youtube: [], reels: [], facebook: [], tiktok_ads: [] });
+  const [status, setStatus] = useState<Status>({ meta: "idle", tiktok: "idle", youtube: "idle", reels: "idle", facebook: "idle", tiktok_ads: "idle" });
   const [errors, setErrors] = useState<Partial<Record<Platform, string>>>({});
   const [keywords, setKeywords] = useState<string[]>([]);
   const [err, setErr] = useState("");
@@ -32,7 +32,7 @@ export default function SearchPage() {
   const [saving, setSaving] = useState<string | null>(null);
   const [hideLow, setHideLow] = useState(true);
   const [hideSponsored, setHideSponsored] = useState(false);
-  const [platformFilter, setPlatformFilter] = useState<"all" | "tiktok" | "youtube" | "reels">("all");
+  const [platformFilter, setPlatformFilter] = useState<"all" | "tiktok" | "youtube" | "reels" | "facebook">("all");
 
   useEffect(() => {
     setTab(tabParam === "ads" || tabParam === "tiktok_ads" ? tabParam : "viral");
@@ -49,14 +49,14 @@ export default function SearchPage() {
     const q = override ?? query;
     if (override) setQuery(override);
     setErr(""); setErrors({}); setKeywords([]); setRunning(true);
-    setItems({ meta: [], tiktok: [], youtube: [], reels: [], tiktok_ads: [] });
-    setStatus({ meta: "loading", tiktok: "loading", youtube: "loading", reels: "loading", tiktok_ads: "loading" });
+    setItems({ meta: [], tiktok: [], youtube: [], reels: [], facebook: [], tiktok_ads: [] });
+    setStatus({ meta: "loading", tiktok: "loading", youtube: "loading", reels: "loading", facebook: "loading", tiktok_ads: "loading" });
     setRun({ started: Date.now(), ended: null, kw: "loading", ai: "idle", cached: [] });
     const r = await authFetch(session.access_token, "/api/search", { method: "POST", body: JSON.stringify({ query: q, country }) });
     if (!r.ok || !r.body) {
       setErr((await r.json().catch(() => ({}))).error ?? "Search failed");
       setRun(null);
-      setStatus({ meta: "idle", tiktok: "idle", youtube: "idle", reels: "idle", tiktok_ads: "idle" });
+      setStatus({ meta: "idle", tiktok: "idle", youtube: "idle", reels: "idle", facebook: "idle", tiktok_ads: "idle" });
       setRunning(false);
       return;
     }
@@ -103,7 +103,7 @@ export default function SearchPage() {
   }
 
   const viral = useMemo(() => {
-    const all = [...items.tiktok, ...items.youtube, ...items.reels]
+    const all = [...items.tiktok, ...items.youtube, ...items.reels, ...items.facebook]
       .filter((i) => platformFilter === "all" || i.platform === platformFilter)
       .filter((i) => !hideLow || i.relevance == null || i.relevance >= 40)
       .filter((i) => !hideSponsored || !(i.data as VideoData).sponsored);
@@ -123,9 +123,9 @@ export default function SearchPage() {
   const steps: Step[] = run
     ? [
         { key: "kw", label: "Related keywords", state: run.kw },
-        ...(["meta", "tiktok_ads", "tiktok", "youtube", "reels"] as Platform[]).map((p) => ({
+        ...(["meta", "tiktok_ads", "tiktok", "youtube", "reels", "facebook"] as Platform[]).map((p) => ({
           key: p,
-          label: { meta: "Meta Ad Library", tiktok_ads: "TikTok Creative Center", tiktok: "TikTok", youtube: "YouTube Shorts", reels: "Instagram Reels" }[p],
+          label: { meta: "Meta Ad Library", tiktok_ads: "TikTok Creative Center", tiktok: "TikTok", youtube: "YouTube Shorts", reels: "Instagram Reels", facebook: "Facebook Reels" }[p],
           state: status[p] as StepState,
           count: items[p].length,
           note: errors[p] ?? (run.cached.includes(p) ? "cached" : undefined),
@@ -178,7 +178,7 @@ export default function SearchPage() {
             {[
               ["Searches left", me ? String(me.search_credits) : "–"],
               ["Teardowns left", me ? String(me.teardown_credits) : "–"],
-              ["Sources per search", "5"],
+              ["Sources per search", "6"],
               ["Viral window", "14 days"],
             ].map(([k, v]) => (
               <div key={k} className="lift rounded-2xl border border-white/10 bg-white/[0.03] p-4">
@@ -212,7 +212,7 @@ export default function SearchPage() {
             {tab === "viral" && (
               <>
                 <select value={platformFilter} onChange={(e) => setPlatformFilter(e.target.value as typeof platformFilter)} className="rounded border px-1 py-0.5">
-                  <option value="all">All platforms</option><option value="tiktok">TikTok</option><option value="youtube">YouTube Shorts</option><option value="reels">Instagram Reels</option>
+                  <option value="all">All platforms</option><option value="tiktok">TikTok</option><option value="youtube">YouTube Shorts</option><option value="reels">Instagram Reels</option><option value="facebook">Facebook Reels</option>
                 </select>
                 <label><input type="checkbox" checked={hideSponsored} onChange={(e) => setHideSponsored(e.target.checked)} /> Organic only</label>
               </>
