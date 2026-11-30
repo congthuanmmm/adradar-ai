@@ -1,8 +1,23 @@
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Header from "@/components/Header";
-import { GROUPS, entries, entry, relatedEntries, type Group } from "@/lib/content";
+import { GROUPS, entries, entry, relatedEntries, type Group, type Img } from "@/lib/content";
+
+function Figure({ img, priority = false }: { img: Img; priority?: boolean }) {
+  return (
+    <figure className="mt-6">
+      <Image src={img.src} alt={img.alt} width={img.width} height={img.height} priority={priority} sizes="(max-width: 768px) 100vw, 768px" className="h-auto w-full rounded-2xl border border-white/10 bg-white/[0.03]" />
+      {img.caption || img.credit ? (
+        <figcaption className="mt-2 text-sm text-zinc-500">
+          {img.caption}
+          {img.credit ? <> {img.caption ? "· " : ""}{img.creditUrl ? <a href={img.creditUrl} rel="nofollow noopener" target="_blank" className="underline-offset-2 hover:text-cyan hover:underline">{img.credit}</a> : img.credit}</> : null}
+        </figcaption>
+      ) : null}
+    </figure>
+  );
+}
 import { ORG_LD, abs, breadcrumbLd, ldJson, ogImage } from "@/lib/seo";
 
 export const entryParams = (group: Group) => entries(group).map((e) => ({ slug: e.slug }));
@@ -11,7 +26,7 @@ export function entryMetadata(group: Group, slug: string): Metadata {
   const e = entry(group, slug);
   if (!e) return {};
   const url = `/${group}/${e.slug}`;
-  const img = ogImage(e.title, GROUPS[group].kicker);
+  const img = e.cover?.src ?? ogImage(e.title, GROUPS[group].kicker);
   return { title: e.title, description: e.description, alternates: { canonical: url }, openGraph: { type: "article", title: e.title, description: e.description, url, images: [img] }, twitter: { card: "summary_large_image", images: [img] } };
 }
 
@@ -23,7 +38,7 @@ export function EntryPage({ group, slug }: { group: Group; slug: string }) {
   const ld: object[] = [
     group === "glossary"
       ? { "@context": "https://schema.org", "@type": "DefinedTerm", name: e.title, description: e.answer, url: abs(url), inDefinedTermSet: abs("/glossary") }
-      : { "@context": "https://schema.org", "@type": "Article", headline: e.title, description: e.description, url: abs(url), mainEntityOfPage: abs(url), dateModified: e.updated, inLanguage: "en", image: abs(ogImage(e.title, g.kicker)), author: { "@id": ORG_LD["@id"] }, publisher: { "@id": ORG_LD["@id"] } },
+      : { "@context": "https://schema.org", "@type": "Article", headline: e.title, description: e.description, url: abs(url), mainEntityOfPage: abs(url), dateModified: e.updated, inLanguage: "en", image: abs(e.cover?.src ?? ogImage(e.title, g.kicker)), author: { "@id": ORG_LD["@id"] }, publisher: { "@id": ORG_LD["@id"] } },
     breadcrumbLd([["Home", "/"], [g.label, `/${group}`], [e.title, url]]),
   ];
   if (e.faq?.length) ld.push({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: e.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) });
@@ -42,12 +57,14 @@ export function EntryPage({ group, slug }: { group: Group; slug: string }) {
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan">Short answer</p>
           <p className="mt-2 text-lg leading-relaxed text-ink">{e.answer}</p>
         </div>
+        {e.cover ? <Figure img={e.cover} priority /> : null}
         <article className="mt-10 space-y-10">
           {e.sections.map((s) => (
             <section key={s.heading}>
               <h2 className="text-2xl font-semibold">{s.heading}</h2>
               {s.paragraphs?.map((p) => <p key={p} className="mt-3 text-lg leading-relaxed text-zinc-700">{p}</p>)}
               {s.bullets?.length ? <ul className="mt-3 list-disc space-y-2 pl-5 text-lg leading-relaxed text-zinc-700">{s.bullets.map((b) => <li key={b}>{b}</li>)}</ul> : null}
+              {s.image ? <Figure img={s.image} /> : null}
             </section>
           ))}
           {e.table ? (

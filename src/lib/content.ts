@@ -8,6 +8,8 @@ export const GROUPS = {
 } as const;
 export type Group = keyof typeof GROUPS;
 
+export type Img = { src: string; alt: string; width: number; height: number; caption?: string; credit?: string; creditUrl?: string };
+
 export type Entry = {
   group: Group;
   slug: string;
@@ -16,7 +18,8 @@ export type Entry = {
   description: string;
   answer: string;
   updated: string;
-  sections: { heading: string; paragraphs?: string[]; bullets?: string[] }[];
+  cover?: Img;
+  sections: { heading: string; paragraphs?: string[]; bullets?: string[]; image?: Img }[];
   table?: { columns: string[]; rows: string[][] };
   faq?: { q: string; a: string }[];
   sources?: { label: string; url: string }[];
