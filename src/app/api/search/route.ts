@@ -10,6 +10,7 @@ import { searchFacebookVideos } from "@/lib/sources/facebook";
 import { searchTikTokAds } from "@/lib/sources/tiktokAds";
 import { expandKeywords, scoreRelevance } from "@/lib/ai/gemini";
 import { COUNTRIES } from "@/lib/site";
+import { viewsPerDay } from "@/lib/scaling";
 import type { AdData, Item, Platform, VideoData } from "@/lib/types";
 
 export const runtime = "nodejs";
@@ -128,6 +129,7 @@ export async function POST(req: Request) {
             await addSpend(provider, cost, credits);
           }
           total += cost;
+          if (p !== "meta" && p !== "tiktok_ads") list = [...(list as VideoData[])].sort((a, b) => viewsPerDay(b) - viewsPerDay(a));
           const items = await upsertItems(p, list.slice(0, 40));
           send("items", { platform: p, items, cached: false, provider });
           const scores = await score(p, items);

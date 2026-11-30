@@ -7,7 +7,7 @@ import ItemCard from "@/components/ItemCard";
 import SaveDialog from "@/components/SaveDialog";
 import SearchProgress, { type Step, type StepState } from "@/components/SearchProgress";
 import { authFetch } from "@/lib/hooks/useSession";
-import { pagesRunningMap } from "@/lib/scaling";
+import { pagesRunningMap, viewsPerDay } from "@/lib/scaling";
 import { COUNTRIES } from "@/lib/site";
 import type { AdData, Item, Platform, VideoData } from "@/lib/types";
 
@@ -107,7 +107,7 @@ export default function SearchPage() {
       .filter((i) => platformFilter === "all" || i.platform === platformFilter)
       .filter((i) => !hideLow || i.relevance == null || i.relevance >= 40)
       .filter((i) => !hideSponsored || !(i.data as VideoData).sponsored);
-    return all.sort((a, b) => (b.data as VideoData).views - (a.data as VideoData).views);
+    return all.sort((a, b) => viewsPerDay(b.data as VideoData) - viewsPerDay(a.data as VideoData));
   }, [items, hideLow, hideSponsored, platformFilter]);
   const ads = useMemo(
     () => items.meta.filter((i) => !hideLow || i.relevance == null || i.relevance >= 40).sort((a, b) => (b.data as AdData).daysRunning - (a.data as AdData).daysRunning),

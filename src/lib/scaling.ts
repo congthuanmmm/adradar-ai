@@ -30,3 +30,6 @@ export const SCALE_STYLE: Record<ScaleLabel, string> = {
   Testing: "bg-sky-500/15 text-sky-400",
   Active: "bg-zinc-100 text-zinc-700",
 };
+
+export const viewsPerDay = (v: { views: number; publishedAt: string }) =>
+  v.views / Math.max(1, (Date.now() - new Date(v.publishedAt).getTime()) / 864e5 || 1);
