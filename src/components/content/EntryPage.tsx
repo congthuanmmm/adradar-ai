@@ -100,7 +100,7 @@ export function EntryPage({ group, slug }: { group: Group; slug: string }) {
         {related.length ? (
           <div className="mt-12">
             <p className="text-sm font-semibold text-zinc-500">Related</p>
-            <ul className="mt-3 space-y-2">{related.map((r) => <li key={`${r.group}/${r.slug}`}><Link href={`/${r.group}/${r.slug}`} className="text-ink hover:text-cyan">{r.title}</Link></li>)}</ul>
+            <ul className="mt-3 space-y-2">{related.map((r) => <li key={r.href}><Link href={r.href} className="text-ink hover:text-cyan">{r.title}</Link></li>)}</ul>
           </div>
         ) : null}
       </main>

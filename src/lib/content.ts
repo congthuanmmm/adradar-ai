@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { GUIDES } from "@/lib/marketing";
 
 export const GROUPS = {
   glossary: { label: "Glossary", kicker: "Glossary", intro: "Plain definitions of the ad and short-video terms media buyers, dropshippers and creative teams use every day." },
@@ -46,6 +47,12 @@ export const entry = (group: Group, slug: string) => entries(group).find((e) => 
 
 export const allEntries = () => (Object.keys(GROUPS) as Group[]).flatMap(entries);
 
-export function relatedEntries(e: Entry): Entry[] {
-  return (e.related ?? []).map((r) => { const [g, s] = r.split("/"); return g in GROUPS ? entry(g as Group, s) : undefined; }).filter((x): x is Entry => !!x);
+export function relatedEntries(e: Entry): { href: string; title: string }[] {
+  return (e.related ?? []).flatMap((r) => {
+    const [g, s] = r.split("/");
+    const hit = g in GROUPS ? entry(g as Group, s) : undefined;
+    if (hit) return [{ href: `/${g}/${s}`, title: hit.title }];
+    const guide = g === "guides" ? GUIDES.find((x) => x.slug === s) : undefined;
+    return guide ? [{ href: `/guides/${s}`, title: guide.title }] : [];
+  });
 }
