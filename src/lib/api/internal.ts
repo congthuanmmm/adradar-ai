@@ -19,7 +19,10 @@ export async function collectSearch(auth: string, query: string, country = "US",
     } catch {
       continue;
     }
-    if (ev === "items") items[data.platform] = data.items;
+    if (ev === "items") {
+      items[data.platform] = data.items;
+      if (data.stale) errors[data.platform] = `Live source unavailable; these are saved results from ${data.stale}`;
+    }
     else if (ev === "scores") items[data.platform] = (items[data.platform] ?? []).map((i) => ({ ...i, relevance: data.scores[i.id] ?? i.relevance }));
     else if (ev === "error") errors[data.platform] = data.error;
     else if (ev === "keywords") keywords = data.keywords;
