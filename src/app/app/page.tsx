@@ -30,6 +30,7 @@ export default function SearchPage() {
   const [keywords, setKeywords] = useState<string[]>([]);
   const [err, setErr] = useState("");
   const [running, setRunning] = useState(false);
+  const [lastReq, setLastReq] = useState<{ q: string; c: string } | null>(null);
   const [run, setRun] = useState<{ started: number; ended: number | null; kw: StepState; ai: StepState; cached: Platform[] } | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
   const [saving, setSaving] = useState<string | null>(null);
@@ -69,16 +70,18 @@ export default function SearchPage() {
     setRun({ started: now, ended: now, kw: "done", ai: "done", cached: Object.keys(j.items) as Platform[] });
   }
 
-  async function search(e?: React.FormEvent, override?: string) {
+  async function search(e?: React.FormEvent, override?: string, c = country) {
     e?.preventDefault();
     const q = override ?? query;
     if (override) setQuery(override);
+    if (c !== country) setCountry(c);
     if (!session) return demoSearch(q);
     setErr(""); setErrors({}); setKeywords([]); setRunning(true);
     setItems({ meta: [], tiktok: [], youtube: [], reels: [], facebook: [], tiktok_ads: [] });
     setStatus({ meta: "loading", tiktok: "loading", youtube: "loading", reels: "loading", facebook: "loading", tiktok_ads: "loading" });
     setRun({ started: Date.now(), ended: null, kw: "loading", ai: "idle", cached: [] });
-    const r = await authFetch(session.access_token, "/api/search", { method: "POST", body: JSON.stringify({ query: q, country }) });
+    setLastReq({ q, c });
+    const r = await authFetch(session.access_token, "/api/search", { method: "POST", body: JSON.stringify({ query: q, country: c }) });
     if (!r.ok || !r.body) {
       setErr((await r.json().catch(() => ({}))).error ?? "Search failed");
       setRun(null);
@@ -249,7 +252,7 @@ export default function SearchPage() {
         )}
         {run && session && <SearchProgress steps={steps} started={run.started} ended={run.ended} summary={`${ads.length + ttAds.length} relevant ads of ${found.ads + found.tiktok_ads} found, ${viral.length} relevant videos of ${found.viral}`} />}
         {run?.ended && session && !running && Object.values(status).some((x) => x === "error") && (
-          <button type="button" onClick={() => search(undefined, query)} className="mt-2 rounded-full border border-white/10 px-3 py-1 text-xs hover:border-cyan/60">
+          <button type="button" onClick={() => lastReq && search(undefined, lastReq.q, lastReq.c)} className="mt-2 rounded-full border border-white/10 px-3 py-1 text-xs hover:border-cyan/60">
             Retry failed sources (sources that answered come from cache; 1 credit, refunded if all fail again)
           </button>
         )}
