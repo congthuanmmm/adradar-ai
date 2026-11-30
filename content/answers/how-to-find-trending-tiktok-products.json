@@ -1,0 +1,197 @@
+{
+  "status": "published",
+  "title": "How to find trending TikTok products",
+  "description": "Find trending TikTok products by tracking 7-day video velocity, creator spread and ad activity in TikTok Creative Center. Steps, math, mistakes and tools.",
+  "answer": "To find trending TikTok products, look for products whose videos gain views fast across several unrelated creators within the last 7 days. Start in TikTok Creative Center Trends and Top Ads, search the product on TikTok, compare views per day, then confirm that brands already run ads for it. A common buyer rule: one viral video is a spike, five creators in a week is a trend.",
+  "updated": "2026-11-30",
+  "cover": {
+    "src": "/content/answers/how-to-find-trending-tiktok-products-cover.webp",
+    "alt": "Illustration of a vertical phone feed where a few product videos rise above the rest on glowing upward trend lines",
+    "width": 1376,
+    "height": 768
+  },
+  "sections": [
+    {
+      "heading": "What counts as a trending TikTok product?",
+      "paragraphs": [
+        "A trending product is a physical item whose videos are spreading right now. The views arrive fast, they come from more than one account, and the comments ask where to buy it. That last part matters because plenty of videos go viral for the joke, the creator or the sound while the product in frame sells nothing.",
+        "A trend and a winning product are different stages. A trend tells you attention exists this week. A winning product turns that attention into orders at a cost you can afford. You use trend research to build a shortlist, then use ad data and your own tests to find out which items on it can sell."
+      ]
+    },
+    {
+      "heading": "Where can you see what is trending on TikTok?",
+      "paragraphs": [
+        "TikTok Creative Center is the free, public starting point. TikTok describes it as a home for trends, ad examples, best practices and tools, and says you can use it without logging in, although logging in adds more features. Its Trends area lists trending hashtags with post counts, views and a trend line, plus a Video tab you can filter to the last 7 days and sort by highest video views, engagement or 6-second views.",
+        "Top Ads in the same suite shows ads TikTok groups as high performing, filterable by region, industry, objective and time period. These ads appear only when advertisers authorize them, so the set is a sample. Use it to see which product categories advertisers spend on, then search the product in the normal TikTok app to see organic videos.",
+        "Google Trends adds a second view outside TikTok. Google normalizes results on a 0 to 100 scale, so a rising line shows growing relative interest, never a count of searches or sales."
+      ],
+      "image": {
+        "src": "/content/answers/how-to-find-trending-tiktok-products-video-trends.webp",
+        "alt": "TikTok Creative Center Trends page for the United States with the Video tab selected, a Last 7 days filter and sort options for highest video views, engagement and 6s views",
+        "width": 1440,
+        "height": 900,
+        "caption": "TikTok Creative Center Trends, Video tab, set to the last 7 days (public view, November 2026)."
+      }
+    },
+    {
+      "heading": "How to find trending TikTok products step by step",
+      "paragraphs": [
+        "Block 30 minutes, keep a spreadsheet open and log every candidate with its links. A repeatable routine beats a lucky scroll."
+      ],
+      "bullets": [
+        "Open Creative Center Trends, pick your target country and set the window to the last 7 days.",
+        "Scan the Video tab sorted by highest video views and note any product you can buy or source.",
+        "Check trending hashtags in your categories and open the ones with a rising line.",
+        "Search each product name on TikTok and open the five most recent videos about it.",
+        "Record views, posting date and creator for each video so you can calculate views per day.",
+        "Count how many unrelated creators posted the product in the last 7 days.",
+        "Read the top comments and flag buying questions such as price, link or where to get it.",
+        "Search the product in Top Ads and the Meta Ad Library to see whether brands are paying to push it."
+      ]
+    },
+    {
+      "heading": "How do you measure TikTok product momentum?",
+      "paragraphs": [
+        "Total views reward age. A video with a million views from last year tells you nothing about this week. Divide views by days since posting to get views per day, a velocity number you can compare across videos.",
+        "Worked example: video A has 1,200,000 views and went up 20 days ago, so 1,200,000 / 20 = 60,000 views per day. Video B has 300,000 views and went up 2 days ago, so 300,000 / 2 = 150,000 views per day. Video B is moving 2.5 times faster (150,000 / 60,000) even though it has a quarter of the views.",
+        "Next, check spread. Suppose you find 6 videos of the same pet hair remover from 6 different creators in 7 days, with a median of 40,000 views per day. That pattern points to demand for the product. One creator with one viral clip points to demand for that creator.",
+        "Finally, run a buying-intent check. Pull 50 comments from the top two videos. If 9 of them ask for a link or a price, your intent rate is 9 / 50 = 18%. Use the number to compare candidates, since TikTok publishes no standard for it."
+      ]
+    },
+    {
+      "heading": "Which signals separate a product trend from a content trend?",
+      "paragraphs": [
+        "Content trends ride a sound, a format or a meme, and they fade when the format does. Product trends repeat the same item across formats. Look for these signals before you add anything to your test list."
+      ],
+      "bullets": [
+        "The product appears in different formats: unboxing, demo, review, before and after.",
+        "Creators with small followings get big views on it, so the product carries the video.",
+        "Comments ask about price, size, shipping or where to buy.",
+        "Brands start running paid versions of the same demo within days.",
+        "The product solves a visible problem you can show in the first 3 seconds."
+      ],
+      "image": {
+        "src": "/content/answers/how-to-find-trending-tiktok-products-unboxing.webp",
+        "alt": "Hand lifting a skincare bottle out of a shipping box during an unboxing, the kind of moment product videos are built around",
+        "width": 1600,
+        "height": 1066,
+        "credit": "Photo: kaboompics / Pexels",
+        "creditUrl": "https://www.pexels.com/photo/a-person-holding-a-white-bottle-in-a-cardboard-box-6958448/"
+      }
+    },
+    {
+      "heading": "Common mistakes when hunting TikTok products",
+      "paragraphs": [
+        "Chasing total views. Old videos keep collecting views, so a big number can hide a dead trend. Fix it by ranking on views per day. Many buyers ignore anything older than 14 days for trend calls.",
+        "Trusting one creator. A single viral account can make any item look hot. Fix it by requiring at least three unrelated creators before a product makes the shortlist.",
+        "Ignoring the country. Trends differ by market, and Creative Center filters by region for that reason. Fix it by checking the same product in each country you plan to sell in.",
+        "Skipping ad checks. Organic buzz without paid activity can mean the margin does not support ads. Fix it by searching Top Ads and the Meta Ad Library before you order samples.",
+        "Arriving late. When dozens of stores run the identical video, you compete on price alone. Check saturation before you buy stock."
+      ]
+    },
+    {
+      "heading": "When to use each source",
+      "paragraphs": [
+        "Use Creative Center Trends to spot categories and hashtags gaining attention this week. Use TikTok search to read real videos and comments for one product. Use Top Ads to learn how advertisers sell a category. Use Google Trends to check whether interest outside TikTok rises with it, and use the Meta Ad Library to see how many stores already push the product on Facebook and Instagram.",
+        "No single source proves a winner. Trends shows attention, ads show investment, and your own test shows profit. Line up all three before you scale."
+      ]
+    },
+    {
+      "heading": "How to find trending TikTok products faster",
+      "paragraphs": [
+        "ViralOwl's Viral Finder pulls breakout short videos posted in the last 7 days from TikTok, YouTube Shorts, Instagram Reels and Facebook Reels and ranks them by views per day, which does the velocity math above for you. When a product looks promising, run an AI teardown on the best video to get its hook, transcript, storyboard and angles, then turn it into a creative brief for your own test."
+      ]
+    }
+  ],
+  "table": {
+    "columns": [
+      "Source",
+      "What it shows",
+      "Best for",
+      "Limit"
+    ],
+    "rows": [
+      [
+        "Creative Center Trends",
+        "Trending hashtags and videos by country and period",
+        "Weekly category scan",
+        "Shows attention, not sales"
+      ],
+      [
+        "Creative Center Top Ads",
+        "Authorized high-performing ads with filters",
+        "Seeing how a category is sold",
+        "Only authorized ads appear"
+      ],
+      [
+        "TikTok search",
+        "Recent organic videos and comments",
+        "Velocity and buying intent",
+        "Manual, one product at a time"
+      ],
+      [
+        "Google Trends",
+        "Relative search interest, 0 to 100",
+        "Cross-checking demand off TikTok",
+        "No absolute volume"
+      ],
+      [
+        "Meta Ad Library",
+        "Active ads with start dates",
+        "Counting stores already selling it",
+        "No spend for commercial ads"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "How often should I check for trending TikTok products?",
+      "a": "Weekly works for most stores. Trends on TikTok move in days, so a 7-day window catches new products while there is still room to test them."
+    },
+    {
+      "q": "Is TikTok Creative Center free?",
+      "a": "Yes. TikTok says Creative Center is free and public, and you can browse it without logging in. Logging in adds more features, such as saving items to collections."
+    },
+    {
+      "q": "How many views does a trending product video need?",
+      "a": "No fixed number exists. Compare views per day within your niche and look for several creators posting the same product. A small niche can trend at 20,000 views per day."
+    },
+    {
+      "q": "Should I sell a product that is trending right now?",
+      "a": "Only after you check saturation, margin and ad activity. A trend gives you attention. Your offer, price and creative decide whether it sells."
+    },
+    {
+      "q": "Can Google Trends confirm a TikTok trend?",
+      "a": "It can support one. Google Trends shows relative interest on a 0 to 100 scale, so treat a rising line as one extra data point, never as sales proof."
+    }
+  ],
+  "sources": [
+    {
+      "label": "TikTok Business Help: About Creative Center",
+      "url": "https://ads.tiktok.com/resources/help/article/creative-center?lang=en"
+    },
+    {
+      "label": "TikTok Business Help: About Top Ads",
+      "url": "https://ads.tiktok.com/resources/help/article/top-ads?lang=en"
+    },
+    {
+      "label": "TikTok Creative Center: Trends (Video, last 7 days)",
+      "url": "https://ads.tiktok.com/creative/creativeCenter/trends/video?region=US&period=7"
+    },
+    {
+      "label": "Google Trends Help: FAQ about Google Trends data",
+      "url": "https://support.google.com/trends/answer/4365533"
+    },
+    {
+      "label": "Meta Ad Library",
+      "url": "https://www.facebook.com/ads/library/"
+    }
+  ],
+  "related": [
+    "guides/tiktok-product-research-workflow",
+    "answers/how-to-use-tiktok-creative-center",
+    "answers/how-to-tell-if-a-product-is-saturated",
+    "glossary/winning-product",
+    "compare/viralowl-vs-kalodata"
+  ]
+}

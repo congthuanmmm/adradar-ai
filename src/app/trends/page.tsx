@@ -1,6 +1,8 @@
 import Header from "@/components/Header";
 import TrendsView from "@/components/trends/TrendsView";
+import Link from "next/link";
 import { loadTrends } from "@/lib/trends";
+import { TREND_CATEGORIES } from "@/lib/trendCategories";
 import { ogImage } from "@/lib/seo";
 
 export const revalidate = 3600;
@@ -27,6 +29,9 @@ export default async function Trends() {
           Top short videos by category across TikTok, Instagram, Facebook and YouTube Shorts. Selling videos show how many stores run Facebook ads for the same product.
         </p>
         <TrendsView initial={initial} />
+        <nav aria-label="Trends by category" className="mt-12 flex flex-wrap gap-2 border-t border-white/10 pt-8">
+          {TREND_CATEGORIES.map((c) => <Link key={c.slug} href={`/trends/${c.slug}`} className="rounded-full border border-white/10 px-4 py-2 text-sm text-zinc-600 hover:border-cyan/50 hover:text-ink">Viral {c.name} videos this week</Link>)}
+        </nav>
       </main>
     </>
   );

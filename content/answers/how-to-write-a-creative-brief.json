@@ -1,0 +1,161 @@
+{
+  "status": "published",
+  "title": "How to write a creative brief for video ads",
+  "description": "Write a video ad creative brief a creator can shoot without a call: the 10 fields to include, a worked example, timing math, mistakes and a ready structure.",
+  "answer": "To write a creative brief for a video ad, put everything a creator needs on one page: the goal, one audience, one angle, three to five hooks, a shot-by-shot script with timings, proof to show, the call to action, specs and mandatory rules. Base it on an ad that already works, reuse its structure and swap in your product, words and proof.",
+  "updated": "2026-11-30",
+  "cover": {
+    "src": "/content/answers/how-to-write-a-creative-brief-cover.webp",
+    "alt": "Illustration of a creative brief laid out as storyboard frames, a shot list and a phone preview on a desk",
+    "width": 1376,
+    "height": 768
+  },
+  "sections": [
+    {
+      "heading": "What is a creative brief?",
+      "paragraphs": [
+        "A creative brief is the document that tells a creator, editor or agency exactly what to make and why. For a short video ad, it fits on one page and answers four questions: who is this for, what should they feel, what will they see second by second, and what should they do next.",
+        "A good brief cuts revisions. When a creator has the hook lines, the shot list and the specs, the first cut lands close to what you wanted. When a brief says \"make it fun and authentic\", you get three rounds of edits."
+      ]
+    },
+    {
+      "heading": "What should a video ad creative brief include?",
+      "paragraphs": [
+        "Use the same fields every time so creators learn where to look."
+      ],
+      "bullets": [
+        "Objective: the single result the ad is for, such as purchases on a product page.",
+        "Audience: one specific person and the moment they are in when they see the ad.",
+        "Angle: the one reason to buy this ad argues, in one sentence.",
+        "Reference: a link to the ad you are modeling and what to keep from it.",
+        "Hooks: three to five opening lines with the matching first frame and text overlay.",
+        "Script and shot list: each beat with its timing, line, visual and overlay.",
+        "Proof: the demo, result, review or comparison the viewer must see.",
+        "Call to action: the exact words and the offer.",
+        "Specs: aspect ratio, length, resolution, captions, sound and file naming.",
+        "Rules: claims to avoid, required disclosures, brand do's and don'ts, and the delivery date."
+      ]
+    },
+    {
+      "heading": "How to write a creative brief step by step",
+      "paragraphs": [
+        "Start from evidence. Find an ad in your category that has run for weeks, then break down why it works: the hook, the order of beats, the proof and the offer. Your brief reuses that structure with your product.",
+        "Write the angle next, in one sentence. If you cannot, the brief will wander. Then draft the hooks, build the script beat by beat, and add timings. Read the script aloud with a stopwatch before you send it.",
+        "Finish with specs taken from the platform. TikTok's creative best practices recommend 9:16 vertical video, at least 720p, sound on, and a structure of hook, selling points and a clear call to action. TikTok also suggests 5 to 10 words per second at most for on-screen text, and Meta's guidance asks you to capture attention in the first three seconds.",
+        "Send the brief with the reference ad and a sample of the product. A creator who has held the product writes better lines than one working from photos."
+      ],
+      "image": {
+        "src": "/content/answers/how-to-write-a-creative-brief-storyboard.webp",
+        "alt": "Pencil resting on a blank storyboard template with empty frames ready for shot sketches",
+        "width": 1600,
+        "height": 1066,
+        "credit": "Photo: PNW Production / Pexels",
+        "creditUrl": "https://www.pexels.com/photo/brown-wooden-pencil-on-white-paper-8250889/"
+      }
+    },
+    {
+      "heading": "Worked example: a 30-second brief for a pet hair remover",
+      "paragraphs": [
+        "Objective: purchases. Audience: a cat owner who just noticed hair all over a dark sofa before guests arrive. Angle: it clears a whole couch in under a minute with no refills to buy.",
+        "Script with timings: 0 to 3 seconds, hook. Close-up of a hand dragging the roller across a hairy cushion, line: \"Guests in 10 minutes and my couch looks like this.\" 3 to 10 seconds, problem: lint roller sheets running out. 10 to 22 seconds, demo: three passes, then empty the chamber on camera. 22 to 27 seconds, proof: the full sofa, clean. 27 to 30 seconds, call to action with the offer.",
+        "Check the math: 3 + 7 + 12 + 5 + 3 = 30 seconds. The demo gets 12 / 30 = 40% of the runtime because the demo is the proof. The hook line has 10 words, about 4 seconds at a conversational pace, so it overruns the 3-second slot. Trim it to \"Guests in 10 minutes. Look at my couch.\" (8 words) and start the visual at frame one.",
+        "Budget the variants: three hooks on one body gives three ads from one shoot. If the creator also films a second demo location, you get 3 x 2 = 6 combinations."
+      ],
+      "image": {
+        "src": "/content/answers/how-to-find-winning-facebook-ads-teardown.webp",
+        "alt": "ViralOwl AI teardown of a viral glow-in-the-dark pajama video with a replicable formula, the 3-second hook and a storyboard",
+        "width": 1135,
+        "height": 630,
+        "caption": "A teardown of a running ad gives the brief its structure: formula, hook and storyboard."
+      }
+    },
+    {
+      "heading": "What does a one-page brief look like?",
+      "paragraphs": [
+        "Copy this structure into a doc and fill every line. Empty lines are the questions a creator will ask you later."
+      ],
+      "bullets": [
+        "Title: product, angle and version, for example Pet roller / no refills / v1.",
+        "Goal and audience: one sentence each.",
+        "Reference: link, plus what to keep (pace, demo order) and what to change (setting, words).",
+        "Hooks: H1, H2, H3, each with line, first frame and overlay.",
+        "Beats: time range, line, visual and overlay for every beat, with the total at the bottom.",
+        "Proof shots: the two or three shots that must exist in the footage.",
+        "Call to action and offer: exact words.",
+        "Specs and delivery: ratio, length, captions, raw files, deadline and file names.",
+        "Rules and disclosure: banned claims and the required paid partnership wording."
+      ]
+    },
+    {
+      "heading": "Common brief mistakes and fixes",
+      "paragraphs": [
+        "Several angles in one brief. The creator tries to say everything and the ad says nothing. Fix it with one angle per brief and a separate brief for each new angle.",
+        "Vague hooks. \"Start with something catchy\" leaves the most important seconds to chance. Fix it by writing the exact lines and first frames.",
+        "No timings. Without them, ads run long and the call to action gets cut. Fix it by timing each beat and adding a total.",
+        "Missing proof. Claims without a demo or result do not persuade. Fix it by naming the proof shot the creator must capture.",
+        "Missing disclosure rules. If you pay or gift a creator, the FTC says a material connection that viewers would not expect should be disclosed clearly and conspicuously. Fix it by stating the disclosure the creator must use.",
+        "Copying the reference word for word. Fix it by reusing the structure only and writing your own lines and claims."
+      ]
+    },
+    {
+      "heading": "When to use a full brief and when a short one is enough",
+      "paragraphs": [
+        "Use a full brief for a new creator, a new angle or any shoot with paid talent. Use a short brief, just new hooks and a note on what changed, when you iterate on a proven ad with a creator who already shot the original.",
+        "Agencies and teams with several creators should keep one template and one folder of past briefs with their results. After a few months, the winners show which fields matter most for your products."
+      ]
+    },
+    {
+      "heading": "How to write briefs faster",
+      "paragraphs": [
+        "In ViralOwl, run an AI teardown on a reference ad, then turn it into a creative brief for your product. The brief reuses the reference's structure, never its exact words or claims, and gives you 8 hook variations (visual, spoken and overlay), a 20 to 40 second shot-by-shot script for a UGC creator, 3 ad copy variants, a call to action and creator notes."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "How long should a creative brief be?",
+      "a": "One page for a single short video ad. If it runs longer, you are probably mixing several angles that belong in separate briefs."
+    },
+    {
+      "q": "Should I give creators a full script?",
+      "a": "Give them exact hook lines, the beats and the proof shots, then let them phrase the middle in their own voice. Natural delivery usually beats a memorized script."
+    },
+    {
+      "q": "What specs should a TikTok ad brief include?",
+      "a": "TikTok recommends 9:16 vertical video, at least 720p and sound on. Add your length, caption rules and file naming."
+    },
+    {
+      "q": "Who writes the creative brief?",
+      "a": "Usually the media buyer or creative strategist who knows the data, because the brief should come from what already works in the account and the market."
+    },
+    {
+      "q": "Do UGC creators need to disclose paid ads?",
+      "a": "The FTC says endorsements with a material connection, such as payment or free product, need clear and conspicuous disclosure when viewers would not expect the relationship."
+    },
+    {
+      "q": "How often should I update a brief template?",
+      "a": "Review it after every batch of tests. Add a field when creators keep asking the same question, and drop one nobody uses."
+    }
+  ],
+  "sources": [
+    {
+      "label": "TikTok Business Help: Creative best practices",
+      "url": "https://ads.tiktok.com/help/article/creative-best-practices"
+    },
+    {
+      "label": "Meta for Business: Ad creative best practices",
+      "url": "https://www.facebook.com/business/ads/ad-creative"
+    },
+    {
+      "label": "FTC: FTC's Endorsement Guides: What People Are Asking",
+      "url": "https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking"
+    }
+  ],
+  "related": [
+    "glossary/creative-brief",
+    "guides/ugc-ad-brief-for-creators",
+    "guides/ad-creative-brief-template",
+    "answers/how-to-write-a-video-ad-hook",
+    "answers/what-makes-a-ugc-ad-convert"
+  ]
+}

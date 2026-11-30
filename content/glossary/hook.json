@@ -1,0 +1,175 @@
+{
+  "status": "published",
+  "title": "What is a hook in a video ad?",
+  "description": "A hook is the first 1-3 seconds of a video ad that stops the scroll. See its three layers, seven hook types, and how to measure and test a hook.",
+  "answer": "A hook in a video ad is the opening, usually the first 1 to 3 seconds, that makes a scrolling viewer stop and keep watching. It combines the first frame, the first spoken line and the on-screen text. Meta tells advertisers to capture attention in the first three seconds, so a weak hook means few people reach your offer.",
+  "updated": "2026-11-30",
+  "cover": {
+    "src": "/content/glossary/hook-cover.webp",
+    "alt": "Illustration of a smartphone playing a vertical video ad, with its opening split into three layers: the first frame, a voice waveform and a caption bar",
+    "width": 1376,
+    "height": 768
+  },
+  "sections": [
+    {
+      "heading": "What makes up a hook?",
+      "paragraphs": [
+        "A hook has three layers. Make all three say the same thing in the same second.",
+        "Meta's creative guidance for video ads says to capture attention in the first three seconds and put the most important message early. TikTok's best practices for performance ads give you more room: land the hook within the first 6 seconds and introduce your proposition in the first 3."
+      ],
+      "bullets": [
+        "Visual: the first frame and the first movement, such as the product in use, a messy before shot or a face reacting to camera.",
+        "Spoken: the first line of voiceover or dialogue, for example \"If your back hurts after work, watch this.\"",
+        "On-screen text: a short caption that carries the message for people watching with the sound off."
+      ],
+      "image": {
+        "src": "/content/glossary/hook-teardown.webp",
+        "alt": "ViralOwl AI teardown of a viral pajama video, splitting its 3-second hook into visual, spoken line and text overlay, followed by a shot-by-shot storyboard",
+        "width": 1135,
+        "height": 630,
+        "caption": "A ViralOwl teardown breaks the first 3 seconds into visual, spoken and on-screen text."
+      }
+    },
+    {
+      "heading": "Common hook types with examples",
+      "paragraphs": [
+        "Pick the hook type that fits the angle of the ad. Pain-point products suit a problem call-out. If your product shows a visible result on camera, open with a demonstration."
+      ],
+      "bullets": [
+        "Problem call-out: \"Tired of cables falling behind your desk?\"",
+        "Bold claim: \"This $12 brush replaced my whole cleaning kit.\"",
+        "Curiosity gap: \"I didn't expect the third one to work.\"",
+        "Before and after: open on the finished result, then cut back to the start.",
+        "Demonstration: the product doing its job in the first second.",
+        "Social proof: a customer review or comment reply shown on screen.",
+        "POV story: \"POV: you finally found a phone case that survives the gym.\""
+      ],
+      "image": {
+        "src": "/content/glossary/hook-types.webp",
+        "alt": "Illustration of seven smartphone screens in a row, each showing a different kind of opening frame for a video ad",
+        "width": 1376,
+        "height": 768
+      }
+    },
+    {
+      "heading": "How to calculate hook rate",
+      "paragraphs": [
+        "Media buyers on Meta score hooks with hook rate: 3-second video plays divided by impressions. Meta does not publish hook rate as a standard metric, so buyers calculate it themselves, often as a custom metric in Ads Manager. Since 2018, Meta has counted only unrepeated seconds toward 3-second views, so a viewer who rewinds the opening does not inflate the number.",
+        "Rule of thumb: many buyers treat a 25-30% hook rate as healthy for cold traffic. That range comes from media buyers, and Meta publishes no benchmark of its own, so compare each hook against your account's average for the same placement.",
+        "A high hook rate tells you the opening stopped people and nothing more. Before you call a hook a winner, check hold rate (another buyer-made metric, usually ThruPlays divided by 3-second plays), click-through rate and cost per purchase."
+      ]
+    },
+    {
+      "heading": "Worked example: hook rate and hold rate together",
+      "paragraphs": [
+        "Say you test two hooks on the same 25-second body, each with 20,000 impressions.",
+        "Hook A gets 6,000 three-second plays, a 30% hook rate, and 900 ThruPlays, a 15% hold rate. Hook B gets 4,400 three-second plays, a 22% hook rate, and 1,540 ThruPlays, a 35% hold rate. A stops more people. B keeps more of them and ends with 1,540 viewers who watched at least 15 seconds, against A's 900.",
+        "The gap between the two rates points to the problem. A high hook rate with a low hold rate usually means the opening promises something the next scene does not deliver. A low hook rate with a high hold rate means the body works and the opening needs new first frames. Click-through rate and cost per purchase pick the final winner."
+      ]
+    },
+    {
+      "heading": "How to test video ad hooks",
+      "paragraphs": [
+        "Keep the body of the ad the same and swap only the first 3 seconds. One shoot can give you five or more hook variants, and you know any change in results came from the opening. TikTok suggests 3 to 5 creatives per ad group, which fits a test of 3 to 5 hooks.",
+        "On Meta, adding a new ad to an ad set is a significant edit that restarts the learning phase, which usually ends after about 50 results in the week after the last significant edit. Launch every variant on the same day so you reset learning once."
+      ],
+      "bullets": [
+        "Write 3 to 5 hooks of different types for one angle.",
+        "Edit each onto the same body and put them in one ad set.",
+        "Leave the ad set alone until it exits learning.",
+        "Rank by hook rate, confirm with hold rate and cost per purchase, then write new hooks of the winning type."
+      ],
+      "image": {
+        "src": "/content/glossary/hook-creator.webp",
+        "alt": "A creator recording a short video on a smartphone mounted on a tripod",
+        "width": 1600,
+        "height": 1066,
+        "credit": "Photo: Ron Lach / Pexels",
+        "creditUrl": "https://www.pexels.com/photo/a-man-creating-video-content-8360444/"
+      }
+    },
+    {
+      "heading": "Common hook mistakes and how to fix them",
+      "bullets": [
+        "Opening on a logo or a slow pan. Show the product or the problem in the first frame and move the logo to the end card.",
+        "Text hidden under the app's buttons. TikTok tells advertisers to keep content inside the UI safe zone. Preview the export on a phone first.",
+        "Too many words on screen. TikTok recommends 5 to 10 words per second for text overlays, so keep a 3-second opener under 30 words.",
+        "A hook the body never pays off. Viewers who feel tricked drop off, and your hold rate shows it.",
+        "Testing hooks that look alike. TikTok says creatives with big differences work better when testing, so change the hook type or first frame.",
+        "Running one hook until it wears out. Have the next hooks edited before Ads Manager shows Creative fatigue."
+      ]
+    },
+    {
+      "heading": "Where to find hooks that work",
+      "paragraphs": [
+        "Long-running ads in the Meta Ad Library and the Top Ads page in TikTok Creative Center show you openings that already hold attention in your niche. Top Ads lists only ads that advertisers have authorized for display, so treat it as a sample of what works.",
+        "ViralOwl's AI Teardown splits a video's hook into its visual, spoken and on-screen text layers, scores it and writes three alternative hooks. The free Hook Analyzer breaks down and scores the hook of one TikTok or YouTube Shorts link a day; sign in to see its rewritten hooks.",
+        "For a first draft, the free AI Hook Generator writes 10 opening lines, 3 marketing angles and 2 Meta ad copies for a product you describe, three times a day. Without an account you see 5 of the hooks and 1 ad copy; sign in to see all of them."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "How long should a video ad hook be?",
+      "a": "Plan for 1 to 3 seconds. Meta recommends capturing attention in the first three seconds. TikTok recommends introducing your proposition in the first 3 seconds and landing the hook within 6."
+    },
+    {
+      "q": "What is a good hook rate on Meta?",
+      "a": "As a rule of thumb, many media buyers aim for 25-30% or higher, measured as 3-second video plays divided by impressions. Meta publishes no official benchmark. Placement, niche and audience temperature all move the number, so benchmark against your own account."
+    },
+    {
+      "q": "Is a hook the same as an angle?",
+      "a": "No. The angle is the reason to buy that you lead with, such as saving time or fixing back pain. The hook is the opening that introduces it, and you can test several hooks on one angle."
+    },
+    {
+      "q": "Can I reuse a competitor's hook?",
+      "a": "Reuse the structure and write your own words. Rewrite the line for your product and shoot your own footage. Copying another brand's video can infringe their rights, and viewers who saw the original will scroll past."
+    },
+    {
+      "q": "Why does a hook stop working after a few weeks?",
+      "a": "The audience has seen it too often. Meta calls this creative fatigue. For ad sets with one creative, Ads Manager shows a Creative fatigue status when an ad's cost per result reaches twice that of your past ads. Swap in a new hook on the same body before you rebuild the whole ad."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Meta for Business: Expand your ad creative strategy",
+      "url": "https://www.facebook.com/business/ads/ad-creative"
+    },
+    {
+      "label": "TikTok Ads: Creative best practices for performance ads",
+      "url": "https://ads.tiktok.com/help/article/creative-best-practices"
+    },
+    {
+      "label": "Meta: Updating video ad metrics (unrepeated seconds in 3-second views)",
+      "url": "https://business.meta.com/news/updating-video-ad-metrics-to-better-match-the-ways-people-watch/"
+    },
+    {
+      "label": "Meta Ad Library",
+      "url": "https://www.facebook.com/ads/library/"
+    },
+    {
+      "label": "TikTok Creative Center: Top Ads",
+      "url": "https://ads.tiktok.com/business/creativecenter/inspiration/topads/pc/en"
+    },
+    {
+      "label": "Meta Business Help Center: About the learning phase",
+      "url": "https://www.facebook.com/business/help/112167992830700"
+    },
+    {
+      "label": "Meta Business Help Center: Significant edits and learning phase",
+      "url": "https://www.facebook.com/business/help/316478108955072"
+    },
+    {
+      "label": "Meta Business Help Center: About creative fatigue recommendations",
+      "url": "https://www.facebook.com/business/help/1346816142327858"
+    },
+    {
+      "label": "ViralOwl AI Hook Generator",
+      "url": "https://viralowl.app/free-tools/hook-generator"
+    }
+  ],
+  "related": [
+    "answers/how-to-find-winning-facebook-ads",
+    "compare/viralowl-vs-minea"
+  ]
+}

@@ -1,0 +1,179 @@
+{
+  "status": "published",
+  "title": "How to build a swipe file for ads",
+  "description": "Build an ad swipe file you will actually use: what to save, the fields and tags that make it searchable, a weekly routine, worked examples and mistakes to avoid.",
+  "answer": "To build a swipe file for ads, save ads and videos that have proven themselves, such as long-running ads and breakout organic posts, in one place with the same fields every time: link, platform, date saved, days running, hook, format and angle. Tag each entry so you can filter by hook type or product. Review it weekly and turn patterns into briefs.",
+  "updated": "2026-11-30",
+  "cover": {
+    "src": "/content/answers/how-to-build-a-swipe-file-cover.webp",
+    "alt": "Illustration of a digital board of saved video ads grouped into labeled-by-color columns",
+    "width": 1376,
+    "height": 768
+  },
+  "sections": [
+    {
+      "heading": "What is an ad swipe file?",
+      "paragraphs": [
+        "A swipe file is a library of ads and creative you save for reference. Copywriters kept folders of print ads for decades. Today the file holds video ads, organic short videos, landing pages and hooks.",
+        "A swipe file earns its keep when it answers questions fast. When you brief a creator on a new product, you should be able to pull five proven hooks for that problem in two minutes. If you cannot, the file is a pile of bookmarks."
+      ]
+    },
+    {
+      "heading": "What should you save in a swipe file?",
+      "paragraphs": [
+        "Save evidence of performance first and personal taste second. A signal such as weeks of run time or fast views tells you more than liking an ad."
+      ],
+      "bullets": [
+        "Long-running Meta ads, especially ones running in several versions.",
+        "Breakout organic videos: Shorts, Reels or TikToks gaining views fast for their channel.",
+        "Top Ads from TikTok Creative Center in your category.",
+        "Hooks you could adapt, even from other industries.",
+        "Landing pages and offers that pair with saved ads.",
+        "Your own winners and losers, with results, so the file reflects your account too.",
+        "Ads from adjacent categories that sell to the same buyer, since their hooks often transfer well."
+      ]
+    },
+    {
+      "heading": "Which fields make a swipe file searchable?",
+      "paragraphs": [
+        "Use the same fields for every entry. Identical fields let you filter six months later."
+      ],
+      "bullets": [
+        "Link and a screenshot or saved copy, since ads disappear.",
+        "Platform and country.",
+        "Date saved and days running at that date.",
+        "Brand and product category.",
+        "Hook, written out word for word.",
+        "Hook type: problem, result, curiosity, callout, contrarian or social proof.",
+        "Format: talking head, demo, before and after, list or story.",
+        "Angle: the one reason to buy the ad argues.",
+        "A one-line note on why you saved it."
+      ],
+      "image": {
+        "src": "/content/answers/how-to-build-a-swipe-file-tags.webp",
+        "alt": "Illustration of saved video ad cards sorted into labeled-by-color folders by hook, angle and format",
+        "width": 1376,
+        "height": 768
+      }
+    },
+    {
+      "heading": "How to build a swipe file step by step",
+      "paragraphs": [
+        "Pick one home for the file: a spreadsheet, a board tool or a shared drive. Split homes kill swipe files.",
+        "Set up the fields above as columns or tags. Then run your first collection session: 45 minutes across the Meta Ad Library, TikTok Creative Center and short-video search. Save 15 to 20 entries and fill every field.",
+        "Capture the creative itself along with the link. Commercial ads leave the Meta Ad Library once they stop running, so a link alone can go dead. Meta says anyone can search the library, but downloading requires logging in. TikTok Creative Center lets logged-in users save items to collections."
+      ],
+      "image": {
+        "src": "/content/answers/how-to-build-a-swipe-file-board.webp",
+        "alt": "Corkboard covered with pinned reference images and notes, a physical version of an ad swipe file",
+        "width": 1600,
+        "height": 1066,
+        "credit": "Photo: Ron Lach / Pexels",
+        "creditUrl": "https://www.pexels.com/photo/woman-in-white-shirt-holding-brown-wooden-frame-7763078/"
+      }
+    },
+    {
+      "heading": "How to tag entries so they stay useful",
+      "paragraphs": [
+        "Tags only work when everyone uses the same words. Write a short tag list before the first save and keep it in the file itself. Use one tag per field: one hook type, one format, one angle. When an entry fits two, pick the stronger and mention the other in the note.",
+        "Keep the list small. Six hook types, five formats and up to ten angles cover most products. A list of 40 tags turns into synonyms, and synonyms break filters: \"before-after\", \"before and after\" and \"transformation\" end up as three tags for one idea.",
+        "Review the list every quarter. Merge tags used fewer than three times and add one only when you have at least five entries that need it."
+      ]
+    },
+    {
+      "heading": "Worked example: from 40 saves to one brief",
+      "paragraphs": [
+        "After four weeks you have 40 entries in the pet category. You filter by hook type and count: problem hooks 17, result hooks 11, curiosity 7, other 5. Problem hooks make up 17 / 40 = 43% of what you saved.",
+        "Next, filter the 17 problem hooks by format. Twelve are demos filmed at home. So 12 / 17 = 71% of the problem-hook winners pair the hook with a home demo.",
+        "That gives you a brief: a problem hook, a home demo in the first 10 seconds and one proof shot. You also know which hooks to avoid repeating word for word, since you have 17 versions in front of you."
+      ]
+    },
+    {
+      "heading": "A weekly swipe file routine",
+      "paragraphs": [
+        "Spend 30 minutes each week. Save five to ten new entries, update days running on last week's saves that are still live, and archive anything that died within a week. Once a month, count your tags and write down the top two patterns. Month-over-month, the counts show where your market is moving.",
+        "Worked example: after eight weeks you hold 64 entries. If 20 of them died within a week of saving, that is 20 / 64 = 31% of your saves that turned out to be tests. Raise your bar, for example to 14 or more days running, so the next 64 saves hold more real winners."
+      ]
+    },
+    {
+      "heading": "How agencies and teams share a swipe file",
+      "paragraphs": [
+        "Teams need two extra rules. First, name an owner who cleans tags and archives dead entries each month. Second, separate client folders from a shared library of general ideas, so client research stays private while everyone learns from the common pool.",
+        "Share read-only links with clients and freelancers. They see the research without editing it, and your structure stays intact."
+      ]
+    },
+    {
+      "heading": "Common swipe file mistakes and fixes",
+      "paragraphs": [
+        "Saving everything. A file with 2,000 unsorted ads is unusable. Fix it by saving only entries with a performance signal and a note.",
+        "Links only. Ads stop and links die. Fix it by saving a copy or screenshot with every entry.",
+        "No tags. You cannot filter what you did not label. Fix it with the same tag set every time.",
+        "Never reviewing. A file nobody opens changes nothing. Fix it with a fixed weekly slot and a monthly count.",
+        "Copying entries. Fix it by reusing the structure and writing your own lines and footage."
+      ]
+    },
+    {
+      "heading": "When to use a spreadsheet and when to use a board tool",
+      "paragraphs": [
+        "A spreadsheet works for one person with under a few hundred entries. It is free and easy to filter. A board tool pays off when a team shares the file, when you want video saved alongside the data, or when you send research to clients who should not edit it."
+      ]
+    },
+    {
+      "heading": "How to build a swipe file faster",
+      "paragraphs": [
+        "ViralOwl's Swipe Boards save ads and videos in one click, with tags, team workspaces, read-only share links that need no login and CSV export. Run AI teardowns on saved videos to fill the hook and format fields automatically, and select 3 to 10 torn-down videos for pattern analysis."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "How many ads should a swipe file have?",
+      "a": "A file of 100 tagged entries with notes beats 2,000 unsorted links. Add five to ten a week."
+    },
+    {
+      "q": "Is a swipe file the same as copying ads?",
+      "a": "No. A swipe file is research. Use it to learn structures and patterns, then write your own lines and shoot your own footage."
+    },
+    {
+      "q": "Can I save ads from the Meta Ad Library?",
+      "a": "You can search it without an account. Meta says downloading results requires logging in, and commercial ads leave the library when they stop running."
+    },
+    {
+      "q": "What tags should I use?",
+      "a": "Start with hook type, format, angle, product category and platform. Add more only when you find yourself wanting to filter by something new."
+    },
+    {
+      "q": "Should I save my own ads too?",
+      "a": "Yes. Add your winners and losers with their results, so the file shows what works for your account as well as the market."
+    },
+    {
+      "q": "Where should I keep my swipe file?",
+      "a": "Pick one place your whole team already opens, such as a shared spreadsheet or a board tool. One home that everyone uses beats several perfect tools nobody checks."
+    },
+    {
+      "q": "How long should I keep old entries?",
+      "a": "Keep them as long as they teach something. Archive dead ads instead of deleting them, so you can still count patterns across past months."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Meta Ad Library",
+      "url": "https://www.facebook.com/ads/library/"
+    },
+    {
+      "label": "Meta Business Help: About the Meta Ad Library",
+      "url": "https://www.facebook.com/business/help/2405092116183307"
+    },
+    {
+      "label": "TikTok Business Help: About Creative Center",
+      "url": "https://ads.tiktok.com/resources/help/article/creative-center?lang=en"
+    }
+  ],
+  "related": [
+    "glossary/swipe-file",
+    "answers/how-to-find-viral-youtube-shorts-in-your-niche",
+    "guides/agency-creative-research-process",
+    "compare/viralowl-vs-foreplay",
+    "answers/how-to-write-a-creative-brief"
+  ]
+}

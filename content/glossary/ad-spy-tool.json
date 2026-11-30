@@ -1,0 +1,189 @@
+{
+  "status": "published",
+  "title": "What is an ad spy tool?",
+  "description": "An ad spy tool lets you search and save competitors' running ads across Meta, TikTok and more. See what they show, how to judge one, and where data comes from.",
+  "answer": "An ad spy tool is software that lets you search, filter and save ads other advertisers are running, so you can study their hooks, offers and landing pages. Most pull from public sources such as the Meta Ad Library and TikTok Creative Center, then add filters, sorting and saved boards. Running time and variant counts are signals, not proof of profit.",
+  "updated": "2026-11-30",
+  "cover": {
+    "src": "/content/glossary/ad-spy-tool-cover.webp",
+    "alt": "Magnifying glass over printed charts next to a laptop",
+    "width": 1600,
+    "height": 1068,
+    "credit": "Photo: Leeloo The First / Pexels",
+    "creditUrl": "https://www.pexels.com/photo/magnifying-glass-on-white-paper-with-statistical-data-5561913/"
+  },
+  "sections": [
+    {
+      "heading": "What does an ad spy tool do?",
+      "paragraphs": [
+        "Media buyers, dropshippers and agencies use ad spy tools to answer one question fast: what is already working in my niche? A good tool lets you search ads by keyword, brand, domain or product, filter by platform and country, sort by how long ads have run, and save the ones worth studying.",
+        "The data starts with public libraries. Meta's Ad Library lists active ads running across Meta technologies, and anyone can search it by keyword or advertiser. TikTok Creative Center's Top Ads shows high-performing auction ads, limited to ads their advertisers allowed TikTok to display. Spy tools add search depth, history, filters and workflow on top."
+      ]
+    },
+    {
+      "heading": "What data do ad spy tools show?",
+      "paragraphs": [
+        "Most tools show some mix of these fields. Check which ones a tool collects before you trust its filters."
+      ],
+      "bullets": [
+        "The creative: video or image, primary text, headline and call to action.",
+        "Start date, and from it the number of days the ad has run.",
+        "Variants: how many ads reuse the same creative or copy.",
+        "Landing page link and, in some tools, store or product details.",
+        "Platform and placements.",
+        "Engagement counts where the platform shows them.",
+        "Estimated spend or revenue in some tools. Any spend figure for a commercial ad is the vendor's own estimate, so ask how it is built."
+      ]
+    },
+    {
+      "heading": "How to tell if an ad is worth copying",
+      "paragraphs": [
+        "Buyers treat running time as the strongest public signal, on the reasoning that advertisers rarely keep paying for losing ads. It is still a heuristic. A big brand may leave a weak ad on, and a new ad may already be profitable.",
+        "Worked example: you find three ads for the same posture corrector. Ad A started 45 days ago and has 6 variants. Ad B started 4 days ago with 1 variant. Ad C started 70 days ago with 1 variant. Under ViralOwl's labels, A is Scaling because it has 5 or more variants, B is Testing because it is 7 days old or less with 2 or fewer variants, and C is Evergreen because it has run 60 days or more. Study A first: the advertiser is making new versions of it. C shows a stable angle. B tells you what they are testing now."
+      ],
+      "image": {
+        "src": "/content/glossary/ad-spy-tool-brand-lookup.webp",
+        "alt": "ViralOwl Brand Ads Lookup showing a store's running Meta ads with Active and Scaling labels, days running and variant counts",
+        "width": 900,
+        "height": 1130,
+        "caption": "ViralOwl's free Brand Ads Lookup lists a brand's running Meta ads with days running, variant counts and a Scaling or Active label."
+      }
+    },
+    {
+      "heading": "Which ad spy tools exist?",
+      "paragraphs": [
+        "Positioning varies. As of November 30, 2026, these tools describe themselves on their own sites as follows. Check each site for current plans."
+      ],
+      "bullets": [
+        "AdSpy: a searchable database of Facebook and Instagram ads, with search by ad text, URL, page name, comments and affiliate network. Its homepage lists $149 per month.",
+        "BigSpy: ad coverage across 11 platforms including Facebook, Instagram, TikTok and YouTube, plus product data from 40 ecommerce sites.",
+        "Minea: ad and shop research for dropshippers, with filters on spend and activity and a daily list of trending products.",
+        "PiPiAds: a TikTok and Facebook ad library aimed at ecommerce, apps and games.",
+        "Foreplay: saves ads from the Meta, TikTok and LinkedIn ad libraries into boards and turns them into briefs."
+      ]
+    },
+    {
+      "heading": "How to choose an ad spy tool",
+      "paragraphs": [
+        "Pick for your workflow. Database size matters less."
+      ],
+      "bullets": [
+        "Platform fit: if you sell through TikTok, check TikTok coverage first.",
+        "Freshness: how quickly new ads appear, and whether stopped ads stay searchable.",
+        "Signals: running time, variants and landing pages matter more than vanity counts.",
+        "Analysis: can it explain why an ad works, or does it only show the ad?",
+        "Workflow: saving, tagging, sharing with clients, export and API access.",
+        "Price per useful search, given how often your team researches."
+      ]
+    },
+    {
+      "heading": "Common mistakes with ad spy tools",
+      "paragraphs": [],
+      "bullets": [
+        "Copying an ad frame for frame. Fix: copy the structure and angle, then film your own version.",
+        "Trusting estimated spend as fact. Fix: treat it as a rough ranking at most.",
+        "Only looking at the newest ads. Fix: sort by running time to see what lasts.",
+        "Researching without saving. Fix: keep a swipe file with tags for hook, angle and format.",
+        "Ignoring the landing page. Fix: open it. The offer often explains the ad."
+      ],
+      "image": {
+        "src": "/content/glossary/ad-spy-tool-team.webp",
+        "alt": "Two colleagues reviewing ads together on a laptop",
+        "width": 1600,
+        "height": 1066,
+        "credit": "Photo: Walls.io / Pexels",
+        "creditUrl": "https://www.pexels.com/photo/woman-and-man-hands-over-laptop-17737184/"
+      }
+    },
+    {
+      "heading": "When to use an ad spy tool vs the free libraries",
+      "paragraphs": [
+        "Use the Meta Ad Library directly when you only need one competitor's current ads. Use TikTok Creative Center to browse top TikTok ads by industry and region. Use a spy tool when you research across many brands every week, need filters the free libraries lack, or want saving, analysis and team sharing in one place."
+      ]
+    },
+    {
+      "heading": "How ViralOwl approaches ad research",
+      "paragraphs": [
+        "ViralOwl searches running Meta ads and TikTok Creative Center top ads together, ranks Meta ads by days running and variant count, and labels them Scaling, Testing, Evergreen or Active. Its Watchlist tracks up to 3 competitors with weekly checks and alerts when a brand launches a burst of new variants or an ad passes 30 days. The free Brand Ads Lookup shows one brand's running Meta ads with those labels."
+      ],
+      "image": {
+        "src": "/content/answers/how-to-find-winning-facebook-ads-watchlist.webp",
+        "alt": "ViralOwl competitor watchlist tracking a brand's 15 active Meta ads with days running for each creative",
+        "width": 1000,
+        "height": 480,
+        "caption": "ViralOwl Watchlist: active ads per tracked brand, with days running on each creative."
+      }
+    }
+  ],
+  "faq": [
+    {
+      "q": "Are ad spy tools legal?",
+      "a": "They mostly use ads that platforms already publish in public libraries. Copying a competitor's footage, music or trademarks can still infringe their rights, so use what you find as research."
+    },
+    {
+      "q": "Can a spy tool show a competitor's ROAS?",
+      "a": "No tool can see a competitor's real sales or ROAS. Running time and variants are the closest public signals."
+    },
+    {
+      "q": "Do I need a paid tool to spy on Facebook ads?",
+      "a": "No. The Meta Ad Library is free. Paid tools save time with filters, history and saving."
+    },
+    {
+      "q": "How often should I check competitor ads?",
+      "a": "Many teams review weekly. That catches new tests while they are still in their first week."
+    },
+    {
+      "q": "What is the best free ad spy tool?",
+      "a": "Start with the Meta Ad Library and TikTok Creative Center. ViralOwl's Brand Ads Lookup adds running-time labels, with 1 free lookup per day."
+    },
+    {
+      "q": "Do ad spy tools cover TikTok ads?",
+      "a": "Many do, often built on TikTok Creative Center data or their own collection. Check each tool's TikTok coverage and freshness during a trial."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Meta Ad Library",
+      "url": "https://www.facebook.com/ads/library/"
+    },
+    {
+      "label": "Facebook Help Center: About the Ad Library",
+      "url": "https://www.facebook.com/help/259468828226154"
+    },
+    {
+      "label": "TikTok Creative Center: Top Ads",
+      "url": "https://ads.tiktok.com/business/creativecenter/inspiration/topads/pc/en"
+    },
+    {
+      "label": "AdSpy homepage",
+      "url": "https://www.adspy.com/"
+    },
+    {
+      "label": "BigSpy homepage",
+      "url": "https://bigspy.com/"
+    },
+    {
+      "label": "Minea homepage",
+      "url": "https://www.minea.com/"
+    },
+    {
+      "label": "PiPiAds homepage",
+      "url": "https://www.pipiads.com/"
+    },
+    {
+      "label": "Foreplay homepage",
+      "url": "https://www.foreplay.co/"
+    },
+    {
+      "label": "ViralOwl Brand Ads Lookup",
+      "url": "https://viralowl.app/free-tools/brand-ads-lookup"
+    }
+  ],
+  "related": [
+    "glossary/meta-ad-library",
+    "glossary/swipe-file",
+    "compare/viralowl-vs-minea",
+    "answers/how-to-see-competitors-facebook-ads",
+    "guides/spy-on-competitor-ads"
+  ]
+}

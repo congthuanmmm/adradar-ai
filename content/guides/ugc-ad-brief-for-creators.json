@@ -1,0 +1,199 @@
+{
+  "status": "published",
+  "title": "UGC ad brief for creators: what to send and how to review it",
+  "description": "How to brief UGC creators so the first draft is usable: the one-page brief, shot list, specs, hook variants, usage rights, disclosure and a review checklist.",
+  "answer": "A UGC ad brief for creators is a one-page document that tells a creator exactly what to film: the audience, one angle, three to five hooks, a shot list with timings, the specs, the claims they may and may not make, the usage rights and the deadline. A good brief gets a usable first draft and limits revisions to one round.",
+  "updated": "2026-11-30",
+  "cover": {
+    "src": "/content/guides/ugc-ad-brief-for-creators-cover.webp",
+    "alt": "A filming setup on a desk with a ring light, a phone on a tripod, a product box and a clipboard checklist",
+    "width": 1376,
+    "height": 768
+  },
+  "sections": [
+    {
+      "heading": "What makes a UGC brief different from a creative brief",
+      "paragraphs": [
+        "Your internal creative brief explains strategy to your own team. A UGC brief has a different reader: a creator who has never used your product, who works for several brands at once and who will film your ad in one afternoon. It has to be short, concrete and impossible to misread.",
+        "Write it for a phone screen, because the creator may read it on the same device they film with. One page, plain language, numbered shots and no marketing jargon. If you need a template for the strategy document itself, start with the ad creative brief guide and then cut it down into the version below."
+      ]
+    },
+    {
+      "heading": "Step 1: Pick one angle and one audience",
+      "paragraphs": [
+        "A brief that asks for every benefit gets a video that sells none of them. Choose one angle per brief: the single reason a specific person should buy. Write the audience as one person in one moment: \"a dog owner who just mopped and hears the back door open\" gives a creator more to act than \"pet owners 25 to 44\".",
+        "If you want to test three angles, send three briefs or one brief with three clearly separated hook sections. Each variant should change one thing, so your test results mean something."
+      ]
+    },
+    {
+      "heading": "Step 2: Fill in the one-page brief",
+      "paragraphs": [
+        "Copy this template and keep every line short:"
+      ],
+      "bullets": [
+        "Product: name, what it does in one sentence, and the one feature to show.",
+        "Audience: one person in one situation.",
+        "Angle: the reason to buy, in eight words or fewer.",
+        "Hooks: three to five opening lines, each with the visual and the on-screen text.",
+        "Proof: the demo, before and after, or comparison the viewer must see.",
+        "Call to action: the exact last line, such as \"Tap the link to get yours.\"",
+        "Must say: up to three approved claims, word for word.",
+        "Never say: banned claims, competitor names and any medical, income or guarantee language.",
+        "Deliverables, specs, usage rights and deadline, as set out in Steps 4 and 5."
+      ],
+      "image": {
+        "src": "/content/guides/ugc-ad-brief-for-creators-ringlight.webp",
+        "alt": "A creator in a hijab sitting in front of a ring light in a bright room, ready to film",
+        "width": 1600,
+        "height": 1066,
+        "credit": "Photo: Anna Nekrashevich / Pexels",
+        "creditUrl": "https://www.pexels.com/photo/a-woman-in-hijab-blogging-8993879/"
+      }
+    },
+    {
+      "heading": "Step 3: Write the shot list with timings",
+      "paragraphs": [
+        "Creators film faster from a numbered shot list than from a script. Give each shot a time range, what the camera sees and what the creator says. A 30-second structure that fits most products:"
+      ],
+      "bullets": [
+        "0 to 3 seconds, hook: the problem on screen plus the opening line. Film each hook from the brief as a separate take.",
+        "3 to 8 seconds, setup: the creator explains the problem in their own words.",
+        "8 to 20 seconds, demo: the product solving the problem, close up, in one continuous shot if possible.",
+        "20 to 26 seconds, proof: the result, a reaction or a side-by-side.",
+        "26 to 30 seconds, call to action: the exact line from the brief, with the product in frame.",
+        "B-roll: 5 to 8 clips of 2 to 3 seconds each, such as unboxing, product details and hands in use."
+      ]
+    },
+    {
+      "heading": "Step 4: Specify the technical details",
+      "paragraphs": [
+        "Put the specs in the brief so you never receive a horizontal video. TikTok's creative best practices for performance ads give a solid baseline that also works for Reels and Shorts:"
+      ],
+      "bullets": [
+        "Vertical 9:16 at 720p or higher.",
+        "Keep faces, product and text inside the platform's UI safe zone.",
+        "Put the hook in the first 6 seconds and state the core message (TikTok calls it the content proposition) in the first 3, as TikTok recommends.",
+        "Use sound. If you add captions or text overlays, TikTok suggests 5 to 10 words per second.",
+        "Deliver raw clips plus one edited version, with no music baked into the raw files, so your editor can cut new hooks later."
+      ]
+    },
+    {
+      "heading": "Step 5: Settle usage rights and disclosure up front",
+      "paragraphs": [
+        "Write rights into the brief itself. State where you will run the video (paid ads, organic posts, product pages), for how long and in which countries.",
+        "Two platform features affect this. TikTok Spark Ads let you run a creator's organic post as an ad with their authorization, and the views, likes and follows from the promotion go to the original post. The authorization code has a duration you can set. On Facebook and Instagram, branded content carries a Paid partnership label that names the brand. If you want to run ads through a creator's handle on either platform, say so in the brief and agree on the authorization period."
+      ],
+      "image": {
+        "src": "/content/guides/ugc-ad-brief-for-creators-kitchen.webp",
+        "alt": "A creator recording a cooking video in a kitchen with a smartphone on a stabilizer",
+        "width": 1600,
+        "height": 1066,
+        "credit": "Photo: Ron Lach / Pexels",
+        "creditUrl": "https://www.pexels.com/photo/woman-recording-with-smartphone-8357231/"
+      }
+    },
+    {
+      "heading": "Worked example: pricing a brief by usable variants",
+      "paragraphs": [
+        "Price creator work by the number of testable ads you get back. This example uses illustrative rates; real creator rates vary widely by market and niche.",
+        "A brand books a creator for one 30-second video at $200, plus $40 for each extra hook take. The brief asks for four hooks, so the cost is $200 + 3 x $40 = $320.",
+        "Your editor cuts each hook onto the same body, which gives four ads. Cost per testable ad is $320 / 4 = $80. A second creator charges $150 for one video with one hook. That looks cheaper, but it gives one ad at $150, almost twice the cost per testable ad.",
+        "Add 60 days of paid usage at 20% of the fee, and the first deal becomes $320 x 1.2 = $384, or $384 / 4 = $96 per ad. Write the usage fee into the brief so the math is settled before filming."
+      ]
+    },
+    {
+      "heading": "Step 6: Review the first draft with a checklist",
+      "paragraphs": [
+        "Review against the brief, line by line. Send all feedback in one message with timestamps:"
+      ],
+      "bullets": [
+        "Does each hook show the problem in the first 3 seconds?",
+        "Is the product on screen and in focus during the demo?",
+        "Are the must-say claims accurate, and are all never-say claims absent?",
+        "Is the call to action the exact line from the brief?",
+        "Is the file vertical, at least 720p, with text and faces inside the safe zone?",
+        "Are the raw clips and B-roll delivered separately?"
+      ]
+    },
+    {
+      "heading": "Step 7: Turn one shoot into a batch of ads",
+      "paragraphs": [
+        "The brief pays off after the edit. Because every hook was filmed as a separate take and the raw clips came without music, your editor can build several ads from one shoot without booking the creator again."
+      ],
+      "bullets": [
+        "Cut each hook onto the same body to get one ad per hook.",
+        "Swap the first frame for a B-roll close-up to make a visual-hook variant.",
+        "Make a 15-second cut from the hook, demo and call to action when you want a shorter version for testing.",
+        "Name every file with the angle, hook number and creator, such as floors-h2-maya, so test results map back to the brief."
+      ]
+    },
+    {
+      "heading": "Common UGC brief mistakes and fixes",
+      "bullets": [
+        "A brief longer than a page. Creators skim it and miss key details. Fix: cut to one page and link to extras.",
+        "Scripting every word. The video sounds like an ad and loses the native feel. Fix: script the hook and the call to action, and let the creator phrase the middle.",
+        "No banned claims list. You get a medical or income claim you cannot run. Fix: add a never-say line.",
+        "Rights agreed after filming. Fix: put usage, duration and countries in the brief.",
+        "Feedback in several messages. Fix: one round, timestamped, tied to brief lines."
+      ]
+    },
+    {
+      "heading": "When to use what",
+      "bullets": [
+        "New product with no ads yet: one angle, four or five hooks, one creator.",
+        "Proven angle that is fatiguing: same angle, new creator, new hooks.",
+        "Creator with a strong organic audience on TikTok: brief for a post you can run as a Spark Ad.",
+        "Testing angles: one brief per angle, or one brief with separate hook sections per angle."
+      ]
+    },
+    {
+      "heading": "How to write these briefs faster",
+      "paragraphs": [
+        "Start from an ad that already works. ViralOwl's Creative Brief feature takes an AI teardown of a winning video and writes a ready-to-shoot brief for your product with 8 hook variations, a 20 to 40 second shot-by-shot script for a UGC creator and 3 ad copy variants. It reuses the structure of the reference and writes new lines, so you can paste the hooks and shot list into the template above."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "How long should a UGC brief be?",
+      "a": "One page. Creators read on their phones, so keep the angle, hooks, shot list, specs, rights and deadline short enough to read in two minutes."
+    },
+    {
+      "q": "Should I write a full script for a UGC creator?",
+      "a": "Script the hook and the call to action word for word. Give the middle as bullet points and let the creator say it in their own words, which keeps the native tone."
+    },
+    {
+      "q": "How many hooks should I ask a creator to film?",
+      "a": "Three to five. Each extra hook take costs little next to a new video and gives you another ad to test on the same body."
+    },
+    {
+      "q": "Do I need the creator's permission to run their video as an ad?",
+      "a": "Yes. Agree on paid usage, duration and countries in writing. To run a creator's TikTok post as a Spark Ad, you also need their authorization code."
+    }
+  ],
+  "sources": [
+    {
+      "label": "TikTok Business Help Center: Creative best practices for performance ads",
+      "url": "https://ads.tiktok.com/help/article/creative-best-practices"
+    },
+    {
+      "label": "TikTok Business Help Center: About Spark Ads",
+      "url": "https://ads.tiktok.com/help/article/spark-ads"
+    },
+    {
+      "label": "Meta Business Help Center: About labels on paid partnership posts",
+      "url": "https://www.facebook.com/business/help/213764212711862"
+    },
+    {
+      "label": "ViralOwl Creative Brief feature page",
+      "url": "https://viralowl.app/features/creative-brief"
+    }
+  ],
+  "related": [
+    "glossary/ugc",
+    "glossary/creative-brief",
+    "answers/what-makes-a-ugc-ad-convert",
+    "glossary/spark-ads",
+    "guides/ad-creative-brief-template"
+  ]
+}

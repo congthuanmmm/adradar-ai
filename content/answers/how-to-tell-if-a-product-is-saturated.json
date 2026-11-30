@@ -1,0 +1,163 @@
+{
+  "status": "published",
+  "title": "How to tell if a product is saturated",
+  "description": "Check if a product is saturated before you sell it: count advertisers, copied creatives and price drops, run a 20-minute scoring check and find a fresh angle.",
+  "answer": "A product is saturated when so many stores sell it with the same ads that buyers have seen it everywhere and price becomes the only difference. Check four things: how many advertisers run it in the Meta Ad Library, how many use identical creative, whether prices are falling, and whether search interest has flattened. Saturation applies to an offer and angle, so a fresh angle can still work.",
+  "updated": "2026-11-30",
+  "cover": {
+    "src": "/content/answers/how-to-tell-if-a-product-is-saturated-cover.webp",
+    "alt": "Illustration of one product box surrounded by many identical copies crowding the frame",
+    "width": 1376,
+    "height": 768
+  },
+  "sections": [
+    {
+      "heading": "What does product saturation mean?",
+      "paragraphs": [
+        "Saturation is the point where supply of the same offer outruns fresh demand. The product may still sell well overall, but the people who see your ad have already seen the same demo from five other stores. Each new seller pays more to reach buyers who are tired of the pitch, and the cheapest store takes the sale.",
+        "Saturation sits on a spectrum. A product can be saturated for one angle in one country and wide open for another angle or market. That is why the checks below look at ads and offers as well as the product name."
+      ]
+    },
+    {
+      "heading": "Which signals show a product is saturated?",
+      "paragraphs": [
+        "No platform publishes a saturation score. These are public signals you can read yourself, and none of them is decisive alone."
+      ],
+      "bullets": [
+        "Advertiser count: many different Pages running ads for the same item in the Meta Ad Library.",
+        "Copied creative: the same video or the same script appearing across several Pages.",
+        "Price compression: listings and ads drifting down to the same low price, or bundles and heavy discounts everywhere.",
+        "Flat or falling search interest in Google Trends after a peak.",
+        "Comments such as \"I see this ad every day\" or \"cheaper on another site\" under organic and paid videos.",
+        "Your own numbers: cost per result rising while frequency climbs on an audience that used to respond."
+      ]
+    },
+    {
+      "heading": "How to check saturation in 20 minutes",
+      "paragraphs": [
+        "Run the same routine for every candidate so the scores are comparable. It scores the five public signals; your own account numbers come later."
+      ],
+      "bullets": [
+        "Search the product name as a keyword in the Meta Ad Library, set your target country and filter to active ads.",
+        "Note the result count, then skim the first 30 ads and count distinct advertisers.",
+        "Count how many of those advertisers use the same video or the same opening line.",
+        "Note the start dates. Many ads started in the last 7 days means new sellers are still piling in.",
+        "Search the product on two marketplaces and write down the lowest three prices.",
+        "Open Google Trends for the product term over 12 months and check whether the line is rising, flat or falling.",
+        "Score each signal 0, 1 or 2 and add them up."
+      ],
+      "image": {
+        "src": "/content/answers/how-to-tell-if-a-product-is-saturated-library.webp",
+        "alt": "Meta Ad Library keyword search for posture corrector showing about 780 results, active video ads, start dates and a note that two ads use the same creative and text",
+        "width": 1440,
+        "height": 900,
+        "caption": "Meta Ad Library search for \"posture corrector\": about 780 matching ads, with copied creative across advertisers (November 2026)."
+      }
+    },
+    {
+      "heading": "Worked example: scoring a posture corrector",
+      "paragraphs": [
+        "A keyword search for \"posture corrector\" in the United States returns about 780 active ads. You skim the first 30 and find 19 distinct advertisers. Eight of them run what is clearly the same demo video, so 8 / 19 = 42% of sellers use copied creative.",
+        "Scoring, with 2 as the most saturated: advertisers 19 out of 30 ads is high, score 2. Copied creative at 42% is high, score 2. Marketplace prices cluster within 10% of each other, score 1. Google Trends is flat over 12 months, score 1. Comments are mixed, score 1. Total: 2 + 2 + 1 + 1 + 1 = 7 out of 10.",
+        "Read the score as a buyer convention. A 7 says the default demo-video angle is crowded, and the product can still sell. You need a different audience, angle or offer to compete without slashing price.",
+        "Compare a second candidate the same way. If it scores 3 out of 10, it gets the test budget first."
+      ],
+      "image": {
+        "src": "/content/answers/how-to-tell-if-a-product-is-saturated-curve.webp",
+        "alt": "Illustration of a product demand curve that rises, flattens and splits as many identical product cards crowd in at the top",
+        "width": 1376,
+        "height": 768
+      }
+    },
+    {
+      "heading": "How to spot saturation in your own ad account",
+      "paragraphs": [
+        "Public signals tell you about the market. Your own account tells you about your audience. Meta defines frequency as impressions divided by reach and says that if performance drops as frequency rises, your audience may be experiencing ad fatigue.",
+        "Worked example: in week one an ad set gets 60,000 impressions on 40,000 people, so frequency is 60,000 / 40,000 = 1.5, and cost per purchase is $22. By week four it gets 90,000 impressions on 36,000 people, so frequency is 90,000 / 36,000 = 2.5, and cost per purchase is $35. Cost rose by (35 - 22) / 22 = 59% while frequency climbed.",
+        "That pattern points to fatigue in your audience. If new creative brings the cost back down, the product still has room. If fresh angles and new audiences all land near the higher cost, the market itself is likely crowded."
+      ]
+    },
+    {
+      "heading": "Is a saturated product always a bad choice?",
+      "paragraphs": [
+        "No. A crowded product proves that demand exists and that ads can sell it. The question is whether you can stand out. You have three levers.",
+        "A new audience. A posture corrector sold to gamers or nurses speaks to a different moment than the generic office-worker demo.",
+        "A new angle. If every ad sells the before and after, try a myth-busting hook or a creator who explains why the cheap version broke.",
+        "A better offer. Bundles, a longer guarantee or faster shipping change the comparison when the product itself looks the same in every ad."
+      ]
+    },
+    {
+      "heading": "Common mistakes when judging saturation",
+      "paragraphs": [
+        "Counting results only. A big result count can include unrelated ads that mention the keyword. Fix it by counting distinct advertisers in a sample.",
+        "Treating age as saturation. Long-running ads from one brand show a durable winner. Saturation shows up when many sellers copy that winner. Fix it by looking at the spread across Pages.",
+        "Checking one market. A product crowded in the US can be quiet in Germany or Australia. Fix it by running the check per country.",
+        "Using one signal. Falling Google Trends alone can be seasonal. Fix it by scoring all five public signals and reading the total.",
+        "Never rechecking. Copycats arrive fast, so a product that scored 3 in spring can reach 7 by autumn. Fix it by logging dated scores in one sheet and rerunning the check monthly."
+      ]
+    },
+    {
+      "heading": "When to walk away and when to test",
+      "paragraphs": [
+        "Walk away when the score is high and you have no new angle, audience or offer to bring. Test when demand is proven, you can write at least two angles the market has not used, and your margin survives the going price. If the product scores low, move fast, because low saturation rarely lasts once ads start working."
+      ]
+    },
+    {
+      "heading": "How to check saturation faster",
+      "paragraphs": [
+        "ViralOwl's Ad Search ranks running Meta ads by days running and variant count and labels them Testing, Scaling or Evergreen. Its Scaling label also fires when three or more Pages in your results run the same ad copy, the copied-creative signal from this checklist."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "How many advertisers make a product saturated?",
+      "a": "No official number exists. Compare candidates with the same check. A product where most of a 30-ad sample comes from different Pages using one video is crowded."
+    },
+    {
+      "q": "Can I still sell a saturated product?",
+      "a": "Yes, if you bring a new audience, angle or offer. Selling the identical demo at the same price usually turns into a price war."
+    },
+    {
+      "q": "Does Google Trends show saturation?",
+      "a": "It shows relative search interest on a 0 to 100 scale. A flat or falling line suggests demand has stopped growing, but it says nothing about how many sellers compete."
+    },
+    {
+      "q": "How do I see how many stores sell a product?",
+      "a": "Search the product as a keyword in the Meta Ad Library and count distinct advertisers in the active results, then check marketplaces for listings."
+    },
+    {
+      "q": "How fast does a product become saturated?",
+      "a": "It varies by product and market. Watch the start dates in the Ad Library: many new advertisers starting within the same few weeks is the early sign."
+    },
+    {
+      "q": "Is saturation the same as creative fatigue?",
+      "a": "No. Creative fatigue happens when one audience tires of one ad, and new creative often fixes it. Saturation happens when the whole market has seen the same offer from many sellers."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Meta Ad Library",
+      "url": "https://www.facebook.com/ads/library/"
+    },
+    {
+      "label": "Meta Business Help: About the Meta Ad Library",
+      "url": "https://www.facebook.com/business/help/2405092116183307"
+    },
+    {
+      "label": "Google Trends Help: FAQ about Google Trends data",
+      "url": "https://support.google.com/trends/answer/4365533"
+    },
+    {
+      "label": "Meta Business Help: Frequency",
+      "url": "https://www.facebook.com/business/help/1546570362238584"
+    }
+  ],
+  "related": [
+    "glossary/winning-product",
+    "glossary/dropshipping",
+    "answers/how-to-find-trending-tiktok-products",
+    "guides/find-winning-products-with-meta-ad-library",
+    "answers/how-to-tell-how-long-a-facebook-ad-has-been-running"
+  ]
+}

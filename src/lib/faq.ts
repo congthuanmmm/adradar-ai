@@ -1,5 +1,5 @@
 export const FAQ: [string, string][] = [
-  ["Where does the ad data come from?", "Running Facebook and Instagram ads come from the public Meta Ad Library. Viral videos come from TikTok and YouTube Shorts posted in the last 7 days."],
+  ["Where does the ad data come from?", "Running Facebook and Instagram ads come from the public Meta Ad Library. Viral videos come from TikTok, YouTube Shorts, Instagram Reels and Facebook Reels posted in the last 7 days."],
   ["Do you show ad spend or ROAS?", "No. Meta does not publish spend for commercial ads, so we show the signals that are public: days running, variant count and how many Pages use the same creative."],
   ["What does the AI teardown include?", "The hook in the first 3 seconds, full transcript, scene-by-scene storyboard, pain points, objections, offer, angle, pacing and a formula you can reuse."],
   ["Is there a free plan?", "Every new account gets 3 searches and 2 AI teardowns with no card. The free tools work without an account."],

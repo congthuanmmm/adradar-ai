@@ -1,0 +1,181 @@
+{
+  "status": "published",
+  "title": "What is dropshipping?",
+  "description": "Dropshipping is a retail model where a store sells products it never stocks and a supplier ships orders direct. Learn how it works, the math, risks and rules.",
+  "answer": "Dropshipping is a retail fulfillment model where a store sells products without keeping inventory. When a customer orders, the store forwards the order to a supplier, who ships it straight to the customer. The store earns the gap between its price and the supplier's cost. It cuts upfront stock costs, but you give up control over shipping speed and product quality.",
+  "updated": "2026-11-30",
+  "cover": {
+    "src": "/content/glossary/dropshipping-cover.webp",
+    "alt": "Phone with a payments app on top of a laptop showing an online store",
+    "width": 1600,
+    "height": 1066,
+    "credit": "Photo: Julio Lopez / Pexels",
+    "creditUrl": "https://www.pexels.com/photo/mobile-payment-app-stripe-on-laptop-with-ecommerce-29502370/"
+  },
+  "sections": [
+    {
+      "heading": "How does dropshipping work?",
+      "paragraphs": [
+        "Shopify describes dropshipping as a fulfillment method where the store does not hold the products it sells. The order flow has five steps."
+      ],
+      "bullets": [
+        "A customer buys from your store at your retail price.",
+        "Your store sends the order and shipping address to the supplier.",
+        "You pay the supplier the wholesale price plus shipping.",
+        "The supplier packs and ships the order to the customer.",
+        "You handle customer service, returns and marketing."
+      ],
+      "image": {
+        "src": "/content/glossary/dropshipping-warehouse.webp",
+        "alt": "High stacks of cardboard boxes in a supplier warehouse",
+        "width": 1600,
+        "height": 1200,
+        "credit": "Photo: Ihsan Adityawarman / Pexels",
+        "creditUrl": "https://www.pexels.com/photo/stacked-boxes-in-a-warehouse-10834810/"
+      }
+    },
+    {
+      "heading": "What are the pros and cons of dropshipping?",
+      "paragraphs": [
+        "Shopify says dropshipping removes costs like warehouse storage and unsold inventory, and names the trade-off: limited control over the customer experience. You depend on the supplier for stock, packing and delivery times, and customers blame your store when something goes wrong."
+      ],
+      "bullets": [
+        "Pro: low upfront cost, since you buy each item only after it sells.",
+        "Pro: you can test many products without stock risk.",
+        "Pro: you can run the store from anywhere.",
+        "Con: thinner margins than buying in bulk.",
+        "Con: slower or less predictable shipping.",
+        "Con: little control over packaging and quality.",
+        "Con: easy for competitors to copy the same product."
+      ]
+    },
+    {
+      "heading": "Worked example: dropshipping unit economics",
+      "paragraphs": [
+        "You sell a pet hair remover at $29.99. The supplier charges $7.50 plus $4.50 shipping, so landed cost is $12. Payment fees are about $1.20. You set aside $1.30 per order for refunds and support. Variable cost = $12 + $1.20 + $1.30 = $14.50.",
+        "Margin before ads = $29.99 − $14.50 = $15.49. That is your break-even CPA. Break-even ROAS = $29.99 ÷ $15.49 = 1.94, the same as 1 ÷ the 51.6% margin.",
+        "If your Meta ads bring sales at a $12 CPA, you make $15.49 − $12 = $3.49 per order. At 300 orders a month that is $1,047 before app subscriptions and other fixed costs. If CPA drifts to $17, you lose $1.51 on each order. Raise the average order with a 2-pack, or find a cheaper supplier, before you scale."
+      ]
+    },
+    {
+      "heading": "How do dropshippers find products?",
+      "paragraphs": [
+        "Most stores that rely on paid social follow a similar loop. They spot a product in breakout short videos, check the Meta Ad Library for other stores running ads for it, open those landing pages, and test the product with 3 to 5 creatives. The winning product glossary entry covers the signals in detail."
+      ]
+    },
+    {
+      "heading": "What rules apply to dropshipping stores?",
+      "paragraphs": [
+        "You are the seller, so consumer rules apply to your store as well as to the supplier. In the US, the FTC's Mail, Internet, or Telephone Order Merchandise Rule requires a reasonable basis for any shipping time you state. If you state no time, you must ship within 30 days. Other countries have their own rules, so check each market you sell to.",
+        "If you pay creators to promote the product, the FTC's Endorsement Guides require clear disclosure of that connection."
+      ],
+      "image": {
+        "src": "/content/glossary/dropshipping-delivery.webp",
+        "alt": "Two workers loading packages into a delivery van",
+        "width": 1600,
+        "height": 1066,
+        "credit": "Photo: Tiger Lily / Pexels",
+        "creditUrl": "https://www.pexels.com/photo/men-holding-cardboard-boxes-4487484/"
+      }
+    },
+    {
+      "heading": "How to check a supplier before you launch",
+      "paragraphs": [
+        "A supplier problem shows up as refunds, chargebacks and angry comments under your ads. Check these points before you spend on traffic."
+      ],
+      "bullets": [
+        "Order a sample to your own address and time the delivery.",
+        "Check the packaging and the product against the listing photos.",
+        "Ask about stock levels and restock times.",
+        "Confirm the return process and who pays for returns.",
+        "Ask for tracking numbers that work from day one.",
+        "Keep a backup supplier for the same product.",
+        "Write the supplier's promised handling time into your notes and check it monthly."
+      ]
+    },
+    {
+      "heading": "Common dropshipping mistakes",
+      "paragraphs": [
+        "These operational mistakes hurt stores even when the product is good."
+      ],
+      "bullets": [
+        "Promising fast delivery the supplier cannot meet. Fix: state honest times and keep proof of the basis.",
+        "Using supplier photos only. Fix: shoot your own demo videos and images.",
+        "Pricing at a thin markup. Fix: price from margin math so ads can pay.",
+        "Ignoring customer service. Fix: answer within a day and handle refunds fast.",
+        "Copying a competitor's ad exactly. Fix: use the angle and make your own creative."
+      ]
+    },
+    {
+      "heading": "When does dropshipping make sense?",
+      "paragraphs": [
+        "Dropshipping suits testing. Use it to find which products and angles sell before you commit cash to stock. Once a product proves itself, many sellers move to bulk orders or a local warehouse to cut costs and speed up delivery. It suits less well products that need tight quality control, custom packaging, or delivery within a few days."
+      ]
+    },
+    {
+      "heading": "How to research dropshipping products faster",
+      "paragraphs": [
+        "ViralOwl's weekly trend pages group breakout videos from the last 7 days by category, and for the top 3 videos per category the public page counts the stores running Facebook ads for the product. Ad Search then ranks those Meta ads by days running and variants, and the AI landing page analysis breaks down a competitor's offer."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is dropshipping legal?",
+      "a": "Yes. It is a normal fulfillment method. You must still follow consumer protection, tax and advertising rules in the countries you sell to."
+    },
+    {
+      "q": "How much money do I need to start dropshipping?",
+      "a": "You avoid inventory costs, but you still pay for a store, apps, samples and ad tests. Budget enough ad spend to test several creatives per product."
+    },
+    {
+      "q": "Is dropshipping still profitable?",
+      "a": "It can be, when margins cover ad costs and the creative is strong. Run the unit economics for each product."
+    },
+    {
+      "q": "Who handles returns in dropshipping?",
+      "a": "You do, from the customer's point of view. Agree on the process with your supplier before you launch."
+    },
+    {
+      "q": "Can I dropship from more than one supplier?",
+      "a": "Yes. Many stores keep a backup supplier for each product, so a stock shortage does not stop sales. Orders with items from two suppliers may arrive in separate packages, so tell customers."
+    },
+    {
+      "q": "What is the difference between dropshipping and print on demand?",
+      "a": "Print on demand is a type of dropshipping where the supplier prints your design on each item after an order."
+    },
+    {
+      "q": "How long does dropshipping delivery take?",
+      "a": "It depends on the supplier and route. Order a sample to measure it, then state that time honestly on your product page and in order emails."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Shopify: What is dropshipping?",
+      "url": "https://www.shopify.com/blog/what-is-dropshipping"
+    },
+    {
+      "label": "FTC: Business guide to the Mail, Internet, or Telephone Order Merchandise Rule",
+      "url": "https://www.ftc.gov/business-guidance/resources/business-guide-ftcs-mail-internet-or-telephone-order-merchandise-rule"
+    },
+    {
+      "label": "FTC: Endorsement Guides, what people are asking",
+      "url": "https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking"
+    },
+    {
+      "label": "Meta Ad Library",
+      "url": "https://www.facebook.com/ads/library/"
+    },
+    {
+      "label": "ViralOwl video trends",
+      "url": "https://viralowl.app/trends"
+    }
+  ],
+  "related": [
+    "glossary/winning-product",
+    "glossary/roas",
+    "glossary/cpa",
+    "answers/how-to-find-trending-tiktok-products",
+    "guides/find-winning-products-with-meta-ad-library"
+  ]
+}

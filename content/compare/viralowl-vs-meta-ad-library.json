@@ -1,0 +1,231 @@
+{
+  "status": "published",
+  "title": "ViralOwl vs Meta Ad Library: when is a free tool enough?",
+  "description": "ViralOwl as a Meta Ad Library alternative: what the free Ad Library shows, what it leaves out, and when ranking, viral video search and AI briefs save time.",
+  "answer": "The Meta Ad Library is free and shows every active ad running across Meta technologies, with start dates and how many ads share a creative. It shows each ad's start date but no days-running count, and no spend for commercial ads. ViralOwl reads the same public data, ranks ads by days running and variants, adds TikTok and 7-day viral short videos, and turns a video into a brief.",
+  "updated": "2026-11-30",
+  "cover": {
+    "src": "/content/compare/viralowl-vs-meta-ad-library-cover.webp",
+    "alt": "Illustration of library shelves filled with glowing ad cards instead of books, with a laptop on a reading table",
+    "width": 1376,
+    "height": 768
+  },
+  "sections": [
+    {
+      "heading": "What does the Meta Ad Library show?",
+      "paragraphs": [
+        "Meta describes the Ad Library as a transparency hub that contains all active ads shown across Meta technologies, plus active branded content on Facebook and Instagram with a paid partnership label. Anyone can view and search it at facebook.com/ads/library, and it costs nothing. You can search any term, name or Page and filter by country, ad category and active status.",
+        "Each result card shows the Library ID, the date the ad started running, icons for the Meta platforms it runs on, and notes such as \"2 ads use this creative and text\" or \"This ad has multiple versions\". You can open the ad details and click through to the landing page.",
+        "Ads about social issues, elections or politics get more detail: who paid for them, a spending range, reach across demographics, and inactive ads too, stored for 7 years. Ads that deliver to the United Kingdom, the EU and associated territories also get extra transparency information. For ordinary commercial ads elsewhere, there is no spend figure."
+      ],
+      "image": {
+        "src": "/content/compare/viralowl-vs-meta-ad-library-search.webp",
+        "alt": "Meta Ad Library keyword search for posture corrector in the United States, showing about 920 results with start dates and a note that 2 ads use the same creative",
+        "width": 1440,
+        "height": 1000,
+        "caption": "Meta Ad Library search, free and with no login, captured November 30, 2026."
+      }
+    },
+    {
+      "heading": "What does each option cost?",
+      "paragraphs": [
+        "The Meta Ad Library is free. You can search without logging in, though Meta says you must log in to Facebook and accept its terms to download searches, and age-restricted creative such as alcohol ads is hidden from people who are not logged in. The Ad Library API is also free to apply for, but Meta scopes it to ads about social issues, elections or politics and to ads delivered in the EU and associated territories.",
+        "ViralOwl's trial gives 3 searches and 2 AI teardowns with no card, and Starter ($29 a month), Pro ($59) and Agency ($149) are listed behind a waitlist. Brand Ads Lookup, which reads a brand's active Meta ads and labels them, is free once a day without an account."
+      ]
+    },
+    {
+      "heading": "How to find winning ads in the free Ad Library, step by step",
+      "bullets": [
+        "Set the country you sell in and choose All ads, then search your product keyword, such as \"posture corrector\".",
+        "Keep Active status on Active ads. Meta's Help Center says that outside political and issue ads, you can search active ads only.",
+        "Scan the \"Started running on\" date of each card. Buyers treat 30 days or more as a sign an ad pays for itself, because advertisers switch off losers.",
+        "Look for \"N ads use this creative and text\" and \"multiple versions\". Five or more versions of one idea suggest the advertiser is scaling it.",
+        "Search the advertiser's name to open its Page view and count how many ads it runs in total.",
+        "Open the landing page of your top three ads and write down the price, offer and guarantee.",
+        "Save the ad links in a spreadsheet with the date you checked, since the cards disappear when an ad stops."
+      ]
+    },
+    {
+      "heading": "The time cost, worked out",
+      "paragraphs": [
+        "The free Ad Library shows a start date on each card but not how long the ad has run, so you work out each ad's age yourself. Say a keyword returns 920 results, as \"posture corrector\" did in the United States on November 30, 2026. If you check 60 cards at about 10 seconds each, that is 10 minutes per keyword, before you open any landing page.",
+        "Over a month, five keywords a week at 10 minutes each adds up to 10 × 5 × 4 = 200 minutes, over three hours, before any landing page review. If a tool cuts the scan to 2 minutes per keyword, you get back 160 minutes a month. Put your own hourly rate on that time and compare it with the tool's price.",
+        "ViralOwl's Ad Search does the scan for you. It returns the active ads for a keyword with days running, variant count and Pages running on every card, and lists the longest runners first. Its labels follow fixed rules. Scaling means 5 or more variants, 3 or more Pages on the same copy, or 14+ days with at least 2 variants. Evergreen is 60+ days, and Testing is 7 days or less with 2 variants or fewer. You can check each label against the Ad Library card.",
+        "If your research is one brand or one keyword a month, the free Ad Library is enough. The tool pays off when you repeat the same checks every week across many keywords and competitors."
+      ]
+    },
+    {
+      "heading": "Where the Meta Ad Library is stronger",
+      "bullets": [
+        "It is free and official, and Meta says it contains all active ads shown across Meta technologies.",
+        "Political, issue and election ads: spend ranges, reach, who paid and 7 years of inactive ads. ViralOwl does not cover this category.",
+        "EU and UK transparency: extra data on ads delivered there, and API access for ads delivered in the EU.",
+        "No search quota: Meta lists none. ViralOwl's trial stops at 3 searches.",
+        "Branded content: active paid partnership posts on Facebook and Instagram."
+      ]
+    },
+    {
+      "heading": "Where ViralOwl is stronger",
+      "bullets": [
+        "Ranking: the longest-running ads come first, with variants and Pages running on each card.",
+        "Beyond Meta: TikTok Creative Center top ads, and Viral Finder for TikTok, YouTube Shorts, Instagram Reels and Facebook Reels from the last 7 days, by views per day.",
+        "Competitor alerts: the Watchlist checks up to 3 brands every week and flags bursts of new ads and ads that pass 30 days, so you do not have to remember to search.",
+        "Saved after the ad stops: ViralOwl backs up the media so a teardown still works when the ad is gone from the Library.",
+        "Creative output: AI Teardown explains the hook, storyboard, offer and angle, and Generate brief turns it into a script."
+      ],
+      "image": {
+        "src": "/content/answers/how-to-find-winning-facebook-ads-watchlist.webp",
+        "alt": "ViralOwl competitor watchlist tracking a brand's 15 active Meta ads with days running for each creative",
+        "width": 1000,
+        "height": 480,
+        "caption": "ViralOwl Watchlist: active ads per tracked brand, with days running on each creative."
+      }
+    },
+    {
+      "heading": "Common mistakes with the Ad Library",
+      "bullets": [
+        "Expecting spend data on commercial ads. Meta publishes spend only for social issue, election and political ads. Any spend figure for a product ad is a third-party estimate.",
+        "Reading the result count as demand. A keyword match includes ads that mention the word in passing. Open the cards and count the ones that sell your product.",
+        "Forgetting the country filter. An ad that runs in the US may not run in the UK, and EU results carry extra data that US results do not.",
+        "Losing your research. When an advertiser turns an ad off, its card leaves the active results. Save links or download searches while logged in."
+      ],
+      "image": {
+        "src": "/content/compare/viralowl-vs-meta-ad-library-seller.webp",
+        "alt": "An online store owner working on a laptop surrounded by shipping boxes",
+        "width": 1600,
+        "height": 1068,
+        "credit": "Photo: Kampus Production / Pexels",
+        "creditUrl": "https://www.pexels.com/photo/business-woman-using-a-gray-laptop-7857551/"
+      }
+    },
+    {
+      "heading": "Which one should you use?",
+      "paragraphs": [
+        "Use the free Meta Ad Library if you check a few competitors now and then, research political or issue ads, or need EU transparency data. Learn the step-by-step check above and you will spot long-running ads without paying for anything.",
+        "Use ViralOwl when the same checks eat hours every week, when you also need TikTok and short-video research, or when your editors need briefs from the ads you find. Start with a free Brand Ads Lookup on your top competitor, then compare its labels with the Ad Library cards yourself."
+      ]
+    }
+  ],
+  "table": {
+    "columns": [
+      "",
+      "ViralOwl",
+      "Meta Ad Library"
+    ],
+    "rows": [
+      [
+        "Price (as of 2026-11-30)",
+        "Free trial: 3 searches, 2 AI teardowns. Paid plans from $29/mo, waitlist only",
+        "Free"
+      ],
+      [
+        "Login",
+        "Account for search; Brand Ads Lookup works without one",
+        "Search without login; login to download results"
+      ],
+      [
+        "Active Meta ads",
+        "Yes, from the Ad Library, with days running, variants and Pages running",
+        "All active ads across Meta technologies"
+      ],
+      [
+        "Days running on each card",
+        "Yes, longest runners first",
+        "Start date only"
+      ],
+      [
+        "Spend",
+        "Not shown",
+        "Ranges for social issue, election and political ads only"
+      ],
+      [
+        "Inactive ads",
+        "Media backed up for saved teardowns",
+        "Political ads for 7 years; extra data for EU and UK ads"
+      ],
+      [
+        "TikTok and short video",
+        "TikTok Creative Center top ads; TikTok, Shorts and Reels from the last 7 days",
+        "Not covered"
+      ],
+      [
+        "Competitor tracking",
+        "Watchlist: up to 3 brands, weekly alerts",
+        "Manual Page searches"
+      ],
+      [
+        "AI analysis and briefs",
+        "AI Teardown, Creative Brief, Multi-Video Pattern",
+        "None"
+      ],
+      [
+        "API",
+        "REST API and MCP",
+        "Ad Library API for political and EU-delivered ads"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Is the Meta Ad Library free?",
+      "a": "Yes. Anyone can view and search the Meta Ad Library at facebook.com/ads/library at no cost. Downloading search results requires a Facebook login."
+    },
+    {
+      "q": "Can I see how much a competitor spends on Facebook ads?",
+      "a": "Only for ads about social issues, elections or politics, where Meta shows a spending range. For other ads Meta publishes no spend, so use run time, variants and Pages running as signals instead."
+    },
+    {
+      "q": "Does the Ad Library show ads that have stopped?",
+      "a": "For most commercial ads, no: you can search active ads. Political and issue ads stay for 7 years, and ads delivered to the EU and UK carry extra transparency data."
+    },
+    {
+      "q": "Where does ViralOwl get its Meta ads?",
+      "a": "From the public Meta Ad Library. ViralOwl adds days running, variant count, Pages running and Testing, Scaling or Evergreen labels on top of that data."
+    },
+    {
+      "q": "Is there an Ad Library API for commercial ads?",
+      "a": "Meta's Business Help Center describes the Ad Library API as covering ads about social issues, elections or politics and ads that deliver to the EU and associated territories."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Meta Ad Library",
+      "url": "https://www.facebook.com/ads/library/"
+    },
+    {
+      "label": "Facebook Help Center: What is the Meta Ad Library?",
+      "url": "https://www.facebook.com/help/259468828226154"
+    },
+    {
+      "label": "Meta Business Help Center: About the Meta Ad Library",
+      "url": "https://www.facebook.com/business/help/2405092116183307"
+    },
+    {
+      "label": "TikTok Creative Center Top Ads",
+      "url": "https://ads.tiktok.com/business/creativecenter/inspiration/topads/pc/en"
+    },
+    {
+      "label": "ViralOwl pricing",
+      "url": "https://viralowl.app/pricing"
+    },
+    {
+      "label": "ViralOwl Brand Ads Lookup",
+      "url": "https://viralowl.app/free-tools/brand-ads-lookup"
+    },
+    {
+      "label": "ViralOwl Watchlist",
+      "url": "https://viralowl.app/features/watchlist"
+    },
+    {
+      "label": "ViralOwl Ad Search",
+      "url": "https://viralowl.app/features/ad-search"
+    }
+  ],
+  "related": [
+    "glossary/meta-ad-library",
+    "answers/how-to-see-competitors-facebook-ads",
+    "answers/how-to-tell-how-long-a-facebook-ad-has-been-running",
+    "answers/how-to-find-winning-facebook-ads",
+    "guides/find-winning-products-with-meta-ad-library"
+  ]
+}

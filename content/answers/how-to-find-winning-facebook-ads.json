@@ -1,0 +1,196 @@
+{
+  "status": "published",
+  "title": "How to find winning Facebook ads",
+  "description": "Find winning Facebook ads in the Meta Ad Library by reading days running, variant count and Pages running. A step-by-step workflow, rules of thumb and mistakes.",
+  "answer": "To find winning Facebook ads, search the Meta Ad Library for your product, niche or competitor and look for ads that have run for weeks with several versions. Advertisers tend to switch off ads that lose money, so a long run time plus multiple variants is the strongest public signal of a winner. Meta does not publish spend or sales for commercial ads, so confirm what you find with your own tests.",
+  "updated": "2026-11-30",
+  "cover": {
+    "src": "/content/answers/how-to-find-winning-facebook-ads-cover.webp",
+    "alt": "Illustration of a grid of social ad cards where a few long-running ads glow brighter than the rest",
+    "width": 1376,
+    "height": 768
+  },
+  "sections": [
+    {
+      "heading": "What counts as a winning Facebook ad?",
+      "paragraphs": [
+        "A winning ad makes the advertiser more money than it costs. You can't see that number for another brand, so you read the signals Meta makes public.",
+        "The Meta Ad Library contains all active ads shown across Meta technologies, including Facebook and Instagram. Each ad card shows the date the ad started running, the platforms it runs on and a note when the ad has multiple versions. Meta shows spend and reach ranges only for ads about social issues, elections or politics, and adds extra transparency details for ads delivered in the EU and UK."
+      ]
+    },
+    {
+      "heading": "Which signals show a Facebook ad is working?",
+      "paragraphs": [
+        "Read three signals together, because any one of them alone can mislead you.",
+        "Treat these cutoffs as rules of thumb. Meta publishes no thresholds, and ViralOwl uses these numbers for its Testing, Scaling and Evergreen labels."
+      ],
+      "bullets": [
+        "Days running: an ad 7 days old or younger is usually still a test. At 14 days or more with two or more versions, the advertiser is likely scaling it. Past 60 days, treat it as an evergreen winner.",
+        "Variant count: brands duplicate a winning ad into new sizes, captions and hooks. Five or more versions of the same ad is a strong scaling signal.",
+        "Pages running the same creative: if three or more Pages run the same ad copy, several stores are pushing the same product."
+      ]
+    },
+    {
+      "heading": "How to search the Meta Ad Library, step by step",
+      "paragraphs": [
+        "Meta adds a new ad to the Library within 24 hours of its first impression, so an ad that launched today may not appear until tomorrow."
+      ],
+      "bullets": [
+        "Open facebook.com/ads/library, pick the country you sell in and set the ad category to All ads.",
+        "Search a product name, a problem phrase your buyers use, or a competitor's name. Meta returns ads that contain your term plus ads from Pages whose name contains it, so a search for one advertiser gives you a tighter list than a broad keyword.",
+        "Filter to active ads and, if you make video creative, to videos.",
+        "On each card, subtract the \"Started running on\" date from today to get days running. Open \"This ad has multiple versions\" to count variants.",
+        "Click through to the landing page. Write down the price, offer, guarantee and any bundle.",
+        "Save the Library ID of each strong ad so you can find it again next week and see if it is still running."
+      ],
+      "image": {
+        "src": "/content/answers/how-to-find-winning-facebook-ads-library.webp",
+        "alt": "Meta Ad Library search for dog collar filtered to active video ads in the United States, showing each ad's start date and platforms",
+        "width": 1425,
+        "height": 900,
+        "caption": "Meta Ad Library: keyword search, filtered to active video ads. Each card shows the date the ad started running."
+      }
+    },
+    {
+      "heading": "Worked example: reading five ad cards",
+      "paragraphs": [
+        "Say you search \"posture corrector\" in the United States and get these five active ads.",
+        "Start your teardowns with B, D and E, because each shows a different scaling signal. Use C as a reference for price and offer, and recheck A in a week."
+      ],
+      "bullets": [
+        "Ad A: 4 days running, 1 version, 1 Page. A test. Save the Library ID and look again next week.",
+        "Ad B: 21 days running, 3 versions. Past 14 days with two or more versions, so the advertiser is likely scaling it.",
+        "Ad C: 95 days running, 1 version, 1 Page. Evergreen by age, though a single version could be a cheap retargeting ad. Check whether the same Page runs other ads for the product.",
+        "Ad D: 9 days running, 6 versions. Young, but five or more versions is a strong scaling signal on its own.",
+        "Ad E: 12 days running, 1 version, and the same copy on 4 Pages. Several stores are pushing this product, so look at the shared offer."
+      ]
+    },
+    {
+      "heading": "Check the funnel and the demand behind the ad",
+      "paragraphs": [
+        "A long-running ad suggests the funnel converts, and the landing page shows you how. Compare the price, discount framing, reviews and guarantee against the top three ads for the same product.",
+        "Then check organic demand. Search the product on TikTok, YouTube Shorts and Instagram Reels and look at videos posted in the last 7 days. Divide views by days since posting: a 2-day-old video with 200K views (100K a day) beats a year-old video with 2M (about 5K a day). Paid ads that keep running plus fresh organic videos point to demand you can sell into."
+      ]
+    },
+    {
+      "heading": "How to turn a winning ad into your own test",
+      "paragraphs": [
+        "Rebuild the winner's structure with your own footage, then launch your versions so Meta's learning phase resets only once."
+      ],
+      "bullets": [
+        "Write down the winner's angle, hook and offer in one line each.",
+        "Write 3 to 5 hooks for your product on the same angle and shoot your own footage.",
+        "Launch all variants on the same day. Meta counts adding a new ad to an ad set as a significant edit that restarts the learning phase.",
+        "Keep the ad count low. Meta says that when you run too many ads at once, each delivers less often and fewer exit learning. It suggests fewer ads per ad set, with up to 10 creative assets in one ad.",
+        "Judge after learning ends, which usually takes about 50 results in the week after the last significant edit. Meta warns that results during learning are less stable.",
+        "Refresh when Ads Manager shows Creative fatigue, which Meta flags when cost per result reaches twice that of your past ads."
+      ],
+      "image": {
+        "src": "/content/answers/how-to-find-winning-facebook-ads-teardown.webp",
+        "alt": "ViralOwl AI teardown of a viral glow-in-the-dark pajama video with a replicable formula, the 3-second hook and a storyboard",
+        "width": 1135,
+        "height": 630,
+        "caption": "A teardown gives you the formula to adapt: hook, storyboard and the reason each shot is there."
+      }
+    },
+    {
+      "heading": "How to track a competitor's ads over time",
+      "paragraphs": [
+        "The Library shows only ads running today, so it cannot tell you what a competitor switched off or when it launched a batch. Check the same advertisers each week and log what changed.",
+        "Three changes matter. A cluster of new ads in one week usually means a new offer, product or angle. An ad that passes 30 days running is worth a teardown. An ad that disappears was likely switched off, so move it out of your active swipe file and keep the notes."
+      ],
+      "image": {
+        "src": "/content/answers/how-to-find-winning-facebook-ads-watchlist.webp",
+        "alt": "ViralOwl competitor watchlist tracking a brand's 15 active Meta ads with days running for each creative",
+        "width": 1000,
+        "height": 480,
+        "caption": "ViralOwl Watchlist: active ads per tracked brand, with days running on each creative."
+      }
+    },
+    {
+      "heading": "Mistakes that waste research time",
+      "bullets": [
+        "Judging by likes and comments. Paid reach brings engagement, so a big number can mean a big budget. Run time and variant count are harder to fake.",
+        "Trusting one long-running ad. Retargeting and brand ads can run for months on a small budget. Look for long run time together with many variants or many Pages.",
+        "Copying the video frame for frame. Viewers who saw the original will scroll past, and you skip the step that teaches you why the ad worked.",
+        "Ignoring the country filter. An ad that wins in the US may not run in your market at all.",
+        "Browsing logged out. Meta hides age-restricted creative, such as alcohol or gambling ads, from logged-out visitors. Log in before you research those niches."
+      ],
+      "image": {
+        "src": "/content/answers/how-to-find-winning-facebook-ads-research.webp",
+        "alt": "A marketer reviewing social media ads on a laptop",
+        "width": 1600,
+        "height": 1066,
+        "credit": "Photo: Darlene Alderson / Pexels",
+        "creditUrl": "https://www.pexels.com/photo/close-up-shot-of-a-person-using-a-laptop-7970817/"
+      }
+    },
+    {
+      "heading": "How to speed this up with ViralOwl",
+      "paragraphs": [
+        "ViralOwl Ad Search pulls running ads from the Meta Ad Library and shows days running and variant count on each card, plus a Pages count when more than one Page runs the same copy. Each card carries a Testing, Scaling or Evergreen label. ViralOwl shows no spend numbers, because Meta does not publish them for commercial ads.",
+        "From a result you can open AI Landing Page Analysis, run an AI Teardown of the video or save the ad to a swipe board. The Watchlist checks up to three competitors each week and alerts you when they launch three or more new ads since the last check or keep an ad running past 30 days. The free Brand Ads Lookup shows a brand's running Meta ads by domain or Facebook Page, one lookup a day, with no account."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can you see how much a competitor spends on Facebook ads?",
+      "a": "No. The Meta Ad Library shows spend ranges only for ads about social issues, elections or politics. Any tool that shows spend for a commercial ad is giving you an estimate."
+    },
+    {
+      "q": "How long should an ad run before you call it a winner?",
+      "a": "As a rule of thumb, 14 days or more with two or more versions suggests the advertiser is scaling it, 30 days is a strong signal, and 60 days or more marks an evergreen ad. Check variants and Pages running too, since retargeting ads can run for months on small budgets."
+    },
+    {
+      "q": "Do I need a Facebook account to use the Ad Library?",
+      "a": "No. Meta says anyone can explore the Ad Library with or without an account. You need to log in to download search results or report an ad, and Meta hides some age-restricted creative, such as alcohol or gambling ads, from people who are not logged in."
+    },
+    {
+      "q": "Can I see ads that stopped running?",
+      "a": "For most commercial ads, no. The Library shows active ads only. Meta keeps inactive ads about social issues, elections or politics for seven years, and keeps ads that ran in the EU or UK for one year (UK ads from July 1, 2025 onward)."
+    },
+    {
+      "q": "Does the Meta Ad Library include Instagram ads?",
+      "a": "Yes. The Library holds every active ad shown across Meta technologies, Instagram included. It also lists active, public branded content with a paid partnership label on Facebook and Instagram."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Meta Ad Library (scope, 24-hour listing, FAQ)",
+      "url": "https://www.facebook.com/ads/library/"
+    },
+    {
+      "label": "Facebook Help Center: What is the Meta Ad Library and how do I search it?",
+      "url": "https://www.facebook.com/help/259468828226154"
+    },
+    {
+      "label": "Meta Business Help Center: About the Meta Ad Library",
+      "url": "https://www.facebook.com/business/help/2405092116183307"
+    },
+    {
+      "label": "Meta for Developers: Archived Ad reference (ad_delivery_start_time)",
+      "url": "https://developers.facebook.com/docs/graph-api/reference/archived-ad/"
+    },
+    {
+      "label": "Meta Business Help Center: About the learning phase",
+      "url": "https://www.facebook.com/business/help/112167992830700"
+    },
+    {
+      "label": "Meta Business Help Center: Significant edits and learning phase",
+      "url": "https://www.facebook.com/business/help/316478108955072"
+    },
+    {
+      "label": "Meta Business Help Center: About managing ad volume",
+      "url": "https://www.facebook.com/business/help/2720085414702598"
+    },
+    {
+      "label": "Meta Business Help Center: About creative fatigue recommendations",
+      "url": "https://www.facebook.com/business/help/1346816142327858"
+    }
+  ],
+  "related": [
+    "glossary/hook",
+    "compare/viralowl-vs-minea"
+  ]
+}

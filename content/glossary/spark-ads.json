@@ -1,0 +1,174 @@
+{
+  "status": "published",
+  "title": "What are TikTok Spark Ads?",
+  "description": "Spark Ads are TikTok ads that run on organic posts, yours or a creator's, so views, likes and follows stay on the post. See how they work and when to use them.",
+  "answer": "TikTok Spark Ads are a native ad format that promotes existing organic TikTok posts, either from your own account or from creators who authorize you. The ad keeps the original handle, caption and sound, and TikTok attributes the views, likes, comments, shares and follows from the promotion to the original post. Brands use them to put paid reach behind content that already looks native.",
+  "updated": "2026-11-30",
+  "cover": {
+    "src": "/content/glossary/spark-ads-cover.webp",
+    "alt": "Creator filming a vlog on a smartphone with a ring light",
+    "width": 1600,
+    "height": 1066,
+    "credit": "Photo: Liza Summer / Pexels",
+    "creditUrl": "https://www.pexels.com/photo/faceless-lady-filming-video-on-mobile-while-demonstrating-dress-6347621/"
+  },
+  "sections": [
+    {
+      "heading": "How do Spark Ads work?",
+      "paragraphs": [
+        "A regular TikTok in-feed ad is a video you upload to Ads Manager. A Spark Ad uses a post that already exists on TikTok. TikTok's help center says Spark Ads let you publish ads using your own account's posts, or posts made by other creators with their authorization.",
+        "Because the ad is the post, the engagement lands on that post. TikTok says all Spark Ads post engagement is attributed to the original organic post, which TikTok lists as a benefit: lasting impact after the campaign ends."
+      ],
+      "image": {
+        "src": "/content/glossary/spark-ads-tiktok.webp",
+        "alt": "TikTok Business Help Center article About Spark Ads describing using your own and creators' organic posts as ads",
+        "width": 1440,
+        "height": 1000,
+        "caption": "TikTok's help article defines Spark Ads as ads that use organic posts, with engagement credited to the original post."
+      }
+    },
+    {
+      "heading": "How to get a creator's post authorized",
+      "paragraphs": [
+        "TikTok's help pages list post authorization as a Spark Ads feature, with a customizable authorization code duration. The usual flow:"
+      ],
+      "bullets": [
+        "Agree on terms with the creator: which post, how long you can promote it, and payment.",
+        "The creator generates an authorization code for that post in the TikTok app and sets the duration.",
+        "The creator sends you the code.",
+        "You add the code in TikTok Ads Manager to link the post.",
+        "You build the ad and add your call to action and destination."
+      ]
+    },
+    {
+      "heading": "Why use Spark Ads instead of regular in-feed ads?",
+      "paragraphs": [
+        "A Spark Ad shows the post's handle, caption and engagement counts, so it reads like any other post in the feed. TikTok's creative best practices recommend featuring people such as creators, employees or customers, and a creator's own post already does that.",
+        "Buyer convention: many advertisers report better engagement from Spark Ads than from the same video uploaded as a standard ad. TikTok does not publish that comparison, so test both in your account."
+      ],
+      "image": {
+        "src": "/content/glossary/spark-ads-creator.webp",
+        "alt": "Creator adjusting a smartphone and ring light before recording",
+        "width": 1600,
+        "height": 1066,
+        "credit": "Photo: Sasha  Kim / Pexels",
+        "creditUrl": "https://www.pexels.com/photo/woman-holding-black-smartphone-beside-ring-light-9413649/"
+      }
+    },
+    {
+      "heading": "Worked example: comparing a Spark Ad and a standard ad",
+      "paragraphs": [
+        "Say you run the same creator video two ways for 7 days at $70 a day each, so each spends $70 × 7 = $490.",
+        "The Spark Ad gets 98,000 impressions, 1,470 destination clicks and 41 purchases. The standard ad gets 105,000 impressions, 1,260 destination clicks and 30 purchases.",
+        "Destination click rate: 1,470 ÷ 98,000 = 1.5% for Spark, 1,260 ÷ 105,000 = 1.2% for standard. Cost per conversion: $490 ÷ 41 = $11.95 for Spark, $490 ÷ 30 = $16.33 for standard. In this test the Spark Ad wins by $4.38 per purchase, and the creator's post keeps the extra engagement. Your numbers will differ, which is why you run the comparison."
+      ]
+    },
+    {
+      "heading": "How to check a post before running it as a Spark Ad",
+      "paragraphs": [
+        "Once a post runs as an ad, everything on it runs too: caption, sound and comments. Check each part before you link it."
+      ],
+      "bullets": [
+        "Watch the first 3 seconds. TikTok recommends introducing your proposition in the first 3 seconds and landing the hook within 6.",
+        "Check the caption. For another creator's post, TikTok says the display name and text come from the post and cannot be edited in Ads Manager, so ask the creator to fix the caption first.",
+        "Check the sound. Confirm with the creator that the audio is cleared for paid use.",
+        "Read the comments. Negative threads stay visible on the ad.",
+        "Confirm the authorization length covers your whole test.",
+        "Make sure the creator discloses the paid relationship, in line with FTC rules in the US."
+      ]
+    },
+    {
+      "heading": "Common Spark Ads mistakes",
+      "paragraphs": [
+        "Most Spark Ads problems come from the agreement with the creator or from picking the wrong post."
+      ],
+      "bullets": [
+        "Asking for a short authorization window. Fix: agree on a duration that covers testing and scaling.",
+        "Boosting a post with no clear hook. Fix: pick posts that already hold attention organically.",
+        "Forgetting the disclosure. Fix: agree on paid partnership labels and captions with the creator.",
+        "Running only one creator's posts. Fix: test 3 to 5 posts from different creators, matching TikTok's guidance on creatives per ad group."
+      ]
+    },
+    {
+      "heading": "How to measure a Spark Ad",
+      "paragraphs": [
+        "Read Spark Ads with the same TikTok metrics as any ad: impressions, destination clicks, conversions and cost per conversion. Add the video metrics TikTok reports, such as 2-second and 6-second views, to see whether the post holds attention with paid traffic. Organic engagement counts on the post mix with paid ones, so judge performance from Ads Manager."
+      ]
+    },
+    {
+      "heading": "When to use Spark Ads vs standard ads",
+      "paragraphs": [
+        "Use Spark Ads when a post already has organic traction, when a creator's handle adds trust, or when you want paid engagement to build an account. Use standard in-feed ads when you need to edit the video heavily, test many cuts quickly, or run footage that does not live on any TikTok account."
+      ]
+    },
+    {
+      "heading": "How to find posts worth sparking",
+      "paragraphs": [
+        "Start with posts already gaining views fast. ViralOwl's Viral Finder lists TikTok and other short videos from the last 7 days ranked by views per day, and the free Hook Analyzer scores the first 3 seconds of a public TikTok link. Shortlist creators whose posts hold attention, then reach out for authorization."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can I use any creator's TikTok as a Spark Ad?",
+      "a": "Only with the creator's authorization. TikTok requires it for posts from accounts you do not own."
+    },
+    {
+      "q": "Do Spark Ads add followers to the creator?",
+      "a": "TikTok attributes engagement from the promotion, including follows, to the original organic post and its account."
+    },
+    {
+      "q": "Can I edit a Spark Ad's video?",
+      "a": "No. The ad uses the existing post. TikTok lists text edits as a Spark Ads feature, but the display name and text of another creator's post cannot be edited during ad creation. For a different cut, the creator has to publish a new post."
+    },
+    {
+      "q": "Are Spark Ads only for TikTok?",
+      "a": "Yes, Spark Ads are a TikTok format. Other platforms have their own ways to boost creator content."
+    },
+    {
+      "q": "Do Spark Ads need a disclosure?",
+      "a": "If the creator is paid or has another material connection, the FTC expects a clear disclosure in the US."
+    },
+    {
+      "q": "What happens when the authorization expires?",
+      "a": "The code covers the duration the creator set. Plan renewals before it ends if the ad is still running, and agree on that in your creator terms."
+    },
+    {
+      "q": "Can I run Spark Ads from my own brand account?",
+      "a": "Yes. TikTok lists publishing ads from your own account's posts as one of the two Spark Ads options."
+    },
+    {
+      "q": "Do Spark Ads work for small brands?",
+      "a": "Yes. The format fits any account with organic posts. Small brands often start by sparking their best-performing organic post or a creator's review."
+    }
+  ],
+  "sources": [
+    {
+      "label": "TikTok Ads: About Spark Ads",
+      "url": "https://ads.tiktok.com/resources/help/article/spark-ads"
+    },
+    {
+      "label": "TikTok Ads: Creative best practices for performance ads",
+      "url": "https://ads.tiktok.com/resources/help/article/creative-best-practices"
+    },
+    {
+      "label": "TikTok Ads: Basic data metrics",
+      "url": "https://ads.tiktok.com/resources/help/article/basic-data?lang=en"
+    },
+    {
+      "label": "FTC: Endorsement Guides, what people are asking",
+      "url": "https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking"
+    },
+    {
+      "label": "ViralOwl Hook Analyzer",
+      "url": "https://viralowl.app/free-tools/hook-analyzer"
+    }
+  ],
+  "related": [
+    "glossary/ugc",
+    "glossary/hook",
+    "answers/how-to-use-tiktok-creative-center",
+    "answers/what-makes-a-ugc-ad-convert",
+    "guides/ugc-ad-brief-for-creators"
+  ]
+}

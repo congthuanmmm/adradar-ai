@@ -1,0 +1,208 @@
+{
+  "status": "published",
+  "title": "How to scale winning ads with new hooks: a hook-swap playbook",
+  "description": "Scale a winning video ad by swapping its first 3 seconds: confirm the winner, diagnose fatigue, write five hook types and launch without breaking the original.",
+  "answer": "To scale a winning ad with new hooks, keep the body that already converts and replace only the first 3 seconds. Confirm the winner first, check whether hook rate or cost per result is slipping, write 3 to 5 hooks of different types, cut each onto the same body and launch them as new ads so your stable ad set keeps delivering.",
+  "updated": "2026-11-30",
+  "cover": {
+    "src": "/content/guides/scale-winning-ads-with-new-hooks-cover.webp",
+    "alt": "One long filmstrip branching into five new filmstrips, each starting with a different opening frame",
+    "width": 1376,
+    "height": 768
+  },
+  "sections": [
+    {
+      "heading": "What a hook swap is",
+      "paragraphs": [
+        "A hook swap is a new version of a proven ad where only the opening changes. The opening is the first 1 to 3 seconds: the first frame, the first spoken line and the first on-screen text. Everything after it, the demo, the proof and the call to action, stays exactly the same.",
+        "It works as a scaling tool because it isolates one variable. If the new version wins, the hook made the difference. If it loses, you still have the original. It also costs far less than a new concept: one editor, a few new clips and an afternoon.",
+        "This guide covers iterating on an ad that already wins. To learn how to write hooks from scratch, read the guide on writing scroll-stopping hooks first."
+      ]
+    },
+    {
+      "heading": "Why proven ads need new hooks",
+      "paragraphs": [
+        "Meta describes creative fatigue as what happens when an audience has seen the same creative too many times. People engage less, and cost per result can rise. Ads Manager can show a Creative limited or Creative fatigue status in the Delivery column, and Meta counts recent exposures of the same image or video across your campaigns.",
+        "A new hook gives the same audience a new first impression. Viewers who scrolled past the old opening never reached the body that converts. A different opening gives that body another chance with them."
+      ]
+    },
+    {
+      "heading": "Step 1: Confirm the ad is a winner",
+      "paragraphs": [
+        "Only swap hooks on ads with enough data to trust. Use this check before you spend editing time:"
+      ],
+      "bullets": [
+        "Cost per result at or below your target for at least 7 days.",
+        "Enough results to read. Meta's learning phase usually ends after about 50 results in a week, a useful bar for a stable read.",
+        "A body that holds: hold rate in line with your account average or better. A weak body will not be saved by a new hook.",
+        "No open edits. You have not changed its creative, targeting or budget in the last week."
+      ]
+    },
+    {
+      "heading": "Step 2: Diagnose what is slipping",
+      "paragraphs": [
+        "Look at the trend over the last 2 to 3 weeks. The pattern tells you whether a hook swap is the right fix."
+      ],
+      "bullets": [
+        "Hook rate falling, hold rate stable: the opening is wearing out. A hook swap is the right move.",
+        "Hook rate stable, CTR falling: viewers still watch but stop clicking. Test a new offer or call to action.",
+        "Everything stable, cost per result rising: check CPM. If CPM rose, the auction got more expensive and the creative may be fine.",
+        "Creative fatigue status in Ads Manager: swap hooks and bring in new concepts in parallel."
+      ]
+    },
+    {
+      "heading": "Step 3: Cut the body at the hook boundary",
+      "paragraphs": [
+        "Find the exact frame where the hook ends and the body starts. It is usually the first cut after the opening line, between 1.5 and 4 seconds in. Export the body as its own clip from that frame to the end, without music, so every new hook joins it cleanly.",
+        "Check the first frame of the body. It must make sense after any hook. If it refers back to the old opening line, such as \"and that's why\", trim it or re-record that line."
+      ],
+      "image": {
+        "src": "/content/guides/scale-winning-ads-with-new-hooks-editing.webp",
+        "alt": "Video editing software open on a laptop with the timeline in focus",
+        "width": 1600,
+        "height": 1066,
+        "credit": "Photo: MART PRODUCTION / Pexels",
+        "creditUrl": "https://www.pexels.com/photo/doing-business-using-a-laptop-7679465/"
+      }
+    },
+    {
+      "heading": "Step 4: Write hooks of five different types",
+      "paragraphs": [
+        "Write one hook of each type below, so your test compares mechanics instead of five versions of the same idea. TikTok's creative best practices also say creatives with big differences give the delivery system more to work with."
+      ],
+      "bullets": [
+        "Problem: show and name the pain. \"Stop wiping muddy paws with kitchen towels.\"",
+        "Curiosity: open a question the body answers. \"I didn't expect a $20 cup to fix this.\"",
+        "Social proof: lead with other people's reaction, using only claims you can prove.",
+        "Before and after: show the result first, then rewind.",
+        "Callout: name the viewer. \"If your dog hates bath time, watch this.\""
+      ],
+      "image": {
+        "src": "/content/guides/scale-winning-ads-with-new-hooks-generator.webp",
+        "alt": "ViralOwl free Hook Generator results for a dog paw cleaner, listing five hooks tagged Problem, Curiosity, Social proof, Before/After and Callout, plus three marketing angles",
+        "width": 900,
+        "height": 1035,
+        "caption": "ViralOwl's free Hook Generator tags each hook by type: Problem, Curiosity, Social proof, Before/After and Callout."
+      }
+    },
+    {
+      "heading": "Step 5: Produce visual, verbal and text variants",
+      "paragraphs": [
+        "A hook has three layers, and you can swap any of them. Visual swaps change the first frame, such as a close-up of the problem instead of the creator's face. Verbal swaps change the first spoken line. Text swaps change only the on-screen words. Visual swaps usually need new footage, while verbal and text swaps can often be made from B-roll and a voiceover.",
+        "For the first round, swap all three layers together for each hook type. Once you find the winning type, test single-layer swaps inside it."
+      ],
+      "image": {
+        "src": "/content/guides/scale-winning-ads-with-new-hooks-swap.webp",
+        "alt": "Five phone screens in a row, each with a different opening image above the same ad body underneath",
+        "width": 1376,
+        "height": 768
+      }
+    },
+    {
+      "heading": "Step 6: Launch without breaking what works",
+      "paragraphs": [
+        "Adding a new ad to an ad set and changing an ad's creative are both significant edits that can send the ad set back into learning. Never edit the winning ad itself.",
+        "Launch the hook variants as new ads in a separate test ad set with the same audience and optimization event as the winner, and give each the same budget. Meta also warns that too many ads at once lower delivery per ad, so 3 to 5 variants per round is plenty. Leave the original running untouched in its own ad set."
+      ]
+    },
+    {
+      "heading": "Hook swap checklist for your editor",
+      "paragraphs": [
+        "Send your editor this list with the hooks, so every variant comes back ready to launch and comparable with the others."
+      ],
+      "bullets": [
+        "Use the same body file for every variant, exported once from the hook boundary.",
+        "Keep each hook between 1 and 3 seconds, and trim dead air before the first word.",
+        "Match audio levels at the join so the cut is not audible.",
+        "Keep text overlays inside the platform safe zone and readable at phone size.",
+        "Export vertical 9:16 at 720p or higher, the baseline in TikTok's creative best practices.",
+        "Name files by hook type and number, such as body1-problem-h1, so results map back to the brief.",
+        "Deliver all variants at once, so they launch on the same day with the same budget."
+      ]
+    },
+    {
+      "heading": "Worked example: a fatiguing paw-cleaner ad",
+      "paragraphs": [
+        "A paw-cleaner ad ran at a $22 cost per purchase in its first two weeks. In week five its CPA is $31, an increase of ($31 - $22) / $22 = 41%. Hook rate fell from 32% to 21%, while hold rate stayed at 40%. The opening is wearing out and the body still works, so the buyer swaps hooks.",
+        "She writes five hooks, one of each type, and launches them with $60 each, 2 times her $30 target CPA as a buyer convention. The round costs 5 x $60 = $300.",
+        "Results: the Before and after hook gets a 35% hook rate and 3 purchases, a CPA of $60 / 3 = $20. The Callout hook gets 2 purchases at $30. The other three get one purchase or none. The Before and after version graduates to the scaling campaign, and the next round tests three single-layer variants of it."
+      ]
+    },
+    {
+      "heading": "Common hook-swap mistakes and fixes",
+      "bullets": [
+        "Swapping hooks on an ad with a weak body. Fix: check hold rate and CTR before you edit.",
+        "Writing five versions of one idea. Fix: one hook per type.",
+        "Editing the live winner. Fix: always launch variants as new ads.",
+        "Declaring a winner after one day. Fix: wait for your spend threshold and a full week.",
+        "Using claims the product cannot back up in a social proof hook. Fix: use only reviews and numbers you can prove."
+      ]
+    },
+    {
+      "heading": "When to use what",
+      "bullets": [
+        "Hook rate dropping on a proven ad: hook swap.",
+        "CTR dropping, hook rate fine: new offer or call to action.",
+        "Every hook type tested and CPA still rising: new concept.",
+        "Winner found among hook types: single-layer swaps inside the winning type."
+      ]
+    },
+    {
+      "heading": "How to get hooks faster",
+      "paragraphs": [
+        "ViralOwl's free Hook Generator writes 10 hooks for a product, each tagged by type, plus 3 angles and 2 ad copy variants. Signed-out visitors see the first 5 hooks and 1 ad copy. For a hook set built from a specific winning ad, the Creative Brief feature turns an AI teardown into 8 hook variations and a shot-by-shot script."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "How many new hooks should I test on a winning ad?",
+      "a": "Three to five per round, each a different type. Meta warns that too many ads at once reduce delivery per ad, so a small round reaches a verdict faster."
+    },
+    {
+      "q": "Will adding new hooks reset the learning phase?",
+      "a": "Adding a new ad to an existing ad set is a significant edit and can restart learning. Launch hook variants in a separate ad set to protect the winner."
+    },
+    {
+      "q": "How long should the hook be?",
+      "a": "Plan for 1 to 3 seconds. TikTok advises putting the hook in the first 6 seconds and stating the core message, which TikTok calls the content proposition, in the first 3."
+    },
+    {
+      "q": "When should I stop swapping hooks and make a new ad?",
+      "a": "When you have tested all five hook types and cost per result still rises, the body or the concept is fatigued. Brief a new concept."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Meta Business Help Center: About creative fatigue recommendations",
+      "url": "https://www.facebook.com/business/help/1346816142327858"
+    },
+    {
+      "label": "Meta Business Help Center: About the learning phase",
+      "url": "https://www.facebook.com/business/help/112167992830700"
+    },
+    {
+      "label": "Meta Business Help Center: Significant edits and learning phase",
+      "url": "https://www.facebook.com/business/help/316478108955072"
+    },
+    {
+      "label": "Meta Business Help Center: About managing ad volume",
+      "url": "https://www.facebook.com/business/help/2720085414702598"
+    },
+    {
+      "label": "TikTok Business Help Center: Creative best practices for performance ads",
+      "url": "https://ads.tiktok.com/help/article/creative-best-practices"
+    },
+    {
+      "label": "ViralOwl free Hook Generator",
+      "url": "https://viralowl.app/free-tools/hook-generator"
+    }
+  ],
+  "related": [
+    "glossary/creative-fatigue",
+    "glossary/hook",
+    "answers/what-is-a-good-hook-rate",
+    "guides/facebook-ad-creative-testing-framework",
+    "guides/write-scroll-stopping-hooks"
+  ]
+}
