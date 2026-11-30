@@ -247,7 +247,7 @@ export default function AgentDemo() {
       </div>
 
       <div className="mt-6 flex max-w-3xl flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm">
-        <code className="rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2 font-mono text-xs text-zinc-800">https://adradar-ai.vercel.app/api/mcp</code>
+        <code className="rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2 font-mono text-xs text-zinc-800">https://viralowl.app/api/mcp</code>
         <Link href="/developers" className="text-cyan hover:underline">Connect in 2 minutes ›</Link>
         <p className="text-xs text-zinc-500">
                     {recorded

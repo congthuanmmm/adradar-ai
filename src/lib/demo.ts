@@ -54,7 +54,7 @@ async function socialViews() {
 
 async function demoHook() {
   try {
-    const site = process.env.NEXT_PUBLIC_SITE_URL ?? "https://adradar-ai.vercel.app";
+    const site = process.env.NEXT_PUBLIC_SITE_URL ?? "https://viralowl.app";
     const res = await fetch(`${site}/demo/glow-pajama.mp4`, { signal: AbortSignal.timeout(30_000) }).catch(() => null);
     const bytes = res?.ok
       ? Buffer.from(await res.arrayBuffer())
