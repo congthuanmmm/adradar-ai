@@ -26,6 +26,31 @@ function ToolCall({ name, args, done }: { name: string; args: string; done: bool
   );
 }
 
+const RECORDINGS: Record<string, { src: string; poster: string; aspect: string; label: string; transcript: string[] }> = {
+  claude: {
+    src: "/demo/claude-demo.mp4",
+    poster: "/demo/claude-demo.webp",
+    aspect: "aspect-[1280/806]",
+    label: "Screen recording: Claude uses the ViralOwl connector to find viral videos and Facebook ads for light-up Christmas pajamas, tear down the top Reel and write 3 hooks",
+    transcript: [
+      "Claude called ViralOwl and answered: the strongest example is a Hello Kitty glow pajama Reel with 3.5M views since Nov 24. Other viral videos: glowmimi.co 713K views, dollglow.iig 405K, Glowzy on Facebook 29K.",
+      "Related Facebook ads by days running: Pajamas By Jenny Schnauzer set (48 days), Pajamas By Jenny Maltese set (42 days, 5 variants), Tipsy Elves holiday sale (32 days), JoyLink Creators (27 days).",
+      "Teardown of the 3.5M Reel: countdown in a mall, banner reveal, lights off, glowing mirror shot, comment keyword call to action. Three hooks to test: Countdown to dark, Open the box, Christmas photo twist.",
+    ],
+  },
+  chatgpt: {
+    src: "/demo/chatgpt-demo.mp4",
+    poster: "/demo/chatgpt-demo.webp",
+    aspect: "aspect-[1280/838]",
+    label: "Screen recording: ChatGPT uses the ViralOwl connector to find Facebook ads for light-up Christmas pajamas and suggest 3 hooks",
+    transcript: [
+      "ChatGPT called ViralOwl and answered: Facebook ads worth studying, by days running: Family Christmas Pajamas – Schnauzer (48 days, family bonding), Capybara Christmas Lights (47 days), Maltese Matching Pajamas (42 days, 5 ad variations), Tipsy Elves (32 days, seasonal discounts). These are potential winners, not verified profitable ads.",
+      "Viral Instagram Reels from the last 7 days: Hello Kitty pajamas 376K views, Harry Potter pajamas 295K, Grinch pajamas 222K. The Harry Potter teardown formula: normal pajamas, clap, lights off, glowing pajamas, call to action.",
+      "Three hooks to test: a curiosity reveal when the lights go off, a gift reaction when kids see the pajamas glow, and a humor hook where the room goes dark and the pajamas glow while dancing. Suggested test: three 12–15 second UGC videos at $20 per day each for 3 days.",
+    ],
+  },
+};
+
 const AGENTS = ["Claude", "ChatGPT", "Codex", "Cursor", "OpenClaw", "Hermes"];
 
 export default function AgentDemo() {
@@ -45,12 +70,14 @@ export default function AgentDemo() {
   const [paused, setPaused] = useState(true);
   const toggle = () => { const v = video.current; if (!v) return; if (v.paused) v.play().catch(() => {}); else v.pause(); };
   const feed = useRef<HTMLDivElement>(null);
-  const recorded = client.id === "chatgpt";
+  const rec = RECORDINGS[client.id];
+  const recorded = !!rec;
 
   const play = useCallback(() => {
     clear();
     if (video.current) {
       video.current.currentTime = 0;
+      video.current.playbackRate = 1.5;
       if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) video.current.play().catch(() => {});
     }
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -100,7 +127,7 @@ export default function AgentDemo() {
       v.removeEventListener("seeked", tick);
       cancelAnimationFrame(raf);
     };
-  }, [recorded]);
+  }, [recorded, client.id]);
 
   useEffect(() => {
     const f = feed.current;
@@ -175,12 +202,13 @@ export default function AgentDemo() {
             </button>
           </div>
 
-          {recorded ? (
+          {rec ? (
             <div ref={win} className="relative max-h-[390px] overflow-hidden bg-white">
             <video
+              key={rec.src}
               ref={video}
-              src="/demo/chatgpt-demo.mp4"
-              poster="/demo/chatgpt-demo.webp"
+              src={rec.src}
+              poster={rec.poster}
               muted
               playsInline
               preload="metadata"
@@ -188,13 +216,11 @@ export default function AgentDemo() {
               onLoadedMetadata={(e) => { e.currentTarget.defaultPlaybackRate = 1.5; e.currentTarget.playbackRate = 1.5; }}
               onPlay={() => setPaused(false)}
               onPause={() => setPaused(true)}
-              aria-label="Screen recording: ChatGPT uses the ViralOwl connector to find Facebook ads for light-up Christmas pajamas and suggest 3 hooks"
-              className="block aspect-[1280/838] w-full cursor-pointer bg-white will-change-transform"
+              aria-label={rec.label}
+              className={`block ${rec.aspect} w-full cursor-pointer bg-white will-change-transform`}
             />
             <div className="sr-only">
-              <p>ChatGPT called ViralOwl and answered: Facebook ads worth studying, by days running: Family Christmas Pajamas – Schnauzer (48 days, family bonding), Capybara Christmas Lights (47 days), Maltese Matching Pajamas (42 days, 5 ad variations), Tipsy Elves (32 days, seasonal discounts). These are potential winners, not verified profitable ads.</p>
-              <p>Viral Instagram Reels from the last 7 days: Hello Kitty pajamas 376K views, Harry Potter pajamas 295K, Grinch pajamas 222K. The Harry Potter teardown formula: normal pajamas, clap, lights off, glowing pajamas, call to action.</p>
-              <p>Three hooks to test: a curiosity reveal when the lights go off, a gift reaction when kids see the pajamas glow, and a humor hook where the room goes dark and the pajamas glow while dancing. Suggested test: three 12–15 second UGC videos at $20 per day each for 3 days.</p>
+              {rec.transcript.map((t) => <p key={t}>{t}</p>)}
             </div>
             </div>
           ) : (
