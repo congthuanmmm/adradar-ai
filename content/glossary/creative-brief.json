@@ -1,0 +1,181 @@
+{
+  "status": "published",
+  "title": "What is a creative brief for video ads?",
+  "description": "A creative brief is the one-page plan that tells creators what to film for an ad: goal, audience, hook, scenes and CTA. See what to include, with an example.",
+  "answer": "A creative brief for video ads is a short document that tells a creator or editor exactly what to make: the goal, the audience, the angle, the hook options, the scene list, on-screen text and the call to action. It turns research into a shoot plan. A good brief fits on one page and leaves room for the creator's own voice.",
+  "updated": "2026-11-30",
+  "cover": {
+    "src": "/content/glossary/creative-brief-cover.webp",
+    "alt": "Pen resting on a paper sketch covered in handwritten notes",
+    "width": 1600,
+    "height": 1066,
+    "credit": "Photo: Thijs van der Weide / Pexels",
+    "creditUrl": "https://www.pexels.com/photo/close-up-photography-of-black-pen-1029577/"
+  },
+  "sections": [
+    {
+      "heading": "What does a creative brief include?",
+      "paragraphs": [
+        "Briefs vary by team, but most video ad briefs for paid social cover the same fields."
+      ],
+      "bullets": [
+        "Objective: the metric this ad must move, such as purchases at a target CPA.",
+        "Audience: who they are and what problem they have, in their own words.",
+        "Angle: the single reason to buy this ad will sell.",
+        "Hooks: 3 to 5 opening options, each with a visual, a spoken line and on-screen text.",
+        "Scene list: shot by shot, with rough timing.",
+        "B-roll: extra shots the editor needs.",
+        "On-screen text and captions.",
+        "Offer and call to action.",
+        "Specs: length, aspect ratio, safe zones, deadline and usage rights.",
+        "References: 2 or 3 saved ads that show the style."
+      ],
+      "image": {
+        "src": "/content/glossary/creative-brief-team.webp",
+        "alt": "Team planning a creative project around a table",
+        "width": 1600,
+        "height": 900,
+        "credit": "Photo: Vitaly Gariev / Pexels",
+        "creditUrl": "https://www.pexels.com/photo/creative-team-collaborating-on-project-in-office-39190571/"
+      }
+    },
+    {
+      "heading": "Why does a brief matter for paid social?",
+      "paragraphs": [
+        "Without a brief, creators guess. You get five videos with the same angle, no alternate hooks and a product that appears at second 15. A brief makes every video testable, because each one has a planned hook, angle and structure.",
+        "Platform guidance points the same way. Meta advises capturing attention in the first three seconds. TikTok recommends 9:16 vertical video, at least 720p, content inside the safe zones, and 3 to 5 creatives per ad group, with big differences between them when you test. A brief is where you write those requirements down."
+      ]
+    },
+    {
+      "heading": "Worked example: a brief for a posture corrector",
+      "paragraphs": [
+        "Objective: purchases at a CPA under $22. Audience: office workers, 25 to 45, with neck and shoulder pain from long hours at a desk. Angle: fixes your posture while you work, with no exercise routine.",
+        "Hooks: (1) Visual of the creator slouching at a laptop, text \"POV: 3pm desk posture.\" (2) Close-up of the strap clicking on, line \"I wore this for 7 days at my desk.\" (3) Side-by-side posture photo, text \"Week 1 vs week 2.\"",
+        "Scenes for a 30-second cut: 0 to 3 seconds hook, 3 to 8 problem, 8 to 18 putting it on and working, 18 to 25 result and one review on screen, 25 to 30 offer and CTA.",
+        "Budget the test: 3 hooks × 1 body = 3 ads. At $40 a day per ad for 4 days, that is 3 × $40 × 4 = $480 before you pick a winner."
+      ]
+    },
+    {
+      "heading": "How to write a creative brief step by step",
+      "paragraphs": [],
+      "bullets": [
+        "Start from research. Pull 3 to 5 long-running ads or breakout videos for the product.",
+        "Break each one down: hook, angle, structure, offer.",
+        "Pick one angle per brief. Two angles make a confused ad.",
+        "Write 3 to 5 hooks that open the same body.",
+        "List scenes with timing and the shots the creator must capture.",
+        "Add specs, rights and the deadline.",
+        "Send it with reference videos and ask the creator to confirm."
+      ],
+      "image": {
+        "src": "/content/glossary/creative-brief-shoot.webp",
+        "alt": "Small crew filming a video in a studio",
+        "width": 1600,
+        "height": 1066,
+        "credit": "Photo: PNW Production / Pexels",
+        "creditUrl": "https://www.pexels.com/photo/men-having-a-video-shoot-8276354/"
+      }
+    },
+    {
+      "heading": "How to review the footage against the brief",
+      "paragraphs": [
+        "The brief is also your checklist when files come back. Review every delivery against it before editing starts."
+      ],
+      "bullets": [
+        "Does each hook show the visual, line and text you asked for?",
+        "Does the product appear in the first seconds of each hook?",
+        "Are all scenes from the scene list there, with usable b-roll?",
+        "Is the footage 9:16, sharp and free of text near the edges where the interface sits?",
+        "Did the creator say the must-say lines, such as the offer, accurately?",
+        "Are claims ones you can back up? Remove anything that overstates results."
+      ]
+    },
+    {
+      "heading": "Common creative brief mistakes",
+      "paragraphs": [
+        "These mistakes cost a reshoot or a wasted test."
+      ],
+      "bullets": [
+        "Writing a full script. Fix: give talking points so the creator sounds natural.",
+        "One hook only. Fix: ask for 3 to 5 openings in the same session.",
+        "No product in the first seconds. Fix: put the product or result in the hook.",
+        "Missing specs. Fix: state 9:16, length and safe zones.",
+        "No usage rights. Fix: write paid usage and duration into the brief or contract."
+      ]
+    },
+    {
+      "heading": "When to use a full brief vs a quick brief",
+      "paragraphs": [
+        "Use a full one-page brief for new creators, new products or new angles. Use a quick brief, a few lines plus a reference video, for hook refreshes on a proven body. Agencies often keep a template so every brief has the same fields and reviewers know where to look."
+      ]
+    },
+    {
+      "heading": "How to go from research to brief faster",
+      "paragraphs": [
+        "ViralOwl runs an AI teardown on any saved video, listing the hook, transcript, storyboard, pain points, objections, offer and angle. One click turns that teardown into a shoot-ready brief with hook variants, a scene list, b-roll, on-screen text and a CTA, Save the reference videos to a board and send the creator its read-only share link."
+      ],
+      "image": {
+        "src": "/content/glossary/hook-teardown.webp",
+        "alt": "ViralOwl AI teardown of a viral pajama video, splitting its 3-second hook into visual, spoken line and text overlay, followed by a shot-by-shot storyboard",
+        "width": 1135,
+        "height": 630,
+        "caption": "The hook breakdown and storyboard from a teardown become the hooks and scene list of the brief."
+      }
+    }
+  ],
+  "faq": [
+    {
+      "q": "How long should a creative brief be?",
+      "a": "One page for most video ads. If it runs longer, the creator will skip parts."
+    },
+    {
+      "q": "Should a brief include a script?",
+      "a": "Include talking points and must-say lines. Full scripts often make UGC creators sound like they are reading."
+    },
+    {
+      "q": "Who writes the creative brief?",
+      "a": "Usually the media buyer, creative strategist or account lead who owns the test, since they know the goal and the data."
+    },
+    {
+      "q": "How many hooks should a brief ask for?",
+      "a": "Three to five. Hooks are the cheapest part to vary and the first thing to test."
+    },
+    {
+      "q": "Can I reuse a brief for several creators?",
+      "a": "Yes, if each creator gets a different angle or hook set. Five creators filming one identical brief gives you five similar ads, the opposite of TikTok's advice to test creatives with big differences."
+    },
+    {
+      "q": "What is the difference between a creative brief and a storyboard?",
+      "a": "The brief sets the goal, audience, angle and requirements. The storyboard is one part of it, showing the shots in order."
+    },
+    {
+      "q": "Should the brief include the target CPA?",
+      "a": "Yes, for your team. Creators do not need the number, but the buyer who reviews results does. Keep the business fields at the top and the creative fields below."
+    },
+    {
+      "q": "How many scenes should a 30-second brief list?",
+      "a": "Five to eight is common: hook, problem, demo, proof, offer and CTA, plus any b-roll. More scenes push the product later."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Meta for Business: Expand your ad creative strategy",
+      "url": "https://www.facebook.com/business/ads/ad-creative"
+    },
+    {
+      "label": "TikTok Ads: Creative best practices for performance ads",
+      "url": "https://ads.tiktok.com/resources/help/article/creative-best-practices"
+    },
+    {
+      "label": "FTC: Endorsement Guides, what people are asking",
+      "url": "https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking"
+    }
+  ],
+  "related": [
+    "glossary/hook",
+    "glossary/ugc",
+    "glossary/swipe-file",
+    "answers/how-to-write-a-creative-brief",
+    "guides/ad-creative-brief-template"
+  ]
+}
