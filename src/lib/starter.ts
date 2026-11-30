@@ -1,6 +1,7 @@
 import "server-only";
 import { DEMO_QUERIES } from "@/lib/demoQueries";
 import { readDemo } from "@/lib/store";
+import { getState } from "@/lib/spend";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import type { Item } from "@/lib/types";
 
@@ -15,6 +16,12 @@ export async function seedStarterWorkspace(userId: string) {
   if (picks.length) {
     const { data: board } = await supabaseAdmin.from("boards").insert({ user_id: userId, name: `Starter board: ${STARTER_QUERY}` }).select("id").single();
     if (board) await supabaseAdmin.from("board_items").insert(picks.map((i) => ({ board_id: board.id, item_id: i.id, tags: ["starter"] })));
+  }
+  // A curated template in app_state wins; otherwise the newest admin teardown of a starter item.
+  const curated = await getState<{ item_id: string; result: unknown }>("starter_teardown");
+  if (curated) {
+    await supabaseAdmin.from("teardowns").insert({ user_id: userId, item_id: curated.item_id, result: curated.result, cost_usd: 0 });
+    return;
   }
   const ids = Object.values(demo.items).flat().map((i) => i!.id);
   // Only teardowns made by admin accounts are templates; never copy a customer's work.
