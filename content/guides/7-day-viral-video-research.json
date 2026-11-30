@@ -5,7 +5,7 @@
   "answer": "Seven-day viral research means looking only at short videos posted in the last seven days and ranking them by views per day instead of total views. Total views reward age, so old videos crowd out new ideas. Views per day shows momentum while a format, sound or product is still early enough for you to test it.",
   "cover": {
     "src": "/content/guides/7-day-viral-video-research-cover.webp",
-    "alt": "Person holding a touchscreen phone and scrolling through a short video feed",
+    "alt": "Close-up of a hand with red nails tapping a smartphone screen",
     "width": 1600,
     "height": 1066,
     "credit": "Photo: cottonbro studio / Pexels",
@@ -22,7 +22,7 @@
     {
       "heading": "Why total views mislead product and creative research",
       "paragraphs": [
-        "Total views grow with time. Most platform searches and many spy tools surface the biggest numbers first, and the biggest numbers usually belong to videos that have had months to collect views. If you research from those lists, you study last season's ideas and walk into crowded angles.",
+        "Total views grow with time. Sort any library by views and the top rows belong to videos that have had months to collect them. If you research from those lists, you study last season's ideas and walk into crowded angles.",
         "View counts also differ between platforms. YouTube says that since March 31, 2025, a Shorts view counts each time a Short starts to play or replay, and the older metric now appears as engaged views in YouTube Analytics. Other platforms count in their own ways. A raw view count from one app is a rough size signal, so compare videos within one platform and one niche whenever you can.",
         "Momentum fixes most of this. When every video in your sample is under a week old, age stops dominating the ranking, and views per day tells you which ideas are pulling attention fastest right now."
       ]
@@ -74,7 +74,7 @@
     {
       "heading": "How weekly trend snapshots speed up the first pass",
       "paragraphs": [
-        "You do not have to start every session from a blank search box. ViralOwl publishes free weekly trend pages by category that list the most-viewed videos posted in the previous seven days, with platform, view count and a short summary of how many top videos sell a product. Use them to choose which niche deserves your 90 minutes this week, then run the full method above on that niche."
+        "You do not have to start every session from a blank search box. ViralOwl publishes free weekly trend pages for six categories, refreshed every Sunday. Each lists the most-viewed videos posted in the previous seven days with platform, view count and a count of how many top videos sell a product. Signed-out visitors see product and ad details for the top three videos per category. Use the pages to choose which niche deserves your 90 minutes this week, then run the full method above on that niche."
       ],
       "image": {
         "src": "/content/guides/7-day-viral-video-research-trends.webp",
@@ -92,7 +92,7 @@
       ],
       "image": {
         "src": "/content/guides/7-day-viral-video-research-creator.webp",
-        "alt": "Creator filming himself with a smartphone to recreate a trending short video format",
+        "alt": "Creator filming himself on a gimbal-mounted phone while rolling a bottle across the floor",
         "width": 1600,
         "height": 1066,
         "credit": "Photo: Ron Lach / Pexels",

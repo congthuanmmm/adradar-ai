@@ -5,7 +5,7 @@
   "answer": "To find winning products in the Meta Ad Library, search product keywords in one country with active video ads, then shortlist products whose ads have run 14+ days, use several versions or appear on several Pages. Treat those as buyer signals, then confirm the offer, price and margin before you spend on testing.",
   "cover": {
     "src": "/content/guides/find-winning-products-with-meta-ad-library-cover.webp",
-    "alt": "Two online store owners sitting among cardboard shipping boxes while checking product research on a laptop",
+    "alt": "Woman working on a laptop among stacked cardboard shipping boxes while a colleague holds a card in the foreground",
     "width": 1600,
     "height": 1068,
     "credit": "Photo: Kampus Production / Pexels",
@@ -23,7 +23,7 @@
     {
       "heading": "What counts as a winning product signal",
       "paragraphs": [
-        "A winning product, in dropshipping and DTC language, is a product that sells profitably at scale through paid ads. The library can only show you the advertiser's side of that story. These three signals are buyer conventions used by media buyers. Meta does not publish them as rules."
+        "A winning product, in dropshipping and DTC language, is a product that sells profitably at scale through paid ads. The library can only show you the advertiser's side of that story. The four signals below are buyer conventions. Meta does not publish them as rules."
       ],
       "bullets": [
         "Days running: an ad that has stayed active for two weeks or more has usually survived the first round of cuts. Under a week tells you almost nothing yet.",
@@ -35,7 +35,7 @@
     {
       "heading": "Step 1: Build a seed keyword list",
       "paragraphs": [
-        "The library searches ad text, so your keywords must match how sellers describe products in copy. Start broad and get more specific as you learn the vocabulary of a niche."
+        "Keyword search matches words in the ads, so your keywords must match how sellers describe products in copy. Start broad and get more specific as you learn the vocabulary of a niche."
       ],
       "bullets": [
         "1. Write 10 problem phrases a buyer would say: \"back pain at desk\", \"dog hair on couch\", \"frizzy hair\".",
@@ -48,12 +48,12 @@
     {
       "heading": "Step 2: Search with the right filters",
       "paragraphs": [
-        "Open the Ad Library, pick one country, set the ad category to all ads and run a keyword search. Then set Active status to active ads and Media type to videos. Video ads matter most for product research because most scaled product creatives are short videos, and video gives you a hook and a demo to study later.",
+        "Open the Ad Library, pick one country, set the ad category to all ads and run a keyword search. Then set Active status to active ads and Media type to videos. Video ads give you a hook and a product demo to study later, which a static image rarely does.",
         "Keep the country fixed while you compare products. Ads differ by market, and a product that runs everywhere in the US may barely exist in Germany. If you sell in several markets, run the same keyword list per country and keep separate notes."
       ],
       "image": {
         "src": "/content/guides/find-winning-products-with-meta-ad-library-search.webp",
-        "alt": "Meta Ad Library keyword search for posture corrector in the United States filtered to active video ads, showing about 790 results with start dates and version counts",
+        "alt": "Seller photographing a sneaker with her phone at a desk covered in shipping boxes",
         "width": 1440,
         "height": 900,
         "caption": "Meta Ad Library, keyword search for \"posture corrector\", United States, active video ads, November 30, 2026. Each card shows the start date and whether several ads use the same creative."
@@ -81,7 +81,7 @@
       ],
       "image": {
         "src": "/content/guides/find-winning-products-with-meta-ad-library-product.webp",
-        "alt": "Seller photographing a product on a table to check how it would look in a video ad",
+        "alt": "Seller photographing a sneaker with her phone at a desk covered in shipping boxes",
         "width": 1600,
         "height": 1066,
         "credit": "Photo: Kampus Production / Pexels",
@@ -130,7 +130,7 @@
     {
       "heading": "How to do this faster with ViralOwl",
       "paragraphs": [
-        "ViralOwl's Ad Search pulls running Meta ads for your keyword and sorts them by days running, then labels each ad Testing, Scaling, Evergreen or Active using the cut-offs above, including how many Pages run the same copy. You skip the date math and the manual Page count. When an ad looks promising, the AI teardown breaks down its hook, transcript and storyboard so you can brief your own version. The free Brand Ads Lookup does a quick version of this for one store domain or Page."
+        "ViralOwl's Ad Search pulls running Meta ads for your keyword, sorts them by days running and labels each one Testing, Scaling, Evergreen or Active with the cut-offs above. The label also counts how many Pages in the results run the same copy, so you skip the date math and the manual Page count. When an ad looks promising, the AI teardown breaks down its hook, transcript and storyboard so you can brief your own version. The free Brand Ads Lookup runs a quick check on one brand, store domain or Page and shows six labeled ads before you sign in."
       ]
     }
   ],

@@ -5,7 +5,7 @@
   "answer": "A scroll-stopping hook is the first one to three seconds of a TikTok or Reel, built from three layers: the first visual, the first spoken line and the first on-screen text. Write it around one specific viewer problem or result, show the product or payoff immediately, keep text inside the safe zone and test several hooks on the same body.",
   "cover": {
     "src": "/content/guides/write-scroll-stopping-hooks-cover.webp",
-    "alt": "Creator speaking to a smartphone camera on a city street while recording the opening line of a video",
+    "alt": "Creator setting up a phone on a tripod to record herself on a city street",
     "width": 1600,
     "height": 1066,
     "credit": "Photo: Blue Bird / Pexels",
@@ -56,16 +56,15 @@
       ],
       "bullets": [
         "1. Write one sentence: who this is for and the single result they want. Keep it under 15 words.",
-        "2. List three pains and three payoffs in the buyer's own words. Pull phrases from comments and reviews.",
-        "3. Write one hook per hook type above, eight in total, then two wildcards.",
-        "4. For each hook, write the three layers: first frame, first spoken line, first text overlay.",
-        "5. Read each spoken line out loud. If it takes longer than about three seconds, cut words.",
-        "6. Score each hook with the checklist below and keep the top 3 to 5.",
-        "7. Write the body once. Every hook must lead into the same first body line so you can swap hooks in editing."
+        "2. List three pains and three payoffs in the buyer's own words, pulled from comments and reviews.",
+        "3. Write one hook per type above, eight in total, then two wildcards.",
+        "4. Give each hook its three layers: first frame, first spoken line, first text overlay. Read the line aloud and cut words if it runs past three seconds.",
+        "5. Score each hook with the checklist below and keep the top 3 to 5.",
+        "6. Write the body once. Every hook must lead into the same first body line so you can swap hooks in editing."
       ],
       "image": {
         "src": "/content/guides/write-scroll-stopping-hooks-notebook.webp",
-        "alt": "Marketer writing hook variations by hand in a notebook before filming",
+        "alt": "Person writing a social media strategy plan in a notebook next to a laptop and sticky notes",
         "width": 1600,
         "height": 1066,
         "credit": "Photo: Anastasia  Shuraeva / Pexels",
@@ -103,7 +102,7 @@
       "heading": "How to test hooks without wasting budget",
       "paragraphs": [
         "Test hooks on a single body so the hook is the only variable. Export each version as its own ad, keep the copy, offer and landing page the same, and launch them together. TikTok's best-practice guidance suggests starting with 3 to 5 creatives per ad group, which fits a hook test well.",
-        "Judge in two stages. First, compare hook rate, usually 3-second video plays divided by impressions, to see which openings stop the scroll. Then check hold rate, click-through rate and cost per purchase, because a hook that stops people for the wrong reason can lose money. The hook rate guide covers how to calculate it and set your own benchmark."
+        "Judge in two stages. Hook rate shows which openings stop the scroll. Hold rate, click-through rate and cost per purchase show whether the people who stopped also buy. The hook rate guide covers the formula and how to set your own benchmark."
       ]
     },
     {
@@ -134,7 +133,7 @@
     {
       "heading": "How to write and check hooks faster",
       "paragraphs": [
-        "ViralOwl's free AI Hook Generator turns a product name into hook drafts for TikTok, Reels and Shorts, plus angles and ad copy, so step 3 starts with options instead of a blank page. The free Hook Analyzer takes a public TikTok or YouTube Shorts link and scores its first three seconds on visual pattern interrupt, spoken line, on-screen text and curiosity, which helps you learn from openings that already work."
+        "ViralOwl's free AI Hook Generator turns a product name into 10 hook lines, 3 marketing angles and 2 Meta ad copies, so step 3 starts with options instead of a blank page. Signed-out visitors see 5 hooks and 1 ad copy. The free Hook Analyzer takes a public TikTok or YouTube Shorts link, describes what the first three seconds show, say and put on screen, names the hook type, scores it from 0 to 100 and suggests three rewrites. Run it on openings that already work and you learn their mechanics faster."
       ]
     }
   ],

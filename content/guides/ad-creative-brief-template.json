@@ -15,7 +15,7 @@
     {
       "heading": "Why editors ignore most creative briefs",
       "paragraphs": [
-        "Editors receive briefs that describe a mood and leave the real decisions open: which clip opens the ad, how long each beat lasts, where the text goes, how many versions to export and what to call them. Each open question costs a message, a guess or a revision round. After a few rounds, the editor starts working from the reference video and the brief becomes decoration.",
+        "Most briefs describe a mood and leave the real decisions open: which clip opens the ad, how long each beat lasts, where the text goes, how many versions to export and what to call them. Each open question costs a message, a guess or a revision round. After a few rounds, the editor starts working from the reference video and the brief becomes decoration.",
         "This guide gives you a template built for the edit. It assumes you already know your angle and audience. If you need the strategy side first, read how to write a creative brief. If you are briefing a UGC creator to film, the UGC ad brief guide covers filming, rights and disclosure. This page picks up where the footage lands on the editor's desk."
       ]
     },
@@ -46,7 +46,7 @@
         "4. Hooks to cut: H1, H2, H3, each with first frame, spoken line and text overlay.",
         "5. Shot list: 0-3s hook; 3-8s problem; 8-18s demo; 18-25s proof; 25-30s offer and call to action.",
         "6. Clip map: file name for each beat, with in and out timecodes if the take is long.",
-        "7. Text and captions: font, size, colour, position and whether burned-in captions are required.",
+        "7. Text and captions: font, size, color, position and whether burned-in captions are required.",
         "8. Sound: original audio, voiceover or a licensed track, and the level for music under speech.",
         "9. Deliverables: ratios, maximum length, number of versions, file format.",
         "10. Naming: product, angle, hook, ratio and version joined by underscores, for example LINT_sweater_H2_9x16_v1.",
@@ -54,7 +54,7 @@
       ],
       "image": {
         "src": "/content/guides/ad-creative-brief-template-notes.webp",
-        "alt": "Person writing a one-page plan in a notebook next to a laptop",
+        "alt": "Person writing in a notebook beside a laptop and a printed sheet of charts",
         "width": 1600,
         "height": 1060,
         "credit": "Photo: Lukas Blazek / Pexels",
@@ -69,7 +69,7 @@
       ],
       "image": {
         "src": "/content/guides/ad-creative-brief-template-editing.webp",
-        "alt": "Close-up of a video editing timeline where an editor cuts footage to a shot list",
+        "alt": "Close-up of a video editing timeline with stacked video and audio tracks",
         "width": 1600,
         "height": 1066,
         "credit": "Photo: Abdulkadir Emiroğlu / Pexels",
@@ -80,7 +80,7 @@
       "heading": "How to hand off footage so the editor can find it",
       "paragraphs": [
         "A clean handoff saves the first hour of every edit. Put all raw clips in one shared folder per brief, with subfolders for hooks, body, product close-ups and b-roll. Rename the best takes before you send them, for example HOOK_H2_take3 or DEMO_sweater_closeup, and list those names in the clip map.",
-        "Mark the takes you want with timecodes when a clip runs longer than 30 seconds. Flag anything the editor must not use, such as a take with a wrong price or an unreleased colour. Add the logo, font files and any approved product claims to the same folder, so nobody has to ask for them halfway through the cut."
+        "Mark the takes you want with timecodes when a clip runs longer than 30 seconds. Flag anything the editor must not use, such as a take with a wrong price or an unreleased color. Add the logo, font files and any approved product claims to the same folder, so nobody has to ask for them halfway through the cut."
       ]
     },
     {
@@ -89,7 +89,7 @@
         "The edit spec is the part most briefs skip and most revisions come from. Use the platform's own guidance for anything technical, and label your house style as house style."
       ],
       "bullets": [
-        "Aspect ratio: TikTok in-feed ads support 9:16, 1:1 and 16:9; TikTok's specs list a recommended 9:16 resolution of at least 540 x 960. Meta's Feed video spec lists a 4:5 ratio.",
+        "Aspect ratio: TikTok in-feed ads support 9:16, 1:1 and 16:9; TikTok's specs list a recommended 9:16 resolution of at least 540 x 960. Meta's Facebook Feed video spec recommends 4:5 at 1440 x 1800.",
         "Safe zones: TikTok publishes UI safe zone guidance; keep key text and the product away from caption and button areas.",
         "Resolution: TikTok's creative best practices recommend shooting at 720p or higher.",
         "Sound: TikTok recommends using sound. For music, TikTok says businesses should use the Commercial Music Library, not the general library.",
@@ -125,8 +125,8 @@
       "paragraphs": [],
       "bullets": [
         "A mood board with no timings. Fix: add a timed shot list with clip names.",
-        "Five angles in one brief. Fix: one angle per brief, and a second brief for the next angle.",
-        "Hooks written only as spoken lines. Fix: specify the first frame and text overlay for each.",
+        "Raw clips with camera file names. Fix: rename the best takes to match the shot list (BEAT1_A, BEAT2_B) before handoff.",
+        "Approval by taste. Fix: review every cut against the checklist above and send notes that point to a beat or a spec line.",
         "No naming rule. Fix: set the naming pattern in the brief so results can be traced to versions.",
         "Unlimited revisions. Fix: state how many rounds are included and what counts as a new request."
       ]
