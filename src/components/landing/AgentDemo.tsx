@@ -41,12 +41,12 @@ const RECORDINGS: Record<string, { src: string; poster: string; aspect: string; 
   chatgpt: {
     src: "/demo/chatgpt-demo.mp4",
     poster: "/demo/chatgpt-demo.webp",
-    aspect: "aspect-[1280/838]",
-    label: "Screen recording: ChatGPT uses the ViralOwl connector to find Facebook ads for light-up Christmas pajamas and suggest 3 hooks",
+    aspect: "aspect-[1280/806]",
+    label: "Screen recording: ChatGPT uses the ViralOwl connector to find Facebook ads and viral videos for light-up Christmas pajamas and write 3 hooks to test",
     transcript: [
-      "ChatGPT called ViralOwl and answered: Facebook ads worth studying, by days running: Family Christmas Pajamas – Schnauzer (48 days, family bonding), Capybara Christmas Lights (47 days), Maltese Matching Pajamas (42 days, 5 ad variations), Tipsy Elves (32 days, seasonal discounts). These are potential winners, not verified profitable ads.",
-      "Viral Instagram Reels from the last 7 days: Hello Kitty pajamas 376K views, Harry Potter pajamas 295K, Grinch pajamas 222K. The Harry Potter teardown formula: normal pajamas, clap, lights off, glowing pajamas, call to action.",
-      "Three hooks to test: a curiosity reveal when the lights go off, a gift reaction when kids see the pajamas glow, and a humor hook where the room goes dark and the pajamas glow while dancing. Suggested test: three 12–15 second UGC videos at $20 per day each for 3 days.",
+      "ChatGPT called ViralOwl and answered: Facebook ads worth studying, by days running: Tipsy Elves holiday outfits up to 58% off (32 days), Mommy Wonders matching family outfits and light-up accessories (28 days), Tipsy Elves discounts and social proof (6 days), Aidealoom 40% off with a free glowing hat (3 days). These are potential winners, not verified profitable ads.",
+      "Viral videos found by ViralOwl, Nov 16–30: FrozenGlow on Instagram Reels 2.3M views, WonderColorCozy on Instagram Reels 579K views, Yawifam on TikTok 164K views.",
+      "Three hooks to test: These look like normal Christmas pajamas until you turn off the lights; I surprised my kids with Christmas pajamas, wait until you see their reaction; Our family Christmas photos just got a serious upgrade. Suggested test: 12–15 second vertical UGC on Facebook and Instagram Reels at $20 per day per hook.",
     ],
   },
 };
