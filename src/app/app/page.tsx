@@ -88,15 +88,22 @@ export default function SearchPage() {
     const reader = r.body.getReader();
     const dec = new TextDecoder();
     let buf = "";
+    const answered = new Set<string>();
     for (;;) {
-      const { value, done } = await reader.read();
+      const { value, done } = await reader.read().catch(() => ({ value: undefined, done: true as const }));
       if (done) break;
       buf += dec.decode(value, { stream: true });
       const parts = buf.split("\n\n");
       buf = parts.pop() ?? "";
       for (const part of parts) {
         const ev = part.match(/^event: (.*)$/m)?.[1];
-        const data = JSON.parse(part.match(/^data: (.*)$/m)?.[1] ?? "{}");
+        let data;
+        try {
+          data = JSON.parse(part.match(/^data: ([^\n]*)/m)?.[1] ?? "{}");
+        } catch {
+          continue;
+        }
+        if (ev === "items" || ev === "error") answered.add(data.platform);
         if (ev === "items") {
           setItems((s) => ({ ...s, [data.platform]: data.items }));
           setStatus((s) => ({ ...s, [data.platform]: "done" }));
@@ -111,6 +118,12 @@ export default function SearchPage() {
           setRun((x) => x && { ...x, kw: "done" });
         } else if (ev === "done") setRun((x) => x && { ...x, kw: "done", ai: "done", ended: Date.now() });
       }
+    }
+    // A stream that ends early leaves no source spinning forever.
+    const missing = (Object.keys(items) as Platform[]).filter((p) => !answered.has(p));
+    if (missing.length) {
+      setStatus((s) => ({ ...s, ...Object.fromEntries(missing.map((p) => [p, "error"])) }));
+      setErrors((e) => ({ ...e, ...Object.fromEntries(missing.map((p) => [p, "The search stopped before this source answered. Try again."])) }));
     }
     setRunning(false);
     setRun((x) => x && (x.ended ? x : { ...x, ended: Date.now(), ai: x.ai === "done" ? "done" : "error" }));

@@ -43,7 +43,8 @@ export async function POST(req: Request) {
     async start(ctl) {
       const send = (event: string, data: unknown) => {
         try {
-          ctl.enqueue(enc.encode(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`));
+          // U+2028/U+2029 are valid in JSON but end a line for SSE parsers and JS regex, so they go out escaped.
+          ctl.enqueue(enc.encode(`event: ${event}\ndata: ${JSON.stringify(data).replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029")}\n\n`));
         } catch {}
       };
       let total = 0;
