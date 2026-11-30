@@ -132,6 +132,7 @@ export default function AgentDemo() {
           </div>
 
           {recorded ? (
+            <>
             <video
               ref={video}
               src="/demo/chatgpt-adradar.mp4"
@@ -143,6 +144,12 @@ export default function AgentDemo() {
               aria-label="Screen recording: ChatGPT uses the AdRadar connector to find Facebook ads for light-up Christmas pajamas and suggest 3 hooks"
               className="block aspect-[1280/838] w-full bg-white"
             />
+            <div className="sr-only">
+              <p>ChatGPT called AdRadar and answered: Facebook ads worth studying, by days running: Family Christmas Pajamas – Schnauzer (48 days, family bonding), Capybara Christmas Lights (47 days), Maltese Matching Pajamas (42 days, 5 ad variations), Tipsy Elves (32 days, seasonal discounts). These are potential winners, not verified profitable ads.</p>
+              <p>Viral Instagram Reels from the last 14 days: Hello Kitty pajamas 376K views, Harry Potter pajamas 295K, Grinch pajamas 222K. The Harry Potter teardown formula: normal pajamas, clap, lights off, glowing pajamas, call to action.</p>
+              <p>Three hooks to test: a curiosity reveal when the lights go off, a gift reaction when kids see the pajamas glow, and a humor hook where the room goes dark and the pajamas glow while dancing. Suggested test: three 12–15 second UGC videos at $20 per day each for 3 days.</p>
+            </div>
+            </>
           ) : (
           <div className="flex min-h-[520px] flex-col gap-4 p-4 md:p-6" aria-live="polite">
             <div className={`ml-auto min-h-[3rem] max-w-xl self-end rounded-2xl px-4 py-3 text-[15px] text-ink ${client.font}`} style={{ background: client.bubble }}>
