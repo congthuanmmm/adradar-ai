@@ -111,6 +111,7 @@ export default function Steps() {
             aria-controls="step-panel"
             tabIndex={active === n ? 0 : -1}
             onClick={() => pick(n)}
+            onMouseEnter={() => pick(n)}
             className="rounded-2xl border border-transparent p-4 text-left transition-[background-color,border-color,opacity] duration-300 aria-selected:border-white/10 aria-selected:bg-white/[0.04] [&[aria-selected=false]]:opacity-50 hover:opacity-100 md:flex-none md:p-5"
           >
             <span className="font-display text-sm text-cyan">0{n + 1}</span>

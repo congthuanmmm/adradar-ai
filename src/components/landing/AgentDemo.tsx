@@ -12,7 +12,7 @@ const CLIENTS = [
 const compact = (n: number) => new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 }).format(n);
 
 // Phases: 0 typing, 1 search running, 2 search done, 3 teardown running, 4 teardown done, 5 answer
-const TIMELINE = [0, 1400, 1300, 1600, 1300, 900];
+const TIMELINE = [0, 930, 870, 1070, 870, 600];
 
 function ToolCall({ name, args, done }: { name: string; args: string; done: boolean }) {
   return (
@@ -59,7 +59,7 @@ export default function AgentDemo() {
     setTyped(0);
     setPhase(0);
     let t = 0;
-    for (let i = 1; i <= D.prompt.length; i++) timers.current.push(window.setTimeout(() => setTyped(i), (t += 28)));
+    for (let i = 1; i <= D.prompt.length; i++) timers.current.push(window.setTimeout(() => setTyped(i), (t += 19)));
     for (let p = 1; p <= 5; p++) timers.current.push(window.setTimeout(() => setPhase(p), (t += TIMELINE[p])));
   }, []);
 
@@ -166,7 +166,7 @@ export default function AgentDemo() {
           </div>
 
           {recorded ? (
-            <div ref={win} className="relative max-h-[260px] overflow-hidden bg-white">
+            <div ref={win} className="relative max-h-[390px] overflow-hidden bg-white">
             <video
               ref={video}
               src="/demo/chatgpt-adradar.mp4"
@@ -175,6 +175,7 @@ export default function AgentDemo() {
               playsInline
               preload="metadata"
               onClick={toggle}
+              onLoadedMetadata={(e) => { e.currentTarget.defaultPlaybackRate = 1.5; e.currentTarget.playbackRate = 1.5; }}
               onPlay={() => setPaused(false)}
               onPause={() => setPaused(true)}
               aria-label="Screen recording: ChatGPT uses the AdRadar connector to find Facebook ads for light-up Christmas pajamas and suggest 3 hooks"
@@ -187,7 +188,7 @@ export default function AgentDemo() {
             </div>
             </div>
           ) : (
-          <div ref={feed} tabIndex={0} aria-label="Assistant conversation" className="flex h-[260px] flex-col [&>*]:shrink-0 gap-4 overflow-y-auto p-4 [scrollbar-width:none] md:p-6 [&::-webkit-scrollbar]:hidden" aria-live="polite">
+          <div ref={feed} tabIndex={0} aria-label="Assistant conversation" className="flex h-[390px] flex-col [&>*]:shrink-0 gap-4 overflow-y-auto p-4 [scrollbar-width:none] md:p-6 [&::-webkit-scrollbar]:hidden" aria-live="polite">
             <div className={`ml-auto min-h-[3rem] max-w-xl self-end rounded-2xl px-4 py-3 text-[15px] text-ink ${client.font}`} style={{ background: client.bubble }}>
               {D.prompt.slice(0, Math.max(typed, 0))}
               {phase === 0 && typed < D.prompt.length && <span className="ml-0.5 inline-block h-4 w-[2px] translate-y-0.5 animate-pulse bg-ink" />}

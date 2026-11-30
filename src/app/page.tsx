@@ -42,6 +42,11 @@ export default function Home() {
       <Header />
       <main>
         <section className="relative isolate -mt-[72px] flex min-h-[100dvh] flex-col">
+          <div aria-hidden className="scan-beams">
+            <span style={{ top: "34%", "--t": "7s", "--d": "0.6s" } as React.CSSProperties} />
+            <span style={{ top: "58%", "--t": "9s", "--d": "3.4s" } as React.CSSProperties} />
+            <span style={{ top: "79%", "--t": "11s", "--d": "6s" } as React.CSSProperties} />
+          </div>
           <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col items-center justify-center px-4 pb-10 pt-32 text-center">
             <h1 className="max-w-5xl text-[clamp(1.9rem,4.5vw,4.1rem)] leading-[1.05] tracking-tight">
               <span className="block font-[470] text-zinc-500">
