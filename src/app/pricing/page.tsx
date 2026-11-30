@@ -1,7 +1,10 @@
 import Link from "next/link";
+import { ogImage } from "@/lib/seo";
 import Header from "@/components/Header";
 
-export const metadata = { title: "Pricing" };
+const title = "Pricing";
+const description = "Start free with 3 searches and 2 AI teardowns. Paid plans for media buyers, dropshippers and agencies that research ads every week.";
+export const metadata = { title, description, alternates: { canonical: "/pricing" }, openGraph: { title: `${title} · ViralOwl`, description, url: "/pricing", images: [ogImage("Simple plans that grow with your testing", "Pricing")] } };
 
 const plans = [
   { name: "Free trial", price: "$0", items: ["3 searches", "2 AI teardowns", "Unlimited briefs from your teardowns", "1 swipe board"] },

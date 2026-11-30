@@ -2,6 +2,7 @@ import Link from "next/link";
 import Header from "@/components/Header";
 import ContactForm from "@/components/marketing/ContactForm";
 import { FAQ } from "@/lib/faq";
+import { ldJson } from "@/lib/seo";
 
 const title = "Support and FAQ";
 const description = "Answers to common questions about ViralOwl data sources, credits, teams and the API, plus a contact form for our team.";
@@ -13,7 +14,7 @@ export default function Support() {
     <>
       <Header />
       <main className="mx-auto grid max-w-6xl gap-14 px-4 py-14 lg:grid-cols-[1.2fr_1fr]">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(ld) }} />
         <section>
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan">Support</p>
           <h1 className="mt-4 text-[clamp(2.2rem,5vw,3.6rem)] font-bold leading-none">How can we help?</h1>

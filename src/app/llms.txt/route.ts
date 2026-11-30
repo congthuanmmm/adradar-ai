@@ -1,0 +1,48 @@
+import { FREE_TOOLS } from "@/lib/freeTools";
+import { FAQ } from "@/lib/faq";
+import { FEATURES, GUIDES, SOLUTIONS } from "@/lib/marketing";
+import { APP_NAME, SITE_URL, TAGLINE } from "@/lib/site";
+
+export const dynamic = "force-static";
+
+const link = (path: string, label: string, desc: string) => `- [${label}](${SITE_URL}${path}): ${desc}`;
+
+export function GET() {
+  const body = [
+    `# ${APP_NAME}`,
+    "",
+    `> ${TAGLINE}`,
+    "",
+    `${APP_NAME} is a web app for ad and short-video research. It searches running Meta (Facebook/Instagram) ads, TikTok Creative Center top ads, and organic TikTok, YouTube Shorts, Instagram Reels and Facebook Reels posted in the last 7 days. AI teardowns break a video into hook, script, storyboard and why it converts, then turn it into a creative brief. Users save results to swipe boards, track competitors on a watchlist, and use a REST API or MCP server (OAuth) from ChatGPT, Claude, Codex or Cursor.`,
+    "",
+    "Data comes from public sources (Meta Ad Library, TikTok, YouTube Data API, Instagram, Facebook). Ad spend and sales numbers are not shown because the sources do not publish them.",
+    "",
+    "## Product",
+    link("/", "Home", "What ViralOwl does, sources, how it works, FAQ"),
+    ...FEATURES.map((f) => link(`/features/${f.slug}`, f.name, f.title)),
+    link("/trends", "Viral video trends", "Weekly breakout videos by product category, refreshed every Sunday"),
+    link("/pricing", "Pricing", "Free trial with 3 searches and 2 AI teardowns, paid plans"),
+    "",
+    "## Solutions",
+    ...SOLUTIONS.map((s) => link(`/solutions/${s.slug}`, s.name, s.title)),
+    "",
+    "## Free tools",
+    ...FREE_TOOLS.map((t) => link(`/free-tools/${t.slug}`, t.name, t.short)),
+    "",
+    "## Guides",
+    ...GUIDES.map((g) => link(`/guides/${g.slug}`, g.title, g.desc)),
+    "",
+    "## Developers",
+    link("/developers", "API and MCP", `REST API, CSV export and MCP server at ${SITE_URL}/api/mcp with OAuth 2.1`),
+    "",
+    "## FAQ",
+    ...FAQ.map(([q, a]) => `- **${q}** ${a}`),
+    "",
+    "## Optional",
+    link("/support", "Support", "Contact form and help"),
+    link("/privacy", "Privacy policy", "What data is stored and which processors are used"),
+    link("/terms", "Terms of service", "Usage terms"),
+    "",
+  ].join("\n");
+  return new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=3600" } });
+}

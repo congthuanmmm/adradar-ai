@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import Header from "@/components/Header";
 import { GUIDES } from "@/lib/marketing";
 import { SITE_URL } from "@/lib/site";
+import { ORG_LD, breadcrumbLd, ldJson, ogImage } from "@/lib/seo";
 
 export const generateStaticParams = () => GUIDES.map((g) => ({ slug: g.slug }));
 export const dynamicParams = false;
@@ -11,20 +12,21 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const g = GUIDES.find((x) => x.slug === slug);
   if (!g) return {};
-  return { title: g.title, description: g.desc, alternates: { canonical: `/guides/${g.slug}` }, openGraph: { type: "article", title: g.title, description: g.desc, url: `/guides/${g.slug}` } };
+  return { title: g.title, description: g.desc, alternates: { canonical: `/guides/${g.slug}` }, openGraph: { type: "article", title: g.title, description: g.desc, url: `/guides/${g.slug}`, images: [ogImage(g.title, "Guide")] }, twitter: { card: "summary_large_image", images: [ogImage(g.title, "Guide")] } };
 }
 
 export default async function Guide({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const g = GUIDES.find((x) => x.slug === slug);
   if (!g) notFound();
-  const ld = { "@context": "https://schema.org", "@type": "Article", headline: g.title, description: g.desc, url: `${SITE_URL}/guides/${g.slug}`, publisher: { "@type": "Organization", name: "ViralOwl" } };
+  const ld = { "@context": "https://schema.org", "@type": "Article", headline: g.title, description: g.desc, url: `${SITE_URL}/guides/${g.slug}`, inLanguage: "en", image: `${SITE_URL}${ogImage(g.title, "Guide")}`, mainEntityOfPage: `${SITE_URL}/guides/${g.slug}`, author: { "@id": ORG_LD["@id"] }, publisher: { "@id": ORG_LD["@id"] } };
+  const crumbs = breadcrumbLd([["Home", "/"], ["Guides", "/guides"], [g.title, `/guides/${g.slug}`]]);
   const next = GUIDES.filter((x) => x.slug !== g.slug).slice(0, 3);
   return (
     <>
       <Header />
       <main className="mx-auto max-w-3xl px-4 py-14">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson([ld, crumbs]) }} />
         <Link href="/guides" className="text-sm text-zinc-500 hover:text-cyan">← All guides</Link>
         <h1 className="mt-4 text-[clamp(2rem,4.5vw,3.4rem)] font-bold leading-[1.05]">{g.title}</h1>
         <p className="mt-3 text-zinc-500">{g.minutes} min read</p>
