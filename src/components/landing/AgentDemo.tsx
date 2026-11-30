@@ -287,7 +287,7 @@ export default function AgentDemo() {
         <Link href="/developers" className="text-cyan hover:underline">Connect in 2 minutes ›</Link>
         <p className="text-xs text-zinc-500">
                     {recorded
-            ? "Real screen recording of ChatGPT with ViralOwl connected over OAuth, Nov 30, 2026. Trimmed and sped up."
+            ? `Real screen recording of ${client.name} with ViralOwl connected over OAuth, Nov 30, 2026. Trimmed and sped up.`
             : `Replay of a real ViralOwl MCP session recorded ${D.recordedAt}. Live results change daily.`}
         </p>
       </div>
