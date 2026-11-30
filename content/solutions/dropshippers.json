@@ -1,0 +1,146 @@
+{
+  "slug": "dropshippers",
+  "name": "Dropshippers",
+  "title": "Validate a product before you order stock",
+  "lead": "Check free-traffic momentum, count the stores already running Meta ads and see how long those ads have run, then tear down the best video so you can shoot your own version.",
+  "metaTitle": "Ad Spy Tool for Dropshipping: Validate Products | ViralOwl",
+  "metaDescription": "Ad spy tool for dropshipping: find product videos from the last 7 days, count stores running Meta ads, read days running and variants, then tear down the winner.",
+  "cta": [
+    "/app",
+    "Validate a product"
+  ],
+  "hero": {
+    "src": "/content/solutions/dropshippers-hero.webp",
+    "alt": "ViralOwl weekly trend page for pets: the top video has 4M views on TikTok, all top 10 sell a product, and the first two show 15 running Facebook ads from 10 and 9 stores",
+    "width": 1600,
+    "height": 1418,
+    "caption": "ViralOwl Pets trend page, scanned November 30, 2026. The ad count comes from a US Meta Ad Library search for the product name, and the scan stops at 15 ads, so 15 means at least 15."
+  },
+  "pains": {
+    "heading": "Why product research eats your testing budget",
+    "items": [
+      [
+        "Old viral videos",
+        "A video with 10M views from last year tells you what sold last year. By the time your samples arrive, the sound, the format and the buyers have moved on."
+      ],
+      [
+        "Demand you cannot prove",
+        "Likes and comments can come from a joke or a giveaway. Paid ads that keep running are a stronger hint that someone is buying."
+      ],
+      [
+        "Saturation you find too late",
+        "You discover a dozen stores running the same item with the same video only after your first ad set has spent its budget. Your cost per purchase tells you first."
+      ]
+    ]
+  },
+  "steps": [
+    {
+      "title": "Start with what sold this week",
+      "text": "Open the public trends page or run Viral Finder on a product keyword. Both show short videos posted in the last 7 days on TikTok, YouTube Shorts, Instagram Reels and Facebook Reels. Viral Finder ranks them by views per day, so a 2-day-old video can outrank an older one with more total views.",
+      "image": {
+        "src": "/content/solutions/dropshippers-trends.webp",
+        "alt": "ViralOwl What is going viral right now page with category, platform and Selling videos filters above a row of beauty and skincare short videos with view counts",
+        "width": 1600,
+        "height": 1280,
+        "caption": "Public trends page: filter to Selling videos to see only product videos from the last 7 days."
+      }
+    },
+    {
+      "title": "Count the stores already paying for ads",
+      "text": "Search the product or a competitor's domain in Ad Search or the free Brand Ads Lookup. Each Meta ad shows days running, variant count and how many Pages run the same copy, with a Scaling, Evergreen, Testing or Active label built from those three numbers. Without an account, Brand Ads Lookup shows the first 6 ads.",
+      "image": {
+        "src": "/content/solutions/dropshippers-lookup.webp",
+        "alt": "ViralOwl Brand Ads Lookup for corecare showing 40 active ads, 3 Pages, 224 average days running, 23 Scaling and 15 video ads, with Scaling labels on ads running 311 days",
+        "width": 900,
+        "height": 905,
+        "caption": "Brand Ads Lookup on a posture corrector store: run time, variants and Pages per ad, with a Scaling label when the pattern fits."
+      }
+    },
+    {
+      "title": "Tear down the best video, then shoot your own",
+      "text": "Run an AI Teardown on the strongest video to get the 3-second hook, transcript, storyboard, angle and a replicable formula. Turn it into a Creative Brief with 8 hook variations and a 20 to 40 second shot list. Film it with your own product. Reposting someone else's video gets you nothing you own.",
+      "image": {
+        "src": "/content/solutions/dropshippers-teardown.webp",
+        "alt": "ViralOwl AI teardown of a glow-in-the-dark Hello Kitty pajama video with a summary, a replicable formula and the 3-second visual hook and text overlay",
+        "width": 1135,
+        "height": 370,
+        "caption": "AI teardown: the replicable formula and 3-second hook you adapt for your own product video."
+      }
+    }
+  ],
+  "example": {
+    "heading": "Is the interactive dog ball still worth testing?",
+    "paragraphs": [
+      "We checked the ViralOwl Pets trend page and the Meta Ad Library on November 30, 2026. Dog balls held 4 of the top 10 pets videos posted in the previous 7 days: a light-up pet ball on TikTok (2M views), a second TikTok asking viewers to comment \"BALL\" (2M), an automatic interactive dog ball on Facebook (1.2M), and another account reposting the light-up ball caption (819K).",
+      "Free-traffic math: 2M + 2M + 1.2M + 0.819M = 6.02M views, using the rounded counts on the trend page. All four went up within 7 days, so together they earned at least 6.02M / 7 = 860K views per day. That is a floor, because most were posted fewer than 7 days ago.",
+      "Paid-ads math: a US keyword search for \"interactive dog ball\" in the Meta Ad Library, active ads only, reported about 1,900 results. We read only the first 28 cards that loaded, so treat this as a sample. Four were generic Alibaba.com sourcing ads, which leaves 24 store ads. Of those, 10 had run 30 days or more, 7 started 8 to 29 days ago and 7 started in the last 7 days. The oldest, from CutyPet, started March 20, 2026: 255 days. Floofy Pups ran 6 of the 24.",
+      "Reading it: stores have kept paying for this product for months, and new ones are still arriving, 7 of 24 in the last week. Before ordering stock, open the landing pages of the three oldest ads, note the price and offer, and decide whether you can beat them on angle or bundle."
+    ],
+    "image": {
+      "src": "/content/solutions/dropshippers-ad-library.webp",
+      "alt": "Meta Ad Library keyword search for interactive dog ball in the United States, active ads, about 1,900 results with start dates from March to November 2026",
+      "width": 1440,
+      "height": 1000,
+      "caption": "Meta Ad Library, \"interactive dog ball\", United States, active ads, captured November 30, 2026. The counts above cover only the first 28 cards."
+    }
+  },
+  "features": [
+    "viral-finder",
+    "ad-search",
+    "ai-teardown",
+    "creative-brief"
+  ],
+  "reads": [
+    "guides/tiktok-product-research-workflow",
+    "answers/how-to-tell-if-a-product-is-saturated",
+    "guides/find-winning-products-with-meta-ad-library",
+    "answers/how-to-find-trending-tiktok-products",
+    "glossary/winning-product",
+    "compare/viralowl-vs-minea"
+  ],
+  "faq": [
+    {
+      "q": "Is ViralOwl an ad spy tool for dropshipping?",
+      "a": "Yes. It searches running Facebook and Instagram ads from the public Meta Ad Library and top ads from TikTok Creative Center, which TikTok describes as high-performing auction ads. It pairs them with short videos from the last 7 days on TikTok, YouTube Shorts, Instagram and Facebook Reels. One search shows paid and organic demand for a product, plus the stores already selling it."
+    },
+    {
+      "q": "How do I tell if a product is saturated?",
+      "a": "Count the advertisers as well as the ads. Search the product in Ad Search, then check how many different Pages run the same creative and how many ads started in the last 7 days. Many new stores copying one video usually means a late entry. A few stores with ads past 30 days and room for a new angle looks healthier. These are buyer conventions, not ViralOwl rules or Meta guidance."
+    },
+    {
+      "q": "Does ViralOwl show ad spend or revenue?",
+      "a": "No. Meta's Ad Library shows spending only for ads about social issues, elections or politics, so product ads come with no spend figure. ViralOwl shows days running, variant count, Pages running the same copy and a label built from those signals. A long run and many variants suggest an ad pays for itself. They do not prove it."
+    },
+    {
+      "q": "What can I do on the free trial?",
+      "a": "A new account gets 3 searches and 2 AI teardowns, unlimited briefs from those teardowns and 1 swipe board, with no card. The free tools work without an account: Hook Generator (3 a day), Hook Analyzer and Brand Ads Lookup (1 a day each). Paid plans start at $29 a month and are launching soon, with a waitlist on the pricing page."
+    },
+    {
+      "q": "Can I copy a winning video for my store?",
+      "a": "Do not repost it. The video belongs to its creator, and your audience may have seen it already. Use the teardown to learn the hook, the order of scenes and the angle, then brief a creator to film the same structure with your product, your offer and your own footage."
+    }
+  ],
+  "answer": "To validate a dropshipping product, check two kinds of demand. Free traffic: short videos about the product posted in the last 7 days, ranked by views per day. Paid traffic: how many stores run Meta ads for it and how long those ads have run. ViralOwl shows both in one search, then tears down the best video so you can film your own.",
+  "sources": [
+    {
+      "label": "ViralOwl Pets trends, scanned November 30, 2026",
+      "url": "https://viralowl.app/trends/pets"
+    },
+    {
+      "label": "Meta Ad Library (search, active ads, Ad Library Report for political ad spend)",
+      "url": "https://www.facebook.com/ads/library/"
+    },
+    {
+      "label": "Meta Business Help Center: About the Meta Ad Library",
+      "url": "https://www.facebook.com/business/help/2405092116183307"
+    },
+    {
+      "label": "TikTok Creative Center: Top Ads, high-performing auction ads",
+      "url": "https://ads.tiktok.com/business/creativecenter/inspiration/topads/pc/en"
+    },
+    {
+      "label": "ViralOwl pricing",
+      "url": "https://viralowl.app/pricing"
+    }
+  ]
+}
