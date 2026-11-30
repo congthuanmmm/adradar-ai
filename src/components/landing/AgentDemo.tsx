@@ -26,6 +26,8 @@ function ToolCall({ name, args, done }: { name: string; args: string; done: bool
   );
 }
 
+const AGENTS = ["Claude", "ChatGPT", "Codex", "Cursor", "OpenClaw", "Hermes"];
+
 export default function AgentDemo() {
   const [client, setClient] = useState<(typeof CLIENTS)[number]>(CLIENTS[0]);
   const [typed, setTyped] = useState(0);
@@ -118,8 +120,16 @@ export default function AgentDemo() {
         Ask in plain English. <span className="text-grad">Get real ad data back.</span>
       </h2>
       <p className="mt-4 max-w-2xl text-zinc-600">
-        Connect ViralOwl to ChatGPT or Claude over MCP. Your assistant searches live ads and viral videos, tears down the winner and writes the brief.
+        Connect ViralOwl to any AI agent that speaks MCP. Your agent searches live ads and viral videos, tears down the winner and writes the brief.
       </p>
+      <ul aria-label="Supported AI agents" className="mt-5 flex flex-wrap justify-center gap-2 text-sm">
+        {AGENTS.map((a) => (
+          <li key={a} className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-zinc-500">{a}</li>
+        ))}
+        <li>
+          <Link href="/developers#mcp" className="inline-block rounded-full px-3 py-1 text-cyan hover:underline">Setup guide →</Link>
+        </li>
+      </ul>
 
       <div role="tablist" aria-label="AI assistant" className="mt-8 inline-flex rounded-full border border-white/10 bg-white/[0.03] p-1">
         {CLIENTS.map((c) => (

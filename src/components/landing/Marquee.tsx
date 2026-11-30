@@ -10,7 +10,9 @@ const PLATFORMS = [
 export default function Marquee() {
   const items = [...PLATFORMS, ...PLATFORMS];
   return (
-    <section aria-label="Data sources" className="marquee py-8">
+    <section aria-label="Data sources" className="mx-auto w-full max-w-4xl px-4 py-10">
+      <p className="text-center font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-500">Live data from</p>
+      <div className="marquee mt-5">
       <ul className="marquee-track">
         {items.map(([slug, name, color], i) => (
           <li key={i} aria-hidden={i >= PLATFORMS.length} className="flex items-center gap-3 whitespace-nowrap text-base text-zinc-500">
@@ -25,6 +27,7 @@ export default function Marquee() {
           </li>
         ))}
       </ul>
+      </div>
     </section>
   );
 }
