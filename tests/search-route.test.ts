@@ -7,6 +7,7 @@ const state = {
   capped: false,
   calls: [] as string[],
   saved: false,
+  emptyFreshCache: false,
   score: async () => new Map<string, number>(),
   capAfterExpansion: false,
   extra: "",
@@ -26,8 +27,12 @@ const mocks: Record<string, string> = {
     export const fallbackGuard = async () => ({ tripped: true });
   `,
   "lib/store": `
-    export const readCache = async (p, _q, _c, stale) => stale && p === "meta" && globalThis.searchTestState.saved
-      ? { items: [{ id: "saved" }], savedAt: "2026-01-01T00:00:00Z" } : null;
+    export const readCache = async (p, _q, _c, stale) => {
+      const s = globalThis.searchTestState;
+      if (stale && p === "meta" && s.saved) return { items: [{ id: "saved" }], savedAt: "2026-01-01T00:00:00Z" };
+      if (!stale && p === "youtube" && s.emptyFreshCache) return { items: [] };
+      return null;
+    };
     export const upsertItems = async (_p, items) => items.map((item) => ({ id: "live", kind: "ad", data: item }));
     export const writeCache = async (p) => { globalThis.searchTestState.writes.push(p); };
   `,
@@ -92,6 +97,18 @@ test("at the daily cap with nothing saved, retain the documented 429", async () 
   state.saved = false;
   assert.equal((await search()).status, 429);
   assert.deepEqual(state.calls, []);
+});
+
+test("one empty fresh cache entry does not hide the budget limit for missing sources", async () => {
+  state.capped = true;
+  state.saved = false;
+  state.emptyFreshCache = true;
+  try {
+    assert.equal((await search()).status, 429);
+    assert.deepEqual(state.calls, []);
+  } finally {
+    state.emptyFreshCache = false;
+  }
 });
 
 test("slow relevance scoring does not overwrite or refund delivered live results", async () => {

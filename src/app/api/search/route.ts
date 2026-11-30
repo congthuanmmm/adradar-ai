@@ -34,7 +34,7 @@ export async function POST(req: Request) {
 
   const cappedAtStart = missing.length > 0 && await overDailyCap();
   const cappedSaved = new Map(cappedAtStart ? await Promise.all(missing.map(async (p) => [p, await readCache(p, query, country, true)] as const)) : []);
-  if (cappedAtStart && missing.length === PLATFORMS.length && ![...cappedSaved.values()].some((r) => r?.items.length)) {
+  if (cappedAtStart && ![...cached.values(), ...cappedSaved.values()].some((r) => r?.items.length)) {
     return json({ error: "Daily data budget reached. Please try again tomorrow." }, 429);
   }
   if (missing.length && !cappedAtStart) {
