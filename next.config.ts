@@ -10,6 +10,13 @@ const nextConfig: NextConfig = {
         destination: "https://viralowl.app/:path",
         permanent: true,
       },
+      {
+        source: "/login",
+        has: [{ type: "host", value: "adradar-ai.vercel.app" }],
+        missing: [{ type: "query", key: "next", value: "/oauth.*" }],
+        destination: "https://viralowl.app/login",
+        permanent: true,
+      },
     ];
   },
 };
