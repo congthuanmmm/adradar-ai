@@ -39,8 +39,15 @@ export default function AgentDemo() {
     timers.current = [];
   };
 
+  const video = useRef<HTMLVideoElement>(null);
+  const recorded = client.id === "chatgpt";
+
   const play = useCallback(() => {
     clear();
+    if (video.current) {
+      video.current.currentTime = 0;
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) video.current.play().catch(() => {});
+    }
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setTyped(D.prompt.length);
       setPhase(5);
@@ -124,6 +131,19 @@ export default function AgentDemo() {
             </button>
           </div>
 
+          {recorded ? (
+            <video
+              ref={video}
+              src="/demo/chatgpt-adradar.mp4"
+              poster="/demo/chatgpt-adradar.webp"
+              muted
+              playsInline
+              preload="metadata"
+              controls
+              aria-label="Screen recording: ChatGPT uses the AdRadar connector to find Facebook ads for light-up Christmas pajamas and suggest 3 hooks"
+              className="block aspect-[1280/838] w-full bg-white"
+            />
+          ) : (
           <div className="flex min-h-[520px] flex-col gap-4 p-4 md:p-6" aria-live="polite">
             <div className={`ml-auto min-h-[3rem] max-w-xl self-end rounded-2xl px-4 py-3 text-[15px] text-ink ${client.font}`} style={{ background: client.bubble }}>
               {D.prompt.slice(0, Math.max(typed, 0))}
@@ -178,13 +198,18 @@ export default function AgentDemo() {
               </div>
             )}
           </div>
+          )}
         </div>
       </div>
 
       <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
         <code className="rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2 font-mono text-xs text-zinc-800">https://adradar-ai.vercel.app/api/mcp</code>
         <Link href="/developers" className="text-cyan hover:underline">Connect in 2 minutes ›</Link>
-        <p className="text-xs text-zinc-500">Replay of a real AdRadar MCP session recorded {D.recordedAt}. Live results change daily.</p>
+        <p className="text-xs text-zinc-500">
+          {recorded
+            ? "Real screen recording of ChatGPT with AdRadar connected over OAuth, Nov 30, 2026. Trimmed, with the wait sped up 2x."
+            : `Replay of a real AdRadar MCP session recorded ${D.recordedAt}. Live results change daily.`}
+        </p>
       </div>
     </section>
   );
