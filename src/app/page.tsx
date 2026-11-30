@@ -8,8 +8,8 @@ import Marquee from "@/components/landing/Marquee";
 import AgentDemo from "@/components/landing/AgentDemo";
 import RevealObserver from "@/components/landing/Reveal";
 import Steps from "@/components/landing/Steps";
-import FeatureRail from "@/components/landing/FeatureRail";
-import ScrollBand from "@/components/landing/ScrollBand";
+import CaseStudies from "@/components/landing/CaseStudies";
+import MergeHeadline from "@/components/landing/MergeHeadline";
 import { FAQ as faq } from "@/lib/faq";
 import { FREE_TOOLS } from "@/lib/freeTools";
 import { APP_NAME, SITE_URL, TAGLINE } from "@/lib/site";
@@ -54,7 +54,7 @@ export default function Home() {
           <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,rgba(7,7,12,0.92)_0%,rgba(7,7,12,0.7)_45%,rgba(7,7,12,0.45)_70%,rgba(7,7,12,0.9)_100%)]" />
           <div className="absolute inset-x-0 bottom-0 -z-10 h-48 bg-gradient-to-b from-transparent to-paper" />
           <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col items-center justify-center px-4 pb-16 pt-32 text-center">
-            <h1 className="max-w-5xl text-balance text-[clamp(2.5rem,6.5vw,6rem)] font-bold leading-[0.98]">
+            <h1 className="max-w-5xl text-balance text-[clamp(2.5rem,6.5vw,6rem)] font-[470] leading-[0.98]">
               Find the ads that win. Know <span className="text-grad">why</span> they work.
             </h1>
             <p className="mt-6 max-w-2xl text-lg text-zinc-700">Running Meta ads and 14-day viral TikTok and Shorts for any product, torn down by AI into briefs you can shoot.</p>
@@ -74,7 +74,7 @@ export default function Home() {
             <Crossfade images={feedImages} />
           </div>
           <div className="reveal">
-            <h2 className="text-4xl font-bold md:text-5xl">Five sources, <span className="text-grad">one search</span></h2>
+            <h2 className="text-4xl font-[470] md:text-5xl">Five sources, <span className="text-grad">one search</span></h2>
             <p className="mt-4 max-w-prose text-lg text-zinc-600">Type a product once. AdRadar pulls what brands are paying to run and what creators are breaking out with, ranked and filtered for relevance.</p>
             <dl className="mt-8 divide-y divide-white/10 border-y border-white/10">
               {[
@@ -93,19 +93,17 @@ export default function Home() {
         </section>
 
         <section className="mx-auto max-w-6xl px-4 py-20">
-          <h2 className="reveal max-w-3xl text-4xl font-bold md:text-5xl">From viral video to <span className="text-grad">a brief your creator can shoot</span></h2>
+          <h2 className="reveal max-w-3xl text-4xl font-[470] md:text-5xl">From viral video to <span className="text-grad">a brief your creator can shoot</span></h2>
           <div className="mt-12">
             <Steps />
           </div>
         </section>
 
-        <ScrollBand />
-
-        <FeatureRail />
+        <CaseStudies />
 
         <section className="mx-auto max-w-5xl px-4 py-28">
           <div className="reveal">
-            <h2 className="text-4xl font-bold md:text-5xl">Built for creative teams, <span className="text-grad">not just ad counters</span></h2>
+            <h2 className="text-4xl font-[470] md:text-5xl">Built for creative teams, <span className="text-grad">not just ad counters</span></h2>
             <p className="mt-4 max-w-prose text-lg text-zinc-600">Meta-only spy tools tell you an ad exists. AdRadar tells you why it works and what to shoot next.</p>
           </div>
           <div className="reveal mt-10 overflow-x-auto rounded-2xl border border-white/10 bg-white/[0.03] px-6 backdrop-blur">
@@ -132,7 +130,7 @@ export default function Home() {
 
         <section className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 md:grid-cols-[6fr_5fr]">
           <div className="reveal">
-            <h2 className="text-4xl font-bold md:text-5xl">Try it free, <span className="text-grad">right now</span></h2>
+            <h2 className="text-4xl font-[470] md:text-5xl">Try it free, <span className="text-grad">right now</span></h2>
             <p className="mt-4 max-w-prose text-lg text-zinc-600">Three tools that work without an account.</p>
             <ul className="mt-8 divide-y divide-white/10 border-y border-white/10">
               {FREE_TOOLS.map((t) => (
@@ -155,7 +153,7 @@ export default function Home() {
         </section>
 
         <section id="faq" className="mx-auto max-w-3xl scroll-mt-24 px-4 py-28">
-          <h2 className="reveal text-4xl font-bold md:text-5xl">Questions</h2>
+          <h2 className="reveal text-4xl font-[470] md:text-5xl">Questions</h2>
           <dl className="reveal mt-8 divide-y divide-white/10 border-y border-white/10">
             {faq.map(([q, a]) => (
               <div key={q} className="py-5">
@@ -168,10 +166,8 @@ export default function Home() {
 
         <section className="relative isolate overflow-hidden border-t border-white/10 py-28">
           <div className="absolute left-1/2 top-1/2 -z-10 h-[420px] w-[720px] max-w-full -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-r from-cyan/25 via-violet/30 to-magenta/25 blur-[100px]" />
-          <div className="reveal mx-auto flex max-w-6xl flex-col items-center gap-8 px-4 text-center">
-            <h2 className="max-w-3xl text-balance text-[clamp(2.25rem,5vw,4.5rem)] font-bold leading-none">
-              Your next winning creative is <span className="text-grad">already running</span>
-            </h2>
+          <div className="mx-auto flex max-w-6xl flex-col items-center gap-8 px-4 text-center">
+            <MergeHeadline white="Your next winning creative is" color="already running" />
             <MagneticLink href="/login?mode=signup&next=/app" className="btn-grad rounded-full px-8 py-4 text-lg font-semibold">
               Start free with 3 searches
             </MagneticLink>

@@ -7,7 +7,6 @@ import { AGENT_DEMO as D } from "@/lib/agentDemo";
 const CLIENTS = [
   { id: "claude", name: "Claude", dot: "#D97757", bg: "#1F1E1D", bubble: "#2B2A27", font: "font-serif" },
   { id: "chatgpt", name: "ChatGPT", dot: "#10A37F", bg: "#212121", bubble: "#303030", font: "" },
-  { id: "cursor", name: "Cursor", dot: "#7C6BFF", bg: "#14141B", bubble: "#1E1E2A", font: "font-mono" },
 ] as const;
 
 const compact = (n: number) => new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 }).format(n);
@@ -83,13 +82,13 @@ export default function AgentDemo() {
   }, [client]);
 
   return (
-    <section aria-labelledby="agent-title" className="mx-auto max-w-6xl px-4 py-24">
+    <section aria-labelledby="agent-title" className="mx-auto flex max-w-6xl flex-col items-center px-4 py-24 text-center">
       <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan">Works inside your AI assistant</p>
-      <h2 id="agent-title" className="mt-3 max-w-3xl text-[clamp(2rem,4.2vw,3.4rem)] font-bold leading-[1.05]">
+      <h2 id="agent-title" className="mt-3 max-w-3xl text-[clamp(2rem,4.2vw,3.4rem)] font-[470] leading-[1.05]">
         Ask in plain English. <span className="text-grad">Get real ad data back.</span>
       </h2>
       <p className="mt-4 max-w-2xl text-zinc-600">
-        Connect AdRadar to Claude, ChatGPT or Cursor over MCP. Your assistant searches live ads and viral videos, tears down the winner and writes the brief.
+        Connect AdRadar to ChatGPT or Claude over MCP. Your assistant searches live ads and viral videos, tears down the winner and writes the brief.
       </p>
 
       <div role="tablist" aria-label="AI assistant" className="mt-8 inline-flex rounded-full border border-white/10 bg-white/[0.03] p-1">
@@ -118,7 +117,7 @@ export default function AgentDemo() {
         ))}
       </div>
 
-      <div ref={box} id="agent-panel" role="tabpanel" aria-labelledby={`agent-tab-${client.id}`} className="relative mt-6">
+      <div ref={box} id="agent-panel" role="tabpanel" aria-labelledby={`agent-tab-${client.id}`} className="relative mt-6 w-full max-w-3xl text-left">
         <div aria-hidden className="pointer-events-none absolute -inset-6 -z-10 rounded-[40px] opacity-60 blur-3xl" style={{ background: `radial-gradient(60% 60% at 30% 20%, ${client.dot}33, transparent), radial-gradient(50% 50% at 80% 80%, #38E8D022, transparent)` }} />
         <div className="overflow-hidden rounded-[22px] border border-white/10 shadow-2xl shadow-black/40" style={{ background: client.bg }}>
           <div className="flex items-center gap-2 border-b border-white/5 px-4 py-3">
@@ -209,12 +208,12 @@ export default function AgentDemo() {
         </div>
       </div>
 
-      <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
+      <div className="mt-6 flex max-w-3xl flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm">
         <code className="rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2 font-mono text-xs text-zinc-800">https://adradar-ai.vercel.app/api/mcp</code>
         <Link href="/developers" className="text-cyan hover:underline">Connect in 2 minutes ›</Link>
         <p className="text-xs text-zinc-500">
           {recorded
-            ? "Real screen recording of ChatGPT with AdRadar connected over OAuth, Nov 30, 2026. Trimmed, with the wait sped up 2x."
+            ? "Real screen recording of ChatGPT with AdRadar connected over OAuth, Nov 30, 2026. Trimmed and sped up."
             : `Replay of a real AdRadar MCP session recorded ${D.recordedAt}. Live results change daily.`}
         </p>
       </div>

@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import MacCursor from "@/components/landing/MacCursor";
-import { useScrollProgress } from "@/lib/hooks/useScrollProgress";
 
 const STEPS = [
   ["Find", "Running Meta ads and 14-day viral TikTok, Shorts and Reels for any product, in one feed scored for relevance.", "/images/walk-find.webp", "AdRadar search results with viral videos and running ads", 3484],
@@ -17,18 +16,36 @@ function Card({ step, n }: { step: (typeof STEPS)[number]; n: number }) {
   const img = useRef<HTMLDivElement>(null);
   const cursor = useRef<HTMLDivElement>(null);
 
-  // The screenshot pans top to bottom as the card centre travels from 85% to 15% of the viewport height.
-  useScrollProgress(
-    frame,
-    (r, vh) => (0.85 * vh - (r.top + r.height / 2)) / (0.7 * vh),
-    (p) => {
-      const f = frame.current, i = img.current, c = cursor.current;
-      if (!f || !i || !c) return;
+  // While the card is on screen the screenshot scrolls by itself, top to bottom and back, like a screen recording.
+  useEffect(() => {
+    const f = frame.current, i = img.current, c = cursor.current;
+    if (!f || !i || !c || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const DURATION = 7000;
+    let raf = 0, t0 = 0, elapsed = 0;
+    const draw = (now: number) => {
+      const t = ((elapsed + now - t0) % (2 * DURATION)) / DURATION;
+      const p = t < 1 ? t : 2 - t;
       const e = p < 0.5 ? 2 * p * p : 1 - (-2 * p + 2) ** 2 / 2;
       i.style.transform = `translate3d(0, ${-e * Math.max(0, i.offsetHeight - f.clientHeight)}px, 0)`;
       c.style.transform = `translate3d(${58 + 16 * Math.sin(p * Math.PI * 2 + n)}cqw, ${30 + 34 * p}cqh, 0)`;
-    },
-  );
+      raf = requestAnimationFrame(draw);
+    };
+    const io = new IntersectionObserver(([en]) => {
+      if (en.isIntersecting && !raf) {
+        t0 = performance.now();
+        raf = requestAnimationFrame(draw);
+      } else if (!en.isIntersecting && raf) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+        elapsed += performance.now() - t0;
+      }
+    }, { threshold: 0.4 });
+    io.observe(f);
+    return () => {
+      io.disconnect();
+      cancelAnimationFrame(raf);
+    };
+  }, [n]);
 
   return (
     <div className="lift h-full overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur">

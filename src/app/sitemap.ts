@@ -1,9 +1,10 @@
+import { CASE_STUDIES } from "@/lib/caseStudies";
 import type { MetadataRoute } from "next";
 import { FREE_TOOLS } from "@/lib/freeTools";
 import { FEATURES, GUIDES, SOLUTIONS } from "@/lib/marketing";
 import { SITE_URL } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const paths = ["", "/trends", "/pricing", "/free-tools", ...FREE_TOOLS.map((t) => `/free-tools/${t.slug}`), ...FEATURES.map((f) => `/features/${f.slug}`), ...SOLUTIONS.map((s) => `/solutions/${s.slug}`), "/guides", ...GUIDES.map((g) => `/guides/${g.slug}`), "/support", "/developers", "/privacy", "/terms"];
+  const paths = ["", "/trends", "/case-studies", ...CASE_STUDIES.map((c) => `/case-studies/${c.slug}`), "/pricing", "/free-tools", ...FREE_TOOLS.map((t) => `/free-tools/${t.slug}`), ...FEATURES.map((f) => `/features/${f.slug}`), ...SOLUTIONS.map((s) => `/solutions/${s.slug}`), "/guides", ...GUIDES.map((g) => `/guides/${g.slug}`), "/support", "/developers", "/privacy", "/terms"];
   return paths.map((p) => ({ url: `${SITE_URL}${p}`, changeFrequency: "weekly", priority: p === "" ? 1 : p.startsWith("/free-tools") ? 0.8 : 0.5 }));
 }
