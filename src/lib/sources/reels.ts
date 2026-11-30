@@ -13,12 +13,12 @@ type RawReel = {
 /** Below this many Reels in the viral window, the window widens to REELS_FALLBACK_DAYS. */
 const MIN_RECENT = 6;
 
-/** Instagram Reels from the last 7 days matching a keyword (Apify), widened to 30 days when the last 7 days are too thin. */
-export async function searchReels(query: string) {
+/** Instagram Reels from the last 7 days matching a keyword (Apify). With `widen`, falls back to 30 days when the last 7 days are too thin; weekly trends pass false. */
+export async function searchReels(query: string, widen = true) {
   const { items, costUsd } = await runActor<RawReel>("patient_discovery~instagram-search-reels", { query, maxPages: 1 }, 0.05, 60);
   const now = Date.now() / 1000;
   const recent = items.filter((r) => (r?.taken_at ?? 0) >= now - VIRAL_WINDOW_DAYS * 86400).length;
-  const cutoff = now - (recent >= MIN_RECENT ? VIRAL_WINDOW_DAYS : REELS_FALLBACK_DAYS) * 86400;
+  const cutoff = now - (recent >= MIN_RECENT || !widen ? VIRAL_WINDOW_DAYS : REELS_FALLBACK_DAYS) * 86400;
   const seen = new Set<string>();
   const videos: VideoData[] = items
     .filter((r) => r?.code && (r.taken_at ?? 0) >= cutoff && !seen.has(r.code) && seen.add(r.code))
