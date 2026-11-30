@@ -202,6 +202,7 @@ export default function Header({ refreshKey = 0 }: { refreshKey?: number }) {
                 <p className="pb-2 text-xs font-semibold uppercase tracking-wider text-zinc-500">{m.label}</p>
                 <div className="grid grid-cols-2 gap-1">
                   {m.links.map((l) => <Link key={l.href} href={l.href} className="rounded-lg px-2 py-2 hover:bg-white/[0.05]">{l.label}</Link>)}
+                  {m.all && <Link href={m.all[0]} className="rounded-lg px-2 py-2 text-cyan hover:bg-white/[0.05]">{m.all[1]}</Link>}
                 </div>
               </div>
             ))}
