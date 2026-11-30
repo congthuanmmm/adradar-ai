@@ -17,8 +17,8 @@ export default function robots(): MetadataRoute.Robots {
   if (!INDEXABLE) return { rules: [{ userAgent: "*", disallow: "/" }] };
   return {
     rules: [
-      { userAgent: "*", allow: "/", disallow: PRIVATE },
-      { userAgent: AI_BOTS, allow: ["/", "/llms.txt"], disallow: PRIVATE },
+      { userAgent: "*", allow: ["/", "/api/v1/openapi.json"], disallow: PRIVATE },
+      { userAgent: AI_BOTS, allow: ["/", "/llms.txt", "/api/v1/openapi.json"], disallow: PRIVATE },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,
     host: SITE_URL,
