@@ -14,18 +14,18 @@
     "alt": "ViralOwl Brand Ads Lookup for gymshark.com showing 25 active ads, 16 labeled Scaling, and Black Friday creatives with 11 and 12 variants after 2 to 4 days",
     "width": 900,
     "height": 1130,
-    "caption": "Brand Ads Lookup on gymshark.com: 12 variants after 2 days earns a Scaling label even though the ads are new."
+    "caption": "Brand Ads Lookup on gymshark.com, November 30, 2026: 12 variants after 2 days earns a Scaling label even though the ads are new."
   },
   "pains": {
     "heading": "Where your next test usually comes from, and why it stalls",
     "items": [
       [
         "Creative fatigue arrives on schedule",
-        "Your winning ad stops working and you need five new concepts by Friday. Brainstorming from a blank page produces versions of the ad that just died."
+        "Your winning ad stops working and you need five new concepts by Friday. A blank-page brainstorm tends to produce versions of the ad that just died."
       ],
       [
         "Keyword searches return noise",
-        "The Ad Library matches text, not brands. A competitor's name pulls in resellers, affiliates and unrelated Pages, and you scroll past them to find the ads that matter."
+        "Meta's Ad Library returns ads that contain your term or come from Pages with the term in their name. A competitor's name pulls in resellers, affiliates and unrelated Pages, and you scroll past them to find the ads that matter."
       ],
       [
         "New ads look like tests",
@@ -36,7 +36,7 @@
   "steps": [
     {
       "title": "Put 3 competitors on a weekly watch",
-      "text": "Add a domain, a Facebook Page link or a keyword to the Watchlist. ViralOwl checks each brand's Meta ads every week and raises an alert when 3 or more new ads appear since the last check, or when an ad passes 30 days running. You can track up to 3 brands.",
+      "text": "Add a domain, a Facebook Page link or a keyword to the Watchlist. ViralOwl checks each brand's Meta ads every Monday and raises an alert when 3 or more new ads appear since the last check, or when an ad passes 30 days running. The Watchlist holds 3 brands.",
       "image": {
         "src": "/content/solutions/media-buyers-watchlist.webp",
         "alt": "ViralOwl competitor watchlist tracking gymshark.com with 15 active ads, 1 Page, 0 running 30+ days and a baseline alert",
@@ -47,7 +47,7 @@
     },
     {
       "title": "Split the winning hook into parts you can test",
-      "text": "Run an AI Teardown on the competitor ad or a breakout video. The 3-second hook comes back as the visual, the spoken line and the on-screen text, followed by a storyboard and the angle. Change one part at a time and you have a clean hook test instead of a new concept.",
+      "text": "Run an AI Teardown on the competitor ad or a breakout video. The 3-second hook comes back as three parts: the visual, the spoken line and the on-screen text. Change one part at a time and you get a clean hook test on a concept the market already accepted.",
       "image": {
         "src": "/content/solutions/media-buyers-hook.webp",
         "alt": "ViralOwl AI teardown summary of a Harry Potter pajama video with a replicable formula and the 3-second hook split into visual, spoken line and text overlay",
@@ -58,7 +58,7 @@
     },
     {
       "title": "Pull research into your own tools",
-      "text": "Export a board to CSV for a test plan, call the REST API from a script, or connect the MCP server to ChatGPT, Claude or Cursor and ask for ads and teardowns in plain English. API calls use the same search and teardown credits as the app.",
+      "text": "Export a board to CSV for your test plan, call the REST API from a script, or connect the MCP server to ChatGPT, Claude or Cursor and ask for ads and teardowns in plain English. API and MCP calls spend the same search and teardown credits as the app.",
       "image": {
         "src": "/content/solutions/media-buyers-mcp.webp",
         "alt": "ViralOwl API and MCP page with setup steps for ChatGPT, Claude, Claude Desktop, Cursor and Claude Code and the list of MCP tools",
@@ -71,17 +71,17 @@
   "example": {
     "heading": "Reading a competitor's push on November 30, 2026",
     "paragraphs": [
-      "We searched \"Gymshark\" in the Meta Ad Library, United States, active ads, on November 30, 2026, the Monday after Black Friday. It returned about 420 keyword matches. Of the first 27 cards, 16 came from Gymshark and 11 from other advertisers, including a Shopify newsletter and a gym in Palos Verdes.",
-      "Run time first: every Gymshark card except one had run 5 days or less, and the oldest had run 13 days. Sorted by days running, the whole account looks like testing.",
-      "Now add variants. Nine of the 16 cards said 11 or 12 ads use the same creative and text: 7 at 12 and 2 at 11, so 7 x 12 + 2 x 11 = 106 ad versions behind one message, \"That's on top of up to 50% off btw. Use code EXTRA25.\" ViralOwl's rule labels any ad with 5 or more variants as Scaling, so those 9 are Scaling. Six more are Testing (7 days or less, 2 variants or fewer) and one is Active.",
-      "What a buyer takes from it: the angle getting budget is a stacked discount code on top of a sitewide sale, not a product feature. If you sell into the same audience, that is the angle to test against this week, with your own offer and 3 or 4 new hooks."
+      "We searched \"Gymshark\" in the Meta Ad Library, United States, active ads, on November 30, 2026, the Monday after Black Friday. It reported about 420 results. We read the first 27 cards that loaded: 16 came from Gymshark and 11 from other advertisers, including a DTC newsletter, a Shopify app and a gym in Palos Verdes.",
+      "Run time first: 15 of the 16 Gymshark cards had run 5 days or less, and the oldest had run 13 days. Judged by days running alone, the whole account looks like testing.",
+      "Now add variants. Nine of the 16 cards say 11 or 12 ads use the same creative and text: 7 at 12 and 2 at 11, so Meta groups 7 x 12 + 2 x 11 = 106 ads under one message, \"That's on top of up to 50% off btw. Use code EXTRA25.\" ViralOwl labels any ad with 5 or more variants as Scaling, so those 9 are Scaling. Six more are Testing (7 days or less, 2 variants or fewer) and one is Active.",
+      "What a buyer takes from it: Gymshark is putting budget behind a stacked discount code on top of a sitewide sale. If you sell into the same audience, test against that angle this week with your own offer and 3 or 4 new hooks."
     ],
     "image": {
       "src": "/content/solutions/media-buyers-ad-library.webp",
       "alt": "Meta Ad Library keyword search for Gymshark showing about 420 results where the first three ads come from other advertisers",
       "width": 1440,
       "height": 1000,
-      "caption": "Meta Ad Library keyword search for \"Gymshark\", United States, active ads, captured November 30, 2026: the first three cards are other advertisers."
+      "caption": "Meta Ad Library keyword search for \"Gymshark\", United States, active ads, captured November 30, 2026. The first three cards come from other advertisers."
     }
   },
   "features": [
@@ -101,15 +101,15 @@
   "faq": [
     {
       "q": "How does ViralOwl decide an ad is Scaling?",
-      "a": "It uses public Ad Library signals only. An ad is Scaling with 5 or more variants, 3 or more Pages running the same copy, or 14+ days with at least 2 variants. Evergreen means 60+ days. Testing means 7 days or less with 2 variants or fewer. Everything else is Active. The labels are heuristics, not spend data, and a long runner can still be unprofitable."
+      "a": "From public Ad Library signals only. An ad is Scaling with 5 or more variants, 3 or more Pages running the same copy, or 14+ days with at least 2 variants. Evergreen means 60+ days. Testing means 7 days or less with 2 variants or fewer. Everything else is Active. The labels use no spend data, and a long runner can still lose money."
     },
     {
       "q": "Why use ViralOwl instead of the free Meta Ad Library?",
-      "a": "The Ad Library is the source, and it is free. ViralOwl adds a ranking by days running and variants, Scaling and Evergreen labels, TikTok Creative Center top ads and 7-day short videos in the same search, AI teardowns of the video, swipe boards, a weekly watchlist, CSV export, a REST API and an MCP server. Use the Ad Library directly when you only need one brand's ads once."
+      "a": "The Ad Library is the source, and it is free. ViralOwl sorts Meta ads by days running, shows variants and Pages per ad, adds the Scaling and Evergreen labels, and puts TikTok Creative Center top ads and 7-day short videos in the same search. It also adds AI teardowns, swipe boards, a weekly watchlist, CSV export, a REST API and an MCP server. For a one-off look at one brand, the Ad Library alone is enough."
     },
     {
       "q": "What does the Watchlist alert on?",
-      "a": "Each tracked brand is checked weekly against its last snapshot. You get an alert when 3 or more new ads started since the previous check, and when ads cross 30 days running. The first check sets a baseline with the count of active ads. You can track up to 3 brands by domain, Facebook Page ID or link, or keyword."
+      "a": "Each tracked brand is checked weekly against its last snapshot. You get an alert when 3 or more new ads started since the previous check, and when ads cross 30 days running. The first check records a baseline count of active ads. You can track 3 brands by domain, Facebook Page ID or link, or keyword."
     },
     {
       "q": "Can I use ViralOwl inside ChatGPT or Claude?",
@@ -117,10 +117,10 @@
     },
     {
       "q": "How many searches does a paid plan include?",
-      "a": "Starter is $29 a month with 150 searches and 40 AI teardowns. Pro is $59 with 400 searches, 120 teardowns and media backup. Agency is $149 with 1,200 searches, 400 teardowns, a team workspace and competitor watchlists. Paid plans are launching soon and the pricing page has a waitlist. The free trial is 3 searches and 2 teardowns."
+      "a": "Starter is $29 a month with 150 searches and 40 AI teardowns. Pro is $59 with 400 searches, 120 teardowns and media backup. Agency is $149 with 1,200 searches, 400 teardowns, a team workspace and competitor watchlists. Paid plans are launching soon, and the pricing page has a waitlist."
     }
   ],
-  "answer": "Media buyers use ViralOwl to find angles competitors already pay for. Search a brand or product to see running Meta ads ranked by days running and variants, with Scaling and Evergreen labels. Track 3 competitors weekly for new-ad bursts and 30-day runners, break the winning hook into testable parts, and pull the data into ChatGPT or Claude over MCP.",
+  "answer": "Media buyers use ViralOwl to find angles competitors already pay for. Search a brand or product to see running Meta ads sorted by days running, with variant counts and Scaling and Evergreen labels. Track 3 competitors weekly for new-ad bursts and 30-day runners, split the winning hook into testable parts, and pull the data into ChatGPT or Claude over MCP.",
   "sources": [
     {
       "label": "Meta Ad Library (search, active ads, Ad Library Report for political ad spend)",
