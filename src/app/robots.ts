@@ -14,7 +14,8 @@ const AI_BOTS = [
 ];
 
 export default function robots(): MetadataRoute.Robots {
-  if (!INDEXABLE) return { rules: [{ userAgent: "*", disallow: "/" }] };
+  // Non-production stays crawlable so bots see the noindex header and drop any indexed URLs.
+  if (!INDEXABLE) return { rules: [{ userAgent: "*", allow: "/" }] };
   return {
     rules: [
       { userAgent: "*", allow: ["/", "/api/v1/openapi.json"], disallow: PRIVATE },
