@@ -26,6 +26,7 @@ export default function TeardownPage({ params }: { params: Promise<{ id: string 
   const [product, setProduct] = useState({ name: "", benefits: "", price: "", audience: "" });
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
+  const [hookPending, setHookPending] = useState(false);
 
   useEffect(() => {
     if (ready && !session) location.href = `/login?next=/app/teardowns/${id}`;
@@ -34,7 +35,8 @@ export default function TeardownPage({ params }: { params: Promise<{ id: string 
       const found: Row | null = (await r.json()).teardowns?.[0] ?? null;
       setRow(found);
       if (found && (found.result.hook.score == null || !found.result.hook.rewrites?.length)) {
-        const p = await authFetch(session.access_token, "/api/teardown", { method: "PATCH", body: JSON.stringify({ id }) });
+        setHookPending(true);
+        const p = await authFetch(session.access_token, "/api/teardown", { method: "PATCH", body: JSON.stringify({ id }) }).finally(() => setHookPending(false));
         if (p.ok) {
           const { hook } = await p.json();
           setRow((cur) => cur && { ...cur, result: { ...cur.result, hook } });
@@ -76,11 +78,11 @@ export default function TeardownPage({ params }: { params: Promise<{ id: string 
             <div className="mt-3 grid gap-3 border-t border-zinc-200 pt-3 sm:grid-cols-[110px_1fr]">
               <div>
                 <div className="text-xs uppercase tracking-wide text-zinc-500">Hook score</div>
-                {t.hook.score != null ? <div className="font-display text-3xl font-semibold">{t.hook.score}<span className="text-base text-zinc-500">/100</span></div> : <div className="mt-1 h-8 w-16 animate-pulse rounded bg-zinc-100" />}
+                {t.hook.score != null ? <div className="font-display text-3xl font-semibold">{t.hook.score}<span className="text-base text-zinc-500">/100</span></div> : hookPending ? <div className="mt-1 h-8 w-16 animate-pulse rounded bg-zinc-100" /> : <div className="mt-1 text-zinc-500">–</div>}
               </div>
               <div>
                 <div className="text-xs uppercase tracking-wide text-zinc-500">3 rewritten hooks</div>
-                {t.hook.rewrites?.length ? <ol className="mt-1 list-decimal space-y-1 pl-5">{t.hook.rewrites.map((h, i) => <li key={i}>{h}</li>)}</ol> : <div className="mt-1 h-14 animate-pulse rounded bg-zinc-100" />}
+                {t.hook.rewrites?.length ? <ol className="mt-1 list-decimal space-y-1 pl-5">{t.hook.rewrites.map((h, i) => <li key={i}>{h}</li>)}</ol> : hookPending ? <div className="mt-1 h-14 animate-pulse rounded bg-zinc-100" /> : <p className="mt-1 text-zinc-500">Not available for this teardown yet. Try again later.</p>}
               </div>
             </div>
           </Section>
