@@ -21,9 +21,9 @@
     {
       "heading": "How much do Foreplay and ViralOwl cost?",
       "paragraphs": [
-        "Foreplay's pricing page lists, as of November 30, 2026: Basic at $49 a month for 1 user with Swipe File, Discovery and Briefs; Workflow at $149 a month for 5 users, adding Spyder for 15 brands, Lens for 1 brand, the Chrome extension and AI tool connections; and Agency at $389 a month for 10 users, Spyder for 50 brands and Lens for 10 brands. Extra users cost $20 each. Annual billing saves about 15% and makes Spyder unlimited. Enterprise is custom.",
+        "Foreplay's pricing page lists, as of November 30, 2026: Basic at $49 a month for 1 user with Swipe File, Discovery and Briefs; Workflow at $149 a month for 5 users, adding Spyder for 15 brands, Lens for 1 brand, the Chrome extension and AI tool connections; and Agency at $389 a month for 10 users, Spyder for 50 brands and Lens for 10+ brands. Extra users cost $20 each. Annual billing saves about 15% and makes Spyder unlimited. Enterprise is custom.",
         "Every Foreplay plan starts with a 7-day free trial that needs a card and bills automatically unless you cancel. Foreplay adds a 14-day money-back guarantee after the first charge, and annual plans have no pro-rated refunds.",
-        "ViralOwl gives each new account 3 searches and 2 AI teardowns with no card. The listed paid plans are Starter at $29 a month, Pro at $59 and Agency at $149, launching soon behind a waitlist."
+        "ViralOwl's trial needs no card and covers 3 searches and 2 AI teardowns. Its pricing page lists Starter at $29 a month, Pro at $59 and Agency at $149, all behind a waitlist for now."
       ],
       "image": {
         "src": "/content/compare/viralowl-vs-foreplay-pricing.webp",
@@ -36,7 +36,7 @@
     {
       "heading": "What a five-person team pays, worked out",
       "paragraphs": [
-        "A team of five on Foreplay Basic pays $49 for the first seat plus 4 × $20 = $80 for the rest, or $129 a month, without Spyder or Lens. Workflow includes 5 users for $149, so for $20 more the team gets competitor tracking and analytics. That makes Workflow the plan most teams of three or more will compare against.",
+        "A team of five on Foreplay Basic pays $49 for the first seat plus 4 × $20 = $80 for the rest, or $129 a month, without Spyder or Lens. Workflow includes 5 users for $149, so for $20 more the team gets competitor tracking and analytics. Below five people, Basic with extra seats costs less: three users pay $49 + 2 × $20 = $89.",
         "On ViralOwl, the listed Agency plan is $149 a month with a shared team workspace, 1,200 searches and 400 AI teardowns across the team. Split five ways, that is 240 searches and 80 teardowns per person a month.",
         "The difference is in what the price measures. Foreplay states no usage limits on its plans and charges by seats and tracked brands. ViralOwl charges by searches and teardowns. A team that saves hundreds of ads a week but rarely needs AI analysis fits Foreplay's model; a small team that tears down a few videos a day fits ViralOwl's."
       ]
@@ -55,10 +55,10 @@
     {
       "heading": "Where ViralOwl is stronger",
       "bullets": [
-        "Live data, not a saved library: ViralOwl's Ad Search queries the Meta Ad Library when you search. Foreplay's Discovery FAQ says it shows only ads that its users have saved, so a niche nobody saves can look empty.",
+        "Live Meta search: ViralOwl's Ad Search queries the Meta Ad Library when you search. Foreplay's Discovery FAQ says it shows only ads that its users have saved, so a niche nobody saves can look empty.",
         "Momentum on organic video: Viral Finder ranks the last 7 days of TikTok, Shorts and Reels by views per day. Foreplay supports TikTok organic, Instagram organic and YouTube Shorts in its swipe file, which you save by hand.",
         "Pattern analysis: Multi-Video Pattern reads 3 to 10 saved videos at once and returns their shared hooks, angles and pacing plus three new brief ideas.",
-        "A cheaper entry point and a free trial with no card."
+        "A trial with no card: 3 searches and 2 teardowns. Foreplay's trial needs a card and bills automatically after 7 days."
       ],
       "image": {
         "src": "/content/compare/viralowl-vs-minea-pattern.webp",
@@ -148,7 +148,7 @@
       [
         "AI analysis",
         "AI Teardown, Multi-Video Pattern",
-        "Transcripts, emotional analysis, hook analysis in Spyder"
+        "Transcripts and AI emotional analysis in Discovery; top hooks in Spyder"
       ],
       [
         "Briefs",
