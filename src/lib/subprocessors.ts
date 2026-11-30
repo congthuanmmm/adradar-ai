@@ -1,0 +1,15 @@
+/** Third-party services that process data for ViralOwl. Keep in sync with the integrations in src/lib and src/app/api. */
+export type Subprocessor = { name: string; entity: string; purpose: string; data: string; location: string; url: string };
+
+export const SUBPROCESSORS: Subprocessor[] = [
+  { name: "Vercel", entity: "Vercel Inc.", purpose: "Website and API hosting, serverless functions, scheduled jobs, CDN", data: "All requests, including IP address, request logs and account data in transit", location: "United States (functions); global edge network", url: "https://vercel.com/legal/privacy-policy" },
+  { name: "Supabase", entity: "Supabase Inc.", purpose: "Database and authentication", data: "Account email, password hash, searches, saved items, teardowns, briefs, boards, hashed API keys and OAuth tokens", location: "United States (AWS us-east-1)", url: "https://supabase.com/privacy" },
+  { name: "Cloudflare R2", entity: "Cloudflare, Inc.", purpose: "Object storage for cached thumbnails and media of public ads and videos", data: "Copies of public third-party media; no account data", location: "United States (Eastern North America)", url: "https://www.cloudflare.com/privacypolicy/" },
+  { name: "Google Gemini API", entity: "Google LLC", purpose: "AI teardowns, creative briefs, patterns, relevance scoring and landing page analysis", data: "Public videos, ad copy, landing page text and the prompts you submit", location: "United States", url: "https://policies.google.com/privacy" },
+  { name: "OpenAI API", entity: "OpenAI, L.L.C.", purpose: "Backup AI provider for text-only requests when Gemini is unavailable", data: "Text prompts built from public ad copy and your inputs", location: "United States", url: "https://openai.com/policies/privacy-policy" },
+  { name: "YouTube Data API", entity: "Google LLC", purpose: "Searching public YouTube Shorts", data: "Search keywords and country; no account data", location: "United States", url: "https://policies.google.com/privacy" },
+  { name: "Apify", entity: "Apify Technologies s.r.o.", purpose: "Collecting public Meta Ad Library ads, TikTok Creative Center ads and public TikTok, Instagram and Facebook videos", data: "Search keywords, country, competitor pages or domains on your watchlist; no account data", location: "Czech Republic (EU)", url: "https://docs.apify.com/legal/privacy-policy" },
+  { name: "ScrapeCreators", entity: "Web Scraping Guy LLC", purpose: "Searching public TikTok videos", data: "Search keywords and country; no account data", location: "United States", url: "https://scrapecreators.com/privacy" },
+  { name: "Jina AI Reader", entity: "Jina AI GmbH (Elastic)", purpose: "Reading the text of landing pages you ask us to analyze", data: "The landing page URL you submit", location: "Germany", url: "https://jina.ai/legal" },
+  { name: "Microlink", entity: "Microlink", purpose: "Screenshots of landing pages you ask us to analyze", data: "The landing page URL you submit", location: "Provider-managed cloud", url: "https://microlink.io/privacy" },
+];
