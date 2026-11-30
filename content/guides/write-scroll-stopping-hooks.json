@@ -1,0 +1,181 @@
+{
+  "status": "published",
+  "title": "How to write scroll-stopping hooks for TikTok and Reels",
+  "description": "A hook-writing playbook for TikTok and Reels: what Meta and TikTok say about the first seconds, 8 hook types, a writing session, a pre-shoot checklist and test math.",
+  "answer": "A scroll-stopping hook is the first one to three seconds of a TikTok or Reel, built from three layers: the first visual, the first spoken line and the first on-screen text. Write it around one specific viewer problem or result, show the product or payoff immediately, keep text inside the safe zone and test several hooks on the same body.",
+  "cover": {
+    "src": "/content/guides/write-scroll-stopping-hooks-cover.webp",
+    "alt": "Creator speaking to a smartphone camera on a city street while recording the opening line of a video",
+    "width": 1600,
+    "height": 1066,
+    "credit": "Photo: Blue Bird / Pexels",
+    "creditUrl": "https://www.pexels.com/photo/focused-ethnic-blogger-with-smartphone-in-town-7243115/"
+  },
+  "sections": [
+    {
+      "heading": "What a hook is on TikTok and Reels",
+      "paragraphs": [
+        "The hook is the opening of a short video that decides whether a viewer keeps watching or swipes. On full-screen vertical feeds like TikTok and Instagram Reels, it has three layers that land at the same time: what the viewer sees in the first frame, what they hear in the first line and what they read in the first caption or text overlay.",
+        "Most weak hooks fail because only one layer works. A great spoken line over a blurry establishing shot loses viewers who watch with sound off. A bold text overlay on a static talking head loses people who never read it. Write all three layers on purpose, and make them say the same thing. For the basic definition and examples, see the hook glossary entry."
+      ]
+    },
+    {
+      "heading": "What Meta and TikTok say about the first seconds",
+      "paragraphs": [
+        "Both platforms publish creative guidance, and both push the message forward. Meta's ad creative guidance tells advertisers to capture attention in the first three seconds and to put the most important message early. TikTok's creative best practices advise getting the content proposition across in the first three seconds and treating the first six seconds as the hook window.",
+        "TikTok adds production basics that affect hooks directly: shoot vertically in 9:16, use sound, shoot at 720p or higher and keep content inside the UI safe zone so captions and buttons do not cover your text. Those are official recommendations. The specific numbers you will hear about hook rate, such as 25% or 30%, come from media buyers. Treat them as buyer conventions."
+      ],
+      "image": {
+        "src": "/content/guides/write-scroll-stopping-hooks-tiktok-guidance.webp",
+        "alt": "TikTok Business Help Center article Creative best practices for performance ads, listing 9:16 vertical video, sound and safe zone basics",
+        "width": 1440,
+        "height": 900,
+        "caption": "TikTok's Creative best practices for performance ads article, opened November 30, 2026."
+      }
+    },
+    {
+      "heading": "Eight hook types that work in short-form feeds",
+      "paragraphs": [
+        "These categories come from buyer and creator practice. Each one includes a sample opening for a cordless lint remover so you can see the difference."
+      ],
+      "bullets": [
+        "1. Problem callout: \"If your black sweater looks like this after one wash...\" with a close-up of pilled fabric.",
+        "2. Result first: the before-and-after split screen in frame one, then \"Same sweater. Thirty seconds.\"",
+        "3. Demo in motion: the device already gliding across fabric as the video starts, no intro.",
+        "4. Curiosity gap: \"I stopped throwing out sweaters because of this.\" The viewer must watch to see what \"this\" is.",
+        "5. Myth or objection: \"You don't need to buy new sweaters. You need to shave them.\"",
+        "6. POV or relatable moment: \"POV: you find your favorite hoodie covered in fuzz.\"",
+        "7. Number or list: \"3 things I fix with a $20 gadget.\" Works well when the product has several uses.",
+        "8. Reaction or social proof: a creator's genuine first reaction to the result, filmed tight on the face and the fabric."
+      ]
+    },
+    {
+      "heading": "Step-by-step: a 30-minute hook-writing session",
+      "paragraphs": [
+        "Run this once per product or angle. You should finish with 10 written hooks and 3 to 5 ready to film."
+      ],
+      "bullets": [
+        "1. Write one sentence: who this is for and the single result they want. Keep it under 15 words.",
+        "2. List three pains and three payoffs in the buyer's own words. Pull phrases from comments and reviews.",
+        "3. Write one hook per hook type above, eight in total, then two wildcards.",
+        "4. For each hook, write the three layers: first frame, first spoken line, first text overlay.",
+        "5. Read each spoken line out loud. If it takes longer than about three seconds, cut words.",
+        "6. Score each hook with the checklist below and keep the top 3 to 5.",
+        "7. Write the body once. Every hook must lead into the same first body line so you can swap hooks in editing."
+      ],
+      "image": {
+        "src": "/content/guides/write-scroll-stopping-hooks-notebook.webp",
+        "alt": "Marketer writing hook variations by hand in a notebook before filming",
+        "width": 1600,
+        "height": 1066,
+        "credit": "Photo: Anastasia  Shuraeva / Pexels",
+        "creditUrl": "https://www.pexels.com/photo/person-writing-on-notebook-7278889/"
+      }
+    },
+    {
+      "heading": "Pre-shoot hook checklist",
+      "paragraphs": [
+        "Score each written hook yes or no on these six lines. Film the hooks with five or six yes answers. This is a team checklist, so adjust it to your category."
+      ],
+      "bullets": [
+        "Specific viewer: does it name a person, problem or situation, rather than \"everyone\"?",
+        "Visible payoff: does the first frame show the product, the problem or the result?",
+        "Sound-off proof: does the text overlay make sense without audio?",
+        "Safe zone: does the text sit clear of the caption, profile and button areas?",
+        "Native feel: would it look normal between two organic posts in the feed?",
+        "Honest: can the product deliver exactly what the hook promises? Overpromising raises clicks and refund rates together."
+      ]
+    },
+    {
+      "heading": "Fill-in hook templates you can reuse",
+      "paragraphs": [
+        "Keep a short bank of templates next to your brief. Fill the brackets with buyer language from reviews and comments, then write the matching first frame for each one."
+      ],
+      "bullets": [
+        "\"If you [specific situation], stop scrolling.\" First frame: the situation itself.",
+        "\"I tried [number] [product category] so you don't have to.\" First frame: the products lined up.",
+        "\"[Result] in [time], no [usual effort].\" First frame: the result already visible.",
+        "\"The [common habit] mistake that [bad outcome].\" First frame: someone making the mistake.",
+        "\"Watch what happens when I [action] with this.\" First frame: the action starting mid-motion."
+      ]
+    },
+    {
+      "heading": "How to test hooks without wasting budget",
+      "paragraphs": [
+        "Test hooks on a single body so the hook is the only variable. Export each version as its own ad, keep the copy, offer and landing page the same, and launch them together. TikTok's best-practice guidance suggests starting with 3 to 5 creatives per ad group, which fits a hook test well.",
+        "Judge in two stages. First, compare hook rate, usually 3-second video plays divided by impressions, to see which openings stop the scroll. Then check hold rate, click-through rate and cost per purchase, because a hook that stops people for the wrong reason can lose money. The hook rate guide covers how to calculate it and set your own benchmark."
+      ]
+    },
+    {
+      "heading": "Worked example: budgeting and reading a four-hook test",
+      "paragraphs": [
+        "You want each hook to collect 5,000 impressions before you judge it. At a $12 CPM, 5,000 impressions cost 5,000 / 1,000 x $12 = $60 per hook. Four hooks cost 4 x $60 = $240 for the first read.",
+        "Results after spend: Hook 1 (problem callout) gets 1,250 three-second plays: 1,250 / 5,000 = 25%. Hook 2 (result first) gets 1,700: 34%. Hook 3 (curiosity gap) gets 1,550: 31%. Hook 4 (list) gets 900: 18%.",
+        "Hook 2 wins the scroll. Now check purchases: Hook 2 drives 4 purchases on $60, a $15 CPA. Hook 3 drives 2 purchases, a $30 CPA. Keep Hook 2, cut Hook 4, and give Hook 3 another $60 before you decide, since two purchases is a very small sample. Your next batch should test three new result-first openings, because that type is now your best lead."
+      ]
+    },
+    {
+      "heading": "Common hook mistakes and fixes",
+      "paragraphs": [],
+      "bullets": [
+        "Starting with a logo or intro. Fix: open on the problem, product or result, and move branding later.",
+        "Text that hides under the caption or buttons. Fix: check the safe zone before export.",
+        "A hook that promises something the body never shows. Fix: show the payoff by the middle of the video.",
+        "Testing hooks on different bodies. Fix: keep one body and swap only the opening.",
+        "Writing only spoken hooks. Fix: write the first frame and the text overlay as carefully as the line."
+      ]
+    },
+    {
+      "heading": "When to use which hook type",
+      "paragraphs": [
+        "Use result-first and demo hooks when the product shows a visible change in seconds, such as cleaning, beauty or organization products. Use problem callouts when the pain is common and easy to show. Use curiosity and myth hooks for products that need a reason to care. Use POV and reaction hooks when you work with UGC creators and want the ad to feel like organic content. When a proven ad starts to fade, write new hooks for the same body and follow the hook-swap method in the guide on scaling winning ads with new hooks."
+      ]
+    },
+    {
+      "heading": "How to write and check hooks faster",
+      "paragraphs": [
+        "ViralOwl's free AI Hook Generator turns a product name into hook drafts for TikTok, Reels and Shorts, plus angles and ad copy, so step 3 starts with options instead of a blank page. The free Hook Analyzer takes a public TikTok or YouTube Shorts link and scores its first three seconds on visual pattern interrupt, spoken line, on-screen text and curiosity, which helps you learn from openings that already work."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "How long should a hook be?",
+      "a": "Aim to land the core idea within about three seconds. Meta's guidance focuses on the first three seconds, and TikTok's guidance treats the first six seconds as the hook window with the proposition in the first three."
+    },
+    {
+      "q": "Do TikTok hooks work on Instagram Reels?",
+      "a": "The structure usually carries over because both are vertical, full-screen and sound-optional. Re-check the safe zone and text placement for each placement before you export."
+    },
+    {
+      "q": "How many hooks should I test at once?",
+      "a": "Three to five per ad group is a practical starting point, in line with TikTok's 3 to 5 creatives guidance. Keep the body identical so the hook is the only variable."
+    },
+    {
+      "q": "Is a 30% hook rate good?",
+      "a": "Many buyers treat about 30% as strong, but that is a buyer convention. Compare against your own account and niche, and always check purchases too."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Meta for Business: Ad creative best practices",
+      "url": "https://www.facebook.com/business/ads/ad-creative"
+    },
+    {
+      "label": "TikTok Ads: Creative best practices for performance ads",
+      "url": "https://ads.tiktok.com/help/article/creative-best-practices"
+    },
+    {
+      "label": "TikTok Ads: Auction In-Feed Ads specifications",
+      "url": "https://ads.tiktok.com/help/article/video-ads-specifications"
+    }
+  ],
+  "related": [
+    "glossary/hook",
+    "answers/what-is-a-good-hook-rate",
+    "answers/how-to-write-a-video-ad-hook",
+    "guides/scale-winning-ads-with-new-hooks",
+    "glossary/thumb-stop-rate"
+  ],
+  "updated": "2026-11-30"
+}

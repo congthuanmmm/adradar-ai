@@ -1,0 +1,177 @@
+{
+  "status": "published",
+  "title": "How to find winning products with the Meta Ad Library (step by step)",
+  "description": "A step-by-step Meta Ad Library product research workflow: seed keywords, filters, days running, variants, Pages running, margin math and a scorecard.",
+  "answer": "To find winning products in the Meta Ad Library, search product keywords in one country with active video ads, then shortlist products whose ads have run 14+ days, use several versions or appear on several Pages. Treat those as buyer signals, then confirm the offer, price and margin before you spend on testing.",
+  "cover": {
+    "src": "/content/guides/find-winning-products-with-meta-ad-library-cover.webp",
+    "alt": "Two online store owners sitting among cardboard shipping boxes while checking product research on a laptop",
+    "width": 1600,
+    "height": 1068,
+    "credit": "Photo: Kampus Production / Pexels",
+    "creditUrl": "https://www.pexels.com/photo/women-sitting-in-a-room-with-cardboard-boxes-and-using-a-laptop-7857540/"
+  },
+  "sections": [
+    {
+      "heading": "What the Meta Ad Library can and cannot tell you",
+      "paragraphs": [
+        "The Meta Ad Library is a free, public search of ads that are currently active across Meta's apps, including Facebook and Instagram. Each ad card shows a Library ID, the date the ad started running, the platforms it runs on and, when it applies, a note that several ads use the same creative or that the ad has multiple versions.",
+        "Meta says an ad appears in the library within 24 hours of its first impression, and edits show up within 24 hours too. For ordinary commercial ads you will not see spend, revenue, conversions or targeting. Meta keeps extra detail for ads about social issues, elections or politics, and for ads that ran in the EU or the UK, but a product seller in the US will mostly show you creative, copy, start date and landing page.",
+        "That limit shapes the whole method. You cannot read profit from the library. You read behavior: how long an advertiser keeps paying for an ad, how many versions they make of it, and how many Pages push the same message. Those behaviors are useful filters, but they remain guesses about someone else's numbers. For a deeper explanation of start dates, see how to tell how long a Facebook ad has been running."
+      ]
+    },
+    {
+      "heading": "What counts as a winning product signal",
+      "paragraphs": [
+        "A winning product, in dropshipping and DTC language, is a product that sells profitably at scale through paid ads. The library can only show you the advertiser's side of that story. These three signals are buyer conventions used by media buyers. Meta does not publish them as rules."
+      ],
+      "bullets": [
+        "Days running: an ad that has stayed active for two weeks or more has usually survived the first round of cuts. Under a week tells you almost nothing yet.",
+        "Variants: several ads built on one creative, or an ad with multiple versions, suggests the advertiser is investing in the idea and testing hooks, copy or formats around it.",
+        "Pages running: the same copy on three or more Pages often means several stores, affiliates or regional Pages are selling the same product. That points to demand and also to rising competition.",
+        "Freshness on top of age: a product with long-running ads plus new ads started this week is still being pushed. Only old ads and nothing new can mean the advertiser stopped iterating."
+      ]
+    },
+    {
+      "heading": "Step 1: Build a seed keyword list",
+      "paragraphs": [
+        "The library searches ad text, so your keywords must match how sellers describe products in copy. Start broad and get more specific as you learn the vocabulary of a niche."
+      ],
+      "bullets": [
+        "1. Write 10 problem phrases a buyer would say: \"back pain at desk\", \"dog hair on couch\", \"frizzy hair\".",
+        "2. Add 10 product nouns: \"posture corrector\", \"lint roller\", \"heatless curler\".",
+        "3. Add 5 offer words that sellers love in copy: \"50% off\", \"free shipping\", \"limited stock\", \"bundle\", \"gift\".",
+        "4. Combine one product noun with one offer word for tighter searches, for example \"posture corrector free shipping\".",
+        "5. Save every phrase that returns at least a page of active results. Drop the rest."
+      ]
+    },
+    {
+      "heading": "Step 2: Search with the right filters",
+      "paragraphs": [
+        "Open the Ad Library, pick one country, set the ad category to all ads and run a keyword search. Then set Active status to active ads and Media type to videos. Video ads matter most for product research because most scaled product creatives are short videos, and video gives you a hook and a demo to study later.",
+        "Keep the country fixed while you compare products. Ads differ by market, and a product that runs everywhere in the US may barely exist in Germany. If you sell in several markets, run the same keyword list per country and keep separate notes."
+      ],
+      "image": {
+        "src": "/content/guides/find-winning-products-with-meta-ad-library-search.webp",
+        "alt": "Meta Ad Library keyword search for posture corrector in the United States filtered to active video ads, showing about 790 results with start dates and version counts",
+        "width": 1440,
+        "height": 900,
+        "caption": "Meta Ad Library, keyword search for \"posture corrector\", United States, active video ads, November 30, 2026. Each card shows the start date and whether several ads use the same creative."
+      }
+    },
+    {
+      "heading": "Step 3: Read days running, variants and Pages running",
+      "paragraphs": [
+        "Open each promising card and note three numbers. Days running is today's date minus the \"Started running on\" date. Variants come from the \"ads use this creative and text\" count or the multiple-versions note. Pages running is how many different advertisers you see using the same copy or creative across your search.",
+        "Sort what you see into four buckets. These are the cut-offs ViralOwl uses for its labels, and they follow common buyer convention:"
+      ],
+      "bullets": [
+        "Testing: 7 days or fewer and 2 or fewer variants. Watch it, do not copy it yet.",
+        "Scaling: 5+ variants, or the same copy on 3+ Pages, or 14+ days with at least 2 variants.",
+        "Evergreen: 60+ days running. The advertiser trusts this creative. Expect stiff competition.",
+        "Active: anything in between. Check again next week."
+      ]
+    },
+    {
+      "heading": "Step 4: Check the store, offer and margin",
+      "paragraphs": [
+        "Click through to the landing page before you fall in love with a product. Write down the selling price, any bundle or quantity discount, the shipping promise and the guarantee. The offer is often the most useful thing to learn from.",
+        "Then price the product yourself. Find a supplier cost, add shipping to your main market and payment fees, and calculate your break-even cost per purchase. If the margin cannot survive realistic ad costs in your account, the product is not a winner for you, whatever the library shows.",
+        "Finally, look at how the product films. Products that show a visible before and after, a satisfying demo or a clear problem in the first seconds tend to suit short video."
+      ],
+      "image": {
+        "src": "/content/guides/find-winning-products-with-meta-ad-library-product.webp",
+        "alt": "Seller photographing a product on a table to check how it would look in a video ad",
+        "width": 1600,
+        "height": 1066,
+        "credit": "Photo: Kampus Production / Pexels",
+        "creditUrl": "https://www.pexels.com/photo/woman-taking-photo-of-the-product-7289723/"
+      }
+    },
+    {
+      "heading": "Step 5: Score each product with a simple scorecard",
+      "paragraphs": [
+        "Score every shortlisted product from 0 to 2 on each line. Any product under 7 out of 12 goes back to the watch list. The scorecard is a team convention you can adjust."
+      ],
+      "bullets": [
+        "Longevity: 0 = all ads under 7 days, 1 = some ads 14+ days, 2 = at least one ad 30+ days and new ads this month.",
+        "Iteration: 0 = single ad, 1 = 2 to 4 variants, 2 = 5+ variants or multiple versions.",
+        "Spread: 0 = one Page, 1 = two Pages, 2 = three or more Pages with similar copy.",
+        "Margin: 0 = break-even ROAS above 3, 1 = between 2 and 3, 2 = below 2.",
+        "Demo: 0 = needs explaining, 1 = clear benefit, 2 = visible result in the first 3 seconds.",
+        "Angle gap: 0 = every ad uses the same angle, 1 = two angles, 2 = an obvious angle nobody runs yet."
+      ]
+    },
+    {
+      "heading": "Worked example: scoring a posture corrector",
+      "paragraphs": [
+        "Say a US search for \"posture corrector\" with active video ads returns a long list. You open 20 cards. Five ads started more than 14 days ago. One has 2 ads using the same creative and started on October 31, 2024, so on November 30, 2026 it has run 760 days. Three Pages run near-identical copy about desk-related back pain.",
+        "Now the margin. The stores sell at $39.99. Your supplier quote is $9.50 plus $4.50 shipping, and payment fees are about 3%, so $1.20. Total cost per order: 9.50 + 4.50 + 1.20 = $15.20. Gross profit per order: 39.99 - 15.20 = $24.79. Your break-even CPA is $24.79, and your break-even ROAS is 39.99 / 24.79 = 1.61.",
+        "Score it: longevity 2 (a 760-day ad plus newer ads), iteration 1 (2 variants on the top ad), spread 2 (three Pages), margin 2 (break-even ROAS below 2), demo 2 (a visible posture change in seconds), angle gap 0 (every ad leads with back pain). Total: 2 + 1 + 2 + 2 + 2 + 0 = 9 out of 12. It passes, and the scorecard tells you where to compete: a new angle, such as confidence on video calls, because the pain angle is crowded."
+      ]
+    },
+    {
+      "heading": "Common mistakes and how to fix them",
+      "paragraphs": [],
+      "bullets": [
+        "Treating long-running ads as proof of profit. Fix: call them survivor signals and confirm with your own margin math and a small test.",
+        "Mixing countries in one comparison. Fix: run each keyword list per market and keep separate notes.",
+        "Judging a product from one ad. Fix: open at least 10 cards per keyword before scoring.",
+        "Copying the exact creative. Fix: copy the structure (problem, demo, proof, offer) and film your own footage with your own angle.",
+        "Ignoring saturation. Fix: when 10+ Pages run the same copy, read how to tell if a product is saturated before you buy stock."
+      ]
+    },
+    {
+      "heading": "When to use the Meta Ad Library and when to use other sources",
+      "paragraphs": [
+        "Use the Meta Ad Library when you want evidence that advertisers keep paying for a product on Facebook and Instagram. It is the best free source for longevity and duplication signals. Use TikTok research when you need earlier signals, since organic videos often show demand before paid ads multiply; the TikTok product research workflow covers that side. Use a weekly competitor review when you already know who you compete with and want to track their launches rather than discover new products."
+      ]
+    },
+    {
+      "heading": "How to do this faster with ViralOwl",
+      "paragraphs": [
+        "ViralOwl's Ad Search pulls running Meta ads for your keyword and sorts them by days running, then labels each ad Testing, Scaling, Evergreen or Active using the cut-offs above, including how many Pages run the same copy. You skip the date math and the manual Page count. When an ad looks promising, the AI teardown breaks down its hook, transcript and storyboard so you can brief your own version. The free Brand Ads Lookup does a quick version of this for one store domain or Page."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does the Meta Ad Library show how much an advertiser spends?",
+      "a": "Not for ordinary commercial ads. Meta shows spend ranges for ads about social issues, elections or politics. For product ads you see the creative, copy, start date, platforms and version notes, so you infer performance from behavior."
+    },
+    {
+      "q": "How many days running makes a product worth testing?",
+      "a": "Many buyers use 14 days with at least two variants as a scaling signal and 60+ days as evergreen. These are buyer conventions. Always check margin and offer before testing."
+    },
+    {
+      "q": "Is a 30-day-old ad always profitable?",
+      "a": "No. Advertisers sometimes keep unprofitable ads live, run ads for brand reasons or accept a loss to build an audience. Long runtime raises the odds that an ad works for that advertiser. It proves nothing about your account."
+    },
+    {
+      "q": "Can I search inactive product ads?",
+      "a": "Only in limited cases. The library shows inactive ads about social issues, elections or politics, and ads that ran in the EU or the UK within its retention windows. Most inactive US product ads disappear from search."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Meta Ad Library",
+      "url": "https://www.facebook.com/ads/library/"
+    },
+    {
+      "label": "Meta Help Center: Search the Ad Library",
+      "url": "https://www.facebook.com/help/259468828226154"
+    },
+    {
+      "label": "Meta Help Center: See ads a Page is running",
+      "url": "https://www.facebook.com/help/314419145702905"
+    }
+  ],
+  "related": [
+    "glossary/winning-product",
+    "answers/how-to-tell-how-long-a-facebook-ad-has-been-running",
+    "answers/how-to-tell-if-a-product-is-saturated",
+    "guides/tiktok-product-research-workflow",
+    "compare/viralowl-vs-meta-ad-library"
+  ],
+  "updated": "2026-11-30"
+}
