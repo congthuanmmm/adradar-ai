@@ -27,7 +27,7 @@ test("industry top ads follow keyword matches and are labeled", async () => {
   assert.equal(calls[1].period, "180");
   assert.deepEqual(calls[1].ad_language, ["en"]);
   assert.equal(matched, true);
-  assert.deepEqual(ads.map((a) => [a.externalId, a.industry]), [["k1", undefined], ["i1", "Pets"]]);
+  assert.deepEqual(ads.map((a) => [a.externalId, a.industry]), [["k1", "Pets"], ["i1", "Pets"]]);
 });
 
 test("without an industry only the keyword list is fetched", async () => {

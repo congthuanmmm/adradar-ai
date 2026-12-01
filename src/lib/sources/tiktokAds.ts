@@ -39,6 +39,7 @@ export async function searchTikTokAds(query: string, country: string, limit = 20
   const items = runs.flatMap((r) => r.items.map((a) => ({ ...a, fromIndustry: r.fromIndustry })));
   const costUsd = runs.reduce((s, r) => s + r.costUsd, 0);
   const matched = items.some((a) => !a.fromIndustry);
+  const industryIds = new Set(items.filter((a) => a.fromIndustry).map((a) => a.id));
   const seen = new Set<string>();
   const ads: VideoData[] = items
     .filter((a) => a?.id && !(a.fromIndustry && ENGLISH.has(country) && !mostlyLatin(a.ad_title ?? "")) && !seen.has(a.id) && seen.add(a.id))
@@ -63,7 +64,7 @@ export async function searchTikTokAds(query: string, country: string, limit = 20
         ctrLabel: a.ctr_readable,
         budget: a.cost_readable,
         objective: a.objective_key?.replace("campaign_objective_", "").replace(/_/g, " "),
-        ...(a.fromIndustry && industry ? { industry } : {}),
+        ...(industry && industryIds.has(a.id) ? { industry } : {}),
       };
     });
   return { ads, costUsd, matched };
