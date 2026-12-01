@@ -10,8 +10,8 @@ export const runtime = "nodejs";
 type Results = Partial<Record<Platform, { ids: string[]; scores?: Record<string, number> }>>;
 const PLATFORMS: Platform[] = ["meta", "tiktok_ads", "tiktok", "youtube", "reels", "facebook"];
 const PAGE = 50;
-/** One spelling for stored and queried tags: lowercase letters, digits, spaces and dashes. */
-const normTag = (t: unknown) => String(t ?? "").toLowerCase().replace(/[^\p{L}\p{N} -]+/gu, "").replace(/\s+/g, " ").slice(0, 30).trim();
+/** One spelling for stored and queried tags: lowercase letters (with marks), digits, spaces and dashes. */
+const normTag = (t: unknown) => String(t ?? "").toLowerCase().replace(/[^\p{L}\p{M}\p{N} -]+/gu, "").replace(/\s+/g, " ").trim().slice(0, 30).trim();
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 async function access(user: { id: string; email?: string }) {
