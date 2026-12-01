@@ -83,7 +83,7 @@ export default function LibraryEntry({ params }: { params: Promise<{ id: string 
             <p className="mt-1 text-xs text-zinc-500">{search.country} · saved {new Date(search.created_at).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" })}{search.keywords?.length ? ` · related: ${search.keywords.join(", ")}` : ""}</p>
           </div>
           <div className="flex gap-2 text-sm">
-            <Link href={`/app?q=${encodeURIComponent(search.query)}`} className="rounded-full border border-white/10 px-3 py-1.5 hover:border-cyan/60">Search again</Link>
+            <Link href={`/app?q=${encodeURIComponent(search.query)}&country=${encodeURIComponent(search.country)}`} className="rounded-full border border-white/10 px-3 py-1.5 hover:border-cyan/60">Search again</Link>
             <button type="button" onClick={remove} className="rounded-full border border-white/10 px-3 py-1.5 text-zinc-500 hover:border-red-400/60 hover:text-red-300">Remove</button>
           </div>
         </div>

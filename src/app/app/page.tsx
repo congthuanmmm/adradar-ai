@@ -22,9 +22,10 @@ type Status = Record<Platform, "idle" | "loading" | "done" | "error">;
 export default function SearchPage() {
   const [refresh, setRefresh] = useState(0);
   const { session, ready, me } = useMe(refresh);
-  const tabParam = useSearchParams().get("tab");
-  const [query, setQuery] = useState("");
-  const [country, setCountry] = useState("US");
+  const params = useSearchParams();
+  const tabParam = params.get("tab");
+  const [query, setQuery] = useState(() => params.get("q")?.slice(0, 120) ?? "");
+  const [country, setCountry] = useState<string>(() => COUNTRIES.find((c) => c.code === params.get("country")?.toUpperCase())?.code ?? "US");
   const [tab, setTab] = useState<Tab>("viral");
   const [items, setItems] = useState<Record<Platform, Item[]>>({ meta: [], tiktok: [], youtube: [], reels: [], facebook: [], tiktok_ads: [] });
   const [status, setStatus] = useState<Status>({ meta: "idle", tiktok: "idle", youtube: "idle", reels: "idle", facebook: "idle", tiktok_ads: "idle" });
