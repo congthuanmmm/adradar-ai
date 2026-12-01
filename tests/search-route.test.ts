@@ -188,3 +188,12 @@ test("organic Facebook search is paused but saved Facebook results still show", 
   assert.ok(!state.calls.includes("facebook"));
   assert.match(stream, /"platform":"facebook","items":\[\{"id":"saved-fb"\}\]/);
 });
+
+test("out of credits, saved Facebook results alone are still served", async () => {
+  reset();
+  state.noCredits = true;
+  state.savedFacebook = true;
+  const r = await search();
+  assert.equal(r.status, 200);
+  assert.match(await r.text(), /"id":"saved-fb"/);
+});

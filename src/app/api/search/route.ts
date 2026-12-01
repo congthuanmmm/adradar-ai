@@ -43,7 +43,7 @@ export async function POST(req: Request) {
     if (left === null) savedOnly = "credits";
   }
   const savedFor = new Map(await Promise.all([...(savedOnly ? missing : []), ...paused].map(async (p) => [p, await readCache(p, query, country, true)] as const)));
-  if (savedOnly && ![...cached.values(), ...missing.map((p) => savedFor.get(p))].some((r) => r?.items.length)) {
+  if (savedOnly && ![...cached.values(), ...savedFor.values()].some((r) => r?.items.length)) {
     return savedOnly === "cap"
       ? json({ error: "Daily data budget reached. Please try again tomorrow." }, 429)
       : json({ error: "You are out of search credits", code: "NO_CREDITS" }, 402);
