@@ -17,16 +17,22 @@ export default function Library() {
   const [q, setQ] = useState("");
   const [tag, setTag] = useState<string | null>(null);
 
+  const [next, setNext] = useState<string | null>(null);
+  async function load(token: string, before?: string) {
+    const p = new URLSearchParams();
+    if (q.trim()) p.set("q", q.trim());
+    if (before) p.set("before", before);
+    const j = await (await authFetch(token, `/api/library?${p}`)).json();
+    setRows((r) => [...(before ? r ?? [] : []), ...(j.searches ?? [])]);
+    setDays(j.days ?? 7); setPaid(!!j.paid); setNext(j.next ?? null);
+  }
+
   useEffect(() => {
     if (ready && !session) location.href = "/login?next=/app/library";
     if (!session) return;
-    const t = setTimeout(() => {
-      authFetch(session.access_token, `/api/library${q.trim() ? `?q=${encodeURIComponent(q.trim())}` : ""}`).then(async (r) => {
-        const j = await r.json();
-        setRows(j.searches ?? []); setDays(j.days ?? 7); setPaid(!!j.paid);
-      });
-    }, 250);
+    const t = setTimeout(() => load(session.access_token), 250);
     return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [session, ready, q]);
 
   const tags = [...new Set((rows ?? []).flatMap((r) => r.tags))];
@@ -69,6 +75,7 @@ export default function Library() {
             </Link>
           ))}
         </div>
+        {next && session && <button type="button" onClick={() => load(session.access_token, next)} className="mt-4 rounded-full border border-white/10 px-4 py-1.5 text-sm hover:border-cyan/60">Load older searches</button>}
       </main>
     </>
   );

@@ -1,5 +1,6 @@
 import { getUser, isAdmin, json } from "@/lib/auth";
 import { supabaseAdmin } from "@/lib/supabase/admin";
+import { memberIds } from "@/lib/teams";
 import { readCache } from "@/lib/store";
 import { FREE_LIBRARY_DAYS, isPaidPlan } from "@/lib/plan";
 import type { Item, Platform } from "@/lib/types";
@@ -8,6 +9,7 @@ export const runtime = "nodejs";
 
 type Results = Partial<Record<Platform, { ids: string[]; scores?: Record<string, number> }>>;
 const PLATFORMS: Platform[] = ["meta", "tiktok_ads", "tiktok", "youtube", "reels", "facebook"];
+const PAGE = 50;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 async function access(user: { id: string; email?: string }) {
@@ -31,11 +33,11 @@ export async function GET(req: Request) {
     const { data: s } = await supabaseAdmin.from("searches").select("id, query, country, keywords, created_at, note, tags, results, sources").eq("id", id).eq("user_id", user.id).maybeSingle();
     if (!s) return json({ error: "Not found" }, 404);
     if (Date.parse(s.created_at) < since) return json({ error: `Free accounts keep the last ${FREE_LIBRARY_DAYS} days of research. Upgrade to open older searches.`, code: "PAID_ONLY" }, 402);
-    const results = (s.results ?? {}) as Results;
+    const results = s.results as Results | null;
     const items: Partial<Record<Platform, Item[]>> = {};
-    const ids = PLATFORMS.flatMap((p) => results[p]?.ids ?? []);
-    if (ids.length) {
-      const { data: rows } = await supabaseAdmin.from("items").select("id, kind, platform, data").in("id", ids);
+    const ids = PLATFORMS.flatMap((p) => results?.[p]?.ids ?? []);
+    if (results) {
+      const { data: rows } = ids.length ? await supabaseAdmin.from("items").select("id, kind, platform, data").in("id", ids) : { data: [] };
       const byId = new Map((rows ?? []).map((r) => [r.id as string, r as Item]));
       for (const p of PLATFORMS) {
         const r = results[p];
@@ -55,7 +57,9 @@ export async function GET(req: Request) {
   const q = params.get("q")?.trim().slice(0, 80);
   let list = supabaseAdmin.from("searches").select("id, query, country, created_at, note, tags, results, sources").eq("user_id", user.id);
   if (q) list = list.ilike("query", `%${q.replace(/[%_\\]/g, "\\$&")}%`);
-  const { data } = await list.order("created_at", { ascending: false }).limit(100);
+  const before = params.get("before");
+  if (before && !Number.isNaN(Date.parse(before))) list = list.lt("created_at", before);
+  const { data } = await list.order("created_at", { ascending: false }).limit(PAGE);
   const rows = data ?? [];
 
   const thumbIds = rows.flatMap((r) => PLATFORMS.flatMap((p) => (r.results as Results)?.[p]?.ids ?? []).slice(0, 4));
@@ -64,13 +68,19 @@ export async function GET(req: Request) {
     const { data: its } = await supabaseAdmin.from("items").select("id, data").in("id", thumbIds);
     for (const it of its ?? []) thumbs.set(it.id, (it.data as { thumbnail?: string })?.thumbnail);
   }
-  const { data: ins } = rows.length ? await supabaseAdmin.from("audience_insights").select("search_id").in("search_id", rows.map((r) => r.id)) : { data: [] };
+  // An insight belongs to the search that ran it and to any later search that showed one of its videos.
+  const { data: ins } = rows.length ? await supabaseAdmin.from("audience_insights").select("search_id, item_ids").in("user_id", await memberIds(user.id)).eq("ok", true).order("created_at", { ascending: false }).limit(500) : { data: [] };
   const insightCount = new Map<string, number>();
-  for (const r of ins ?? []) insightCount.set(r.search_id, (insightCount.get(r.search_id) ?? 0) + 1);
+  for (const r of rows) {
+    const ids = new Set(PLATFORMS.flatMap((p) => (r.results as Results)?.[p]?.ids ?? []));
+    const n = (ins ?? []).filter((x) => x.search_id === r.id || (x.item_ids as string[]).some((i) => ids.has(i))).length;
+    if (n) insightCount.set(r.id, n);
+  }
 
   return json({
     paid,
     days: FREE_LIBRARY_DAYS,
+    next: rows.length === PAGE ? rows[rows.length - 1].created_at : null,
     searches: rows.map((r) => ({
       id: r.id, query: r.query, country: r.country, created_at: r.created_at, note: r.note, tags: r.tags ?? [],
       counts: counts((r.results ?? {}) as Results, r.sources as Record<string, { count?: number }>),
