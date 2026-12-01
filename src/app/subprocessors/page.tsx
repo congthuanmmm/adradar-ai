@@ -27,7 +27,7 @@ export default function Subprocessors() {
         />
         <div className="mt-10 max-w-3xl space-y-3 text-zinc-600">
           <p>Location is where the provider processes our data, or the provider&apos;s home country where it does not publish a region. Our database runs in the AWS us-east-1 region and media storage in Eastern North America.</p>
-          <p>We will update this page before adding a new subprocessor that processes personal data, including a payment provider when paid plans launch. Questions: <a href={`mailto:${LEGAL.email}`} className="text-cyan hover:underline">{LEGAL.email}</a>. See also the <Link href="/privacy#sharing" className="text-cyan hover:underline">Privacy Policy</Link> and <Link href="/security" className="text-cyan hover:underline">Security</Link>.</p>
+          <p>We will update this page before adding a new subprocessor that processes personal data. Questions: <a href={`mailto:${LEGAL.email}`} className="text-cyan hover:underline">{LEGAL.email}</a>. See also the <Link href="/privacy#sharing" className="text-cyan hover:underline">Privacy Policy</Link> and <Link href="/security" className="text-cyan hover:underline">Security</Link>.</p>
         </div>
       </main>
     </>

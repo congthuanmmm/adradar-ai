@@ -14,7 +14,7 @@ const SECTIONS: LegalSection[] = [
   { id: "first-payment", title: "14-day refund on your first payment", body: <p>If {LEGAL.entity} is not right for you, email {mail} within 14 days of your first payment for a paid plan and we will refund that payment in full. Please send it from your account email so we can find your subscription.</p> },
   { id: "renewals", title: "Renewals", body: <p>Renewal payments and later payments are not refunded, except where required by law or where we could not provide the Service because of our own fault. Cancel before your renewal date to avoid the next charge.</p> },
   { id: "credits", title: "Credits and failed jobs", body: <p>If a search or AI job fails on our side, the credit is returned to your balance automatically. Free trial credits have no cash value.</p> },
-  { id: "status", title: "Availability", body: <p>Paid plans are not yet open for purchase. This policy applies from the day they launch. Full details are in the <Link href="/terms#cancellation-and-refunds">Cancellation and refunds</Link> section of our Terms of Service, which take precedence if anything here differs.</p> },
+  { id: "status", title: "Availability", body: <p>This policy applies to all paid plans bought on ViralOwl. Payments are processed by Polar, our merchant of record, and approved refunds go back to the original payment method. Full details are in the <Link href="/terms#cancellation-and-refunds">Cancellation and refunds</Link> section of our Terms of Service, which take precedence if anything here differs.</p> },
 ];
 
 export default function RefundPolicy() {

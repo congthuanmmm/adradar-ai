@@ -73,7 +73,7 @@
     "paragraphs": [
       "Say a client sells Christmas gifts. On November 30, 2026 the ViralOwl Christmas gifts trend page showed 9 of the top 10 videos from the previous 7 days selling a product. We pulled the top three from the YouTube Data API at about 10:45 UTC: two selling videos and one channel-growth video.",
       "Momentum math: Restivo Care's grandparent massage tool Short had 11,188,818 views 3.2 days after posting, about 3.5M views per day. MemoryTiles' DIY dog toy video had 8,511,453 views after 4.63 days, or 1.84M per day. Snoodly's personalized wearable blanket had 6,904,465 views after 3.17 days, or 2.18M per day. Snoodly trails MemoryTiles on total views and beats it per day. For the blanket, a US Meta Ad Library search returned 15 running ads from 8 Pages. The scan stops at 15, so read it as at least 15.",
-      "Credit math for the report: the Agency plan lists 1,200 searches and 400 teardowns a month. Spread over 8 clients and 4 weeks, that is 1,200 / 8 / 4 = 37.5 searches and 400 / 8 / 4 = 12.5 teardowns per client per week. A weekly report of 10 searches and 3 teardowns per client leaves room for ad-hoc requests. Paid plans are launching soon, so check the pricing page before you budget."
+      "Credit math for the report: the Agency plan lists 1,200 searches and 400 teardowns a month. Spread over 8 clients and 4 weeks, that is 1,200 / 8 / 4 = 37.5 searches and 400 / 8 / 4 = 12.5 teardowns per client per week. A weekly report of 10 searches and 3 teardowns per client leaves room for ad-hoc requests. Current plan limits are on the pricing page."
     ]
   },
   "features": [
@@ -92,7 +92,7 @@
   "faq": [
     {
       "q": "How do team workspaces work?",
-      "a": "The owner creates a team and shares an invite link, and up to 10 members can join. Members see the boards marked as team boards and each other's teardowns, so an editor can open a strategist's teardown without forwarded files. The team workspace is listed on the Agency plan, which is launching soon, so check the pricing page for status and the waitlist."
+      "a": "The owner creates a team and shares an invite link, and up to 10 members can join. Members see the boards marked as team boards and each other's teardowns, so an editor can open a strategist's teardown without forwarded files. The team workspace is included in the Agency plan, which you can buy on the pricing page."
     },
     {
       "q": "What does a client see on a share link?",
