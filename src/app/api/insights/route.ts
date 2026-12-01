@@ -25,9 +25,16 @@ export async function GET(req: Request) {
   const params = new URL(req.url).searchParams;
   const id = params.get("id");
   const search = params.get("search");
-  let q = supabaseAdmin.from("audience_insights").select(COLS).in("user_id", await memberIds(user.id));
-  if (id) q = q.eq("id", id);
-  else if (search) q = q.eq("search_id", search);
+  let q = supabaseAdmin.from("audience_insights").select(COLS).in("user_id", await memberIds(user.id)).eq("ok", true);
+  if (id) {
+    if (!UUID.test(id)) return json({ insights: [] });
+    q = q.eq("id", id);
+  } else if (search) {
+    if (!UUID.test(search)) return json({ insights: [] });
+    const { data: s } = await supabaseAdmin.from("searches").select("results").eq("id", search).eq("user_id", user.id).maybeSingle();
+    const ids = Object.values((s?.results ?? {}) as Record<string, { ids?: string[] }>).flatMap((r) => r.ids ?? []).filter((x) => UUID.test(x));
+    q = ids.length ? q.or(`search_id.eq.${search},item_ids.ov.{${ids.join(",")}}`) : q.eq("search_id", search);
+  }
   const { data } = await q.order("created_at", { ascending: false }).limit(id ? 1 : 50);
   const rows = data ?? [];
   if (!id || !rows[0]) return json({ insights: rows });
@@ -58,7 +65,7 @@ export async function POST(req: Request) {
     return json({ error: "TikTok and Instagram Reels audience insights are on paid plans. YouTube Shorts insights are free.", code: "PAID_ONLY" }, 402);
 
   const key = createHash("sha256").update(videos.map((v) => v.id).sort().join(",")).digest("hex").slice(0, 32);
-  const { data: existing } = await supabaseAdmin.from("audience_insights").select("id, created_at").in("user_id", team).eq("key", key).order("created_at", { ascending: false }).limit(1).maybeSingle();
+  const { data: existing } = await supabaseAdmin.from("audience_insights").select("id, created_at").in("user_id", team).eq("key", key).eq("ok", true).order("created_at", { ascending: false }).limit(1).maybeSingle();
   if (existing && Date.now() - Date.parse(existing.created_at) < REUSE_MS) return json({ id: existing.id, reused: true });
 
   const since = new Date(Date.now() - 86400_000).toISOString();
@@ -85,10 +92,15 @@ export async function POST(req: Request) {
   if (units) await addSpend("youtube", 0, units);
 
   const comments = prepComments(raw);
-  if (comments.length < MIN_COMMENTS)
-    return json({ error: failures.length && !raw.length ? "Comments couldn't be read right now. Please try again later." : "These videos don't have enough public comments to read the audience yet. Try videos with more comments." }, 422);
-
   const platforms = [...new Set(videos.map((v) => v.platform))];
+  const failed = (n: number) => supabaseAdmin.from("audience_insights").insert({
+    user_id: user.id, search_id: searchId, key, item_ids: videos.map((v) => v.id), platforms, comment_count: n, result: {}, cost_usd: costUsd, ok: false,
+  });
+  if (comments.length < MIN_COMMENTS) {
+    await failed(comments.length);
+    return json({ error: failures.length && !raw.length ? "Comments couldn't be read right now. Please try again later." : "These videos don't have enough public comments to read the audience yet. Try videos with more comments." }, 422);
+  }
+
   const titles = videos.map((v) => `- ${PLATFORM_NAME[v.platform]}: "${(v.data as VideoData).title.slice(0, 160)}"`).join("\n");
   const topic = typeof body?.query === "string" ? `Research topic: "${body.query.slice(0, 80)}".\n` : "";
   try {
@@ -99,6 +111,7 @@ export async function POST(req: Request) {
     if (error) throw error;
     return json({ id: row.id });
   } catch {
+    await failed(comments.length);
     return json({ error: "AI is busy right now. Please try again in a minute." }, 502);
   }
 }

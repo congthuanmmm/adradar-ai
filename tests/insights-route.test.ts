@@ -89,13 +89,16 @@ test("the daily limit is enforced before any comments are fetched", async () => 
   }
 });
 
-test("too few comments are refused without saving an insight", async () => {
+test("too few comments are refused and the failed run still counts toward the limit", async () => {
   state.plan = "trial";
   state.comments = 4;
   try {
     const r = await run([ITEM.yt]);
     assert.equal(r.status, 422);
-    assert.equal(state.inserted, null);
+    const row = state.inserted as { ok: boolean; comment_count: number; result: object };
+    assert.equal(row.ok, false);
+    assert.equal(row.comment_count, 4);
+    assert.deepEqual(row.result, {});
   } finally {
     state.comments = 30;
   }
