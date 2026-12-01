@@ -19,7 +19,7 @@ type SCItem = {
   bottom_products?: unknown[] | null;
 };
 
-const SC_PRICE_PER_CREDIT = 0.002;
+export const SC_PRICE_PER_CREDIT = 0.002;
 
 type SCState = { remaining: number; keys?: Record<string, { left: number; at: number } | number> };
 const RECHECK_MS = 86400_000;
@@ -32,7 +32,7 @@ export function scKeys(env: Record<string, string | undefined> = process.env) {
 const keyId = (key: string) => createHash("sha256").update(key).digest("hex").slice(0, 12);
 
 /** Calls ScrapeCreators with the first key above the credit floor, moving to the next key when one runs dry. */
-async function scFetch(path: string, params: URLSearchParams, pausedMessage: string) {
+export async function scFetch(path: string, params: URLSearchParams, pausedMessage: string) {
   const keys = scKeys();
   if (!keys.length) throw new Error("SCRAPECREATORS_API_KEY missing");
   const minCredits = Number(process.env.SC_MIN_CREDITS ?? "10");

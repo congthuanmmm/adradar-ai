@@ -9,7 +9,7 @@ import { APP_NAME } from "@/lib/site";
 import { OwlMark } from "@/components/Logo";
 import { FREE_TOOL_LINKS, PRODUCT_LINKS, RESOURCE_LINKS, SOLUTION_LINKS, TOP_LINKS, type NavLink } from "@/lib/nav";
 
-type Me = { email: string; admin: boolean; search_credits: number; teardown_credits: number };
+type Me = { email: string; admin: boolean; plan?: string; search_credits: number; teardown_credits: number };
 
 export function useMe(refreshKey = 0) {
   const { session, ready } = useSession();

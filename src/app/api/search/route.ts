@@ -53,7 +53,12 @@ export async function POST(req: Request) {
   const enc = new TextEncoder();
   const stream = new ReadableStream({
     async start(ctl) {
-      const send = (event: string, data: unknown) => {
+      const shown: Partial<Record<Platform, { ids: string[]; scores: Record<string, number> }>> = {};
+      const send = (event: string, data: { platform?: Platform; items?: Item[]; scores?: Record<string, number> } | object) => {
+        const d = data as { platform?: Platform; items?: Item[]; scores?: Record<string, number> };
+        if (event === "items" && d.platform && d.items)
+          shown[d.platform] = { ids: d.items.map((i) => i.id), scores: Object.fromEntries(d.items.filter((i) => i.relevance != null).map((i) => [i.id, i.relevance!])) };
+        if (event === "scores" && d.platform && shown[d.platform]) Object.assign(shown[d.platform]!.scores, d.scores);
         try {
           // U+2028/U+2029 are valid in JSON but end a line for SSE parsers and JS regex, so they go out escaped.
           ctl.enqueue(enc.encode(`event: ${event}\ndata: ${JSON.stringify(data).replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029")}\n\n`));
@@ -209,10 +214,10 @@ export async function POST(req: Request) {
         const { error } = await supabaseAdmin.rpc("refund_credit", { p_user: user.id, p_kind: "search" });
         refunded = !error;
       }
-      await supabaseAdmin.from("searches").insert({
-        user_id: user.id, query, country, keywords, cached: missing.length === 0, cost_usd: total, sources,
-      });
-      send("done", { cached: missing.length === 0, refunded });
+      const { data: saved } = await supabaseAdmin.from("searches").insert({
+        user_id: user.id, query, country, keywords, cached: missing.length === 0, cost_usd: total, sources, results: shown,
+      }).select("id").single();
+      send("done", { cached: missing.length === 0, refunded, searchId: saved?.id });
       try {
         ctl.close();
       } catch {}

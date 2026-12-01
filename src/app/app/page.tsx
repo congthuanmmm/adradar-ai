@@ -7,6 +7,8 @@ import Header, { useMe } from "@/components/Header";
 import ItemCard from "@/components/ItemCard";
 import SaveDialog from "@/components/SaveDialog";
 import WorkingNote from "@/components/WorkingNote";
+import AudienceBar from "@/components/AudienceBar";
+import { isPaidPlan } from "@/lib/plan";
 import SearchProgress, { type Step, type StepState } from "@/components/SearchProgress";
 import { authFetch } from "@/lib/hooks/useSession";
 import { pagesRunningMap, viewsPerDay } from "@/lib/scaling";
@@ -20,9 +22,10 @@ type Status = Record<Platform, "idle" | "loading" | "done" | "error">;
 export default function SearchPage() {
   const [refresh, setRefresh] = useState(0);
   const { session, ready, me } = useMe(refresh);
-  const tabParam = useSearchParams().get("tab");
-  const [query, setQuery] = useState("");
-  const [country, setCountry] = useState("US");
+  const params = useSearchParams();
+  const tabParam = params.get("tab");
+  const [query, setQuery] = useState(() => params.get("q")?.slice(0, 120) ?? "");
+  const [country, setCountry] = useState<string>(() => COUNTRIES.find((c) => c.code === params.get("country")?.toUpperCase())?.code ?? "US");
   const [tab, setTab] = useState<Tab>("viral");
   const [items, setItems] = useState<Record<Platform, Item[]>>({ meta: [], tiktok: [], youtube: [], reels: [], facebook: [], tiktok_ads: [] });
   const [status, setStatus] = useState<Status>({ meta: "idle", tiktok: "idle", youtube: "idle", reels: "idle", facebook: "idle", tiktok_ads: "idle" });
@@ -34,6 +37,7 @@ export default function SearchPage() {
   const [lastReq, setLastReq] = useState<{ q: string; c: string } | null>(null);
   const [run, setRun] = useState<{ started: number; ended: number | null; kw: StepState; ai: StepState; cached: Platform[] } | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
+  const [searchId, setSearchId] = useState<string | null>(null);
   const [saving, setSaving] = useState<string | null>(null);
   const [hideLow, setHideLow] = useState(true);
   const [hideSponsored, setHideSponsored] = useState(false);
@@ -105,6 +109,7 @@ export default function SearchPage() {
     setStatus({ meta: "loading", tiktok: "loading", youtube: "loading", reels: "loading", facebook: "loading", tiktok_ads: "loading" });
     setRun({ started, ended: null, kw: "loading", ai: "idle", cached: [] });
     setLastReq({ q, c });
+    setSearchId(null);
     const reader = r.body.getReader();
     const dec = new TextDecoder();
     let buf = "";
@@ -137,7 +142,10 @@ export default function SearchPage() {
         } else if (ev === "keywords") {
           setKeywords(data.keywords);
           setRun((x) => x && { ...x, kw: "done" });
-        } else if (ev === "done") setRun((x) => x && { ...x, kw: "done", ai: "done", ended: Date.now() });
+        } else if (ev === "done") {
+          setRun((x) => x && { ...x, kw: "done", ai: "done", ended: Date.now() });
+          setSearchId(data.searchId ?? null);
+        }
       }
     }
     // A stream that ends early leaves no source spinning forever.
@@ -274,6 +282,8 @@ export default function SearchPage() {
           </button>
         )}
         {keywords.length > 0 && <p className="mt-2 text-xs text-zinc-500">Related keywords: {keywords.join(", ")}</p>}
+        {searchId && <p className="mt-2 text-xs text-zinc-500">Saved to your <Link href={`/app/library/${searchId}`} className="underline hover:text-ink">research library</Link>. Reopening it later uses no credits.</p>}
+        {session && run?.ended && !running && tab === "viral" && <AudienceBar token={session.access_token} items={items} paid={isPaidPlan(me?.plan) || !!me?.admin} searchId={searchId} query={lastReq?.q} />}
         {!run && !err && (
           <section aria-labelledby="start" className="mt-6 rounded-2xl border border-zinc-200 bg-surface p-5">
             <h2 id="start" className="font-display text-lg font-semibold">How it works</h2>
