@@ -7,8 +7,8 @@ const description = "Start free with 3 searches and 2 AI teardowns. Paid plans f
 export const metadata = { title, description, alternates: { canonical: "/pricing" }, openGraph: { title: `${title} · ViralOwl`, description, url: "/pricing", images: [ogImage("Simple plans that grow with your testing", "Pricing")] } };
 
 const plans = [
-  { name: "Free trial", price: "$0", items: ["3 searches", "2 AI teardowns", "Unlimited briefs from your teardowns", "1 swipe board"] },
-  { name: "Starter", price: "$29/mo", items: ["150 searches / month", "40 AI teardowns", "Unlimited swipe boards", "Share links"] },
+  { name: "Free trial", price: "$0", items: ["3 searches", "2 AI teardowns", "Unlimited briefs from your teardowns", "1 swipe board", "7-day research library", "3 YouTube audience insights a day"] },
+  { name: "Starter", price: "$29/mo", items: ["150 searches / month", "40 AI teardowns", "Unlimited swipe boards", "Full research library history", "Audience insights from TikTok and Reels comments", "Share links"] },
   { name: "Pro", price: "$59/mo", items: ["400 searches / month", "120 AI teardowns", "Media backup", "Priority sources"] },
   { name: "Agency", price: "$149/mo", items: ["1,200 searches / month", "400 AI teardowns", "Team workspace with shared boards", "Competitor watchlists"] },
 ];

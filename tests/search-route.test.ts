@@ -21,7 +21,7 @@ Object.assign(globalThis, { searchTestState: state });
 
 const mocks: Record<string, string> = {
   "lib/auth": `export const getUser = async () => ({ id: "user" }); export const json = (body, status) => Response.json(body, { status });`,
-  "lib/supabase/admin": `export const supabaseAdmin = { rpc: async (name) => { const s = globalThis.searchTestState; s.calls.push(name); return { data: name === "consume_credit" && s.noCredits ? null : 2 }; }, from: () => ({ insert: async () => ({}) }) };`,
+  "lib/supabase/admin": `export const supabaseAdmin = { rpc: async (name) => { const s = globalThis.searchTestState; s.calls.push(name); return { data: name === "consume_credit" && s.noCredits ? null : 2 }; }, from: () => ({ insert: (row) => { globalThis.searchTestState.inserted = row; return { select: () => ({ single: async () => ({ data: { id: "search-1" } }) }) }; } }) };`,
   "lib/spend": `
     export const overDailyCap = async () => globalThis.searchTestState.capped;
     export const addSpend = async () => {};
@@ -196,4 +196,13 @@ test("out of credits, saved Facebook results alone are still served", async () =
   const r = await search();
   assert.equal(r.status, 200);
   assert.match(await r.text(), /"id":"saved-fb"/);
+});
+
+test("each search keeps a snapshot of the results it showed for the library", async () => {
+  reset();
+  state.savedFacebook = true;
+  const stream = await (await search()).text();
+  assert.match(stream, /"searchId":"search-1"/);
+  const row = (state as unknown as { inserted: { results: Record<string, { ids: string[] }> } }).inserted;
+  assert.deepEqual(row.results.facebook.ids, ["saved-fb"]);
 });

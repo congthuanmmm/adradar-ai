@@ -19,6 +19,7 @@ const I = {
   team: "M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 10a7 7 0 0 1 14 0M17 3.5a4 4 0 0 1 0 7.5M22 21a7 7 0 0 0-4-6.3",
   code: "m8 7-5 5 5 5M16 7l5 5-5 5",
   book: "M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2V5Zm0 16a2 2 0 0 1 2-2h14",
+  library: "M4 4h4v16H4zM10 4h4v16h-4zM16 5l4 1-3 14-4-1z",
   shield: "M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z",
 };
 
@@ -34,6 +35,7 @@ const GROUPS: { title: string; items: Item[] }[] = [
     { href: "/app/watchlist", label: "Watchlist", icon: "eye" },
   ] },
   { title: "Library", items: [
+    { href: "/app/library", label: "Library", icon: "library" },
     { href: "/app/boards", label: "Boards", icon: "board" },
     { href: "/app/teardowns", label: "Teardowns", icon: "spark" },
   ] },

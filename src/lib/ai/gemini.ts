@@ -359,3 +359,52 @@ export async function classifyTrends(category: string, items: { id: string; text
   );
   return data.labels;
 }
+
+export type AudienceInsight = {
+  summary: string;
+  audience: string;
+  sentiment: { positive: number; neutral: number; negative: number };
+  themes: { name: string; share: number; detail: string; quote: string }[];
+  questions: string[];
+  objections: string[];
+  desires: string[];
+  phrases: string[];
+  hook_ideas: string[];
+};
+
+const audienceSchema: Schema = {
+  type: Type.OBJECT,
+  properties: {
+    summary: str,
+    audience: str,
+    sentiment: { type: Type.OBJECT, properties: { positive: { type: Type.INTEGER }, neutral: { type: Type.INTEGER }, negative: { type: Type.INTEGER } }, required: ["positive", "neutral", "negative"] },
+    themes: {
+      type: Type.ARRAY,
+      items: { type: Type.OBJECT, properties: { name: str, share: { type: Type.INTEGER }, detail: str, quote: str }, required: ["name", "share", "detail", "quote"] },
+    },
+    questions: strArr,
+    objections: strArr,
+    desires: strArr,
+    phrases: strArr,
+    hook_ideas: strArr,
+  },
+  required: ["summary", "audience", "sentiment", "themes", "questions", "objections", "desires", "phrases", "hook_ideas"],
+};
+
+/** Reads public comments the way a creative strategist would: what the audience cares about, asks, doubts and says in their own words. */
+export async function analyzeAudience(context: string, comments: { text: string; likes: number }[]) {
+  const lines = comments.map((c) => `- (${c.likes} likes) ${c.text}`).join("\n");
+  return generate<AudienceInsight>(
+    FAST,
+    [{ text: `${context}\n\n${comments.length} public comments, most liked first:\n${lines}` }],
+    audienceSchema,
+    [
+      "You are a creative strategist doing voice-of-customer research from short-form video comments. Write in English.",
+      "Ignore spam, tags of friends, emoji-only and off-topic comments. Weigh comments by likes.",
+      "themes: 3-6 topics the audience talks about, share = rough % of meaningful comments (they need not sum to 100), quote = one short verbatim comment, never a username.",
+      "questions: real questions viewers ask. objections: doubts and reasons not to buy. desires: outcomes they want.",
+      "phrases: 5-10 short verbatim phrases worth reusing in ad copy. hook_ideas: 3-5 video hooks that answer what the audience said.",
+      "sentiment: % positive, neutral, negative, summing to 100. Leave a list empty rather than invent items. Do not mention or guess commenter identities.",
+    ].join(" "),
+  );
+}
