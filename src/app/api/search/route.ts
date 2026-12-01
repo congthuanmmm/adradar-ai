@@ -1,4 +1,4 @@
-import { getUser, json } from "@/lib/auth";
+import { getUser, isAdmin, json } from "@/lib/auth";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { addSpend, fallbackGuard, logProviderError, overDailyCap } from "@/lib/spend";
 import { readCache, upsertItems, writeCache } from "@/lib/store";
@@ -10,6 +10,7 @@ import { searchFacebookVideos } from "@/lib/sources/facebook";
 import { searchTikTokAds } from "@/lib/sources/tiktokAds";
 import { expandKeywords, scoreRelevance } from "@/lib/ai/gemini";
 import { COUNTRIES } from "@/lib/site";
+import { isPaidPlan } from "@/lib/plan";
 import { sourceError } from "@/lib/sourceError";
 import { viewsPerDay } from "@/lib/scaling";
 import type { AdData, Item, Platform, VideoData } from "@/lib/types";
@@ -19,8 +20,8 @@ export const maxDuration = 300;
 
 const SOURCE_TIMEOUT_MS = 90_000;
 const PLATFORMS: Platform[] = ["youtube", "meta", "tiktok", "reels", "facebook", "tiktok_ads"];
-// Organic Facebook search was the largest Apify cost and its videos can't be torn down; saved results still show.
-const isLive = (p: Platform) => p !== "facebook" || process.env.FACEBOOK_VIDEO_SEARCH === "on";
+// Organic Facebook search is the largest Apify cost and its videos can't be torn down, so only paid plans run it live; saved results still show.
+const facebookLive = (paid: boolean) => paid && process.env.FACEBOOK_VIDEO_SEARCH !== "off";
 
 export async function POST(req: Request) {
   const user = await getUser(req);
@@ -31,6 +32,9 @@ export async function POST(req: Request) {
   if (query.length < 2) return json({ error: "Enter a product or niche" }, 400);
   if (!COUNTRIES.some((c) => c.code === country)) return json({ error: "Unsupported country" }, 400);
 
+  const { data: profile } = await supabaseAdmin.from("profiles").select("plan").eq("id", user.id).maybeSingle();
+  const paid = isPaidPlan(profile?.plan) || isAdmin(user.email);
+  const isLive = (p: Platform) => p !== "facebook" || facebookLive(paid);
   const cached = new Map(await Promise.all(PLATFORMS.map(async (p) => [p, await readCache(p, query, country)] as const)));
   const missing = PLATFORMS.filter((p) => isLive(p) && !cached.get(p));
   const paused = PLATFORMS.filter((p) => !isLive(p) && !cached.get(p));
@@ -76,7 +80,7 @@ export async function POST(req: Request) {
       }
       for (const p of paused) {
         const saved = savedFor.get(p);
-        send("items", { platform: p, items: saved?.items ?? [], cached: true });
+        send("items", { platform: p, items: saved?.items ?? [], cached: true, ...(!paid && { paidOnly: true }) });
         sources[p] = { paused: true, count: saved?.items.length ?? 0 };
       }
 

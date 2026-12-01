@@ -15,7 +15,7 @@
       "heading": "What do Pipiads and ViralOwl do?",
       "paragraphs": [
         "Pipiads describes itself as an AI-powered TikTok and Facebook adspy and ad library. Its search covers TikTok, Facebook and Instagram ads, and each ad card shows impressions, likes, comments, shares, how many days the ad ran and the date range it was seen. Beyond ads, every paid plan includes product and app listings, advertiser profiles, rankings of top products, new products and top stores, TikTok Shop data and a TikTok Made Me Buy It feed. Pipiads also offers an MCP server for ChatGPT, Claude, Cursor and Grok, billed through Open API credits that are separate from site membership, and sells API access through its sales team.",
-        "ViralOwl covers the same first step, finding ads that work, and then keeps going into production. Ad Search shows running Facebook and Instagram ads from the Meta Ad Library with days running, variant count and Pages running, and its TikTok Ads tab pulls top ads from TikTok Creative Center for the last 30 days. Viral Finder searches TikTok, YouTube Shorts, Instagram Reels and Facebook Reels for videos posted in the last 7 days and sorts them by views per day. AI Teardown returns a video's hook, transcript, storyboard, pain points, offer and angle, and Creative Brief turns that teardown into a script your editor can shoot."
+        "ViralOwl covers the same first step, finding ads that work, and then keeps going into production. Ad Search shows running Facebook and Instagram ads from the Meta Ad Library with days running, variant count and Pages running, and its TikTok Ads tab pulls top ads from TikTok Creative Center for the last 30 days. Viral Finder searches TikTok, YouTube Shorts and Instagram Reels for videos posted in the last 7 days and sorts them by views per day. AI Teardown returns a video's hook, transcript, storyboard, pain points, offer and angle, and Creative Brief turns that teardown into a script your editor can shoot."
       ]
     },
     {
@@ -55,7 +55,7 @@
     {
       "heading": "Where ViralOwl is stronger",
       "bullets": [
-        "Organic momentum on four platforms: Viral Finder returns TikTok, Shorts, Instagram Reels and Facebook Reels from the last 7 days, sorted by views per day. A 2-day-old video with 400,000 views (200,000 a day) ranks above a 40-day-old video with 2,000,000 (50,000 a day).",
+        "Organic momentum across platforms: Viral Finder returns TikTok, Shorts and Instagram Reels from the last 7 days, sorted by views per day. A 2-day-old video with 400,000 views (200,000 a day) ranks above a 40-day-old video with 2,000,000 (50,000 a day).",
         "From reference to brief: AI Teardown scores the hook, writes three alternative hooks and lays out the storyboard with timestamps. Generate brief turns that into hook variations, a shot-by-shot script and ad copy.",
         "Checkable signals: the Scaling, Testing and Evergreen labels come from run time, variants and Pages running, all of which you can verify in the Meta Ad Library.",
         "Team handoff: team workspaces, read-only share links that clients open without logging in, CSV export, a REST API and an MCP server. Pipiads limits each account to one logged-in device."
@@ -133,7 +133,7 @@
       ],
       [
         "Organic viral videos",
-        "TikTok, Shorts, Instagram and Facebook Reels from the last 7 days, by views per day",
+        "TikTok, Shorts and Instagram Reels from the last 7 days, by views per day",
         "Not listed"
       ],
       [

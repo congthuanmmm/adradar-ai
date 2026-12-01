@@ -16,7 +16,7 @@ export function GET() {
     "",
     `> ${TAGLINE}`,
     "",
-    `${APP_NAME} is a web app for ad and short-video research. It searches running Meta (Facebook/Instagram) ads, TikTok Creative Center top ads, and organic TikTok, YouTube Shorts, Instagram Reels and Facebook Reels posted in the last 7 days. AI teardowns break a video into hook, script, storyboard and why it converts, then turn it into a creative brief. Users save results to swipe boards, track competitors on a watchlist, and use a REST API or MCP server (OAuth) from ChatGPT, Claude, Codex or Cursor.`,
+    `${APP_NAME} is a web app for ad and short-video research. It searches running Meta (Facebook/Instagram) ads, TikTok Creative Center top ads, organic TikTok, YouTube Shorts and Instagram Reels posted in the last 7 days, and, on paid plans, Facebook Reels from the last 90 days. AI teardowns break a video into hook, script, storyboard and why it converts, then turn it into a creative brief. Users save results to swipe boards, track competitors on a watchlist, and use a REST API or MCP server (OAuth) from ChatGPT, Claude, Codex or Cursor.`,
     "",
     "Data comes from public sources (Meta Ad Library, TikTok, YouTube Data API, Instagram, Facebook). Ad spend and sales numbers are not shown because the sources do not publish them.",
     "",

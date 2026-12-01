@@ -1,6 +1,5 @@
 import "server-only";
 import { runActor } from "@/lib/apify";
-import { VIRAL_WINDOW_DAYS } from "@/lib/site";
 import { parseCount, parseFbDate } from "@/lib/parse";
 import type { VideoData } from "@/lib/types";
 
@@ -11,10 +10,13 @@ type RawFbVideo = {
 
 const seconds = (s?: string) => (s ?? "").split(":").reduce((a, x) => a * 60 + (Number(x) || 0), 0);
 
-/** Organic Facebook videos and Reels from the last 7 days matching a keyword (Apify). */
-export async function searchFacebookVideos(query: string, limit = 30) {
+/** Facebook search ranks by relevance, not date, so few results are under a week old. */
+export const FB_WINDOW_DAYS = 90;
+
+/** Organic Facebook videos and Reels from the last `days` days matching a keyword (Apify). */
+export async function searchFacebookVideos(query: string, limit = 30, days = FB_WINDOW_DAYS) {
   const { items, costUsd } = await runActor<RawFbVideo>("apify~facebook-video-search-scraper", { searchTerm: query, resultsLimit: limit }, 0.25, 180);
-  const cutoff = Date.now() - VIRAL_WINDOW_DAYS * 864e5;
+  const cutoff = Date.now() - days * 864e5;
   const seen = new Set<string>();
   const videos: VideoData[] = [];
   for (const r of items) {
