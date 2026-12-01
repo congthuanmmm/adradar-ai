@@ -16,7 +16,7 @@ export default function Support() {
       <main className="mx-auto grid max-w-6xl gap-14 px-4 py-14 lg:grid-cols-[1.2fr_1fr]">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(ld) }} />
         <section>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan">Support</p>
+          <p className="eyebrow text-cyan">Support</p>
           <h1 className="mt-4 text-[clamp(2.2rem,5vw,3.6rem)] font-bold leading-none">How can we help?</h1>
           <p className="mt-4 text-zinc-600">New here? Start with the <Link href="/guides" className="text-cyan hover:underline">guides</Link>.</p>
           <div className="mt-8 divide-y divide-white/10 rounded-2xl border border-white/10">

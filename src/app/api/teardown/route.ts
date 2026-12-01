@@ -36,7 +36,8 @@ export async function POST(req: Request) {
 
   const { data: existing } = await supabaseAdmin.from("teardowns").select("id").in("user_id", await memberIds(user.id)).eq("item_id", itemId).limit(1).maybeSingle();
   if (existing) return json({ id: existing.id, reused: true });
-  if (itemData.platform !== "youtube" && !itemData.videoUrl) return json({ error: "This item has no downloadable video yet, so it can't be torn down" }, 422);
+  if (itemData.platform !== "youtube" && !itemData.videoUrl)
+    return json({ error: itemData.platform === "facebook" ? "Facebook organic videos can't be downloaded for a teardown. Pick a TikTok, Reels, YouTube Shorts or Meta ad item instead." : "This item has no downloadable video yet, so it can't be torn down" }, 422);
 
   if (await overDailyCap()) return json({ error: "Daily AI budget reached. Please try again tomorrow." }, 429);
   const { data: left } = await supabaseAdmin.rpc("consume_credit", { p_user: user.id, p_kind: "teardown" });

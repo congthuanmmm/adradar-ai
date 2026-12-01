@@ -190,7 +190,7 @@ export default function Header({ refreshKey = 0 }: { refreshKey?: number }) {
           <div className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-white/10 px-4 pb-6 pt-2 text-sm">
             {session && (
               <div className="border-b border-white/10 py-3">
-                <p className="pb-2 text-xs font-semibold uppercase tracking-wider text-zinc-500">Your workspace</p>
+                <p className="pb-2 eyebrow text-zinc-500">Your workspace</p>
                 <div className="grid grid-cols-2 gap-1">
                   {APP_LINKS.map(([h, l]) => <Link key={h} href={h} className="rounded-lg px-2 py-2 hover:bg-white/[0.05]">{l}</Link>)}
                   {me?.admin && <Link href="/admin" className="rounded-lg px-2 py-2 hover:bg-white/[0.05]">Admin</Link>}
@@ -199,7 +199,7 @@ export default function Header({ refreshKey = 0 }: { refreshKey?: number }) {
             )}
             {MENUS.map((m) => (
               <div key={m.label} className="border-b border-white/10 py-3">
-                <p className="pb-2 text-xs font-semibold uppercase tracking-wider text-zinc-500">{m.label}</p>
+                <p className="pb-2 eyebrow text-zinc-500">{m.label}</p>
                 <div className="grid grid-cols-2 gap-1">
                   {m.links.map((l) => <Link key={l.href} href={l.href} className="rounded-lg px-2 py-2 hover:bg-white/[0.05]">{l.label}</Link>)}
                   {m.all && <Link href={m.all[0]} className="rounded-lg px-2 py-2 text-cyan hover:bg-white/[0.05]">{m.all[1]}</Link>}

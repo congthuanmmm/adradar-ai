@@ -16,7 +16,7 @@ export default function Guides() {
       <Header />
       <main className="mx-auto max-w-6xl px-4 py-14">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson([{ "@context": "https://schema.org", "@type": "CollectionPage", name: "Guides · ViralOwl", url: abs("/guides"), description }, breadcrumbLd([["Home", "/"], ["Resources", "/resources"], ["Guides", "/guides"]])]) }} />
-        <Link href="/resources" className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan hover:underline">Resources</Link>
+        <Link href="/resources" className="eyebrow text-cyan hover:underline">Resources</Link>
         <h1 className="mt-3 text-[clamp(2.2rem,5vw,3.6rem)] font-semibold leading-[1.05] text-ink">{GROUPS.guides.label}</h1>
         <p className="mt-4 max-w-2xl text-lg text-zinc-600">{GROUPS.guides.intro}</p>
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

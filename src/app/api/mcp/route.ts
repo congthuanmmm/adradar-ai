@@ -14,7 +14,7 @@ export const maxDuration = 300;
 const obj = (properties: Record<string, unknown>, required: string[] = []) => ({ type: "object", properties, required });
 const TOOLS = [
   { name: "search_ads_and_videos", description: "Search running Meta ads, TikTok Creative Center ads and viral TikTok/YouTube Shorts/Instagram Reels/Facebook Reels (last 7 days) for a product or niche. Uses 1 search credit unless cached.", inputSchema: obj({ query: { type: "string", description: "Product or niche, e.g. 'posture corrector'" }, country: { type: "string", description: "ISO country code, default US" }, limit: { type: "integer", description: "Max results per source, 1-50, default 10" } }, ["query"]) },
-  { name: "teardown_item", description: "AI teardown (hook, transcript, storyboard, angle, formula) of an item id returned by search. Uses 1 teardown credit.", inputSchema: obj({ item_id: { type: "string" } }, ["item_id"]) },
+  { name: "teardown_item", description: "AI teardown (hook, transcript, storyboard, angle, formula) of an item id returned by search. Only works on items with teardownAvailable: true (Facebook organic videos are view-only). Uses 1 teardown credit.", inputSchema: obj({ item_id: { type: "string" } }, ["item_id"]) },
   { name: "list_teardowns", description: "List your recent teardowns with summaries.", inputSchema: obj({}) },
   { name: "get_teardown", description: "Full teardown by id.", inputSchema: obj({ id: { type: "string" } }, ["id"]) },
   { name: "list_boards", description: "List your swipe boards (and team boards).", inputSchema: obj({}) },
@@ -24,7 +24,15 @@ const TOOLS = [
   { name: "get_credits", description: "Remaining search and teardown credits.", inputSchema: obj({}) },
 ];
 
-const slim = (v: unknown) => JSON.stringify(v, (k, x) => (["videoUrl", "pageAvatar", "reachEstimate", "publisherPlatforms"].includes(k) ? undefined : x));
+const DROP = ["videoUrl", "pageAvatar", "reachEstimate", "publisherPlatforms"];
+const isItemData = (x: unknown): x is { platform: string; externalId: string; videoUrl?: string } =>
+  !!x && typeof x === "object" && !Array.isArray(x) && typeof (x as { platform?: unknown }).platform === "string" && "externalId" in x;
+const slim = (v: unknown) =>
+  JSON.stringify(v, (k, x) => {
+    if (DROP.includes(k)) return undefined;
+    if (isItemData(x) && !("teardownAvailable" in x)) return { ...x, teardownAvailable: x.platform === "youtube" || !!x.videoUrl };
+    return x;
+  });
 const MAX_TEXT = 90_000;
 const LIST_KEYS = ["items", "boards", "teardowns", "analyses", "watches"];
 

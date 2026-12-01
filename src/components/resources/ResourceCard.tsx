@@ -13,7 +13,7 @@ export default function ResourceCard({ r, large = false }: { r: Resource; large?
         )}
       </div>
       <div className={`flex flex-1 flex-col p-5 ${large ? "md:p-8" : ""}`}>
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-cyan">
+        <p className="eyebrow text-cyan">
           {r.type} <span className="text-zinc-500">· {r.minutes} min read</span>
         </p>
         <h3 className={`mt-2 font-semibold text-ink group-hover:text-cyan ${large ? "text-2xl md:text-3xl" : "text-lg leading-snug"}`}>{r.title}</h3>

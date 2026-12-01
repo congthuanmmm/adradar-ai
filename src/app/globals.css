@@ -1,8 +1,9 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-inter);
-  --font-display: var(--font-grotesk);
+  --font-sans: var(--font-geist);
+  --font-display: var(--font-geist);
+  --font-mono: var(--font-geist-mono);
   --font-serif: var(--font-instrument);
 }
 
@@ -38,6 +39,14 @@ h1,
 h2 {
   font-family: var(--font-display);
   letter-spacing: -0.03em;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
 input,
@@ -113,13 +122,13 @@ select option {
 .marquee {
   position: relative;
   overflow: hidden;
-  mask-image: linear-gradient(90deg, transparent, #000 120px, #000 calc(100% - 120px), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
 }
 .marquee-track {
   display: flex;
   gap: 56px;
   width: max-content;
-  animation: marquee 30s linear infinite;
+  animation: marquee 55s linear infinite;
 }
 .marquee:hover .marquee-track {
   animation-play-state: paused;

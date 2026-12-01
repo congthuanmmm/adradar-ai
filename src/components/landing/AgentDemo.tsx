@@ -26,6 +26,33 @@ function ToolCall({ name, args, done }: { name: string; args: string; done: bool
   );
 }
 
+const RECORDINGS: Record<string, { src: string; poster: string; aspect: string; label: string; transcript: string[] }> = {
+  claude: {
+    src: "/demo/claude-demo.mp4",
+    poster: "/demo/claude-demo.webp",
+    aspect: "aspect-[1280/806]",
+    label: "Screen recording: Claude uses the ViralOwl connector to find viral videos and Facebook ads for light-up Christmas pajamas, tear down the top Reel and write 3 hooks",
+    transcript: [
+      "Claude called ViralOwl and answered: the strongest example is a Hello Kitty glow pajama Reel with 3.5M views since Nov 24. Other viral videos: glowmimi.co 713K views, dollglow.iig 405K, Glowzy on Facebook 29K.",
+      "Related Facebook ads by days running: Pajamas By Jenny Schnauzer set (48 days), Pajamas By Jenny Maltese set (42 days, 5 variants), Tipsy Elves holiday sale (32 days), JoyLink Creators (27 days).",
+      "Teardown of the 3.5M Reel: countdown in a mall, banner reveal, lights off, glowing mirror shot, comment keyword call to action. Three hooks to test: Countdown to dark, Open the box, Christmas photo twist.",
+    ],
+  },
+  chatgpt: {
+    src: "/demo/chatgpt-demo.mp4",
+    poster: "/demo/chatgpt-demo.webp",
+    aspect: "aspect-[1280/806]",
+    label: "Screen recording: ChatGPT uses the ViralOwl connector to find Facebook ads and viral videos for light-up Christmas pajamas and write 3 hooks to test",
+    transcript: [
+      "ChatGPT called ViralOwl and answered: Facebook ads worth studying, by days running: Tipsy Elves holiday outfits up to 58% off (32 days), Mommy Wonders matching family outfits and light-up accessories (28 days), Tipsy Elves discounts and social proof (6 days), Aidealoom 40% off with a free glowing hat (3 days). These are potential winners, not verified profitable ads.",
+      "Viral videos found by ViralOwl, Nov 16–30: FrozenGlow on Instagram Reels 2.3M views, WonderColorCozy on Instagram Reels 579K views, Yawifam on TikTok 164K views.",
+      "Three hooks to test: These look like normal Christmas pajamas until you turn off the lights; I surprised my kids with Christmas pajamas, wait until you see their reaction; Our family Christmas photos just got a serious upgrade. Suggested test: 12–15 second vertical UGC on Facebook and Instagram Reels at $20 per day per hook.",
+    ],
+  },
+};
+
+const AGENTS = ["Claude", "ChatGPT", "Codex", "Cursor", "OpenClaw", "Hermes"];
+
 export default function AgentDemo() {
   const [client, setClient] = useState<(typeof CLIENTS)[number]>(CLIENTS[0]);
   const [typed, setTyped] = useState(0);
@@ -43,12 +70,14 @@ export default function AgentDemo() {
   const [paused, setPaused] = useState(true);
   const toggle = () => { const v = video.current; if (!v) return; if (v.paused) v.play().catch(() => {}); else v.pause(); };
   const feed = useRef<HTMLDivElement>(null);
-  const recorded = client.id === "chatgpt";
+  const rec = RECORDINGS[client.id];
+  const recorded = !!rec;
 
   const play = useCallback(() => {
     clear();
     if (video.current) {
       video.current.currentTime = 0;
+      video.current.playbackRate = 1.5;
       if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) video.current.play().catch(() => {});
     }
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -98,7 +127,7 @@ export default function AgentDemo() {
       v.removeEventListener("seeked", tick);
       cancelAnimationFrame(raf);
     };
-  }, [recorded]);
+  }, [recorded, client.id]);
 
   useEffect(() => {
     const f = feed.current;
@@ -113,13 +142,21 @@ export default function AgentDemo() {
 
   return (
     <section aria-labelledby="agent-title" className="mx-auto flex max-w-6xl flex-col items-center px-4 py-24 text-center">
-      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan">Works inside your AI assistant</p>
-      <h2 id="agent-title" className="mt-3 max-w-3xl text-[clamp(2rem,4.2vw,3.4rem)] font-[470] leading-[1.05]">
+      <p className="eyebrow text-cyan">Works inside your AI assistant</p>
+      <h2 id="agent-title" className="mt-3 max-w-3xl text-[clamp(2rem,4.2vw,3.4rem)] font-semibold leading-[1.05]">
         Ask in plain English. <span className="text-grad">Get real ad data back.</span>
       </h2>
       <p className="mt-4 max-w-2xl text-zinc-600">
-        Connect ViralOwl to ChatGPT or Claude over MCP. Your assistant searches live ads and viral videos, tears down the winner and writes the brief.
+        Connect ViralOwl to any AI agent that speaks MCP. Your agent searches live ads and viral videos, tears down the winner and writes the brief.
       </p>
+      <ul aria-label="Supported AI agents" className="mt-5 flex flex-wrap justify-center gap-2 text-sm">
+        {AGENTS.map((a) => (
+          <li key={a} className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-zinc-500">{a}</li>
+        ))}
+        <li>
+          <Link href="/developers#mcp" className="inline-block rounded-full px-3 py-1 text-cyan hover:underline">Setup guide →</Link>
+        </li>
+      </ul>
 
       <div role="tablist" aria-label="AI assistant" className="mt-8 inline-flex rounded-full border border-white/10 bg-white/[0.03] p-1">
         {CLIENTS.map((c) => (
@@ -165,12 +202,13 @@ export default function AgentDemo() {
             </button>
           </div>
 
-          {recorded ? (
+          {rec ? (
             <div ref={win} className="relative max-h-[390px] overflow-hidden bg-white">
             <video
+              key={rec.src}
               ref={video}
-              src="/demo/chatgpt-demo.mp4"
-              poster="/demo/chatgpt-demo.webp"
+              src={rec.src}
+              poster={rec.poster}
               muted
               playsInline
               preload="metadata"
@@ -178,13 +216,11 @@ export default function AgentDemo() {
               onLoadedMetadata={(e) => { e.currentTarget.defaultPlaybackRate = 1.5; e.currentTarget.playbackRate = 1.5; }}
               onPlay={() => setPaused(false)}
               onPause={() => setPaused(true)}
-              aria-label="Screen recording: ChatGPT uses the ViralOwl connector to find Facebook ads for light-up Christmas pajamas and suggest 3 hooks"
-              className="block aspect-[1280/838] w-full cursor-pointer bg-white will-change-transform"
+              aria-label={rec.label}
+              className={`block ${rec.aspect} w-full cursor-pointer bg-white will-change-transform`}
             />
             <div className="sr-only">
-              <p>ChatGPT called ViralOwl and answered: Facebook ads worth studying, by days running: Family Christmas Pajamas – Schnauzer (48 days, family bonding), Capybara Christmas Lights (47 days), Maltese Matching Pajamas (42 days, 5 ad variations), Tipsy Elves (32 days, seasonal discounts). These are potential winners, not verified profitable ads.</p>
-              <p>Viral Instagram Reels from the last 7 days: Hello Kitty pajamas 376K views, Harry Potter pajamas 295K, Grinch pajamas 222K. The Harry Potter teardown formula: normal pajamas, clap, lights off, glowing pajamas, call to action.</p>
-              <p>Three hooks to test: a curiosity reveal when the lights go off, a gift reaction when kids see the pajamas glow, and a humor hook where the room goes dark and the pajamas glow while dancing. Suggested test: three 12–15 second UGC videos at $20 per day each for 3 days.</p>
+              {rec.transcript.map((t) => <p key={t}>{t}</p>)}
             </div>
             </div>
           ) : (
@@ -251,7 +287,7 @@ export default function AgentDemo() {
         <Link href="/developers" className="text-cyan hover:underline">Connect in 2 minutes ›</Link>
         <p className="text-xs text-zinc-500">
                     {recorded
-            ? "Real screen recording of ChatGPT with ViralOwl connected over OAuth, Nov 30, 2026. Trimmed and sped up."
+            ? `Real screen recording of ${client.name} with ViralOwl connected over OAuth, Nov 30, 2026. Trimmed and sped up.`
             : `Replay of a real ViralOwl MCP session recorded ${D.recordedAt}. Live results change daily.`}
         </p>
       </div>

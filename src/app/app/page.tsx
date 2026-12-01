@@ -143,7 +143,7 @@ export default function SearchPage() {
           <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-cyan/20 blur-3xl" />
           {!run && (
             <>
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan">Ad search</p>
+              <p className="eyebrow text-cyan">Ad search</p>
               <h1 id="tool-title" className="mx-auto mt-3 max-w-2xl font-display text-[clamp(1.8rem,3.6vw,2.8rem)] font-bold leading-tight">
                 Find winning ads and <span className="text-grad">viral videos</span> for any product
               </h1>

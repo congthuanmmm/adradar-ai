@@ -23,7 +23,7 @@ export default async function Trends() {
     <>
       <Header />
       <main className="mx-auto max-w-6xl px-4 py-12">
-        <p className="text-sm font-medium uppercase tracking-widest text-cyan">Video trends · last 7 days</p>
+        <p className="eyebrow text-cyan">Video trends · last 7 days</p>
         <h1 className="mt-2 text-[clamp(2.25rem,5vw,4rem)] font-bold leading-none text-ink">What is going viral right now</h1>
         <p className="mt-3 max-w-2xl text-lg text-zinc-600">
           Top short videos by category across TikTok, Instagram, Facebook and YouTube Shorts. Selling videos show how many stores run Facebook ads for the same product.
