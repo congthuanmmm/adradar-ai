@@ -1,16 +1,17 @@
 import Link from "next/link";
 import { ogImage } from "@/lib/seo";
 import Header from "@/components/Header";
+import PlanButton from "@/components/PlanButton";
 
 const title = "Pricing";
 const description = "Start free with 3 searches and 2 AI teardowns. Paid plans for media buyers, dropshippers and agencies that research ads every week.";
 export const metadata = { title, description, alternates: { canonical: "/pricing" }, openGraph: { title: `${title} · ViralOwl`, description, url: "/pricing", images: [ogImage("Simple plans that grow with your testing", "Pricing")] } };
 
 const plans = [
-  { name: "Free trial", price: "$0", items: ["3 searches", "2 AI teardowns", "Unlimited briefs from your teardowns", "1 swipe board", "7-day research library", "3 YouTube audience insights a day"] },
-  { name: "Starter", price: "$29/mo", items: ["150 searches / month", "40 AI teardowns", "Unlimited swipe boards", "Full research library history", "Audience insights from TikTok and Reels comments", "Share links"] },
-  { name: "Pro", price: "$59/mo", items: ["400 searches / month", "120 AI teardowns", "Media backup", "Priority sources"] },
-  { name: "Agency", price: "$149/mo", items: ["1,200 searches / month", "400 AI teardowns", "Team workspace with shared boards", "Competitor watchlists"] },
+  { key: "", name: "Free trial", price: "$0", items: ["3 searches", "2 AI teardowns", "Unlimited briefs from your teardowns", "1 swipe board", "7-day research library", "3 YouTube audience insights a day"] },
+  { key: "starter", name: "Starter", price: "$29/mo", items: ["150 searches / month", "40 AI teardowns", "Unlimited swipe boards", "Full research library history", "Audience insights from TikTok and Reels comments", "Share links"] },
+  { key: "pro", name: "Pro", price: "$59/mo", items: ["400 searches / month", "120 AI teardowns", "Media backup", "Priority sources"] },
+  { key: "agency", name: "Agency", price: "$149/mo", items: ["1,200 searches / month", "400 AI teardowns", "Team workspace with shared boards", "Competitor watchlists"] },
 ];
 
 export default function Pricing() {
@@ -19,7 +20,7 @@ export default function Pricing() {
       <Header />
       <main className="mx-auto max-w-6xl px-4 py-12">
         <h1 className="text-center text-[clamp(2.5rem,5vw,4.5rem)] font-semibold leading-none text-ink">Simple plans that grow with your testing</h1>
-        <p className="mt-4 text-center text-zinc-600">Paid plans are launching soon. Start with the free trial today.</p>
+        <p className="mt-4 text-center text-zinc-600">Monthly plans, billed through Polar. Cancel anytime from billing.</p>
         <div className="mt-12 grid gap-4 md:grid-cols-4">
           {plans.map((p) => {
             const hot = p.name === "Pro";
@@ -28,7 +29,10 @@ export default function Pricing() {
                 <h2 className="flex items-center justify-between font-semibold">{p.name}{hot && <span className="eyebrow rounded-full bg-cyan/15 px-2.5 py-1 text-cyan">Most popular</span>}</h2>
                 <div className={`mt-2 font-display text-4xl font-bold ${hot ? "text-grad" : "text-ink"}`}>{p.price}</div>
                 <ul className={`mt-6 flex-1 space-y-2 text-zinc-600`}>{p.items.map((i) => <li key={i}>✓ {i}</li>)}</ul>
-                <Link href={p.price === "$0" ? "/login?mode=signup&next=/app" : "/app"} className={`mt-6 block rounded-[14px] py-3.5 text-center font-semibold transition-colors duration-150 ${hot ? "btn-grad" : "border border-white/15 hover:border-cyan/60 hover:text-cyan"}`}>{p.price === "$0" ? "Start free" : "Join waitlist"}</Link>
+                {(() => {
+                  const cls = `mt-6 block w-full rounded-[14px] py-3.5 text-center font-semibold transition-colors duration-150 ${hot ? "btn-grad" : "border border-white/15 hover:border-cyan/60 hover:text-cyan"}`;
+                  return p.key ? <PlanButton plan={p.key} label={`Get ${p.name}`} className={cls} /> : <Link href="/login?mode=signup&next=/app" className={cls}>Start free</Link>;
+                })()}
               </div>
             );
           })}

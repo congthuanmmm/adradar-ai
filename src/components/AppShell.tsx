@@ -7,6 +7,8 @@ import { useMe } from "@/components/Header";
 import { supabase } from "@/lib/supabase/client";
 import { APP_NAME } from "@/lib/site";
 import { OwlMark } from "@/components/Logo";
+import { openBilling } from "@/components/PlanButton";
+import { isPaidPlan } from "@/lib/plan";
 
 const I = {
   search: "M11 19a8 8 0 1 1 5.3-2L21 21.6",
@@ -96,7 +98,8 @@ function NavLinks({ admin, onNavigate }: { admin: boolean; onNavigate?: () => vo
   );
 }
 
-function Credits({ me, signedIn }: { me: ReturnType<typeof useMe>["me"]; signedIn: boolean }) {
+function Credits({ me, token }: { me: ReturnType<typeof useMe>["me"]; token?: string }) {
+  const signedIn = !!token;
   const signOut = () => supabase.auth.signOut().then(() => (location.href = "/"));
   if (!signedIn)
     return (
@@ -113,7 +116,11 @@ function Credits({ me, signedIn }: { me: ReturnType<typeof useMe>["me"]; signedI
         <div><dt className="text-xs text-zinc-500">Searches</dt><dd className="font-display text-2xl font-bold">{me?.search_credits ?? "–"}</dd></div>
         <div><dt className="text-xs text-zinc-500">Teardowns</dt><dd className="font-display text-2xl font-bold">{me?.teardown_credits ?? "–"}</dd></div>
       </dl>
-      <Link href="/pricing" className="btn-grad mt-3 block rounded-full py-2 text-center font-medium">Upgrade</Link>
+      {isPaidPlan(me?.plan) && token ? (
+        <button type="button" onClick={() => openBilling(token)} className="mt-3 block w-full rounded-full border border-white/15 py-2 text-center font-medium capitalize hover:border-cyan/60">{me?.plan} plan · Billing</button>
+      ) : (
+        <Link href="/pricing" className="btn-grad mt-3 block rounded-full py-2 text-center font-medium">Upgrade</Link>
+      )}
       <div className="mt-3 flex items-center justify-between gap-2 border-t border-white/10 pt-3 text-xs text-zinc-500">
         <span className="truncate" title={me?.email}>{me?.email}</span>
         <button type="button" onClick={signOut} className="shrink-0 hover:text-ink">Sign out</button>
@@ -153,7 +160,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       <div className="flex-1 overflow-y-auto px-3 py-5 [scrollbar-color:rgba(255,255,255,0.15)_transparent] [scrollbar-width:thin]">
         <Suspense><NavLinks admin={!!me?.admin} onNavigate={() => setOpen(false)} /></Suspense>
       </div>
-      <div className="p-3">{ready && <Credits me={me} signedIn={!!session} />}</div>
+      <div className="p-3">{ready && <Credits me={me} token={session?.access_token} />}</div>
     </>
   );
 
