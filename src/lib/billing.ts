@@ -2,9 +2,9 @@ import "server-only";
 import { createHmac, timingSafeEqual } from "node:crypto";
 
 export const PLANS = {
-  starter: { product: "8b5bcf9a-91fc-4f27-86e0-c1ad3b970286", searches: 150, teardowns: 40 },
-  pro: { product: "825f1f73-4c5d-4902-b745-5d1ddc4755ed", searches: 400, teardowns: 120 },
-  agency: { product: "54f864b7-9619-47d9-9924-68acf30d7d73", searches: 1200, teardowns: 400 },
+  starter: { product: "17912879-cab0-452a-ac22-dc27646e36d4", searches: 150, teardowns: 40 },
+  pro: { product: "3e875336-7167-4baf-916b-55b39d85c23c", searches: 400, teardowns: 120 },
+  agency: { product: "4002bac0-49ac-4878-ad5f-0b8a89f6deab", searches: 1200, teardowns: 400 },
 } as const;
 export type PlanKey = keyof typeof PLANS;
 
