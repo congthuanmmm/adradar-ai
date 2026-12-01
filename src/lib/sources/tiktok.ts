@@ -21,7 +21,8 @@ type SCItem = {
 
 const SC_PRICE_PER_CREDIT = 0.002;
 
-type SCState = { remaining: number; keys?: Record<string, number> };
+type SCState = { remaining: number; keys?: Record<string, { left: number; at: number } | number> };
+const RECHECK_MS = 86400_000;
 
 /** SCRAPECREATORS_API_KEY plus comma-separated SCRAPECREATORS_API_KEYS, deduplicated, in that order. */
 export function scKeys(env: Record<string, string | undefined> = process.env) {
@@ -37,14 +38,18 @@ async function scFetch(path: string, params: URLSearchParams, pausedMessage: str
   const minCredits = Number(process.env.SC_MIN_CREDITS ?? "10");
   const state: SCState = (await getState<SCState>("scrapecreators")) ?? { remaining: 0 };
   const left = { ...state.keys };
-  const save = () => setState("scrapecreators", { remaining: keys.reduce((n, k) => n + (left[keyId(k)] ?? 0), 0), keys: left });
+  const leftOf = (id: string) => { const v = left[id]; return typeof v === "number" ? v : v?.left; };
+  const mark = (id: string, n: number) => { left[id] = { left: n, at: Date.now() }; };
+  const save = () => setState("scrapecreators", { remaining: keys.reduce((n, k) => n + (leftOf(keyId(k)) ?? 0), 0), keys: left });
   let lastStatus = 0;
   for (const key of keys) {
     const id = keyId(key);
-    if (left[id] !== undefined && left[id] <= minCredits) continue;
+    // A dry key is tried again a day later in case it was topped up.
+    const v = left[id];
+    if (typeof v === "object" && v.left <= minCredits && Date.now() - v.at < RECHECK_MS) continue;
     const r = await fetch(`https://api.scrapecreators.com${path}?${params}`, { headers: { "x-api-key": key } });
     if (r.status === 401 || r.status === 402 || r.status === 403) {
-      left[id] = 0;
+      mark(id, 0);
       await save();
       lastStatus = r.status;
       continue;
@@ -52,7 +57,7 @@ async function scFetch(path: string, params: URLSearchParams, pausedMessage: str
     if (!r.ok) throw new Error(`ScrapeCreators ${r.status}`);
     const j = await r.json();
     if (typeof j.credits_remaining === "number") {
-      left[id] = j.credits_remaining;
+      mark(id, j.credits_remaining);
       await save();
     }
     return j;
