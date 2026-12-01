@@ -17,7 +17,7 @@
       "heading": "What do Kalodata and ViralOwl do?",
       "paragraphs": [
         "Kalodata calls itself an AI-powered TikTok Shop ecommerce data analytics platform. Its FAQ says it covers 24 TikTok Shop markets and also analyzes Amazon and Shopee. It tracks categories, products, shops and brands, creators, videos and ads, and livestreams, with core metrics such as sales volume, GMV, views, likes and comments, built on more than 2,000 days of history. Kalodata states that its sales and GMV figures are model estimates from public information, not sellers' backend data. It also sells an API and a Skill that lets AI agents such as Claude and Codex query its data, with MCP listed as coming soon.",
-        "ViralOwl has no sales data. It shows which creative pulls attention: Ad Search lists running Facebook and Instagram ads from the Meta Ad Library with days running, variants and Pages running, the TikTok Ads tab shows TikTok Creative Center top ads, and Viral Finder ranks TikTok, YouTube Shorts, Instagram Reels and Facebook Reels from the last 7 days by views per day. AI Teardown and Creative Brief turn the strongest video into a script."
+        "ViralOwl has no sales data. It shows which creative pulls attention: Ad Search lists running Facebook and Instagram ads from the Meta Ad Library with days running, variants and Pages running, the TikTok Ads tab shows TikTok Creative Center top ads, and Viral Finder ranks TikTok, YouTube Shorts and Instagram Reels from the last 7 days by views per day. AI Teardown and Creative Brief turn the strongest video into a script."
       ],
       "image": {
         "src": "/content/compare/viralowl-vs-kalodata-home.webp",
@@ -58,7 +58,7 @@
     {
       "heading": "Where ViralOwl is stronger",
       "bullets": [
-        "Four platforms in one search: TikTok, YouTube Shorts, Instagram Reels and Facebook Reels. Kalodata's public pages focus on TikTok Shop, Amazon and Shopee data.",
+        "Four platforms in one search: TikTok, YouTube Shorts, Instagram Reels and, on paid plans, Facebook Reels. Kalodata's public pages focus on TikTok Shop, Amazon and Shopee data.",
         "Paid Meta ads: running Facebook and Instagram ads with days running, variants and Pages running, plus Watchlist alerts when a competitor launches a burst of new ads.",
         "Why a video works: AI Teardown breaks down the hook, storyboard, offer and angle, and Multi-Video Pattern finds what 3 to 10 videos share. Kalodata reports what sold; ViralOwl explains the creative.",
         "Briefs for creators: Generate brief turns a teardown into hook variations, a shot-by-shot script and ad copy you can send to affiliate creators."
