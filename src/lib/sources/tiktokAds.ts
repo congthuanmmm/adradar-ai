@@ -9,6 +9,7 @@ type RawTTAd = {
 };
 
 const COUNTRY = (c: string) => (c === "ALL" ? "US" : c === "GB" ? "GB" : c);
+const ENGLISH = new Set(["ALL", "US", "GB", "CA", "AU", "NZ", "IE"]);
 
 /** TikTok Creative Center industry filter ids (from the actor's input schema). */
 export const TIKTOK_INDUSTRIES = {
@@ -21,11 +22,12 @@ export const TIKTOK_INDUSTRIES = {
 export type TikTokIndustry = keyof typeof TIKTOK_INDUSTRIES;
 export const TIKTOK_INDUSTRY_NAMES = Object.keys(TIKTOK_INDUSTRIES) as TikTokIndustry[];
 
-/** Top ads from TikTok Creative Center for the last 30 days. Its keyword search barely filters, so niche products rarely match; the product's industry top list is the dependable part. Keyword matches come first. */
+/** Top ads from TikTok Creative Center. Its keyword search barely filters, so niche products rarely match; the product's industry top list (180 days, since small industries have few 30-day ads) is the dependable part. Keyword matches come first. */
 export async function searchTikTokAds(query: string, country: string, limit = 20, industry?: TikTokIndustry | null) {
-  const run = (filter: { search_query: string } | { industry: string[] }) =>
+  const run = (filter: Record<string, unknown>) =>
     runActor<RawTTAd>("codebyte~tiktok-creative-center-top-ads", { country: [COUNTRY(country)], period: "30", sort_by: "impression", limit, ...filter }, 0.06, 60);
-  const settled = await Promise.allSettled([run({ search_query: query }), ...(industry ? [run({ industry: [TIKTOK_INDUSTRIES[industry]] })] : [])]);
+  const byIndustry = industry && { industry: [TIKTOK_INDUSTRIES[industry]], period: "180", ...(ENGLISH.has(country) && { ad_language: ["en"] }) };
+  const settled = await Promise.allSettled([run({ search_query: query }), ...(byIndustry ? [run(byIndustry)] : [])]);
   // All runs failing is an outage, not "no ads": throw so the empty result is not cached.
   if (settled.every((r) => r.status === "rejected")) throw (settled[0] as PromiseRejectedResult).reason;
   const runs = settled.flatMap((r, i) => (r.status === "fulfilled" ? [{ ...r.value, fromIndustry: i === 1 }] : []));

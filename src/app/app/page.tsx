@@ -336,7 +336,7 @@ export default function SearchPage() {
         {tab === "tiktok_ads" && list.length > 0 && (
           <p className="mt-2 text-xs text-zinc-500">
             {ttIndustry
-              ? `Keyword matches first, then the top ${ttIndustry} ads on TikTok Creative Center, last 30 days.`
+              ? `Keyword matches first, then the top ${ttIndustry} ads on TikTok Creative Center from the last 180 days.`
               : "Top ads from TikTok Creative Center matching your keyword, last 30 days."}{" "}
             CTR and budget are TikTok&apos;s own relative labels.
           </p>
