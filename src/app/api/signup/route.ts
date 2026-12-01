@@ -27,22 +27,25 @@ export async function POST(req: Request) {
     return json({ error: "Too many new accounts from this network today. Please sign in instead." }, 429);
   }
 
+  // An inbox gets one free trial; aliases still get an account, just without trial credits, so owners are never locked out.
   const canonical = canonicalEmail(mail);
   const { error: claimError } = await supabaseAdmin.from("signup_emails").insert({ canonical });
-  if (claimError) {
+  if (claimError && claimError.code !== "23505") {
     await supabaseAdmin.from("signups").delete().eq("id", slot.id);
-    return claimError.code === "23505" ? json({ error: TAKEN }, 409) : json({ error: "Could not create account" }, 500);
+    return json({ error: "Could not create account" }, 500);
   }
+  const trial = !claimError;
 
   const { data: created, error } = await supabaseAdmin.auth.admin.createUser({ email: mail, password, email_confirm: true });
   if (error) {
-    await supabaseAdmin.from("signup_emails").delete().eq("canonical", canonical);
+    if (trial) await supabaseAdmin.from("signup_emails").delete().eq("canonical", canonical);
     const taken = /already|registered|exists/i.test(error.message);
     return json({ error: taken ? TAKEN : "Could not create account" }, taken ? 409 : 500);
   }
   if (created.user) {
-    await supabaseAdmin.from("signup_emails").update({ user_id: created.user.id }).eq("canonical", canonical);
+    if (trial) await supabaseAdmin.from("signup_emails").update({ user_id: created.user.id }).eq("canonical", canonical);
+    else await supabaseAdmin.from("profiles").update({ search_credits: 0, teardown_credits: 0 }).eq("id", created.user.id);
     await seedStarterWorkspace(created.user.id).catch(() => {});
   }
-  return json({ ok: true });
+  return json({ ok: true, trial });
 }

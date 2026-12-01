@@ -7,8 +7,9 @@ test("Gmail dots and +tags map to one inbox", () => {
   assert.equal(canonicalEmail("jdoe@gmail.com"), "jdoe@gmail.com");
 });
 
-test("other domains keep dots but drop +tags", () => {
-  assert.equal(canonicalEmail("jane.doe+x@acme.io"), "jane.doe@acme.io");
+test("+tags are dropped only where the provider treats them as aliases", () => {
+  assert.equal(canonicalEmail("jane.doe+x@outlook.com"), "jane.doe@outlook.com");
+  assert.equal(canonicalEmail("jane.doe+x@acme.io"), "jane.doe+x@acme.io");
 });
 
 test("temporary inboxes are rejected, real providers are not", () => {
