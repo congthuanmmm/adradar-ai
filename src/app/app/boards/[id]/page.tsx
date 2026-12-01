@@ -2,6 +2,7 @@
 
 import { use, useCallback, useEffect, useState } from "react";
 import Header from "@/components/Header";
+import Thumbnail from "@/components/Thumbnail";
 import { authFetch, useSession } from "@/lib/hooks/useSession";
 import type { FlatData, Item } from "@/lib/types";
 import { fmt } from "@/components/format";
@@ -51,8 +52,15 @@ export default function BoardPage({ params }: { params: Promise<{ id: string }> 
   if (!session || !board) return (<><Header /><main className="p-8 text-sm text-zinc-500">Loading…</main></>);
   const token = session.access_token;
   const share = async (enabled: boolean) => {
-    const j = await (await authFetch(token, `/api/boards/${id}/share`, { method: "POST", body: JSON.stringify({ enabled }) })).json();
-    setBoard({ ...board, share_slug: j.share_slug });
+    setMsg("");
+    try {
+      const r = await authFetch(token, `/api/boards/${id}/share`, { method: "POST", body: JSON.stringify({ enabled }) });
+      if (!r.ok) throw new Error("Public link update failed");
+      const { share_slug } = await r.json();
+      setBoard((b) => b && { ...b, share_slug });
+    } catch {
+      setMsg("Could not update the public link. Try again.");
+    }
   };
   const teamShare = async (shared: boolean) => {
     const r = await authFetch(token, `/api/boards/${id}`, { method: "PATCH", body: JSON.stringify({ shared }) });
@@ -135,8 +143,7 @@ export default function BoardPage({ params }: { params: Promise<{ id: string }> 
                 {r.videoUrl ? (
                   <video src={r.videoUrl} controls preload="none" poster={r.thumbUrl ?? d.thumbnail} className="aspect-[9/12] w-full bg-black object-cover" />
                 ) : (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={r.thumbUrl ?? d.thumbnail} alt="" className="aspect-[9/12] w-full object-cover" referrerPolicy="no-referrer" />
+                  <Thumbnail src={r.thumbUrl ?? d.thumbnail} className="aspect-[9/12] w-full" />
                 )}
                 <div className="space-y-1 p-2">
                   <p className="line-clamp-2">{d.title || d.body || d.pageName}</p>

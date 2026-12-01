@@ -1,0 +1,137 @@
+{
+  "slug": "agencies",
+  "name": "Agencies",
+  "title": "Weekly creative research for every client, from one workspace",
+  "lead": "One shared workspace with a swipe board per client, weekly checks on key competitors, patterns behind each client's best references, and CSV exports or read-only share links for handoff.",
+  "metaTitle": "Creative Research Tool for Agencies | ViralOwl",
+  "metaDescription": "Creative research tool for agencies: shared team workspace, a swipe board per client, weekly competitor tracking, pattern analysis, share links, CSV and REST API.",
+  "cta": [
+    "/app/team",
+    "Set up your team"
+  ],
+  "hero": {
+    "src": "/content/solutions/agencies-hero.webp",
+    "alt": "ViralOwl weekly trend page for Christmas gifts: the top video has 11M views on Shorts, 9 of the top 10 sell a product, and a personalized wearable blanket links to 15 running Facebook ads from 8 stores",
+    "width": 1600,
+    "height": 1418,
+    "caption": "ViralOwl Christmas gifts trend page, scanned November 30, 2026: the raw material for a weekly gift-category report."
+  },
+  "pains": {
+    "heading": "What breaks when research runs across many clients",
+    "items": [
+      [
+        "Research lives in personal folders",
+        "Each strategist saves ads in their own bookmarks and screenshots. When someone leaves or a client changes hands, the swipe file goes with them."
+      ],
+      [
+        "Reports take a full day",
+        "Pulling competitor ads, trending videos and notes into a deck every week eats the hours meant for strategy and new concepts."
+      ],
+      [
+        "Clients ask \"why this idea?\"",
+        "A concept backed only by taste is easy to reject. Showing the running ads and videos behind it gives the client something to check."
+      ]
+    ]
+  },
+  "steps": [
+    {
+      "title": "Watch the competitors that matter most",
+      "text": "Add competitors to the Watchlist by domain, Facebook Page or keyword. ViralOwl checks their Meta ads every week and flags bursts of new ads and ads passing 30 days. The Watchlist holds 3 brands per account, so use it for your biggest accounts and run Ad Search or Brand Ads Lookup for the rest.",
+      "image": {
+        "src": "/content/solutions/agencies-watchlist.webp",
+        "alt": "ViralOwl watchlist card for gymshark.com with 15 active ads, 1 Page, 0 running 30+ days, four ad thumbnails at 15 days and one variant, and an alerts column",
+        "width": 1000,
+        "height": 290,
+        "caption": "One watchlist card per competitor: active ads, Pages, 30-day runners and days running per creative."
+      }
+    },
+    {
+      "title": "Turn a client board into concepts for the pitch",
+      "text": "Save references to the client's board and tag them by product or angle. Tear down the strongest, select 3 to 10 of them and run Multi-Video Pattern, which spends 1 teardown credit. It ends with three new brief ideas, each with a hook and a shot list, so the concept meeting starts from the client's own references.",
+      "image": {
+        "src": "/content/solutions/agencies-pattern.webp",
+        "alt": "Three new brief ideas from a ViralOwl pattern analysis, each with a hook line in quotes and five numbered shots",
+        "width": 1153,
+        "height": 350,
+        "caption": "Multi-Video Pattern ends with three new brief ideas, each with a hook and a shot list."
+      }
+    },
+    {
+      "title": "Hand off without extra accounts",
+      "text": "Invite strategists and editors to your team with a link (up to 10 members), so everyone opens the same team boards and teardowns. Export a board to CSV for the client deck, send a read-only share link with the saved items, or pull boards through the REST API.",
+      "image": {
+        "src": "/content/solutions/agencies-api.webp",
+        "alt": "ViralOwl REST API table listing endpoints for search, teardowns, landing page analysis, boards, board CSV export and watchlist",
+        "width": 1600,
+        "height": 978,
+        "caption": "REST API: GET /api/v1/boards/:id/export returns a board as CSV."
+      }
+    }
+  ],
+  "example": {
+    "heading": "A weekly gift-category report, built from public data",
+    "paragraphs": [
+      "Say a client sells Christmas gifts. On November 30, 2026 the ViralOwl Christmas gifts trend page showed 9 of the top 10 videos from the previous 7 days selling a product. We pulled the top three from the YouTube Data API at about 10:45 UTC: two selling videos and one channel-growth video.",
+      "Momentum math: Restivo Care's grandparent massage tool Short had 11,188,818 views 3.2 days after posting, about 3.5M views per day. MemoryTiles' DIY dog toy video had 8,511,453 views after 4.63 days, or 1.84M per day. Snoodly's personalized wearable blanket had 6,904,465 views after 3.17 days, or 2.18M per day. Snoodly trails MemoryTiles on total views and beats it per day. For the blanket, a US Meta Ad Library search returned 15 running ads from 8 Pages. The scan stops at 15, so read it as at least 15.",
+      "Credit math for the report: the Agency plan lists 1,200 searches and 400 teardowns a month. Spread over 8 clients and 4 weeks, that is 1,200 / 8 / 4 = 37.5 searches and 400 / 8 / 4 = 12.5 teardowns per client per week. A weekly report of 10 searches and 3 teardowns per client leaves room for ad-hoc requests. Paid plans are launching soon, so check the pricing page before you budget."
+    ]
+  },
+  "features": [
+    "swipe-boards",
+    "watchlist",
+    "creative-brief",
+    "ai-teardown"
+  ],
+  "reads": [
+    "guides/agency-creative-research-process",
+    "guides/weekly-competitor-ad-review",
+    "answers/how-to-see-competitors-facebook-ads",
+    "answers/how-to-build-a-swipe-file",
+    "compare/viralowl-vs-foreplay"
+  ],
+  "faq": [
+    {
+      "q": "How do team workspaces work?",
+      "a": "The owner creates a team and shares an invite link, and up to 10 members can join. Members see the boards marked as team boards and each other's teardowns, so an editor can open a strategist's teardown without forwarded files. The team workspace is listed on the Agency plan, which is launching soon, so check the pricing page for status and the waitlist."
+    },
+    {
+      "q": "What does a client see on a share link?",
+      "a": "A public, read-only page with the items saved to that board, shown as thumbnails and tags. The client needs no account. Teardowns and briefs stay off the share page, so paste the parts you want to present into your deck or export the board to CSV. Share links are listed on the Starter plan and above."
+    },
+    {
+      "q": "Can I keep each client's research separate?",
+      "a": "Yes. Create one swipe board per client and tag items by product, angle or hook type. Multi-Video Pattern only reads videos saved on the board you run it from, so a pattern never mixes clients. Export the board to CSV, or call its REST endpoint, when you need the data in a spreadsheet or reporting tool."
+    },
+    {
+      "q": "Can we automate weekly client reports?",
+      "a": "You can script them. With an API key from settings, the REST API searches ads and videos, runs teardowns, lists boards and returns a board as CSV. Each call spends the account's search and teardown credits, so plan the volume against the monthly allowance."
+    },
+    {
+      "q": "Can we research clients in other countries?",
+      "a": "Yes. Ad Search and the free Brand Ads Lookup take a country. Search passes it to the sources that support one: Meta ads, TikTok Creative Center top ads, TikTok and YouTube Shorts. A breakout short video can still come from a creator in another market, so check the language and the store behind it before you use it as a local reference."
+    }
+  ],
+  "answer": "Agencies use ViralOwl as a shared research desk. The team works from one workspace with a swipe board per client, watches key competitors weekly, finds the pattern across 3 to 10 torn-down references and hands off read-only share links, CSV exports or REST API data. Each concept can point to the running ads and videos it came from.",
+  "sources": [
+    {
+      "label": "ViralOwl Christmas gifts trends, scanned November 30, 2026",
+      "url": "https://viralowl.app/trends/gifts"
+    },
+    {
+      "label": "YouTube Data API: videos resource (publishedAt, statistics.viewCount)",
+      "url": "https://developers.google.com/youtube/v3/docs/videos"
+    },
+    {
+      "label": "Meta Ad Library (search, active ads, Ad Library Report for political ad spend)",
+      "url": "https://www.facebook.com/ads/library/"
+    },
+    {
+      "label": "ViralOwl API and MCP",
+      "url": "https://viralowl.app/developers"
+    },
+    {
+      "label": "ViralOwl pricing",
+      "url": "https://viralowl.app/pricing"
+    }
+  ]
+}

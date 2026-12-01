@@ -1,6 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  async headers() {
+    const site = process.env.NEXT_PUBLIC_SITE_URL;
+    return site && site !== "https://viralowl.app" ? [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }] : [];
+  },
   async redirects() {
     return [
       { source: "/guides/14-day-viral-video-research", destination: "/guides/7-day-viral-video-research", permanent: true },

@@ -19,6 +19,7 @@ const I = {
   team: "M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 10a7 7 0 0 1 14 0M17 3.5a4 4 0 0 1 0 7.5M22 21a7 7 0 0 0-4-6.3",
   code: "m8 7-5 5 5 5M16 7l5 5-5 5",
   book: "M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2V5Zm0 16a2 2 0 0 1 2-2h14",
+  library: "M4 4h4v16H4zM10 4h4v16h-4zM16 5l4 1-3 14-4-1z",
   shield: "M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z",
 };
 
@@ -34,6 +35,7 @@ const GROUPS: { title: string; items: Item[] }[] = [
     { href: "/app/watchlist", label: "Watchlist", icon: "eye" },
   ] },
   { title: "Library", items: [
+    { href: "/app/library", label: "Library", icon: "library" },
     { href: "/app/boards", label: "Boards", icon: "board" },
     { href: "/app/teardowns", label: "Teardowns", icon: "spark" },
   ] },
@@ -71,7 +73,7 @@ function NavLinks({ admin, onNavigate }: { admin: boolean; onNavigate?: () => vo
     <nav aria-label="App" className="space-y-6">
       {groups.map((g) => (
         <div key={g.title}>
-          <p className="px-3 pb-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-zinc-500">{g.title}</p>
+          <p className="px-3 pb-2 eyebrow text-zinc-500">{g.title}</p>
           <ul className="space-y-0.5">
             {g.items.map((it) => (
               <li key={it.href}>
@@ -106,7 +108,7 @@ function Credits({ me, signedIn }: { me: ReturnType<typeof useMe>["me"]; signedI
     );
   return (
     <div className="rounded-2xl border border-white/10 bg-gradient-to-b from-violet/[0.12] to-white/[0.02] p-4 text-sm">
-      <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-zinc-500">Credits</p>
+      <p className="eyebrow text-zinc-500">Credits</p>
       <dl className="mt-2 grid grid-cols-2 gap-2">
         <div><dt className="text-xs text-zinc-500">Searches</dt><dd className="font-display text-2xl font-bold">{me?.search_credits ?? "–"}</dd></div>
         <div><dt className="text-xs text-zinc-500">Teardowns</dt><dd className="font-display text-2xl font-bold">{me?.teardown_credits ?? "–"}</dd></div>

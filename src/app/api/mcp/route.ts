@@ -2,11 +2,13 @@ import { getUser, json } from "@/lib/auth";
 import { CORS, originOf } from "@/lib/oauth";
 import { call, collectSearch } from "@/lib/api/internal";
 import { GET as meGET } from "@/app/api/me/route";
-import { GET as boardsGET } from "@/app/api/boards/route";
+import { GET as boardsGET, POST as boardsPOST } from "@/app/api/boards/route";
+import { POST as boardItemsPOST } from "@/app/api/boards/[id]/items/route";
+import { POST as briefPOST } from "@/app/api/brief/route";
 import { GET as boardGET } from "@/app/api/boards/[id]/route";
 import { GET as teardownGET, POST as teardownPOST } from "@/app/api/teardown/route";
 import { POST as landingPOST, GET as landingGET } from "@/app/api/landing/route";
-import { GET as watchGET } from "@/app/api/watchlist/route";
+import { GET as watchGET, POST as watchPOST } from "@/app/api/watchlist/route";
 
 export const runtime = "nodejs";
 export const maxDuration = 300;
@@ -14,17 +16,29 @@ export const maxDuration = 300;
 const obj = (properties: Record<string, unknown>, required: string[] = []) => ({ type: "object", properties, required });
 const TOOLS = [
   { name: "search_ads_and_videos", description: "Search running Meta ads, TikTok Creative Center ads and viral TikTok/YouTube Shorts/Instagram Reels/Facebook Reels (last 7 days) for a product or niche. Uses 1 search credit unless cached.", inputSchema: obj({ query: { type: "string", description: "Product or niche, e.g. 'posture corrector'" }, country: { type: "string", description: "ISO country code, default US" }, limit: { type: "integer", description: "Max results per source, 1-50, default 10" } }, ["query"]) },
-  { name: "teardown_item", description: "AI teardown (hook, transcript, storyboard, angle, formula) of an item id returned by search. Uses 1 teardown credit.", inputSchema: obj({ item_id: { type: "string" } }, ["item_id"]) },
+  { name: "teardown_item", description: "AI teardown (hook, transcript, storyboard, angle, formula) of an item id returned by search. Only works on items with teardownAvailable: true (Facebook organic videos are view-only). Uses 1 teardown credit.", inputSchema: obj({ item_id: { type: "string" } }, ["item_id"]) },
   { name: "list_teardowns", description: "List your recent teardowns with summaries.", inputSchema: obj({}) },
   { name: "get_teardown", description: "Full teardown by id.", inputSchema: obj({ id: { type: "string" } }, ["id"]) },
   { name: "list_boards", description: "List your swipe boards (and team boards).", inputSchema: obj({}) },
   { name: "get_board", description: "Items saved on a board.", inputSchema: obj({ id: { type: "string" } }, ["id"]) },
   { name: "analyze_landing_page", description: "AI review of an ad landing page: offer, price, structure, trust elements, gaps. Uses 1 teardown credit.", inputSchema: obj({ url: { type: "string" } }, ["url"]) },
   { name: "get_watchlist", description: "Competitor watchlist with latest alerts.", inputSchema: obj({}) },
+  { name: "create_brief", description: "Write a creative brief (8 hooks, shot-by-shot script, ad copy) for YOUR product from a teardown id. Product facts come only from what you pass; missing facts stay as [placeholders]. Subject to the daily brief limit.", inputSchema: obj({ teardown_id: { type: "string" }, product_name: { type: "string" }, benefits: { type: "string", description: "Key benefits and features, comma separated" }, audience: { type: "string" }, price: { type: "string" } }, ["teardown_id", "product_name", "benefits"]) },
+  { name: "create_board", description: "Create a swipe board. Returns its id.", inputSchema: obj({ name: { type: "string" } }, ["name"]) },
+  { name: "save_to_board", description: "Save an item id returned by search to a swipe board.", inputSchema: obj({ board_id: { type: "string" }, item_id: { type: "string" }, tags: { type: "array", items: { type: "string" } } }, ["board_id", "item_id"]) },
+  { name: "add_to_watchlist", description: "Track a competitor: a domain (brand.com), a Facebook Page link or id, or a keyword. You get alerts when new ads appear.", inputSchema: obj({ target: { type: "string" } }, ["target"]) },
   { name: "get_credits", description: "Remaining search and teardown credits.", inputSchema: obj({}) },
 ];
 
-const slim = (v: unknown) => JSON.stringify(v, (k, x) => (["videoUrl", "pageAvatar", "reachEstimate", "publisherPlatforms"].includes(k) ? undefined : x));
+const DROP = ["videoUrl", "pageAvatar", "reachEstimate", "publisherPlatforms"];
+const isItemData = (x: unknown): x is { platform: string; externalId: string; videoUrl?: string } =>
+  !!x && typeof x === "object" && !Array.isArray(x) && typeof (x as { platform?: unknown }).platform === "string" && "externalId" in x;
+const slim = (v: unknown) =>
+  JSON.stringify(v, (k, x) => {
+    if (DROP.includes(k)) return undefined;
+    if (isItemData(x) && !("teardownAvailable" in x)) return { ...x, teardownAvailable: x.platform === "youtube" || !!x.videoUrl };
+    return x;
+  });
 const MAX_TEXT = 90_000;
 const LIST_KEYS = ["items", "boards", "teardowns", "analyses", "watches"];
 
@@ -46,7 +60,7 @@ function toText(body: unknown): { text: string; tooLarge?: true } {
   return { text };
 }
 
-async function runTool(name: string, a: Record<string, string>, auth: string) {
+async function runTool(name: string, a: Record<string, string> & { tags?: string[] }, auth: string) {
   const read = async (r: Response) => ({ status: r.status, body: await r.json() });
   switch (name) {
     case "search_ads_and_videos": return collectSearch(auth, a.query ?? "", a.country ?? "US", Number(a.limit ?? 10));
@@ -66,6 +80,10 @@ async function runTool(name: string, a: Record<string, string>, auth: string) {
       return r.body.id ? read(await call(landingGET, auth, `/api/landing?id=${r.body.id}`)) : r;
     }
     case "get_watchlist": return read(await call(watchGET, auth, "/api/watchlist"));
+    case "create_brief": return read(await call(briefPOST, auth, "/api/brief", { method: "POST", body: JSON.stringify({ teardownId: a.teardown_id, product: { name: a.product_name, benefits: a.benefits, audience: a.audience, price: a.price } }) }));
+    case "create_board": return read(await call(boardsPOST, auth, "/api/boards", { method: "POST", body: JSON.stringify({ name: a.name }) }));
+    case "save_to_board": return read(await call(boardItemsPOST as never, auth, `/api/boards/${a.board_id}/items`, { method: "POST", body: JSON.stringify({ itemId: a.item_id, tags: a.tags }) }, { params: Promise.resolve({ id: a.board_id ?? "" }) }));
+    case "add_to_watchlist": return read(await call(watchPOST, auth, "/api/watchlist", { method: "POST", body: JSON.stringify({ target: a.target }) }));
     case "get_credits": return read(await call(meGET, auth, "/api/me"));
     default: return null;
   }

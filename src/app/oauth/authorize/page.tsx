@@ -62,8 +62,9 @@ export default function Authorize() {
               </p>
               <ul className="mt-4 space-y-2 text-sm text-zinc-300">
                 <li>• Search ads and viral videos (uses your search credits)</li>
-                <li>• Run AI teardowns and creative briefs (uses your teardown credits)</li>
-                <li>• Read your swipe boards and saved teardowns</li>
+                <li>• Run AI teardowns and landing page analyses (uses teardown credits) and write creative briefs</li>
+                <li>• Read saved teardowns, create private boards, and save items to boards you can edit</li>
+                <li>• Read your watchlist and add competitors to it</li>
               </ul>
               <p className="mt-4 text-xs text-zinc-500">You can disconnect any time in Settings → Connected apps.</p>
               <div className="mt-6 flex gap-3">

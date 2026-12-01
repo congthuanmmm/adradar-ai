@@ -33,6 +33,7 @@ export async function POST(req: Request) {
 export async function DELETE(req: Request) {
   const user = await getUser(req);
   if (!user) return json({ error: "Unauthorized" }, 401);
+  if (user.oauth) return json({ error: "Connected apps can't remove watchlist entries" }, 403);
   await supabaseAdmin.from("watchlist").delete().eq("id", new URL(req.url).searchParams.get("id")).eq("user_id", user.id);
   return json({ ok: true });
 }

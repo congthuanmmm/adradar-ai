@@ -53,7 +53,7 @@ export function Unlock({ locked, what, signedIn }: { locked: number; what: strin
   if (signedIn) return <SignedInCta />;
   return (
     <div className="rounded-lg border border-ink/15 bg-cyan/10 p-4 text-sm">
-      {locked > 0 && <p className="font-medium text-ink">🔒 {locked} more {what} hidden.</p>}
+      {locked > 0 && <p className="font-medium text-ink">{locked} more {what} hidden.</p>}
       <p className="mt-1 text-ink">Sign up free to see everything, save to swipe boards and get 3 full searches + 2 AI teardowns. No card needed.</p>
       <Link href="/login?mode=signup&next=/app" className="mt-3 inline-block rounded-md btn-grad px-4 py-2 font-medium">Sign up free</Link>
     </div>
@@ -73,11 +73,11 @@ export function ErrorBox({ error }: { error: string | null }) {
   return <p className="rounded-md border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-400">{error}</p>;
 }
 
-export function ToolHeader({ emoji, title, subtitle }: { emoji: string; title: string; subtitle: string }) {
+export function ToolHeader({ title, subtitle }: { emoji?: string; title: string; subtitle: string }) {
   return (
     <div className="mb-6">
       <Link href="/free-tools" className="text-sm text-zinc-500">← All free tools</Link>
-      <h1 className="mt-2 text-[clamp(2.25rem,4.5vw,3.5rem)] font-bold leading-none text-ink">{emoji} {title}</h1>
+      <h1 className="mt-2 text-[clamp(2.25rem,4.5vw,3.5rem)] font-bold leading-none text-ink">{title}</h1>
       <p className="mt-2 text-zinc-600">{subtitle}</p>
     </div>
   );

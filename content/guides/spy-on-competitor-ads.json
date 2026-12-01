@@ -1,0 +1,186 @@
+{
+  "status": "published",
+  "title": "How to monitor competitor ads without checking every day",
+  "description": "Set up competitor ad monitoring across the Meta Ad Library, TikTok's ad library and Google Ads Transparency Center, with alert rules that tell you when a rival launches or scales.",
+  "answer": "To monitor competitor ads without daily checks, track each rival by Page or website in the Meta Ad Library, TikTok's ad library and Google Ads Transparency Center, save a snapshot, then compare it on a schedule. Act only on triggers you define in advance, such as a burst of new ads or an ad crossing 30 days running.",
+  "cover": {
+    "src": "/content/guides/spy-on-competitor-ads-cover.webp",
+    "alt": "Three people working on laptops over a table covered with printed pie charts",
+    "width": 1600,
+    "height": 1066,
+    "credit": "Photo: olia danilevich / Pexels",
+    "creditUrl": "https://www.pexels.com/photo/persons-using-laptops-on-table-with-charts-8145328/"
+  },
+  "sections": [
+    {
+      "heading": "What competitor ad monitoring is and why daily checks fail",
+      "paragraphs": [
+        "Competitor ad monitoring means keeping a running record of which ads your rivals have live, what changed since the last check and which of those changes deserve a response. The public ad libraries make the data free. The cost is your time.",
+        "Daily manual checks rarely survive past week two. The libraries show what is live now, so without a saved snapshot you cannot tell what is new, and you end up scrolling the same ads every morning. A better system checks less often, saves what it saw and only asks for your attention when something crosses a threshold. If you want a structured weekly meeting on top, the weekly competitor ad review guide covers that ritual. This page is about the tracking system underneath it."
+      ]
+    },
+    {
+      "heading": "Which public sources show competitor ads",
+      "paragraphs": [
+        "Each major ad platform runs its own library, and each one shows a different slice."
+      ],
+      "bullets": [
+        "Meta Ad Library: ads currently active across Meta's apps, searchable by keyword or advertiser, with start dates and version notes. Meta says new ads appear within 24 hours of their first impression.",
+        "TikTok Commercial Content Library: an ad search where you choose an ad target country and a published date range, then search by advertiser name or keyword.",
+        "Google Ads Transparency Center: active ads from verified advertisers across Search, Play, Maps, Shopping and YouTube, searchable by advertiser name or website. Google keeps ads for one year after they last ran and says new ad information can take 48 to 72 hours to appear."
+      ]
+    },
+    {
+      "heading": "Step 1: Pick competitors and the right identifier for each",
+      "paragraphs": [
+        "Limit the list to three to five rivals you actually lose sales to. Then choose how you will identify each one, because the identifier decides what you catch."
+      ],
+      "bullets": [
+        "Facebook Page: the most exact option on Meta. You see every ad the Page runs, including ads that link to new domains.",
+        "Website domain: search the store domain as a keyword in the Meta Ad Library and keep only ads that link to that store. This can surface affiliates and new brand Pages. Google Ads Transparency Center lets you search the website directly.",
+        "Keyword or brand name: the widest net. It catches resellers and copycats, along with noise from unrelated advertisers who mention the same word.",
+        "Google advertiser name or website: use the verified advertiser name shown in the Transparency Center."
+      ]
+    },
+    {
+      "heading": "Step 2: Save a baseline snapshot",
+      "paragraphs": [
+        "On day one, record what each competitor has live. You need this baseline or every future check looks like news. Keep it small enough to update in ten minutes per competitor."
+      ],
+      "bullets": [
+        "Date of the check and the country you searched.",
+        "Number of active ads on each platform.",
+        "Library ID or link of each ad, with its start date.",
+        "Number of Pages or advertisers running the same copy.",
+        "The three oldest active ads, with a screenshot and their hook.",
+        "Landing pages and offers in use."
+      ],
+      "image": {
+        "src": "/content/guides/spy-on-competitor-ads-tiktok-library.webp",
+        "alt": "TikTok Commercial Content Library ad search with fields for ad target country, published date range and advertiser name or keyword",
+        "width": 1440,
+        "height": 900,
+        "caption": "TikTok Commercial Content Library ad search, November 30, 2026. Pick a target country before you search."
+      }
+    },
+    {
+      "heading": "Step 3: Define alert triggers before you look",
+      "paragraphs": [
+        "Decide in advance what deserves a response. These thresholds are team conventions, so adjust them to your category. Writing them down stops you reacting to every small change."
+      ],
+      "bullets": [
+        "Launch burst: 3 or more new ads since the last check. Often a new angle, offer or product.",
+        "Long runner: an ad crosses 30 days running. A sign the advertiser keeps paying for it.",
+        "Spread: the same copy appears on a new Page or domain. Often a new store or affiliate push.",
+        "Offer change: a new price, bundle or guarantee on the landing page.",
+        "Silence: active ads drop by half or more. Could be a pause, a budget cut or a strategy change."
+      ]
+    },
+    {
+      "heading": "How to read TikTok and Google ads in your snapshot",
+      "paragraphs": [
+        "TikTok and Google data look different from Meta's, so record them differently. In TikTok's library, set the ad published date range to start on the day of your last check. The results approximate a launch count without comparing IDs one by one. Keep the same target country every time, and confirm your market appears in the country list.",
+        "In Google Ads Transparency Center, one ad can include many variations of text, images and links, and Google shows up to five common variations. Count each ad once, however many variations it shows, or a single responsive search ad will look like a burst. Google also does not let you click through to landing pages from the center, so check the competitor's store separately for offer changes. Search ads tell you which promises a rival leads with in text. YouTube ads give you video hooks to study, just like Meta and TikTok creatives."
+      ]
+    },
+    {
+      "heading": "Step 4: Set the cadence",
+      "paragraphs": [
+        "Weekly is enough for most teams. Meta's library updates within 24 hours and Google's can lag 48 to 72 hours, so a daily check mostly repeats itself. Move a competitor to twice weekly only during a known launch season, such as the weeks before a major sale. The weekly competitor ad review guide covers the 30-minute routine for each check."
+      ],
+      "image": {
+        "src": "/content/guides/spy-on-competitor-ads-google-transparency.webp",
+        "alt": "Google Ads Transparency Center home page with a search box for advertiser name or website and a United States region filter",
+        "width": 1440,
+        "height": 900,
+        "caption": "Google Ads Transparency Center, region set to United States, November 30, 2026."
+      }
+    },
+    {
+      "heading": "Worked example: one competitor across three libraries",
+      "paragraphs": [
+        "Competitor B sells a pet hair remover in the US and Germany. On Meta, its Page shows 18 active ads in the US. A search for its store domain adds 4 more ads from 2 affiliate Pages, so your Meta baseline is 22 ads across 3 Pages.",
+        "In TikTok's library you set Germany and the last 30 days and find 6 ads. In Google Ads Transparency Center you search the website and find 9 ads: 7 search ads and 2 YouTube ads. One search ad shows five variations. You count it once, so the Google total stays at 9.",
+        "Your snapshot now has three rows: Meta 22, TikTok 6, Google 9. Next week a launch burst means 3 or more new ads in any one row. The 2 YouTube ads and the Meta video ads go to your swipe file for hook study. The 7 search ads tell you which promises Competitor B leads with in text."
+      ]
+    },
+    {
+      "heading": "What to do when an alert fires",
+      "paragraphs": [
+        "An alert should lead to one of three actions: save, study or respond. Save routine launches to a swipe file. Study long runners in depth, including the hook, structure and offer, because they show what the competitor keeps paying for. Respond only when a change threatens your sales, such as a lower price or a new angle aimed at your buyers.",
+        "Respond with your own version of the idea. Copying a rival's creative frame by frame invites policy and rights problems. Take the structure, apply your product and proof, and test it against your current best ad."
+      ]
+    },
+    {
+      "heading": "Common monitoring mistakes and fixes",
+      "paragraphs": [],
+      "bullets": [
+        "Tracking too many competitors. Fix: three to five, reviewed properly, beats twenty skimmed.",
+        "No baseline. Fix: save a snapshot on day one so new ads stand out.",
+        "Changing the country between checks. Fix: always search the same market.",
+        "Reacting to every new ad. Fix: act only on the triggers you wrote down.",
+        "Assuming long runners prove profit. Fix: treat runtime as a signal that the advertiser keeps paying, and test before you copy the idea."
+      ]
+    },
+    {
+      "heading": "When to use which source",
+      "paragraphs": [
+        "Use the Meta Ad Library for most ecommerce and DTC competitors, since it shows start dates and versions. Use TikTok's library when a rival is visibly active on TikTok and you sell in a country it covers. Use Google Ads Transparency Center for competitors who rely on Search, Shopping or YouTube ads. Check all three during the first baseline, then keep only the platforms where each competitor is actually active."
+      ]
+    },
+    {
+      "heading": "How to do this faster with a ViralOwl Watchlist",
+      "paragraphs": [
+        "ViralOwl's Watchlist tracks up to three competitors by Facebook Page, store domain or keyword. It checks their running Meta ads every week, saves a snapshot and raises an alert when three or more new ads appear since the last check or when an ad crosses 30 days running. You get Step 2 to Step 4 for Meta without keeping the spreadsheet yourself."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is it legal to look at competitor ads?",
+      "a": "The Meta Ad Library, TikTok's Commercial Content Library and Google Ads Transparency Center are public and open to anyone. Copying a competitor's exact creative, copy or trademarks can raise separate rights and ad policy problems, so build your own version."
+    },
+    {
+      "q": "Can I see how much a competitor spends on ads?",
+      "a": "Not for ordinary commercial ads on Meta. Google shows impression ranges for some ads after a 90-day delay. Treat runtime and version counts as your main signals."
+    },
+    {
+      "q": "How often should I check competitor ads?",
+      "a": "Weekly works for most teams. Library data lags by up to 24 hours on Meta and 48 to 72 hours on Google, so daily checks add little."
+    },
+    {
+      "q": "Should I track by Page or by domain?",
+      "a": "Track by Page when you want one brand's full ad list. Track by domain when you also want affiliates and new Pages that send traffic to the same store."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Meta Ad Library",
+      "url": "https://www.facebook.com/ads/library/"
+    },
+    {
+      "label": "Meta Help Center: See ads a Page is running",
+      "url": "https://www.facebook.com/help/314419145702905"
+    },
+    {
+      "label": "TikTok Commercial Content Library: Ad Library",
+      "url": "https://library.tiktok.com/ads"
+    },
+    {
+      "label": "Google Ads Transparency Center",
+      "url": "https://adstransparency.google.com/?region=US"
+    },
+    {
+      "label": "Google Ads Transparency Center FAQ",
+      "url": "https://adstransparency.google.com/faq"
+    }
+  ],
+  "related": [
+    "answers/how-to-see-competitors-facebook-ads",
+    "guides/weekly-competitor-ad-review",
+    "glossary/ad-spy-tool",
+    "compare/viralowl-vs-meta-ad-library",
+    "glossary/swipe-file"
+  ],
+  "updated": "2026-11-30"
+}

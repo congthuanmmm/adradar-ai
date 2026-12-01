@@ -22,7 +22,7 @@ const hostOf = (u?: string) => {
 
 async function fetchAds(w: Pick<WatchRow, "kind" | "value">) {
   if (w.kind === "page") return searchMetaAds("", "ALL", 50, w.value);
-  const r = await searchMetaAds(w.value, "ALL", 50);
+  const r = await searchMetaAds(w.value, "ALL", 50, undefined, w.kind !== "domain");
   if (w.kind === "domain") r.ads = r.ads.filter((a) => hostOf(a.linkUrl) === w.value || hostOf(a.linkUrl).endsWith(`.${w.value}`));
   return r;
 }

@@ -16,6 +16,7 @@ export async function POST(req: Request) {
   const user = await getUser(req);
   if (!user) return json({ error: "Unauthorized" }, 401);
   const { name, shared } = await req.json().catch(() => ({}));
+  if (shared && user.oauth) return json({ error: "Connected apps can't share boards with a team" }, 403);
   const team = shared ? await myTeam(user.id) : null;
   const n = String(name ?? "").trim().slice(0, 60);
   if (!n) return json({ error: "Board name required" }, 400);

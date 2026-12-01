@@ -22,9 +22,15 @@ export const FREE_TOOL_LINKS: NavLink[] = [
   ...FREE_TOOLS.map((t) => ({ href: `/free-tools/${t.slug}`, label: t.name, desc: t.short })),
 ];
 
+export const RESOURCE_LINKS: NavLink[] = [
+  { href: "/guides", label: "Guides", desc: "Step-by-step playbooks with templates and examples" },
+  { href: "/answers", label: "Answers", desc: "Direct answers to common ad research questions" },
+  { href: "/glossary", label: "Glossary", desc: "Ad and short-video terms in plain English" },
+  { href: "/compare", label: "Compare", desc: "ViralOwl vs Minea, Pipiads, Foreplay and more" },
+];
+
 export const TOP_LINKS = [
   { href: "/trends", label: "Trends" },
   { href: "/pricing", label: "Pricing" },
-  { href: "/guides", label: "Guides" },
   { href: "/support", label: "Support" },
 ];

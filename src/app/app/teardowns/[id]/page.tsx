@@ -2,6 +2,8 @@
 
 import { use, useEffect, useState } from "react";
 import Header from "@/components/Header";
+import Thumbnail from "@/components/Thumbnail";
+import WorkingNote from "@/components/WorkingNote";
 import { authFetch, useSession } from "@/lib/hooks/useSession";
 import type { Brief, Teardown } from "@/lib/ai/gemini";
 import type { AdData, VideoData } from "@/lib/types";
@@ -25,11 +27,23 @@ export default function TeardownPage({ params }: { params: Promise<{ id: string 
   const [product, setProduct] = useState({ name: "", benefits: "", price: "", audience: "" });
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
+  const [hookPending, setHookPending] = useState(false);
 
   useEffect(() => {
     if (ready && !session) location.href = `/login?next=/app/teardowns/${id}`;
     if (!session) return;
-    authFetch(session.access_token, `/api/teardown?id=${id}`).then(async (r) => setRow((await r.json()).teardowns?.[0] ?? null));
+    authFetch(session.access_token, `/api/teardown?id=${id}`).then(async (r) => {
+      const found: Row | null = (await r.json()).teardowns?.[0] ?? null;
+      setRow(found);
+      if (found && (found.result.hook.score == null || !found.result.hook.rewrites?.length)) {
+        setHookPending(true);
+        const p = await authFetch(session.access_token, "/api/teardown", { method: "PATCH", body: JSON.stringify({ id }) }).finally(() => setHookPending(false));
+        if (p.ok) {
+          const { hook } = await p.json();
+          setRow((cur) => cur && { ...cur, result: { ...cur.result, hook } });
+        }
+      }
+    });
     authFetch(session.access_token, `/api/brief?teardownId=${id}`).then(async (r) => setBriefs((await r.json()).briefs ?? []));
   }, [session, ready, id]);
 
@@ -53,8 +67,7 @@ export default function TeardownPage({ params }: { params: Promise<{ id: string 
       <Header />
       <main className="mx-auto grid max-w-6xl gap-4 px-4 py-6 lg:grid-cols-[260px_1fr]">
         <aside className="space-y-2">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          {d.thumbnail && <img src={d.thumbnail} alt="" className="w-full rounded-lg" referrerPolicy="no-referrer" />}
+          <Thumbnail src={d.thumbnail} className="w-full rounded-lg" />
           <a href={src} target="_blank" rel="noreferrer" className="block text-sm text-ink underline">Open original</a>
           <div className="rounded bg-cyan/10 p-2 text-sm"><b>Angle:</b> {t.angle}</div>
         </aside>
@@ -62,6 +75,16 @@ export default function TeardownPage({ params }: { params: Promise<{ id: string 
           <Section title="Summary"><p>{t.summary}</p><p className="mt-2"><b>Replicable formula:</b> {t.replicable_formula}</p></Section>
           <Section title="3-second hook">
             <p><b>Visual:</b> {t.hook.visual}</p><p><b>Spoken:</b> {t.hook.verbal}</p><p><b>Text overlay:</b> {t.hook.text_overlay}</p><p className="mt-1 text-zinc-600">{t.hook.why_it_works}</p>
+            <div className="mt-3 grid gap-3 border-t border-zinc-200 pt-3 sm:grid-cols-[110px_1fr]">
+              <div>
+                <div className="text-xs uppercase tracking-wide text-zinc-500">Hook score</div>
+                {t.hook.score != null ? <div className="font-display text-3xl font-semibold">{t.hook.score}<span className="text-base text-zinc-500">/100</span></div> : hookPending ? <div className="mt-1 h-8 w-16 animate-pulse rounded bg-zinc-100" /> : <div className="mt-1 text-zinc-500">–</div>}
+              </div>
+              <div>
+                <div className="text-xs uppercase tracking-wide text-zinc-500">3 rewritten hooks</div>
+                {t.hook.rewrites?.length ? <ol className="mt-1 list-decimal space-y-1 pl-5">{t.hook.rewrites.map((h, i) => <li key={i}>{h}</li>)}</ol> : hookPending ? <div className="mt-1 h-14 animate-pulse rounded bg-zinc-100" /> : <p className="mt-1 text-zinc-500">Not available for this teardown yet. Try again later.</p>}
+              </div>
+            </div>
           </Section>
           <Section title="Storyboard">
             <table className="w-full text-left text-xs"><thead><tr className="text-zinc-500"><th className="w-12">Time</th><th>Shot</th><th>Dialogue</th><th>Purpose</th></tr></thead>
@@ -86,6 +109,7 @@ export default function TeardownPage({ params }: { params: Promise<{ id: string 
               <textarea required placeholder="Key benefits / USP" value={product.benefits} onChange={(e) => setProduct({ ...product, benefits: e.target.value })} className="rounded border px-2 py-1.5 md:col-span-2" />
               <input placeholder="Target audience (optional)" value={product.audience} onChange={(e) => setProduct({ ...product, audience: e.target.value })} className="rounded border px-2 py-1.5 md:col-span-2" />
               <button disabled={busy} className="rounded btn-grad py-2 font-medium disabled:opacity-50 md:col-span-2">{busy ? "Writing brief…" : "Generate brief"}</button>
+              {busy && <div className="md:col-span-2"><WorkingNote stages={["Reading the winning structure", "Writing 8 hook variations", "Writing the shot-by-shot script", "Writing ad copy"]} typical={60} /></div>}
               {err && <p className="text-red-400">{err}</p>}
             </form>
           </Section>

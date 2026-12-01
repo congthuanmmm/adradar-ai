@@ -23,7 +23,7 @@ export default async function ProductDemo() {
   const nicheAge = days(s?.firstSeen ?? null);
   return (
     <section aria-labelledby="demo-title" className="mx-auto max-w-6xl px-4 py-24" data-reveal>
-      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan">Live product check</p>
+      <p className="eyebrow text-cyan">Live product check</p>
       <h2 id="demo-title" className="mt-3 max-w-3xl text-[clamp(2rem,4.2vw,3.4rem)] font-bold leading-[1.05]">
         Is this product still early, or already saturated?
       </h2>

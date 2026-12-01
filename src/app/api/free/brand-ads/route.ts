@@ -38,7 +38,7 @@ export async function POST(req: Request) {
   if (!q.pageId && !q.query) return json({ error: "Enter a domain, Facebook Page link or brand name" }, 400);
 
   const r = await runFreeTool<AdData[]>("brand-ads", req, `${country}:${q.pageId ? `page:${q.pageId}` : `q:${q.query}`}`, async () => {
-    const { ads, costUsd } = await searchMetaAds(q.query ?? "", country, 40, q.pageId);
+    const { ads, costUsd } = await searchMetaAds(q.query ?? "", country, 40, q.pageId, false);
     await addSpend(`${FREE_PREFIX}apify`, costUsd, ads.length);
     const host = (l?: string) => {
       try {

@@ -13,8 +13,16 @@ export async function collectSearch(auth: string, query: string, country = "US",
   let cached = false;
   for (const part of text.split("\n\n")) {
     const ev = part.match(/^event: (.*)$/m)?.[1];
-    const data = JSON.parse(part.match(/^data: (.*)$/m)?.[1] ?? "{}");
-    if (ev === "items") items[data.platform] = data.items;
+    let data;
+    try {
+      data = JSON.parse(part.match(/^data: ([^\n]*)/m)?.[1] ?? "{}");
+    } catch {
+      continue;
+    }
+    if (ev === "items") {
+      items[data.platform] = data.items;
+      if (data.stale) errors[data.platform] = `Live source unavailable; these are saved results from ${data.stale}`;
+    }
     else if (ev === "scores") items[data.platform] = (items[data.platform] ?? []).map((i) => ({ ...i, relevance: data.scores[i.id] ?? i.relevance }));
     else if (ev === "error") errors[data.platform] = data.error;
     else if (ev === "keywords") keywords = data.keywords;

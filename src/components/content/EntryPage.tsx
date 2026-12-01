@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 import Header from "@/components/Header";
 import { GROUPS, entries, entry, relatedEntries, type Group, type Img } from "@/lib/content";
 
-function Figure({ img, priority = false }: { img: Img; priority?: boolean }) {
+export function Figure({ img, priority = false }: { img: Img; priority?: boolean }) {
   return (
     <figure className="mt-6">
       <Image src={img.src} alt={img.alt} width={img.width} height={img.height} priority={priority} sizes="(max-width: 768px) 100vw, 768px" className="h-auto w-full rounded-2xl border border-white/10 bg-white/[0.03]" />
@@ -19,6 +19,8 @@ function Figure({ img, priority = false }: { img: Img; priority?: boolean }) {
   );
 }
 import { ORG_LD, abs, breadcrumbLd, ldJson, ogImage } from "@/lib/seo";
+import { resources } from "@/lib/resources";
+import ResourceCard from "@/components/resources/ResourceCard";
 
 export const entryParams = (group: Group) => entries(group).map((e) => ({ slug: e.slug }));
 
@@ -52,12 +54,13 @@ export function EntryPage({ group, slug }: { group: Group; slug: string }) {
           <Link href="/" className="hover:text-cyan">Home</Link> / <Link href={`/${group}`} className="hover:text-cyan">{g.label}</Link>
         </nav>
         <h1 className="mt-4 text-[clamp(2rem,4.5vw,3.2rem)] font-semibold leading-[1.08] text-ink">{e.title}</h1>
-        <p className="mt-3 text-sm text-zinc-500">Updated <time dateTime={e.updated}>{new Date(e.updated).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}</time></p>
+        <p className="mt-4 font-mono text-[13px] text-zinc-500">Updated <time dateTime={e.updated}>{new Date(e.updated).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}</time></p>
         <p className="mt-8 text-xl leading-relaxed text-ink">{e.answer}</p>
         {e.cover ? <Figure img={e.cover} priority /> : null}
         <article className="mt-10 space-y-10">
-          {e.sections.map((s) => (
+          {e.sections.map((s, i) => (
             <section key={s.heading}>
+              {i === Math.floor(e.sections.length / 2) && i > 0 ? <InlineCta /> : null}
               <h2 className="text-2xl font-semibold">{s.heading}</h2>
               {s.paragraphs?.map((p) => <p key={p} className="mt-3 text-lg leading-relaxed text-zinc-700">{p}</p>)}
               {s.bullets?.length ? <ul className="mt-3 list-disc space-y-2 pl-5 text-lg leading-relaxed text-zinc-700">{s.bullets.map((b) => <li key={b}>{b}</li>)}</ul> : null}
@@ -65,12 +68,22 @@ export function EntryPage({ group, slug }: { group: Group; slug: string }) {
             </section>
           ))}
           {e.table ? (
-            <div className="overflow-x-auto rounded-2xl border border-white/10">
+            <>
+            <div className="space-y-3 sm:hidden">
+              {e.table.rows.map((r) => (
+                <dl key={r[0]} className="rounded-2xl border border-white/10 p-4 text-sm">
+                  <dt className="font-semibold text-ink">{r[0]}</dt>
+                  {r.slice(1).map((c, i) => <dd key={i} className="mt-1 text-zinc-600"><span className="text-zinc-500">{e.table!.columns[i + 1]}: </span>{c}</dd>)}
+                </dl>
+              ))}
+            </div>
+            <div className="hidden overflow-x-auto rounded-2xl border border-white/10 sm:block">
               <table className="w-full min-w-[520px] text-left text-sm">
                 <thead className="bg-white/[0.04]"><tr>{e.table.columns.map((c) => <th key={c} className="px-4 py-3 font-semibold">{c}</th>)}</tr></thead>
                 <tbody>{e.table.rows.map((r) => <tr key={r[0]} className="border-t border-white/10">{r.map((c, i) => <td key={i} className={`px-4 py-3 ${i ? "text-zinc-600" : "font-medium"}`}>{c}</td>)}</tr>)}</tbody>
               </table>
             </div>
+            </>
           ) : null}
           {e.faq?.length ? (
             <section>
@@ -99,7 +112,7 @@ export function EntryPage({ group, slug }: { group: Group; slug: string }) {
         </div>
         {related.length ? (
           <div className="mt-12">
-            <p className="text-sm font-semibold text-zinc-500">Related</p>
+            <p className="eyebrow text-zinc-500">Related</p>
             <ul className="mt-3 space-y-2">{related.map((r) => <li key={r.href}><Link href={r.href} className="text-ink hover:text-cyan">{r.title}</Link></li>)}</ul>
           </div>
         ) : null}
@@ -110,22 +123,16 @@ export function EntryPage({ group, slug }: { group: Group; slug: string }) {
 
 export function GroupIndex({ group }: { group: Group }) {
   const g = GROUPS[group];
-  const list = entries(group);
   return (
     <>
       <Header />
-      <main className="mx-auto max-w-5xl px-4 py-14">
+      <main className="mx-auto max-w-6xl px-4 py-14">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson([{ "@context": "https://schema.org", "@type": group === "glossary" ? "DefinedTermSet" : "CollectionPage", name: `${g.label} · ViralOwl`, url: abs(`/${group}`), description: g.intro }, breadcrumbLd([["Home", "/"], [g.label, `/${group}`]])]) }} />
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan">{g.label}</p>
+        <Link href="/resources" className="eyebrow text-cyan hover:underline">Resources</Link>
         <h1 className="mt-3 text-[clamp(2.2rem,5vw,3.6rem)] font-semibold leading-[1.05] text-ink">{g.label}</h1>
         <p className="mt-4 max-w-2xl text-lg text-zinc-600">{g.intro}</p>
-        <div className="mt-10 grid gap-4 sm:grid-cols-2">
-          {list.map((e) => (
-            <Link key={e.slug} href={`/${group}/${e.slug}`} className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 transition-colors duration-150 hover:border-cyan/50">
-              <h2 className="text-lg font-semibold text-ink">{e.title}</h2>
-              <p className="mt-2 line-clamp-3 text-sm text-zinc-600">{e.answer}</p>
-            </Link>
-          ))}
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {resources([group]).map((r) => <ResourceCard key={r.href} r={r} />)}
         </div>
       </main>
     </>
@@ -136,4 +143,16 @@ export function groupMetadata(group: Group): Metadata {
   const g = GROUPS[group];
   const img = ogImage(g.label, "ViralOwl");
   return { title: g.label, description: g.intro, alternates: { canonical: `/${group}` }, openGraph: { title: `${g.label} · ViralOwl`, description: g.intro, url: `/${group}`, images: [img] } };
+}
+
+function InlineCta() {
+  return (
+    <aside className="relative mb-10 overflow-hidden rounded-[22px] border border-white/10 bg-surface p-8 text-center">
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_80%_at_50%_0%,rgba(56,232,208,0.16),transparent)]" />
+      <p className="eyebrow relative text-cyan">Try ViralOwl free</p>
+      <p className="relative mx-auto mt-3 max-w-md text-2xl font-semibold leading-tight text-ink">Find running ads and 7-day viral videos for your product</p>
+      <Link href="/login?mode=signup&next=/app" className="btn-grad relative mt-5 inline-block rounded-full px-7 py-3.5 font-semibold">Start free →</Link>
+      <p className="relative mt-3 text-xs text-zinc-500">3 free searches + 2 AI teardowns. No card required.</p>
+    </aside>
+  );
 }

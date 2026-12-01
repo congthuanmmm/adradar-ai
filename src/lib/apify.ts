@@ -2,7 +2,12 @@ import "server-only";
 
 const API = "https://api.apify.com/v2";
 
-const tokens = () => [process.env.APIFY_TOKEN, process.env.APIFY_TOKEN_2].filter(Boolean) as string[];
+/** APIFY_TOKEN, APIFY_TOKEN_2..APIFY_TOKEN_20 and comma-separated APIFY_TOKENS, deduplicated, in that order. */
+const tokens = () => {
+  const env = process.env;
+  const list = [env.APIFY_TOKEN, ...Array.from({ length: 19 }, (_, i) => env[`APIFY_TOKEN_${i + 2}`]), ...(env.APIFY_TOKENS ?? "").split(",")];
+  return [...new Set(list.map((t) => t?.trim()).filter(Boolean) as string[])];
+};
 
 /** Runs an actor, switching to the backup token when the first account is out of credit or rate limited, and retrying briefly when both are at their concurrent-run limit. */
 export async function runActor<T>(actor: string, input: unknown, maxUsd: number, timeoutSecs = 240): Promise<{ items: T[]; costUsd: number }> {

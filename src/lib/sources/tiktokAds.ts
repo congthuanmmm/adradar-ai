@@ -10,17 +10,17 @@ type RawTTAd = {
 
 const COUNTRY = (c: string) => (c === "ALL" ? "US" : c === "GB" ? "GB" : c);
 
-/** Top ads from TikTok Creative Center (last 30 days). Falls back to the country's top ads when a keyword has no match. */
-export async function searchTikTokAds(query: string, country: string, limit = 20) {
-  const base = { country: [COUNTRY(country)], period: "30", sort_by: "impression" };
-  let { items, costUsd } = await runActor<RawTTAd>("codebyte~tiktok-creative-center-top-ads", { ...base, search_query: query, limit }, 0.06, 150);
-  let matched = true;
-  if (items.length < 3) {
-    const more = await runActor<RawTTAd>("codebyte~tiktok-creative-center-top-ads", { ...base, limit }, 0.06, 150);
-    items = [...items, ...more.items];
-    costUsd += more.costUsd;
-    matched = false;
-  }
+/** Keyword-matched top ads from TikTok Creative Center: last 30 days first, then the last 180 days and a shorter related keyword, since the 30-day list rarely matches a niche product. */
+export async function searchTikTokAds(query: string, country: string, limit = 20, related?: string) {
+  const run = (search_query: string, period: string) =>
+    runActor<RawTTAd>("codebyte~tiktok-creative-center-top-ads", { country: [COUNTRY(country)], period, sort_by: "impression", search_query, limit }, 0.06, 60);
+  const settled = await Promise.allSettled([run(query, "30"), run(query, "180"), ...(related && related !== query ? [run(related, "180")] : [])]);
+  // All runs failing is an outage, not "no ads": throw so the empty result is not cached.
+  if (settled.every((r) => r.status === "rejected")) throw (settled[0] as PromiseRejectedResult).reason;
+  const runs = settled.flatMap((r) => (r.status === "fulfilled" ? [r.value] : []));
+  const items = runs.flatMap((r) => r.items);
+  const costUsd = runs.reduce((s, r) => s + r.costUsd, 0);
+  const matched = items.length > 0;
   const seen = new Set<string>();
   const ads: VideoData[] = items
     .filter((a) => a?.id && !seen.has(a.id) && seen.add(a.id))

@@ -1,15 +1,36 @@
 import "server-only";
+import { lookup } from "node:dns/promises";
 import https from "node:https";
 import http from "node:http";
+import { isPublicMediaAddress } from "./mediaAddress";
 
-export async function download(url: string, opts: { headers?: Record<string, string>; maxBytes: number; timeoutMs?: number }, redirects = 4): Promise<{ bytes: Buffer; type: string }> {
+type DownloadOptions = { headers?: Record<string, string>; maxBytes: number; timeoutMs?: number };
+
+export function download(url: string, opts: DownloadOptions) {
+  return downloadPublic(new URL(url), opts, 4, AbortSignal.timeout(opts.timeoutMs ?? 30_000));
+}
+
+async function downloadPublic(url: URL, opts: DownloadOptions, redirects: number, signal: AbortSignal): Promise<{ bytes: Buffer; type: string }> {
+  if (!["http:", "https:"].includes(url.protocol) || url.username || url.password) throw new Error("Invalid media URL");
+  const { address } = await lookup(url.hostname, { family: 4 });
+  if (!isPublicMediaAddress(address)) throw new Error("Media must be hosted at a public address");
   return new Promise((resolve, reject) => {
-    const lib = url.startsWith("https:") ? https : http;
-    const req = lib.get(url, { family: 4, headers: { "User-Agent": "Mozilla/5.0", ...opts.headers }, timeout: opts.timeoutMs ?? 30_000 }, (res) => {
+    const lib = url.protocol === "https:" ? https : http;
+    const req = lib.get(url, {
+      family: 4,
+      // Pin the checked address; keep the original hostname for Host and TLS.
+      lookup: (_host, _options, cb) => cb(null, address, 4),
+      headers: { "User-Agent": "Mozilla/5.0", ...opts.headers },
+      signal,
+    }, (res) => {
       const code = res.statusCode ?? 0;
       if (code >= 300 && code < 400 && res.headers.location && redirects > 0) {
         res.resume();
-        return resolve(download(new URL(res.headers.location, url).toString(), opts, redirects - 1));
+        try {
+          return resolve(downloadPublic(new URL(res.headers.location, url), opts, redirects - 1, signal));
+        } catch (error) {
+          return reject(error);
+        }
       }
       if (code !== 200) {
         res.resume();
@@ -27,7 +48,6 @@ export async function download(url: string, opts: { headers?: Record<string, str
       res.on("end", () => resolve({ bytes: Buffer.concat(chunks), type: String(res.headers["content-type"] ?? "application/octet-stream") }));
       res.on("error", reject);
     });
-    req.on("timeout", () => req.destroy(new Error("timeout")));
     req.on("error", reject);
   });
 }

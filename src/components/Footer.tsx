@@ -8,15 +8,16 @@ const COLUMNS: [string, [string, string][]][] = [
   ["Product", [...PRODUCT_LINKS.map((l) => [l.href, l.label] as [string, string]), ["/pricing", "Pricing"]]],
   ["Solutions", SOLUTION_LINKS.map((l) => [l.href, l.label] as [string, string])],
   ["Free Tools", [...FREE_TOOLS.map((t) => [`/free-tools/${t.slug}`, t.name] as [string, string]), ["/free-tools", "All free tools"]]],
-  ["Resources", [["/guides", "Guides"], ["/trends", "Viral video trends"], ["/answers", "Answers"], ["/glossary", "Glossary"], ["/compare", "Compare tools"], ["/support", "Support & FAQ"], ["/support#contact", "Contact us"], ["/developers", "API & MCP"], ["/privacy", "Privacy Policy"], ["/terms", "Terms of Service"]]],
+  ["Resources", [["/resources", "All resources"], ["/guides", "Guides"], ["/trends", "Viral video trends"], ["/answers", "Answers"], ["/glossary", "Glossary"], ["/compare", "Compare tools"], ["/support", "Support & FAQ"], ["/support#contact", "Contact us"], ["/developers", "API & MCP"], ["/privacy", "Privacy Policy"], ["/terms", "Terms of Service"]]],
+  ["Company", [["/about", "About"], ["/contact", "Contact"], ["/security", "Security"], ["/status", "Status"], ["/subprocessors", "Subprocessors"], ["/dpa", "DPA"], ["/refund-policy", "Refund policy"]]],
 ];
 
 export default function Footer() {
   return (
     <footer className="border-t border-white/10 bg-[rgba(7,7,12,0.6)] backdrop-blur">
       <div className="mx-auto max-w-7xl px-4 pb-8 pt-16">
-        <div className="grid grid-cols-2 gap-10 md:grid-cols-[1.3fr_1fr_1fr_1.1fr_1fr]">
-          <div className="col-span-2 md:col-span-1">
+        <div className="grid grid-cols-2 gap-10 md:grid-cols-3 lg:grid-cols-[1.3fr_1fr_1fr_1.1fr_1fr_1fr]">
+          <div className="col-span-2 md:col-span-3 lg:col-span-1">
             <Link href="/" className="flex items-center gap-2 font-display text-xl font-bold">
               <OwlMark size={26} />
               {APP_NAME}

@@ -24,6 +24,9 @@ export async function POST(req: Request) {
 export async function DELETE(req: Request) {
   const user = await getUser(req);
   if (!user || user.viaKey) return json({ error: "Unauthorized" }, 401);
-  await supabaseAdmin.from("api_keys").update({ revoked_at: new Date().toISOString() }).eq("id", new URL(req.url).searchParams.get("id")).eq("user_id", user.id);
+  const id = new URL(req.url).searchParams.get("id");
+  if (!id) return json({ error: "Key ID required" }, 400);
+  const { error } = await supabaseAdmin.from("api_keys").update({ revoked_at: new Date().toISOString() }).eq("id", id).eq("user_id", user.id).is("revoked_at", null);
+  if (error) return json({ error: "Could not revoke the key. Try again." }, 503);
   return json({ ok: true });
 }

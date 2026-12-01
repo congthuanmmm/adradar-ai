@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import Header from "@/components/Header";
+import Thumbnail from "@/components/Thumbnail";
 import { authFetch, useSession } from "@/lib/hooks/useSession";
 import type { AdData, VideoData } from "@/lib/types";
 
@@ -24,8 +25,7 @@ export default function Teardowns() {
         <div className="space-y-2">
           {rows.map((r) => (
             <Link key={r.id} href={`/app/teardowns/${r.id}`} className="flex gap-3 rounded-lg border border-zinc-200 bg-surface p-3 transition-colors duration-150 hover:border-cyan/50">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              {r.items?.data.thumbnail && <img src={r.items.data.thumbnail} alt="" className="h-20 w-14 rounded object-cover" referrerPolicy="no-referrer" />}
+              <Thumbnail src={r.items?.data.thumbnail} className="h-20 w-14 shrink-0 rounded" />
               <div className="text-sm">
                 <div className="font-medium">{r.result.angle} · <span className="text-zinc-500">{r.items?.platform}</span></div>
                 <p className="line-clamp-2 text-zinc-600">{r.result.summary}</p>

@@ -109,7 +109,7 @@ export const SOLUTIONS: Page[] = [
     points: [
       ["Storyboards with timestamps", "Every scene, shot type and purpose, from real winning videos."],
       ["Multi-Video Pattern", "Find the formula shared by your 3–10 best references."],
-      ["Hook variants", "Ten rewritten hooks per brief, scored by AI."],
+      ["Hook variants", "Eight hook variations per brief, each with the visual, spoken line and on-screen text."],
       ["Works in the browser", "Nothing to install for your freelancers."],
     ],
     cta: ["/app", "Write a brief"],

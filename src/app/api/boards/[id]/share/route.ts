@@ -10,8 +10,11 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
   const { id } = await params;
   const board = await ownBoard(user.id, id);
   if (!board) return json({ error: "Not found" }, 404);
-  const { enabled } = await req.json().catch(() => ({ enabled: true }));
+  const body = await req.json().catch(() => null);
+  if (typeof body?.enabled !== "boolean") return json({ error: "Set enabled to true or false" }, 400);
+  const { enabled } = body;
   const slug = enabled ? board.share_slug ?? randomBytes(9).toString("base64url") : null;
-  await supabaseAdmin.from("boards").update({ share_slug: slug }).eq("id", id);
+  const { error } = await supabaseAdmin.from("boards").update({ share_slug: slug }).eq("id", id).eq("user_id", user.id);
+  if (error) return json({ error: "Could not update the public link. Try again." }, 503);
   return json({ share_slug: slug });
 }

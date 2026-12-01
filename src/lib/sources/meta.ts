@@ -27,13 +27,33 @@ type RawAd = {
   };
 };
 
-export async function searchMetaAds(query: string, country: string, max = 30, pageId?: string) {
-  const { items, costUsd } = await runActor<RawAd>(
-    "igolaizola~facebook-ad-library-scraper",
-    { ...(pageId ? { pageId } : { query }), country, activeStatus: "active", mediaType: "all", sortBy: "impressions", maxItems: max },
-    0.1,
-    120,
-  );
+/** Exact plus fallback runs must finish inside the search route's per-source limit. */
+const EXACT_TIMEOUT_SECS = 45;
+const LOOSE_TIMEOUT_SECS = 60;
+export const META_BUDGET_MS = (EXACT_TIMEOUT_SECS + LOOSE_TIMEOUT_SECS + 30) * 1000;
+
+export async function searchMetaAds(query: string, country: string, max = 30, pageId?: string, exact = true) {
+  const loose = () =>
+    runActor<RawAd>(
+      "igolaizola~facebook-ad-library-scraper",
+      { ...(pageId ? { pageId } : { query }), country, activeStatus: "active", mediaType: "all", sortBy: "impressions", maxItems: max },
+      0.1,
+      LOOSE_TIMEOUT_SECS,
+    );
+  let items: RawAd[] = [];
+  let costUsd = 0;
+  if (!pageId && exact) {
+    // Ad Library's default keyword search matches the words anywhere in long ad copy (mostly novels and quizzes), so the exact phrase goes first.
+    const url = `https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=${country}&q=${encodeURIComponent(`"${query}"`)}&search_type=keyword_exact_phrase&media_type=all`;
+    const exact = await runActor<RawAd>("curious_coder~facebook-ads-library-scraper", { urls: [{ url }], count: max, scrapeAdDetails: false }, 0.06, EXACT_TIMEOUT_SECS).catch(() => null);
+    if (exact) ({ items, costUsd } = exact);
+  }
+  const exactIds = new Set(items.map((a) => a?.ad_archive_id));
+  if (items.filter((a) => a?.ad_archive_id).length < Math.min(8, max)) {
+    const more = await loose();
+    items = [...items, ...more.items];
+    costUsd += more.costUsd;
+  }
   const now = Date.now() / 1000;
   const seen = new Set<string>();
   const ads: AdData[] = [];
@@ -71,6 +91,19 @@ export async function searchMetaAds(query: string, country: string, max = 30, pa
       reachEstimate: a.reach_estimate,
     });
   }
-  ads.sort((x, y) => y.daysRunning - x.daysRunning || y.variantCount - x.variantCount);
-  return { ads, costUsd };
+  ads.sort((x, y) => Number(exactIds.has(y.externalId)) - Number(exactIds.has(x.externalId)) || y.daysRunning - x.daysRunning || y.variantCount - x.variantCount);
+  // Within exact matches, then within fallback matches, max 3 ads per advertiser come first so one brand cannot fill the list.
+  const diverse = (group: typeof ads) => {
+    const perPage = new Map<string, number>();
+    const firstPass: typeof ads = [];
+    const overflow: typeof ads = [];
+    for (const a of group) {
+      const n = (perPage.get(a.pageId ?? a.pageName) ?? 0) + 1;
+      perPage.set(a.pageId ?? a.pageName, n);
+      (n <= 3 || pageId ? firstPass : overflow).push(a);
+    }
+    return [...firstPass, ...overflow];
+  };
+  const ranked = [...diverse(ads.filter((a) => exactIds.has(a.externalId))), ...diverse(ads.filter((a) => !exactIds.has(a.externalId)))];
+  return { ads: ranked.slice(0, max), costUsd };
 }

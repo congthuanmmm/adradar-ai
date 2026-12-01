@@ -21,7 +21,7 @@ export default function MergeHeadline({ white, color }: { white: string; color: 
   );
 
   return (
-    <h2 ref={box} className="max-w-4xl text-balance text-[clamp(2.25rem,5vw,4.5rem)] font-[470] leading-[1.02]">
+    <h2 ref={box} className="max-w-4xl text-balance text-[clamp(2.25rem,5vw,4.5rem)] font-semibold leading-[1.02]">
       <span ref={left} className="block will-change-transform">{white}</span>
       <span ref={right} className="text-grad block will-change-transform">{color}</span>
     </h2>

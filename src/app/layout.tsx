@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { Inter, Instrument_Serif, Space_Grotesk } from "next/font/google";
+import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import Footer from "@/components/Footer";
-import { APP_NAME, SITE_URL, TAGLINE } from "@/lib/site";
+import { APP_NAME, INDEXABLE, SITE_URL, TAGLINE } from "@/lib/site";
 import { ORG_LD, WEBSITE_LD, ldJson, ogImage } from "@/lib/seo";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const grotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-grotesk" });
+const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
+const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
 const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", variable: "--font-instrument" });
 
 export const metadata: Metadata = {
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     google: process.env.GOOGLE_SITE_VERIFICATION,
     other: process.env.BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION } : undefined,
   },
-  robots: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+  robots: { index: INDEXABLE, follow: INDEXABLE, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -30,7 +30,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <head>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson([ORG_LD, WEBSITE_LD]) }} />
       </head>
-      <body className={`${inter.variable} ${grotesk.variable} ${serif.variable} flex min-h-screen flex-col bg-paper font-sans text-zinc-900 antialiased`}>
+      <body className={`${geist.variable} ${geistMono.variable} ${serif.variable} flex min-h-screen flex-col bg-paper font-sans text-zinc-900 antialiased`}>
         <div aria-hidden className="bg-fx">
           <div className="blob left-[-10%] top-[-10%] h-[560px] w-[560px] bg-violet" />
           <div className="blob right-[-12%] top-[20%] h-[520px] w-[520px] bg-[#119c9a] [animation-delay:-7s]" />

@@ -1,0 +1,133 @@
+{
+  "slug": "creative-teams",
+  "name": "Creative teams",
+  "title": "Turn a viral reference into a brief your creator can film",
+  "lead": "Break any video into a timestamped storyboard, score the hook, find what your best references share, and hand editors and UGC creators a shot list in plain language.",
+  "metaTitle": "AI Creative Brief Tool for UGC and Video Ads | ViralOwl",
+  "metaDescription": "AI creative brief tool for creative teams: tear down viral videos into hooks and storyboards, find patterns across 3 to 10 references, write shoot-ready UGC briefs.",
+  "cta": [
+    "/app",
+    "Write a brief"
+  ],
+  "hero": {
+    "src": "/content/solutions/creative-teams-hero.webp",
+    "alt": "ViralOwl AI teardown of a Harry Potter pajama video with the video frame, summary, 3-second hook and a timestamped storyboard of five shots",
+    "width": 1135,
+    "height": 630,
+    "caption": "AI teardown: a timestamped storyboard with shot, dialogue and the purpose of each scene."
+  },
+  "pains": {
+    "heading": "Why good references still produce weak videos",
+    "items": [
+      [
+        "A link to a viral video leaves gaps",
+        "The creator has to guess what mattered: the first frame, the line, the cut or the music. They copy the surface and miss the structure."
+      ],
+      [
+        "Pacing gets lost in the edit",
+        "The reference cuts every 2 to 3 seconds. The draft holds a talking shot for 8. Nobody wrote the timing down, so nobody checked it."
+      ],
+      [
+        "Hooks get one take",
+        "Teams film one opening, run it and judge the whole concept on it. A weak first 3 seconds can sink a body that would have sold."
+      ]
+    ]
+  },
+  "steps": [
+    {
+      "title": "Score the hook before you commit",
+      "text": "Paste a public TikTok or YouTube Shorts link into the free Hook Analyzer. It scores the first 3 seconds out of 100, splits the visual hook, the spoken hook and the on-screen text, and says why the hook works. The free tool allows 1 analysis a day. Signed in, you also see the improvement tips and rewritten hooks.",
+      "image": {
+        "src": "/content/solutions/creative-teams-analyzer.webp",
+        "alt": "ViralOwl Hook Analyzer scoring a wearable blanket YouTube Short 85/100 with visual hook, no spoken hook and the on-screen text Mum, we DON'T need that",
+        "width": 900,
+        "height": 690,
+        "caption": "Free Hook Analyzer on a Snoodly YouTube Short, November 30, 2026."
+      }
+    },
+    {
+      "title": "Find the pacing your best references share",
+      "text": "Tear down your strongest references, save them to a board and run Multi-Video Pattern on 3 to 10 of them for 1 teardown credit. It returns the shared formula, hooks, angles and pacing, down to seconds per shot. One video can be luck. A structure that repeats across five is worth briefing.",
+      "image": {
+        "src": "/content/solutions/creative-teams-pattern.webp",
+        "alt": "ViralOwl pattern analysis across 3 videos with a summary, a shared formula, shared hooks, angles and pacing",
+        "width": 1153,
+        "height": 500,
+        "caption": "Multi-Video Pattern across 3 torn-down videos: the formula, hooks, angles and pacing they share."
+      }
+    },
+    {
+      "title": "Write the hooks, then the shot list",
+      "text": "Start with the free Hook Generator: 10 hooks for your product, each tagged by type, such as Problem, Curiosity or Before/After. Then generate a Creative Brief from a teardown for 8 hook variations, a 20 to 40 second shot-by-shot script for a UGC creator using the real product, and 3 ad copy variants.",
+      "image": {
+        "src": "/content/solutions/creative-teams-generator.webp",
+        "alt": "ViralOwl free AI Hook Generator results for a dog paw cleaner with five hooks tagged Problem, Curiosity, Social proof, Before/After and Callout",
+        "width": 900,
+        "height": 560,
+        "caption": "Free Hook Generator: hooks tagged by type, so a creator can film one of each. Check any number or claim the AI writes before it goes in an ad."
+      }
+    }
+  ],
+  "example": {
+    "heading": "From one 85/100 hook to a three-hook shoot",
+    "paragraphs": [
+      "On November 30, 2026 we ran Snoodly's personalized wearable blanket Short, #3 on the ViralOwl Christmas gifts trend page, through the free Hook Analyzer. It scored 85/100. The visual hook is a mother throwing a blanket over two teens playing video games. There is no spoken line. The text overlay reads \"Mum, we DON'T need that\" and then \"Me:\" with a heart-eyes emoji. The YouTube Data API showed 6,904,465 views 3.17 days after posting, about 2.18M views per day.",
+      "Pacing math from a second reference, a Harry Potter pajama video we tore down: shots start at 0:00, 0:04, 0:06, 0:08 and 0:11. The gaps are 4, 2, 2 and 3 seconds, so the first four shots average (4 + 2 + 2 + 3) / 4 = 2.75 seconds. Only the opening shot holds for 4 seconds, because it carries the hook.",
+      "The brief that follows: one body of about 20 seconds with cuts every 2 to 3 seconds, and three openings. One borrows the Snoodly mechanic (the family says no, the buyer loves it), one opens on the product reveal, and one opens on a text-only objection. Three openings on one body cost one shoot, and the test shows which hook to scale."
+    ]
+  },
+  "features": [
+    "ai-teardown",
+    "creative-brief",
+    "swipe-boards"
+  ],
+  "reads": [
+    "guides/reverse-engineer-a-viral-video-ad",
+    "guides/ugc-ad-brief-for-creators",
+    "answers/how-to-write-a-creative-brief",
+    "answers/how-to-write-a-video-ad-hook",
+    "glossary/hook",
+    "answers/what-makes-a-ugc-ad-convert"
+  ],
+  "faq": [
+    {
+      "q": "What is in an AI teardown?",
+      "a": "The AI watches the full video and returns a summary, a replicable formula, the 3-second hook split into visual, spoken line and on-screen text, the transcript, and a storyboard with timestamp, shot, dialogue and purpose for each scene. It also lists pain points, objections, the offer and the angle. Landing Page Analysis on the page behind an ad costs one teardown credit."
+    },
+    {
+      "q": "How is a ViralOwl brief different from a script?",
+      "a": "The brief keeps the structure of the reference and swaps in your product. It gives 8 hook variations, a 20 to 40 second shot-by-shot script for a UGC creator using the real product, and 3 ad copy variants for Meta and TikTok. It reuses the angle, hook mechanics and pacing, never the reference's exact words or claims."
+    },
+    {
+      "q": "How many videos do I need for a pattern analysis?",
+      "a": "Between 3 and 10, saved on the same board, and at least 3 must already have a teardown. Three is enough to see a shared hook or pacing. More references make the formula more reliable, but mixing a talking-head review with a product-only demo blurs the result, so group references by format first."
+    },
+    {
+      "q": "Do freelancers need to install anything?",
+      "a": "No. ViralOwl runs in the browser. Invite editors and creators to your team with a link so they can open the same team boards and teardowns, or send a read-only share link when they only need to see the saved items. Paste the brief into the doc or tool your creators already use."
+    },
+    {
+      "q": "Is a high hook score a guarantee?",
+      "a": "No. The Hook Analyzer score is an AI rating of hook strength in the first 3 seconds, based on the visual, the spoken line and the on-screen text. Use it to compare openings before a shoot, then let your ad tests decide which one gets budget."
+    }
+  ],
+  "answer": "Creative teams use ViralOwl to turn a reference video into a brief a creator can film. An AI teardown returns the 3-second hook, transcript and timestamped storyboard. Multi-Video Pattern finds what 3 to 10 references share. The brief then gives 8 hook variations, a 20 to 40 second shot-by-shot script and 3 ad copy variants for your own product.",
+  "sources": [
+    {
+      "label": "ViralOwl Christmas gifts trends, scanned November 30, 2026",
+      "url": "https://viralowl.app/trends/gifts"
+    },
+    {
+      "label": "ViralOwl Hook Analyzer",
+      "url": "https://viralowl.app/free-tools/hook-analyzer"
+    },
+    {
+      "label": "YouTube Data API: videos resource (publishedAt, statistics.viewCount)",
+      "url": "https://developers.google.com/youtube/v3/docs/videos"
+    },
+    {
+      "label": "ViralOwl Hook Generator",
+      "url": "https://viralowl.app/free-tools/hook-generator"
+    }
+  ]
+}

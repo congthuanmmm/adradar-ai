@@ -9,12 +9,18 @@
     "lint": "eslint",
     "test": "node --test tests/*.test.ts"
   },
+  "overrides": {
+    "next": {
+      "postcss": "8.5.34"
+    }
+  },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1179.0",
     "@aws-sdk/s3-request-presigner": "^3.1179.0",
     "@google/genai": "^3.6.1",
     "@supabase/supabase-js": "^2.119.2",
     "lucide-react": "^1.83.0",
+    "mailchecker": "^6.0.21",
     "next": "15.5.29",
     "react": "19.1.0",
     "react-dom": "19.1.0",

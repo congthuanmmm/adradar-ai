@@ -21,7 +21,7 @@ export default function HookGenerator() {
       <form onSubmit={(e) => (e.preventDefault(), run({ product }))} className="flex gap-2">
         <input value={product} onChange={(e) => setProduct(e.target.value)} placeholder="e.g. posture corrector, dog paw cleaner" maxLength={120} className="min-w-0 flex-1 rounded-md border border-zinc-300 px-3 py-2" />
         <button disabled={loading || product.trim().length < 2} className="shrink-0 rounded-md btn-grad px-5 py-2 font-medium disabled:opacity-50">
-          {loading ? "Cooking… 🧑‍🍳" : "Generate hooks"}
+          {loading ? "Generating…" : "Generate hooks"}
         </button>
       </form>
       <ErrorBox error={error} />

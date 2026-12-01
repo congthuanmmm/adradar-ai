@@ -12,6 +12,15 @@ function isoDuration(d: string) {
 
 export class QuotaError extends Error {}
 
+async function readJson(response: Response) {
+  const body = await response.json();
+  if (!response.ok) {
+    if (body?.error?.errors?.[0]?.reason === "quotaExceeded") throw new QuotaError("YouTube quota exceeded");
+    throw new Error(`YouTube returned HTTP ${response.status}`);
+  }
+  return body;
+}
+
 export async function searchYouTubeShorts(query: string, country: string) {
   const key = process.env.YOUTUBE_API_KEY;
   if (!key) throw new Error("YOUTUBE_API_KEY missing");
@@ -22,15 +31,11 @@ export async function searchYouTubeShorts(query: string, country: string) {
   });
   if (country !== "ALL") p.set("regionCode", country);
   const s = await fetch(`${API}/search?${p}`);
-  const sj = await s.json();
-  if (!s.ok) {
-    if (sj?.error?.errors?.[0]?.reason === "quotaExceeded") throw new QuotaError("YouTube quota exceeded");
-    throw new Error(`YouTube ${s.status}: ${sj?.error?.message}`);
-  }
+  const sj = await readJson(s);
   const ids: string[] = (sj.items ?? []).map((i: { id: { videoId: string } }) => i.id.videoId);
   if (!ids.length) return { videos: [] as VideoData[], units: 100 };
   const v = await fetch(`${API}/videos?${new URLSearchParams({ part: "snippet,statistics,contentDetails", id: ids.join(","), key })}`);
-  const vj = await v.json();
+  const vj = await readJson(v);
   const cutoff = Date.now() - VIRAL_WINDOW_DAYS * 86400_000;
   type YV = {
     id: string;

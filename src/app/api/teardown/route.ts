@@ -1,7 +1,7 @@
 import { getUser, json } from "@/lib/auth";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { overDailyCap } from "@/lib/spend";
-import { teardownVideo } from "@/lib/ai/gemini";
+import { scoreHook, teardownVideo, type Teardown } from "@/lib/ai/gemini";
 import { fetchVideoBytes } from "@/lib/media";
 import { memberIds } from "@/lib/teams";
 import { canAccessBoard } from "@/lib/boards";
@@ -36,7 +36,8 @@ export async function POST(req: Request) {
 
   const { data: existing } = await supabaseAdmin.from("teardowns").select("id").in("user_id", await memberIds(user.id)).eq("item_id", itemId).limit(1).maybeSingle();
   if (existing) return json({ id: existing.id, reused: true });
-  if (itemData.platform !== "youtube" && !itemData.videoUrl) return json({ error: "This item has no downloadable video yet, so it can't be torn down" }, 422);
+  if (itemData.platform !== "youtube" && !itemData.videoUrl)
+    return json({ error: itemData.platform === "facebook" ? "Facebook organic videos can't be downloaded for a teardown. Pick a TikTok, Reels, YouTube Shorts or Meta ad item instead." : "This item has no downloadable video yet, so it can't be torn down" }, 422);
 
   if (await overDailyCap()) return json({ error: "Daily AI budget reached. Please try again tomorrow." }, 429);
   const { data: left } = await supabaseAdmin.rpc("consume_credit", { p_user: user.id, p_kind: "teardown" });
@@ -66,4 +67,19 @@ export async function POST(req: Request) {
     await supabaseAdmin.rpc("refund_credit", { p_user: user.id, p_kind: "teardown" });
     return json({ error: (e as Error).message || "Teardown failed" }, 502);
   }
+}
+
+/** Backfills hook score + rewrites on teardowns saved before they were part of the schema. Text-only, no credit. */
+export async function PATCH(req: Request) {
+  const user = await getUser(req);
+  if (!user) return json({ error: "Unauthorized" }, 401);
+  const { id } = await req.json().catch(() => ({}));
+  const { data: row } = await supabaseAdmin.from("teardowns").select("id, result").eq("id", id).in("user_id", await memberIds(user.id)).maybeSingle();
+  if (!row) return json({ error: "Teardown not found" }, 404);
+  const t = row.result as Teardown;
+  if (t.hook.score != null && t.hook.rewrites?.length) return json({ hook: t.hook });
+  if (await overDailyCap()) return json({ error: "Daily AI budget reached. Please try again tomorrow." }, 429);
+  const hook = { ...t.hook, ...(await scoreHook(t)) };
+  await supabaseAdmin.from("teardowns").update({ result: { ...t, hook } }).eq("id", row.id);
+  return json({ hook });
 }

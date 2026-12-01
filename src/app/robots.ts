@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { SITE_URL } from "@/lib/site";
+import { INDEXABLE, SITE_URL } from "@/lib/site";
 
 // Private pages send noindex, so crawlers must be allowed to fetch them to see it.
 const PRIVATE = ["/api/", "/admin"];
@@ -14,10 +14,12 @@ const AI_BOTS = [
 ];
 
 export default function robots(): MetadataRoute.Robots {
+  // Non-production stays crawlable so bots see the noindex header and drop any indexed URLs.
+  if (!INDEXABLE) return { rules: [{ userAgent: "*", allow: "/" }] };
   return {
     rules: [
-      { userAgent: "*", allow: "/", disallow: PRIVATE },
-      { userAgent: AI_BOTS, allow: ["/", "/llms.txt"], disallow: PRIVATE },
+      { userAgent: "*", allow: ["/", "/api/v1/openapi.json"], disallow: PRIVATE },
+      { userAgent: AI_BOTS, allow: ["/", "/llms.txt", "/api/v1/openapi.json"], disallow: PRIVATE },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,
     host: SITE_URL,

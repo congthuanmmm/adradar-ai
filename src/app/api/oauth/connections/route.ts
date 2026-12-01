@@ -20,6 +20,7 @@ export async function DELETE(req: Request) {
   if (!user || user.viaKey) return json({ error: "Unauthorized" }, 401);
   const id = new URL(req.url).searchParams.get("client_id");
   if (!id) return json({ error: "client_id required" }, 400);
-  await supabaseAdmin.from("oauth_tokens").update({ revoked_at: new Date().toISOString() }).eq("user_id", user.id).eq("client_id", id).is("revoked_at", null);
+  const { error } = await supabaseAdmin.from("oauth_tokens").update({ revoked_at: new Date().toISOString() }).eq("user_id", user.id).eq("client_id", id).is("revoked_at", null);
+  if (error) return json({ error: "Could not disconnect the app. Try again." }, 503);
   return json({ ok: true });
 }

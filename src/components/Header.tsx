@@ -7,9 +7,9 @@ import { authFetch, useSession } from "@/lib/hooks/useSession";
 import { supabase } from "@/lib/supabase/client";
 import { APP_NAME } from "@/lib/site";
 import { OwlMark } from "@/components/Logo";
-import { FREE_TOOL_LINKS, PRODUCT_LINKS, SOLUTION_LINKS, TOP_LINKS, type NavLink } from "@/lib/nav";
+import { FREE_TOOL_LINKS, PRODUCT_LINKS, RESOURCE_LINKS, SOLUTION_LINKS, TOP_LINKS, type NavLink } from "@/lib/nav";
 
-type Me = { email: string; admin: boolean; search_credits: number; teardown_credits: number };
+type Me = { email: string; admin: boolean; plan?: string; search_credits: number; teardown_credits: number };
 
 export function useMe(refreshKey = 0) {
   const { session, ready } = useSession();
@@ -35,6 +35,7 @@ const MENUS: { label: string; links: NavLink[]; all?: [string, string] }[] = [
   { label: "Product", links: PRODUCT_LINKS },
   { label: "Solutions", links: SOLUTION_LINKS },
   { label: "Free tools", links: FREE_TOOL_LINKS, all: ["/free-tools", "All free tools →"] },
+  { label: "Resources", links: RESOURCE_LINKS, all: ["/resources", "All resources →"] },
 ];
 
 function Dropdown({ label, links, all, open, setOpen }: (typeof MENUS)[number] & { open: boolean; setOpen: (v: string | null) => void }) {
@@ -189,7 +190,7 @@ export default function Header({ refreshKey = 0 }: { refreshKey?: number }) {
           <div className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-white/10 px-4 pb-6 pt-2 text-sm">
             {session && (
               <div className="border-b border-white/10 py-3">
-                <p className="pb-2 text-xs font-semibold uppercase tracking-wider text-zinc-500">Your workspace</p>
+                <p className="pb-2 eyebrow text-zinc-500">Your workspace</p>
                 <div className="grid grid-cols-2 gap-1">
                   {APP_LINKS.map(([h, l]) => <Link key={h} href={h} className="rounded-lg px-2 py-2 hover:bg-white/[0.05]">{l}</Link>)}
                   {me?.admin && <Link href="/admin" className="rounded-lg px-2 py-2 hover:bg-white/[0.05]">Admin</Link>}
@@ -198,9 +199,10 @@ export default function Header({ refreshKey = 0 }: { refreshKey?: number }) {
             )}
             {MENUS.map((m) => (
               <div key={m.label} className="border-b border-white/10 py-3">
-                <p className="pb-2 text-xs font-semibold uppercase tracking-wider text-zinc-500">{m.label}</p>
+                <p className="pb-2 eyebrow text-zinc-500">{m.label}</p>
                 <div className="grid grid-cols-2 gap-1">
                   {m.links.map((l) => <Link key={l.href} href={l.href} className="rounded-lg px-2 py-2 hover:bg-white/[0.05]">{l.label}</Link>)}
+                  {m.all && <Link href={m.all[0]} className="rounded-lg px-2 py-2 text-cyan hover:bg-white/[0.05]">{m.all[1]}</Link>}
                 </div>
               </div>
             ))}
