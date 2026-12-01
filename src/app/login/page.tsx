@@ -86,11 +86,13 @@ export default function Login() {
       <Header />
       <main className="mx-auto max-w-sm px-4 py-20">
         <h1 className="text-2xl font-bold">{title}</h1>
-        <p className="mt-2 text-sm text-zinc-600">New accounts get 3 free searches and 2 AI teardowns.</p>
-        <div className="mt-6 flex gap-1 rounded-lg bg-zinc-100 p-1">
-          {tab("signin", "Sign in")}
-          {tab("signup", "Create account")}
-        </div>
+        <p className="mt-2 text-sm text-zinc-600">{mode === "reset" ? "Choose a new password for your account." : "New accounts get 3 free searches and 2 AI teardowns."}</p>
+        {mode !== "reset" && (
+          <div className="mt-6 flex gap-1 rounded-lg bg-zinc-100 p-1">
+            {tab("signin", "Sign in")}
+            {tab("signup", "Create account")}
+          </div>
+        )}
         {(mode === "signin" || mode === "signup") && (
           <>
             <button type="button" onClick={google} className="mt-4 flex w-full items-center justify-center gap-2 rounded-md border border-zinc-300 bg-surface py-2 text-sm font-medium">
@@ -101,16 +103,16 @@ export default function Login() {
           </>
         )}
         <form onSubmit={submit} className="mt-4 space-y-3">
-          <input type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@brand.com" className="w-full rounded-md border border-zinc-300 px-3 py-2" />
+          {mode !== "reset" && <input type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@brand.com" className="w-full rounded-md border border-zinc-300 px-3 py-2" />}
           {mode !== "forgot" && <input type="password" required minLength={mode === "signin" ? undefined : 8} autoComplete={mode === "signin" ? "current-password" : "new-password"} value={password} onChange={(e) => setPassword(e.target.value)} placeholder={mode === "signin" ? "Password" : "Password (8+ characters)"} className="w-full rounded-md border border-zinc-300 px-3 py-2" />}
           <button disabled={busy} className="w-full rounded-md btn-grad py-2 font-medium disabled:opacity-60">
             {busy ? "Please wait…" : { signin: "Sign in", signup: "Create account", forgot: "Email me a reset link", reset: "Save password" }[mode]}
           </button>
           {err && <p className="text-sm text-red-400">{err}</p>}
           {info && <p className="text-sm text-green-400">{info}</p>}
-          {(mode === "signin" || mode === "forgot") && (
-            <button type="button" onClick={() => { setMode(mode === "signin" ? "forgot" : "signin"); setErr(""); setInfo(""); }} className="text-sm text-ink">
-              {mode === "signin" ? "Forgot password?" : "Back to sign in"}
+          {mode !== "signup" && !(mode === "reset" && session) && (
+            <button type="button" onClick={() => { setMode(mode === "signin" ? "forgot" : mode === "reset" ? "forgot" : "signin"); setErr(""); setInfo(""); }} className="text-sm text-ink">
+              {{ signin: "Forgot password?", forgot: "Back to sign in", reset: "Link expired? Send a new one" }[mode]}
             </button>
           )}
         </form>
