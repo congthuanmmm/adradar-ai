@@ -34,10 +34,13 @@ export function verifyWebhook(body: string, headers: Headers, secret: string, no
   const sigs = headers.get("webhook-signature");
   if (!id || !ts || !sigs || !secret) return false;
   if (Math.abs(now / 1000 - Number(ts)) > 300) return false;
-  const expected = createHmac("sha256", Buffer.from(secret, "utf8")).update(`${id}.${ts}.${body}`).digest();
+  // Polar's SDK keys with the secret's raw bytes; plain Standard Webhooks keys with the base64 body of a `whsec_` secret.
+  const keys = [Buffer.from(secret, "utf8")];
+  if (secret.startsWith("whsec_")) keys.push(Buffer.from(secret.slice(6), "base64"));
+  const expected = keys.map((k) => createHmac("sha256", k).update(`${id}.${ts}.${body}`).digest());
   return sigs.split(" ").some((s) => {
     const [v, sig] = s.split(",");
     const got = Buffer.from(sig ?? "", "base64");
-    return v === "v1" && got.length === expected.length && timingSafeEqual(got, expected);
+    return v === "v1" && expected.some((e) => got.length === e.length && timingSafeEqual(got, e));
   });
 }

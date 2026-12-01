@@ -38,3 +38,13 @@ test("only ViralOwl products map to plans", () => {
   assert.equal(isPlanKey("agency"), true);
   assert.equal(isPlanKey("toString"), false);
 });
+
+test("whsec_ secrets also verify with the decoded Standard Webhooks key", () => {
+  const ts = Math.floor(Date.now() / 1000);
+  const body = '{"type":"order.paid"}';
+  const raw = Buffer.from("0123456789abcdef0123456789abcdef");
+  const whsec = `whsec_${raw.toString("base64")}`;
+  const sig = `v1,${createHmac("sha256", raw).update(`msg_1.${ts}.${body}`).digest("base64")}`;
+  assert.equal(verifyWebhook(body, headers(sig, ts), whsec), true);
+  assert.equal(verifyWebhook(body, headers(sign("msg_1", ts, body, whsec), ts), whsec), true);
+});

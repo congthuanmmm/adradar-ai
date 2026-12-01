@@ -14,6 +14,7 @@ type Data = {
   current_period_end?: string;
   cancel_at_period_end?: boolean;
   customer?: { external_id?: string | null };
+  metadata?: { user_id?: string };
 };
 
 export async function POST(req: Request) {
@@ -21,7 +22,8 @@ export async function POST(req: Request) {
   if (!verifyWebhook(body, req.headers, process.env.POLAR_WEBHOOK_SECRET ?? "")) return done(403);
   const { type, data } = JSON.parse(body) as { type: string; data: Data };
   const plan = planForProduct(data.product_id);
-  const userId = data.customer?.external_id;
+  // Checkout metadata is set server-side; it covers buyers Polar matched to an older customer without our external ID.
+  const userId = data.customer?.external_id ?? data.metadata?.user_id;
   // The Polar organization also sells other products; only ViralOwl plans bought by a ViralOwl user matter here.
   if (!plan || !userId) return done();
   const { data: profile } = await supabaseAdmin.from("profiles").select("id, polar_subscription_id").eq("id", userId).maybeSingle();
