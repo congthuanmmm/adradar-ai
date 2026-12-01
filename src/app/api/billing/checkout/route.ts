@@ -15,14 +15,17 @@ export async function POST(req: Request) {
     return json({ error: "You already have a plan. Change it from billing.", code: "HAS_PLAN" }, 409);
   const origin = new URL(req.url).origin;
   try {
-    const c = await polar<{ url: string }>("/v1/checkouts/", {
+    const body = {
       products: [PLANS[plan].product],
       external_customer_id: user.id,
-      customer_email: user.email,
       success_url: `${origin}/app?checkout=success`,
       return_url: `${origin}/pricing`,
       metadata: { user_id: user.id, plan },
-    });
+    };
+    // Polar rejects addresses it can't deliver to; the customer then types one at checkout.
+    const c = await polar<{ url: string }>("/v1/checkouts/", { ...body, customer_email: user.email }).catch(() =>
+      polar<{ url: string }>("/v1/checkouts/", body),
+    );
     return json({ url: c.url });
   } catch {
     return json({ error: "Checkout is unavailable right now. Try again in a minute." }, 502);
