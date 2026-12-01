@@ -89,7 +89,8 @@ async function generate<T>(preferred: string, parts: Part[], schema: Schema, sys
           res = await call(v);
           via = "vertex";
         } catch (e) {
-          if (!process.env.GEMINI_API_KEY) throw e;
+          // A timeout already used this step's time budget; let the outer chain decide.
+          if (!process.env.GEMINI_API_KEY || /abort|timeout/i.test(`${(e as Error)?.name} ${String(e)}`)) throw e;
           console.error("vertex failed, using Gemini API", String((e as Error)?.message ?? e).slice(0, 200));
           res = await call(studio());
           via = "studio";
