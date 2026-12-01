@@ -60,7 +60,9 @@ const SECTIONS: LegalSection[] = [
       <p>We share personal data only with service providers that help us run the Service (subprocessors), under contracts or terms that require them to protect it and use it only to provide their service. The full list, with purpose and location, is on our <Link href="/subprocessors">Subprocessors page</Link>. In short:</p>
       <ul>
         <li>Hosting and infrastructure: Vercel (hosting), Supabase (database and authentication), Cloudflare R2 (media storage).</li>
-        <li>AI providers: Google Gemini, with OpenAI as a backup for text-only requests. They receive the public content and the prompts needed to produce a teardown, brief or analysis, not your password or API keys.</li>
+        <li>Payments: Polar, our merchant of record, receives your email, billing details and payment information when you buy a plan. We do not see or store full card numbers.</li>
+        <li>Email: Resend delivers account emails such as password resets and receives your email address.</li>
+        <li>AI providers: Google (Vertex AI and the Gemini API), with OpenAI as a backup for text-only requests. They receive the public content and the prompts needed to produce a teardown, brief or analysis, not your password or API keys.</li>
         <li>Data providers: Apify, ScrapeCreators and the YouTube Data API receive search keywords, country and watchlist targets so they can return public ads and videos. They do not receive your email address.</li>
         <li>Landing page tools: Jina AI Reader and Microlink receive the landing page URL you ask us to analyze.</li>
       </ul>
