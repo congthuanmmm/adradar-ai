@@ -201,6 +201,8 @@ export async function POST(req: Request) {
           total += cost;
           if (p !== "meta" && p !== "tiktok_ads") list = [...(list as VideoData[])].sort((a, b) => viewsPerDay(b) - viewsPerDay(a));
           const items = await upsertItems(p, list.slice(0, 40));
+          // Items are shared across searches, so the per-search industry label lives in the cache meta.
+          if (p === "tiktok_ads") meta.industryIds = items.filter((i) => (i.data as VideoData).industry).map((i) => i.id);
           if (timedOut()) {
             await writeCache(p, query, country, items, cost, { ...meta, provider, keywords });
             return;
