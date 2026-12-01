@@ -10,8 +10,27 @@ const PRICE: Record<string, [number, number]> = {
   "gemini-3.5-flash-lite": [0.1, 0.4],
 };
 
-let client: GoogleGenAI | null = null;
-const ai = () => (client ??= new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY! }));
+let studioClient: GoogleGenAI | null = null;
+let vertexClient: GoogleGenAI | null | undefined;
+/** Gemini API (AI Studio key). Also the only client that can use the Files API. */
+const studio = () => (studioClient ??= new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY! }));
+/** Vertex AI via a service-account JSON (raw or base64) in GOOGLE_VERTEX_SA_JSON; null when not configured. */
+const vertex = () => {
+  if (vertexClient !== undefined) return vertexClient;
+  const raw = process.env.GOOGLE_VERTEX_SA_JSON?.trim();
+  if (!raw) return (vertexClient = null);
+  try {
+    const credentials = JSON.parse(raw.startsWith("{") ? raw : Buffer.from(raw, "base64").toString("utf8"));
+    vertexClient = new GoogleGenAI({
+      vertexai: true, project: process.env.VERTEX_PROJECT ?? credentials.project_id, location: process.env.VERTEX_LOCATION ?? "global",
+      googleAuthOptions: { credentials, scopes: ["https://www.googleapis.com/auth/cloud-platform"] },
+    });
+  } catch {
+    vertexClient = null;
+  }
+  return vertexClient;
+};
+const studioFile = (parts: Part[]) => parts.some((p) => p.fileData?.fileUri?.includes("generativelanguage.googleapis.com"));
 
 const busy = (e: unknown) => /503|429|UNAVAILABLE|high demand|overloaded|RESOURCE_EXHAUSTED/i.test(String((e as Error)?.message ?? e));
 
@@ -53,16 +72,32 @@ async function openaiFallback<T>(parts: Part[], schema: Schema, system: string, 
 async function generate<T>(preferred: string, parts: Part[], schema: Schema, system: string, provider = "gemini") {
   const chain: [string, number][] = preferred === FAST ? [[FAST, 90_000], [FAST, 90_000]] : [[preferred, 45_000], [FAST, 120_000]];
   let res;
+  let via = "studio";
   let model = preferred;
   for (let i = 0; i < chain.length; i++) {
     const [m, timeout] = chain[i];
     model = m;
+    const call = (c: GoogleGenAI) => c.models.generateContent({
+      model,
+      contents: [{ role: "user", parts }],
+      config: { systemInstruction: system, responseMimeType: "application/json", responseSchema: schema, temperature: 0.4, abortSignal: AbortSignal.timeout(timeout) },
+    });
     try {
-      res = await ai().models.generateContent({
-        model,
-        contents: [{ role: "user", parts }],
-        config: { systemInstruction: system, responseMimeType: "application/json", responseSchema: schema, temperature: 0.4, abortSignal: AbortSignal.timeout(timeout) },
-      });
+      const v = studioFile(parts) ? null : vertex();
+      if (v) {
+        try {
+          res = await call(v);
+          via = "vertex";
+        } catch (e) {
+          if (!process.env.GEMINI_API_KEY) throw e;
+          console.error("vertex failed, using Gemini API", String((e as Error)?.message ?? e).slice(0, 200));
+          res = await call(studio());
+          via = "studio";
+        }
+      } else {
+        res = await call(studio());
+        via = "studio";
+      }
       break;
     } catch (e) {
       const retryable = busy(e) || (e as Error)?.name === "AbortError" || (e as Error)?.name === "TimeoutError" || /abort|timeout/i.test(String(e));
@@ -76,7 +111,7 @@ async function generate<T>(preferred: string, parts: Part[], schema: Schema, sys
   const u = res.usageMetadata;
   const [pin, pout] = PRICE[model] ?? [0.3, 2.5];
   const cost = ((u?.promptTokenCount ?? 0) * pin + ((u?.candidatesTokenCount ?? 0) + (u?.thoughtsTokenCount ?? 0)) * pout) / 1e6;
-  await addSpend(provider, cost, (u?.totalTokenCount ?? 0));
+  await addSpend(via === "vertex" ? provider.replace("gemini", "vertex") : provider, cost, (u?.totalTokenCount ?? 0));
   if (!res.text?.trim()) throw new Error("AI returned an empty response");
   return { data: JSON.parse(res.text) as T, costUsd: cost };
 }
@@ -156,11 +191,11 @@ async function withVideo<T>(video: VideoInput, run: (media: Part) => Promise<T>)
   if (video.youtubeUrl) media = { fileData: { fileUri: video.youtubeUrl, mimeType: "video/mp4" } };
   else if (video.bytes!.length <= 15 * 1024 * 1024) media = { inlineData: { data: video.bytes!.toString("base64"), mimeType: mime } };
   else {
-    let f = await ai().files.upload({ file: new Blob([new Uint8Array(video.bytes!)], { type: mime }), config: { mimeType: mime } });
+    let f = await studio().files.upload({ file: new Blob([new Uint8Array(video.bytes!)], { type: mime }), config: { mimeType: mime } });
     uploaded = f.name;
     for (let i = 0; i < 60 && f.state === "PROCESSING"; i++) {
       await new Promise((r) => setTimeout(r, 2000));
-      f = await ai().files.get({ name: f.name! });
+      f = await studio().files.get({ name: f.name! });
     }
     if (f.state !== "ACTIVE") throw new Error("Video processing failed");
     media = { fileData: { fileUri: f.uri!, mimeType: f.mimeType ?? mime } };
@@ -168,7 +203,7 @@ async function withVideo<T>(video: VideoInput, run: (media: Part) => Promise<T>)
   try {
     return await run(media);
   } finally {
-    if (uploaded) ai().files.delete({ name: uploaded }).catch(() => {});
+    if (uploaded) studio().files.delete({ name: uploaded }).catch(() => {});
   }
 }
 
