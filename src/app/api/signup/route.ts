@@ -36,7 +36,7 @@ export async function POST(req: Request) {
   }
   const trial = !claimError;
 
-  const { data: created, error } = await supabaseAdmin.auth.admin.createUser({ email: mail, password, email_confirm: true, app_metadata: { trial } });
+  const { data: created, error } = await supabaseAdmin.auth.admin.createUser({ email: mail, password, email_confirm: true, user_metadata: { trial } });
   if (error) {
     if (trial) await supabaseAdmin.from("signup_emails").delete().eq("canonical", canonical);
     const taken = /already|registered|exists/i.test(error.message);
