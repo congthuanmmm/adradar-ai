@@ -57,6 +57,8 @@ export async function GET(req: Request) {
   const q = params.get("q")?.trim().slice(0, 80);
   let list = supabaseAdmin.from("searches").select("id, query, country, created_at, note, tags, results, sources").eq("user_id", user.id);
   if (q) list = list.ilike("query", `%${q.replace(/[%_\\]/g, "\\$&")}%`);
+  const tag = params.get("tag")?.trim().toLowerCase().slice(0, 30);
+  if (tag) list = list.contains("tags", [tag]);
   const before = params.get("before");
   if (before && !Number.isNaN(Date.parse(before))) list = list.lt("created_at", before);
   const { data } = await list.order("created_at", { ascending: false }).limit(PAGE);
@@ -77,8 +79,12 @@ export async function GET(req: Request) {
     if (n) insightCount.set(r.id, n);
   }
 
+  const { data: tagRows } = await supabaseAdmin.from("searches").select("tags").eq("user_id", user.id).neq("tags", "{}").limit(1000);
+  const tags = [...new Set((tagRows ?? []).flatMap((r) => (r.tags as string[]) ?? []))].sort();
+
   return json({
     paid,
+    tags,
     days: FREE_LIBRARY_DAYS,
     next: rows.length === PAGE ? rows[rows.length - 1].created_at : null,
     searches: rows.map((r) => ({

@@ -16,15 +16,17 @@ export default function Library() {
   const [paid, setPaid] = useState(false);
   const [q, setQ] = useState("");
   const [tag, setTag] = useState<string | null>(null);
+  const [tags, setTags] = useState<string[]>([]);
 
   const [next, setNext] = useState<string | null>(null);
   async function load(token: string, before?: string) {
     const p = new URLSearchParams();
     if (q.trim()) p.set("q", q.trim());
+    if (tag) p.set("tag", tag);
     if (before) p.set("before", before);
     const j = await (await authFetch(token, `/api/library?${p}`)).json();
     setRows((r) => [...(before ? r ?? [] : []), ...(j.searches ?? [])]);
-    setDays(j.days ?? 7); setPaid(!!j.paid); setNext(j.next ?? null);
+    setDays(j.days ?? 7); setPaid(!!j.paid); setNext(j.next ?? null); setTags(j.tags ?? []);
   }
 
   useEffect(() => {
@@ -33,10 +35,9 @@ export default function Library() {
     const t = setTimeout(() => load(session.access_token), 250);
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [session, ready, q]);
+  }, [session, ready, q, tag]);
 
-  const tags = [...new Set((rows ?? []).flatMap((r) => r.tags))];
-  const shown = (rows ?? []).filter((r) => !tag || r.tags.includes(tag));
+  const shown = rows ?? [];
   return (
     <>
       <Header />
@@ -57,7 +58,7 @@ export default function Library() {
           </div>
         )}
         {rows === null && <p className="mt-6 text-sm text-zinc-500">Loading…</p>}
-        {rows?.length === 0 && <p className="mt-6 text-sm text-zinc-500">{q ? "No saved searches match." : <>No research yet. <Link href="/app" className="underline">Run a search</Link> and it lands here automatically.</>}</p>}
+        {rows?.length === 0 && <p className="mt-6 text-sm text-zinc-500">{q || tag ? "No saved searches match." : <>No research yet. <Link href="/app" className="underline">Run a search</Link> and it lands here automatically.</>}</p>}
         <div className="mt-4 space-y-2">
           {shown.map((r) => (
             <Link key={r.id} href={`/app/library/${r.id}`} className={`flex gap-3 rounded-lg border border-zinc-200 bg-surface p-3 transition-colors duration-150 hover:border-cyan/50 ${r.locked ? "opacity-60" : ""}`}>
