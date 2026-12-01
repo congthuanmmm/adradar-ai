@@ -29,7 +29,8 @@ export async function POST(req: Request) {
   if (!plan || !userId) return done();
   const { data: profile } = await supabaseAdmin.from("profiles").select("id, polar_subscription_id").eq("id", userId).maybeSingle();
   if (!profile) return done();
-  const customerId = data.customer?.id ?? data.customer_id;
+  // Only a customer Polar tied to this account may open its portal; an email-matched customer belongs to someone else.
+  const customerId = data.customer?.external_id === userId ? (data.customer?.id ?? data.customer_id) : null;
   if (customerId) await supabaseAdmin.from("profiles").update({ polar_customer_id: customerId }).eq("id", userId);
 
   if (type === "order.paid" && data.subscription_id) {
