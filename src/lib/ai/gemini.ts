@@ -73,6 +73,7 @@ async function generate<T>(preferred: string, parts: Part[], schema: Schema, sys
   const chain: [string, number][] = preferred === FAST ? [[FAST, 90_000], [FAST, 90_000]] : [[preferred, 45_000], [FAST, 120_000]];
   let res;
   let via = "studio";
+  let skipVertex = false;
   let model = preferred;
   for (let i = 0; i < chain.length; i++) {
     const [m, timeout] = chain[i];
@@ -83,14 +84,18 @@ async function generate<T>(preferred: string, parts: Part[], schema: Schema, sys
       config: { systemInstruction: system, responseMimeType: "application/json", responseSchema: schema, temperature: 0.4, abortSignal: AbortSignal.timeout(timeout) },
     });
     try {
-      const v = studioFile(parts) ? null : vertex();
+      const v = studioFile(parts) || skipVertex ? null : vertex();
       if (v) {
         try {
           res = await call(v);
           via = "vertex";
         } catch (e) {
-          // A timeout already used this step's time budget; let the outer chain decide.
-          if (!process.env.GEMINI_API_KEY || /abort|timeout/i.test(`${(e as Error)?.name} ${String(e)}`)) throw e;
+          if (!process.env.GEMINI_API_KEY) throw e;
+          // A timeout already used this step's budget: retry on the Gemini API key in the next step, not now.
+          if (/abort|timeout/i.test(`${(e as Error)?.name} ${String(e)}`)) {
+            skipVertex = true;
+            throw e;
+          }
           console.error("vertex failed, using Gemini API", String((e as Error)?.message ?? e).slice(0, 200));
           res = await call(studio());
           via = "studio";
