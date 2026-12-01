@@ -110,9 +110,9 @@ export default function Login() {
           </button>
           {err && <p className="text-sm text-red-400">{err}</p>}
           {info && <p className="text-sm text-green-400">{info}</p>}
-          {(mode === "signin" || mode === "forgot") && (
-            <button type="button" onClick={() => { setMode(mode === "signin" ? "forgot" : "signin"); setErr(""); setInfo(""); }} className="text-sm text-ink">
-              {mode === "signin" ? "Forgot password?" : "Back to sign in"}
+          {mode !== "signup" && (
+            <button type="button" onClick={() => { setMode(mode === "signin" ? "forgot" : mode === "reset" ? "forgot" : "signin"); setErr(""); setInfo(""); }} className="text-sm text-ink">
+              {{ signin: "Forgot password?", forgot: "Back to sign in", reset: "Link expired? Send a new one" }[mode]}
             </button>
           )}
         </form>
