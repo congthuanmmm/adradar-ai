@@ -36,7 +36,7 @@ export async function POST(req: Request) {
   }
   const trial = !claimError;
 
-  const { data: created, error } = await supabaseAdmin.auth.admin.createUser({ email: mail, password, email_confirm: true });
+  const { data: created, error } = await supabaseAdmin.auth.admin.createUser({ email: mail, password, email_confirm: true, app_metadata: { trial } });
   if (error) {
     if (trial) await supabaseAdmin.from("signup_emails").delete().eq("canonical", canonical);
     const taken = /already|registered|exists/i.test(error.message);
@@ -44,7 +44,6 @@ export async function POST(req: Request) {
   }
   if (created.user) {
     if (trial) await supabaseAdmin.from("signup_emails").update({ user_id: created.user.id }).eq("canonical", canonical);
-    else await supabaseAdmin.from("profiles").update({ search_credits: 0, teardown_credits: 0 }).eq("id", created.user.id);
     await seedStarterWorkspace(created.user.id).catch(() => {});
   }
   return json({ ok: true, trial });
