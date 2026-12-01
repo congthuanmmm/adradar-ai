@@ -101,7 +101,13 @@ async function scSearch(query: string, country: string, pages: number) {
     const p = new URLSearchParams({ query, date_posted: "this-month", sort_by: "relevance" });
     if (country !== "ALL") p.set("region", country);
     if (cursor) p.set("cursor", String(cursor));
-    const j = await scFetch("/v1/tiktok/search/keyword", p, "ScrapeCreators credits at floor");
+    let j;
+    try {
+      j = await scFetch("/v1/tiktok/search/keyword", p, "ScrapeCreators credits at floor");
+    } catch (e) {
+      if (out.length) break; // keep the pages already paid for
+      throw e;
+    }
     credits += j.credits_charged ?? 1;
     for (const it of j.search_item_list ?? []) out.push(it.aweme_info ?? it);
     if (!j.has_more || !j.cursor) break;
