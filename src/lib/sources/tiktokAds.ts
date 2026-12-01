@@ -10,17 +10,28 @@ type RawTTAd = {
 
 const COUNTRY = (c: string) => (c === "ALL" ? "US" : c === "GB" ? "GB" : c);
 
-/** Keyword-matched top ads from TikTok Creative Center: last 30 days first, then the last 180 days and a shorter related keyword, since the 30-day list rarely matches a niche product. */
-export async function searchTikTokAds(query: string, country: string, limit = 20, related?: string) {
-  const run = (search_query: string, period: string) =>
-    runActor<RawTTAd>("codebyte~tiktok-creative-center-top-ads", { country: [COUNTRY(country)], period, sort_by: "impression", search_query, limit }, 0.06, 60);
-  const settled = await Promise.allSettled([run(query, "30"), run(query, "180"), ...(related && related !== query ? [run(related, "180")] : [])]);
+/** TikTok Creative Center industry filter ids (from the actor's input schema). */
+export const TIKTOK_INDUSTRIES = {
+  "Apparel & Accessories": "22000000000", Appliances: "16000000000", Apps: "20000000000", "Baby, Kids & Maternity": "12000000000",
+  "Beauty & Personal Care": "14000000000", "Business Services": "24000000000", "E-Commerce (Non-app)": "30000000000", Education: "10000000000",
+  "Financial Services": "13000000000", "Food & Beverage": "27000000000", Games: "25000000000", Health: "29000000000",
+  "Home Improvement": "21000000000", "Household Products": "18000000000", "Life Services": "26000000000", "News & Entertainment": "23000000000",
+  Pets: "19000000000", "Sports & Outdoor": "28000000000", "Tech & Electronics": "15000000000", Travel: "17000000000", "Vehicle & Transportation": "11000000000",
+} as const;
+export type TikTokIndustry = keyof typeof TIKTOK_INDUSTRIES;
+export const TIKTOK_INDUSTRY_NAMES = Object.keys(TIKTOK_INDUSTRIES) as TikTokIndustry[];
+
+/** Top ads from TikTok Creative Center for the last 30 days. Its keyword search barely filters, so niche products rarely match; the product's industry top list is the dependable part. Keyword matches come first. */
+export async function searchTikTokAds(query: string, country: string, limit = 20, industry?: TikTokIndustry | null) {
+  const run = (filter: { search_query: string } | { industry: string[] }) =>
+    runActor<RawTTAd>("codebyte~tiktok-creative-center-top-ads", { country: [COUNTRY(country)], period: "30", sort_by: "impression", limit, ...filter }, 0.06, 60);
+  const settled = await Promise.allSettled([run({ search_query: query }), ...(industry ? [run({ industry: [TIKTOK_INDUSTRIES[industry]] })] : [])]);
   // All runs failing is an outage, not "no ads": throw so the empty result is not cached.
   if (settled.every((r) => r.status === "rejected")) throw (settled[0] as PromiseRejectedResult).reason;
-  const runs = settled.flatMap((r) => (r.status === "fulfilled" ? [r.value] : []));
-  const items = runs.flatMap((r) => r.items);
+  const runs = settled.flatMap((r, i) => (r.status === "fulfilled" ? [{ ...r.value, fromIndustry: i === 1 }] : []));
+  const items = runs.flatMap((r) => r.items.map((a) => ({ ...a, fromIndustry: r.fromIndustry })));
   const costUsd = runs.reduce((s, r) => s + r.costUsd, 0);
-  const matched = items.length > 0;
+  const matched = items.some((a) => !a.fromIndustry);
   const seen = new Set<string>();
   const ads: VideoData[] = items
     .filter((a) => a?.id && !seen.has(a.id) && seen.add(a.id))
@@ -45,6 +56,7 @@ export async function searchTikTokAds(query: string, country: string, limit = 20
         ctrLabel: a.ctr_readable,
         budget: a.cost_readable,
         objective: a.objective_key?.replace("campaign_objective_", "").replace(/_/g, " "),
+        ...(a.fromIndustry && industry ? { industry } : {}),
       };
     });
   return { ads, costUsd, matched };

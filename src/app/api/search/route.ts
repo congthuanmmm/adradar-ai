@@ -7,8 +7,8 @@ import { searchYouTubeShorts } from "@/lib/sources/youtube";
 import { searchTikTok } from "@/lib/sources/tiktok";
 import { searchReels } from "@/lib/sources/reels";
 import { searchFacebookVideos } from "@/lib/sources/facebook";
-import { searchTikTokAds } from "@/lib/sources/tiktokAds";
-import { expandKeywords, scoreRelevance } from "@/lib/ai/gemini";
+import { searchTikTokAds, TIKTOK_INDUSTRY_NAMES, type TikTokIndustry } from "@/lib/sources/tiktokAds";
+import { expandKeywords, pickIndustry, scoreRelevance } from "@/lib/ai/gemini";
 import { COUNTRIES } from "@/lib/site";
 import { isPaidPlan } from "@/lib/plan";
 import { sourceError } from "@/lib/sourceError";
@@ -174,9 +174,11 @@ export async function POST(req: Request) {
             list = r.videos; cost = r.costUsd; provider = "apify-facebook";
             await addSpend(provider, cost);
           } else if (p === "tiktok_ads") {
-            const r = await searchTikTokAds(query, country, 20, keywords.find((k) => k.split(" ").length <= 2));
+            const industry = await pickIndustry(query, TIKTOK_INDUSTRY_NAMES).catch(() => null);
+            const r = await searchTikTokAds(query, country, 20, industry as TikTokIndustry | null);
             list = r.ads; cost = r.costUsd; provider = "apify-tiktok-ads";
             meta.keywordMatch = r.matched;
+            if (industry) meta.industry = industry;
             await addSpend(provider, cost);
           } else {
             const guard = await fallbackGuard();

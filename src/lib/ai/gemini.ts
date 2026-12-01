@@ -132,6 +132,17 @@ export async function expandKeywords(query: string) {
   return [...new Set(data.keywords.map((k) => k.trim().toLowerCase()).filter((k) => k && k !== query.toLowerCase()))].slice(0, 5);
 }
 
+/** Picks the closest of `names` for a product or niche, or null when none fits. */
+export async function pickIndustry(query: string, names: readonly string[]) {
+  const { data } = await generate<{ industry: string }>(
+    FAST,
+    [{ text: `Product or niche: "${query}"` }],
+    { type: Type.OBJECT, properties: { industry: { type: Type.STRING, enum: [...names, "None"] } }, required: ["industry"] },
+    "Pick the TikTok ads industry an advertiser selling this product or niche would choose. Answer None only if nothing fits.",
+  );
+  return names.includes(data.industry) ? data.industry : null;
+}
+
 export async function scoreRelevance(query: string, items: { id: string; text: string }[]) {
   if (!items.length) return new Map<string, number>();
   const { data } = await generate<{ scores: { id: string; score: number }[] }>(
