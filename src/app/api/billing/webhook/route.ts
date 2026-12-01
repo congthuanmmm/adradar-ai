@@ -13,7 +13,8 @@ type Data = {
   status?: string;
   current_period_end?: string;
   cancel_at_period_end?: boolean;
-  customer?: { external_id?: string | null };
+  customer_id?: string;
+  customer?: { id?: string; external_id?: string | null };
   metadata?: { user_id?: string };
 };
 
@@ -28,6 +29,8 @@ export async function POST(req: Request) {
   if (!plan || !userId) return done();
   const { data: profile } = await supabaseAdmin.from("profiles").select("id, polar_subscription_id").eq("id", userId).maybeSingle();
   if (!profile) return done();
+  const customerId = data.customer?.id ?? data.customer_id;
+  if (customerId) await supabaseAdmin.from("profiles").update({ polar_customer_id: customerId }).eq("id", userId);
 
   if (type === "order.paid" && data.subscription_id) {
     const { error } = await supabaseAdmin.rpc("apply_paid_order", {

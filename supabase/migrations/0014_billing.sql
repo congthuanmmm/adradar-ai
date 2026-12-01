@@ -1,5 +1,6 @@
 -- Polar subscriptions. Plans and credits change only through the webhook (service role).
 alter table public.profiles
+  add column if not exists polar_customer_id text,
   add column if not exists polar_subscription_id text,
   add column if not exists plan_renews_at timestamptz,
   add column if not exists plan_cancels boolean not null default false;
