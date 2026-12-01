@@ -19,6 +19,8 @@ export const maxDuration = 300;
 
 const SOURCE_TIMEOUT_MS = 90_000;
 const PLATFORMS: Platform[] = ["youtube", "meta", "tiktok", "reels", "facebook", "tiktok_ads"];
+// Organic Facebook search was the largest Apify cost and its videos can't be torn down; saved results still show.
+const isLive = (p: Platform) => p !== "facebook" || process.env.FACEBOOK_VIDEO_SEARCH === "on";
 
 export async function POST(req: Request) {
   const user = await getUser(req);
@@ -30,18 +32,23 @@ export async function POST(req: Request) {
   if (!COUNTRIES.some((c) => c.code === country)) return json({ error: "Unsupported country" }, 400);
 
   const cached = new Map(await Promise.all(PLATFORMS.map(async (p) => [p, await readCache(p, query, country)] as const)));
-  const missing = PLATFORMS.filter((p) => !cached.get(p));
+  const missing = PLATFORMS.filter((p) => isLive(p) && !cached.get(p));
+  const paused = PLATFORMS.filter((p) => !isLive(p) && !cached.get(p));
 
-  const cappedAtStart = missing.length > 0 && await overDailyCap();
-  const cappedSaved = new Map(cappedAtStart ? await Promise.all(missing.map(async (p) => [p, await readCache(p, query, country, true)] as const)) : []);
-  if (cappedAtStart && ![...cached.values(), ...cappedSaved.values()].some((r) => r?.items.length)) {
-    return json({ error: "Daily data budget reached. Please try again tomorrow." }, 429);
-  }
-  if (missing.length && !cappedAtStart) {
+  // Out of budget or credits: serve saved results only, without charging or calling providers.
+  let savedOnly: "cap" | "credits" | null = missing.length > 0 && await overDailyCap() ? "cap" : null;
+  if (missing.length && !savedOnly) {
     const { data: left, error } = await supabaseAdmin.rpc("consume_credit", { p_user: user.id, p_kind: "search" });
     if (error) return json({ error: "Could not check search credits. Please try again." }, 503);
-    if (left === null) return json({ error: "You are out of search credits", code: "NO_CREDITS" }, 402);
+    if (left === null) savedOnly = "credits";
   }
+  const savedFor = new Map(await Promise.all([...(savedOnly ? missing : []), ...paused].map(async (p) => [p, await readCache(p, query, country, true)] as const)));
+  if (savedOnly && ![...cached.values(), ...missing.map((p) => savedFor.get(p))].some((r) => r?.items.length)) {
+    return savedOnly === "cap"
+      ? json({ error: "Daily data budget reached. Please try again tomorrow." }, 429)
+      : json({ error: "You are out of search credits", code: "NO_CREDITS" }, 402);
+  }
+  const notice = savedOnly === "credits" ? "out of fresh searches" : undefined;
 
   const enc = new TextEncoder();
   const stream = new ReadableStream({
@@ -62,9 +69,14 @@ export async function POST(req: Request) {
           sources[p] = { cached: true, count: c.items.length };
         }
       }
+      for (const p of paused) {
+        const saved = savedFor.get(p);
+        send("items", { platform: p, items: saved?.items ?? [], cached: true });
+        sources[p] = { paused: true, count: saved?.items.length ?? 0 };
+      }
 
       let keywords: string[] = [];
-      if (missing.length && !cappedAtStart) {
+      if (missing.length && !savedOnly) {
         let timer: ReturnType<typeof setTimeout> | undefined;
         try {
           keywords = await Promise.race([expandKeywords(query), new Promise<string[]>((res) => { timer = setTimeout(() => res([]), 15_000); })]);
@@ -72,12 +84,12 @@ export async function POST(req: Request) {
         finally { clearTimeout(timer); }
         send("keywords", { keywords });
       }
-      const capped = cappedAtStart || (missing.length > 0 && await overDailyCap());
+      const capped = savedOnly || (missing.length > 0 && await overDailyCap());
       const extra = keywords[0];
 
       const sendSavedOrError = async (p: Platform, error: string) => {
-        const saved = cappedAtStart ? cappedSaved.get(p) : await readCache(p, query, country, true).catch(() => null);
-        if (saved?.items.length) send("items", { platform: p, items: saved.items, cached: true, stale: saved.savedAt });
+        const saved = savedOnly ? savedFor.get(p) : await readCache(p, query, country, true).catch(() => null);
+        if (saved?.items.length) send("items", { platform: p, items: saved.items, cached: true, stale: saved.savedAt, notice });
         else send("error", { platform: p, error });
       };
 
@@ -96,8 +108,13 @@ export async function POST(req: Request) {
       const delivered = new Set<Platform>();
       const tasks = missing.map(async (p) => {
         if (capped) {
-          sources[p] = { error: "Daily data budget reached" };
-          await sendSavedOrError(p, "Daily data budget reached. Try again tomorrow.");
+          if (savedOnly === "credits") {
+            sources[p] = { error: "Out of search credits" };
+            await sendSavedOrError(p, "You're out of fresh searches. Saved results still work.");
+          } else {
+            sources[p] = { error: "Daily data budget reached" };
+            await sendSavedOrError(p, "Daily data budget reached. Try again tomorrow.");
+          }
           return;
         }
         let timer: ReturnType<typeof setTimeout> | undefined;
@@ -188,7 +205,7 @@ export async function POST(req: Request) {
       await Promise.all(tasks);
 
       let refunded = false;
-      if (missing.length && !cappedAtStart && delivered.size === 0) {
+      if (missing.length && !savedOnly && delivered.size === 0) {
         const { error } = await supabaseAdmin.rpc("refund_credit", { p_user: user.id, p_kind: "search" });
         refunded = !error;
       }

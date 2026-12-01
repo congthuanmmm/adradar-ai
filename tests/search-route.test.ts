@@ -14,12 +14,14 @@ const state = {
   youtubePrimary: false,
   youtubeRelated: false,
   writes: [] as string[],
+  noCredits: false,
+  savedFacebook: false,
 };
 Object.assign(globalThis, { searchTestState: state });
 
 const mocks: Record<string, string> = {
   "lib/auth": `export const getUser = async () => ({ id: "user" }); export const json = (body, status) => Response.json(body, { status });`,
-  "lib/supabase/admin": `export const supabaseAdmin = { rpc: async (name) => { globalThis.searchTestState.calls.push(name); return { data: 2 }; }, from: () => ({ insert: async () => ({}) }) };`,
+  "lib/supabase/admin": `export const supabaseAdmin = { rpc: async (name) => { const s = globalThis.searchTestState; s.calls.push(name); return { data: name === "consume_credit" && s.noCredits ? null : 2 }; }, from: () => ({ insert: async () => ({}) }) };`,
   "lib/spend": `
     export const overDailyCap = async () => globalThis.searchTestState.capped;
     export const addSpend = async () => {};
@@ -29,6 +31,7 @@ const mocks: Record<string, string> = {
   "lib/store": `
     export const readCache = async (p, _q, _c, stale) => {
       const s = globalThis.searchTestState;
+      if (stale && p === "facebook" && s.savedFacebook) return { items: [{ id: "saved-fb" }], savedAt: "2026-01-02T00:00:00Z" };
       if (stale && p === "meta" && s.saved) return { items: [{ id: "saved" }], savedAt: "2026-01-01T00:00:00Z" };
       if (!stale && p === "youtube" && s.emptyFreshCache) return { items: [] };
       return null;
@@ -50,7 +53,7 @@ const mocks: Record<string, string> = {
   };`,
   "lib/sources/tiktok": `export const searchTikTok = async () => { throw new Error("Offline fixture"); };`,
   "lib/sources/reels": `export const searchReels = async () => { throw new Error("Offline fixture"); };`,
-  "lib/sources/facebook": `export const searchFacebookVideos = async () => { throw new Error("Offline fixture"); };`,
+  "lib/sources/facebook": `export const searchFacebookVideos = async () => { globalThis.searchTestState.calls.push("facebook"); throw new Error("Offline fixture"); };`,
   "lib/sources/tiktokAds": `export const searchTikTokAds = async () => { throw new Error("Offline fixture"); };`,
   "lib/ai/gemini": `
     export const expandKeywords = async () => {
@@ -150,4 +153,38 @@ test("an optional YouTube query failure does not discard a successful primary qu
   const stream = await (await search()).text();
   assert.match(stream, /event: items\ndata: {"platform":"youtube"/);
   assert.ok(state.writes.includes("youtube"));
+});
+
+function reset() {
+  Object.assign(state, { capped: false, saved: false, emptyFreshCache: false, capAfterExpansion: false, extra: "", youtubePrimary: false, youtubeRelated: false, noCredits: false, savedFacebook: false });
+  state.score = async () => new Map<string, number>();
+}
+
+test("out of credits, saved results are served without calling providers", async () => {
+  reset();
+  state.noCredits = true;
+  state.saved = true;
+  const r = await search();
+  assert.equal(r.status, 200);
+  const stream = await r.text();
+  assert.match(stream, /"id":"saved"/);
+  assert.match(stream, /"notice":"out of fresh searches"/);
+  assert.deepEqual(state.calls, ["consume_credit"]);
+  assert.deepEqual(state.writes, []);
+});
+
+test("out of credits with nothing saved returns NO_CREDITS", async () => {
+  reset();
+  state.noCredits = true;
+  const r = await search();
+  assert.equal(r.status, 402);
+  assert.equal((await r.json()).code, "NO_CREDITS");
+});
+
+test("organic Facebook search is paused but saved Facebook results still show", async () => {
+  reset();
+  state.savedFacebook = true;
+  const stream = await (await search()).text();
+  assert.ok(!state.calls.includes("facebook"));
+  assert.match(stream, /"platform":"facebook","items":\[\{"id":"saved-fb"\}\]/);
 });
