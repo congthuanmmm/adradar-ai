@@ -10,6 +10,11 @@ type RawTTAd = {
 
 const COUNTRY = (c: string) => (c === "ALL" ? "US" : c === "GB" ? "GB" : c);
 const ENGLISH = new Set(["ALL", "US", "GB", "CA", "AU", "NZ", "IE"]);
+/** The actor's ad_language filter leaks other scripts; drop titles that are mostly non-Latin letters. */
+const mostlyLatin = (s: string) => {
+  const letters = s.match(/\p{L}/gu) ?? [];
+  return letters.length === 0 || (s.match(/\p{Script=Latin}/gu) ?? []).length * 2 >= letters.length;
+};
 
 /** TikTok Creative Center industry filter ids (from the actor's input schema). */
 export const TIKTOK_INDUSTRIES = {
@@ -36,7 +41,7 @@ export async function searchTikTokAds(query: string, country: string, limit = 20
   const matched = items.some((a) => !a.fromIndustry);
   const seen = new Set<string>();
   const ads: VideoData[] = items
-    .filter((a) => a?.id && !seen.has(a.id) && seen.add(a.id))
+    .filter((a) => a?.id && !(a.fromIndustry && ENGLISH.has(country) && !mostlyLatin(a.ad_title ?? "")) && !seen.has(a.id) && seen.add(a.id))
     .map((a) => {
       const v = a.video_info?.video_url ?? {};
       return {
