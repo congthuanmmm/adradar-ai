@@ -55,13 +55,14 @@ const mocks: Record<string, string> = {
   "lib/sources/tiktok": `export const searchTikTok = async () => { throw new Error("Offline fixture"); };`,
   "lib/sources/reels": `export const searchReels = async () => { throw new Error("Offline fixture"); };`,
   "lib/sources/facebook": `export const searchFacebookVideos = async () => { globalThis.searchTestState.calls.push("facebook"); throw new Error("Offline fixture"); };`,
-  "lib/sources/tiktokAds": `export const searchTikTokAds = async () => { throw new Error("Offline fixture"); };`,
+  "lib/sources/tiktokAds": `export const searchTikTokAds = async () => { throw new Error("Offline fixture"); }; export const TIKTOK_INDUSTRY_NAMES = [];`,
   "lib/ai/gemini": `
     export const expandKeywords = async () => {
       if (globalThis.searchTestState.capAfterExpansion) globalThis.searchTestState.capped = true;
       return globalThis.searchTestState.extra ? [globalThis.searchTestState.extra] : [];
     };
     export const scoreRelevance = () => globalThis.searchTestState.score();
+    export const pickIndustry = async () => null;
   `,
   "lib/site": `export const COUNTRIES = [{ code: "US" }];`,
   "lib/scaling": `export const viewsPerDay = () => 0;`,

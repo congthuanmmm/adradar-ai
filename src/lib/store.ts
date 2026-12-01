@@ -30,7 +30,12 @@ export async function readCache(platform: Platform, query: string, country: stri
   if (error) return null;
   const byId = new Map((rows ?? []).map((r) => [r.id, r]));
   const scores = (data.meta?.scores ?? {}) as Record<string, number>;
-  const items = ids.map((id) => byId.get(id)).filter(Boolean).map((r) => ({ ...(r as Item), relevance: scores[r!.id] }));
+  const industryIds = Array.isArray(data.meta?.industryIds) ? new Set(data.meta.industryIds as string[]) : null;
+  const items = ids.map((id) => byId.get(id)).filter(Boolean).map((r) => {
+    const item: Item = { ...(r as Item), relevance: scores[r!.id] };
+    if (industryIds) item.data = { ...(item.data as VideoData), industry: industryIds.has(item.id) ? (data.meta.industry as string) : undefined };
+    return item;
+  });
   if (!items.length) return null;
   return { items, meta: data.meta, savedAt: data.created_at as string };
 }

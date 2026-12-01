@@ -180,10 +180,14 @@ export default function SearchPage() {
     [items, hideLow],
   );
   const ttAds = useMemo(
-    () => items.tiktok_ads.filter((i) => !hideLow || i.relevance == null || i.relevance >= 40).sort((a, b) => ((b.data as VideoData).likes ?? 0) - ((a.data as VideoData).likes ?? 0)),
+    () =>
+      items.tiktok_ads
+        .filter((i) => !hideLow || i.relevance == null || i.relevance >= 40 || (i.data as VideoData).industry)
+        .sort((a, b) => Number(!!(a.data as VideoData).industry) - Number(!!(b.data as VideoData).industry) || ((b.data as VideoData).likes ?? 0) - ((a.data as VideoData).likes ?? 0)),
     [items.tiktok_ads, hideLow],
   );
-  const ttOffTopic = items.tiktok_ads.length > 0 && items.tiktok_ads.every((i) => i.relevance != null && i.relevance < 40);
+  const ttOffTopic = items.tiktok_ads.length > 0 && items.tiktok_ads.every((i) => i.relevance != null && i.relevance < 40 && !(i.data as VideoData).industry);
+  const ttIndustry = items.tiktok_ads.map((i) => (i.data as VideoData).industry).find(Boolean);
   const list = tab === "ads" ? ads : tab === "tiktok_ads" ? ttAds : viral;
   const olderReels = items.reels.some((i) => Date.now() - new Date((i.data as VideoData).publishedAt).getTime() > VIRAL_WINDOW_DAYS * 86_400_000);
   const found = { ads: items.meta.length, tiktok_ads: items.tiktok_ads.length, viral: items.tiktok.length + items.youtube.length + items.reels.length + items.facebook.length };
@@ -329,7 +333,14 @@ export default function SearchPage() {
             TikTok Creative Center lists only its top-performing ads, and none of them closely match this product. Try a broader keyword, or untick “Hide low relevance” to see the nearest matches.
           </p>
         )}
-        {tab === "tiktok_ads" && list.length > 0 && <p className="mt-2 text-xs text-zinc-500">Top ads from TikTok Creative Center matching your keyword, last 30 to 180 days. CTR and budget are TikTok&apos;s own relative labels.</p>}
+        {tab === "tiktok_ads" && list.length > 0 && (
+          <p className="mt-2 text-xs text-zinc-500">
+            {ttIndustry
+              ? `Keyword matches first, then the top ${ttIndustry} ads on TikTok Creative Center from the last 180 days.`
+              : "Top ads from TikTok Creative Center matching your keyword, last 30 days."}{" "}
+            CTR and budget are TikTok&apos;s own relative labels.
+          </p>
+        )}
         {tab === "viral" && olderReels && <p className="mt-2 text-xs text-zinc-500">Instagram search returned few Reels from the last {VIRAL_WINDOW_DAYS} days, so Reels here go back up to {REELS_FALLBACK_DAYS} days. Check the date on each card.</p>}
         {tab === "ads" && list.length > 0 && <p className="mt-2 text-xs text-zinc-500">Days running and variant count are signals of a scaling ad, not proof of profitability. Spend and ROAS are not public.</p>}
         <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">

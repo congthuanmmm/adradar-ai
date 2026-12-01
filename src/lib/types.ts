@@ -46,6 +46,8 @@ export type VideoData = {
   ctrLabel?: string;
   budget?: string;
   objective?: string;
+  /** TikTok Creative Center industry for top ads shown by category rather than keyword. */
+  industry?: string;
 };
 
 export type FunnelBadge = "Direct Product Page" | "Pre-sell Advertorial" | "Quiz Funnel" | "Bundle Offer" | "Other";

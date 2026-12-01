@@ -7,8 +7,8 @@ import { searchYouTubeShorts } from "@/lib/sources/youtube";
 import { searchTikTok } from "@/lib/sources/tiktok";
 import { searchReels } from "@/lib/sources/reels";
 import { searchFacebookVideos } from "@/lib/sources/facebook";
-import { searchTikTokAds } from "@/lib/sources/tiktokAds";
-import { expandKeywords, scoreRelevance } from "@/lib/ai/gemini";
+import { searchTikTokAds, TIKTOK_INDUSTRY_NAMES, type TikTokIndustry } from "@/lib/sources/tiktokAds";
+import { expandKeywords, pickIndustry, scoreRelevance } from "@/lib/ai/gemini";
 import { COUNTRIES } from "@/lib/site";
 import { isPaidPlan } from "@/lib/plan";
 import { sourceError } from "@/lib/sourceError";
@@ -174,9 +174,11 @@ export async function POST(req: Request) {
             list = r.videos; cost = r.costUsd; provider = "apify-facebook";
             await addSpend(provider, cost);
           } else if (p === "tiktok_ads") {
-            const r = await searchTikTokAds(query, country, 20, keywords.find((k) => k.split(" ").length <= 2));
+            const industry = await pickIndustry(query, TIKTOK_INDUSTRY_NAMES).catch(() => null);
+            const r = await searchTikTokAds(query, country, 20, industry as TikTokIndustry | null);
             list = r.ads; cost = r.costUsd; provider = "apify-tiktok-ads";
             meta.keywordMatch = r.matched;
+            if (industry) meta.industry = industry;
             await addSpend(provider, cost);
           } else {
             const guard = await fallbackGuard();
@@ -199,6 +201,8 @@ export async function POST(req: Request) {
           total += cost;
           if (p !== "meta" && p !== "tiktok_ads") list = [...(list as VideoData[])].sort((a, b) => viewsPerDay(b) - viewsPerDay(a));
           const items = await upsertItems(p, list.slice(0, 40));
+          // Items are shared across searches, so the per-search industry label lives in the cache meta.
+          if (p === "tiktok_ads") meta.industryIds = items.filter((i) => (i.data as VideoData).industry).map((i) => i.id);
           if (timedOut()) {
             await writeCache(p, query, country, items, cost, { ...meta, provider, keywords });
             return;
