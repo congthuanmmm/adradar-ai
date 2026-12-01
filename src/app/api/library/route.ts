@@ -10,6 +10,8 @@ export const runtime = "nodejs";
 type Results = Partial<Record<Platform, { ids: string[]; scores?: Record<string, number> }>>;
 const PLATFORMS: Platform[] = ["meta", "tiktok_ads", "tiktok", "youtube", "reels", "facebook"];
 const PAGE = 50;
+/** One spelling for stored and queried tags: lowercase letters, digits, spaces and dashes. */
+const normTag = (t: unknown) => String(t ?? "").toLowerCase().replace(/[^\p{L}\p{N} -]+/gu, "").replace(/\s+/g, " ").slice(0, 30).trim();
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 async function access(user: { id: string; email?: string }) {
@@ -57,7 +59,7 @@ export async function GET(req: Request) {
   const q = params.get("q")?.trim().slice(0, 80);
   let list = supabaseAdmin.from("searches").select("id, query, country, created_at, note, tags, results, sources").eq("user_id", user.id);
   if (q) list = list.ilike("query", `%${q.replace(/[%_\\]/g, "\\$&")}%`);
-  const tag = params.get("tag")?.trim().toLowerCase().slice(0, 30);
+  const tag = normTag(params.get("tag"));
   if (tag) list = list.contains("tags", [tag]);
   const before = params.get("before");
   if (before && !Number.isNaN(Date.parse(before))) list = list.lt("created_at", before);
@@ -104,7 +106,7 @@ export async function PATCH(req: Request) {
   if (typeof body?.id !== "string" || !UUID.test(body.id)) return json({ error: "Not found" }, 404);
   const patch: { note?: string | null; tags?: string[] } = {};
   if ("note" in body) patch.note = String(body.note ?? "").slice(0, 2000) || null;
-  if (Array.isArray(body?.tags)) patch.tags = [...new Set(body.tags.map((t: unknown) => String(t).trim().toLowerCase().slice(0, 30)).filter(Boolean))].slice(0, 10) as string[];
+  if (Array.isArray(body?.tags)) patch.tags = [...new Set(body.tags.map(normTag).filter(Boolean))].slice(0, 10) as string[];
   const { data } = await supabaseAdmin.from("searches").update(patch).eq("id", body.id).eq("user_id", user.id).select("id, note, tags").maybeSingle();
   return data ? json(data) : json({ error: "Not found" }, 404);
 }
