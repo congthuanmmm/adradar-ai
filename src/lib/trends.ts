@@ -8,6 +8,7 @@ import { searchFacebookVideos } from "@/lib/sources/facebook";
 import { searchYouTubeShorts } from "@/lib/sources/youtube";
 import { searchMetaAds } from "@/lib/sources/meta";
 import { FREE_TREND_PREVIEW, TREND_CATEGORIES, type TrendAds, type TrendVideo } from "@/lib/trendCategories";
+import { VIRAL_WINDOW_DAYS } from "@/lib/site";
 import type { VideoData } from "@/lib/types";
 import { PutObjectCommand } from "@aws-sdk/client-s3";
 import { BUCKET, bucketBytes, exists, HARD_CAP_BYTES, r2, r2Enabled } from "@/lib/r2";
@@ -21,7 +22,7 @@ async function platformVideos(q: string) {
   const runs: [string, () => Promise<VideoData[]>][] = [
     ["tiktok", async () => { const r = await searchTikTok(q, "US", 1); await addSpend(r.provider, r.costUsd, r.credits); return r.videos; }],
     ["reels", async () => { const r = await searchReels(q, false); await addSpend("apify-reels", r.costUsd); return r.videos; }],
-    ["facebook", async () => { const r = await searchFacebookVideos(q, 20); await addSpend("apify-facebook", r.costUsd); return r.videos; }],
+    ["facebook", async () => { const r = await searchFacebookVideos(q, 20, VIRAL_WINDOW_DAYS); await addSpend("apify-facebook", r.costUsd); return r.videos; }],
     ["youtube", async () => { const r = await searchYouTubeShorts(q, "US"); await addSpend("youtube", 0, r.units); return r.videos; }],
   ];
   const res = await Promise.allSettled(runs.map(([, f]) => f()));

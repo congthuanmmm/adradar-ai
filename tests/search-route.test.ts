@@ -16,12 +16,13 @@ const state = {
   writes: [] as string[],
   noCredits: false,
   savedFacebook: false,
+  plan: "trial",
 };
 Object.assign(globalThis, { searchTestState: state });
 
 const mocks: Record<string, string> = {
-  "lib/auth": `export const getUser = async () => ({ id: "user" }); export const json = (body, status) => Response.json(body, { status });`,
-  "lib/supabase/admin": `export const supabaseAdmin = { rpc: async (name) => { const s = globalThis.searchTestState; s.calls.push(name); return { data: name === "consume_credit" && s.noCredits ? null : 2 }; }, from: () => ({ insert: (row) => { globalThis.searchTestState.inserted = row; return { select: () => ({ single: async () => ({ data: { id: "search-1" } }) }) }; } }) };`,
+  "lib/auth": `export const getUser = async () => ({ id: "user", email: "u@example.test" }); export const isAdmin = () => false; export const json = (body, status) => Response.json(body, { status });`,
+  "lib/supabase/admin": `export const supabaseAdmin = { rpc: async (name) => { const s = globalThis.searchTestState; s.calls.push(name); return { data: name === "consume_credit" && s.noCredits ? null : 2 }; }, from: () => ({ select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: { plan: globalThis.searchTestState.plan } }) }) }), insert: (row) => { globalThis.searchTestState.inserted = row; return { select: () => ({ single: async () => ({ data: { id: "search-1" } }) }) }; } }) };`,
   "lib/spend": `
     export const overDailyCap = async () => globalThis.searchTestState.capped;
     export const addSpend = async () => {};
@@ -156,7 +157,7 @@ test("an optional YouTube query failure does not discard a successful primary qu
 });
 
 function reset() {
-  Object.assign(state, { capped: false, saved: false, emptyFreshCache: false, capAfterExpansion: false, extra: "", youtubePrimary: false, youtubeRelated: false, noCredits: false, savedFacebook: false });
+  Object.assign(state, { capped: false, saved: false, emptyFreshCache: false, capAfterExpansion: false, extra: "", youtubePrimary: false, youtubeRelated: false, noCredits: false, savedFacebook: false, plan: "trial" });
   state.score = async () => new Map<string, number>();
 }
 
@@ -181,12 +182,20 @@ test("out of credits with nothing saved returns NO_CREDITS", async () => {
   assert.equal((await r.json()).code, "NO_CREDITS");
 });
 
-test("organic Facebook search is paused but saved Facebook results still show", async () => {
+test("free plans skip live Facebook search but saved Facebook results still show", async () => {
   reset();
   state.savedFacebook = true;
   const stream = await (await search()).text();
   assert.ok(!state.calls.includes("facebook"));
-  assert.match(stream, /"platform":"facebook","items":\[\{"id":"saved-fb"\}\]/);
+  assert.match(stream, /"platform":"facebook","items":\[\{"id":"saved-fb"\}\],"cached":true,"paidOnly":true/);
+});
+
+test("paid plans search Facebook live", async () => {
+  reset();
+  state.plan = "starter";
+  const stream = await (await search()).text();
+  assert.ok(state.calls.includes("facebook"));
+  assert.doesNotMatch(stream, /paidOnly/);
 });
 
 test("out of credits, saved Facebook results alone are still served", async () => {
