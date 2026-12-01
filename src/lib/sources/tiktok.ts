@@ -1,4 +1,5 @@
 import "server-only";
+import { createHash } from "node:crypto";
 import { runActor } from "@/lib/apify";
 import { getState, setState } from "@/lib/spend";
 import { VIRAL_WINDOW_DAYS } from "@/lib/site";
@@ -19,6 +20,45 @@ type SCItem = {
 };
 
 const SC_PRICE_PER_CREDIT = 0.002;
+
+type SCState = { remaining: number; keys?: Record<string, number> };
+
+/** SCRAPECREATORS_API_KEY plus comma-separated SCRAPECREATORS_API_KEYS, deduplicated, in that order. */
+export function scKeys(env: Record<string, string | undefined> = process.env) {
+  return [...new Set([env.SCRAPECREATORS_API_KEY, ...(env.SCRAPECREATORS_API_KEYS ?? "").split(",")].map((k) => k?.trim()).filter((k): k is string => !!k))];
+}
+
+const keyId = (key: string) => createHash("sha256").update(key).digest("hex").slice(0, 12);
+
+/** Calls ScrapeCreators with the first key above the credit floor, moving to the next key when one runs dry. */
+async function scFetch(path: string, params: URLSearchParams, pausedMessage: string) {
+  const keys = scKeys();
+  if (!keys.length) throw new Error("SCRAPECREATORS_API_KEY missing");
+  const minCredits = Number(process.env.SC_MIN_CREDITS ?? "10");
+  const state: SCState = (await getState<SCState>("scrapecreators")) ?? { remaining: 0 };
+  const left = { ...state.keys };
+  const save = () => setState("scrapecreators", { remaining: keys.reduce((n, k) => n + (left[keyId(k)] ?? 0), 0), keys: left });
+  let lastStatus = 0;
+  for (const key of keys) {
+    const id = keyId(key);
+    if (left[id] !== undefined && left[id] <= minCredits) continue;
+    const r = await fetch(`https://api.scrapecreators.com${path}?${params}`, { headers: { "x-api-key": key } });
+    if (r.status === 401 || r.status === 402 || r.status === 403) {
+      left[id] = 0;
+      await save();
+      lastStatus = r.status;
+      continue;
+    }
+    if (!r.ok) throw new Error(`ScrapeCreators ${r.status}`);
+    const j = await r.json();
+    if (typeof j.credits_remaining === "number") {
+      left[id] = j.credits_remaining;
+      await save();
+    }
+    return j;
+  }
+  throw new Error(lastStatus ? `ScrapeCreators ${lastStatus}` : pausedMessage);
+}
 
 // TikTok serves HEIC covers first; Chrome/Firefox cannot render HEIC.
 const browserImage = (...lists: (string[] | undefined)[]) => {
@@ -49,11 +89,6 @@ function fromSC(a: SCItem): VideoData {
 }
 
 async function scSearch(query: string, country: string, pages: number) {
-  const key = process.env.SCRAPECREATORS_API_KEY;
-  if (!key) throw new Error("SCRAPECREATORS_API_KEY missing");
-  const minCredits = Number(process.env.SC_MIN_CREDITS ?? "10");
-  const state = await getState<{ remaining: number }>("scrapecreators");
-  if (state && state.remaining <= minCredits) throw new Error(`ScrapeCreators credits at floor (${state.remaining})`);
   const out: SCItem[] = [];
   let cursor = 0;
   let credits = 0;
@@ -61,11 +96,8 @@ async function scSearch(query: string, country: string, pages: number) {
     const p = new URLSearchParams({ query, date_posted: "this-month", sort_by: "relevance" });
     if (country !== "ALL") p.set("region", country);
     if (cursor) p.set("cursor", String(cursor));
-    const r = await fetch(`https://api.scrapecreators.com/v1/tiktok/search/keyword?${p}`, { headers: { "x-api-key": key } });
-    if (!r.ok) throw new Error(`ScrapeCreators ${r.status}`);
-    const j = await r.json();
+    const j = await scFetch("/v1/tiktok/search/keyword", p, "ScrapeCreators credits at floor");
     credits += j.credits_charged ?? 1;
-    if (typeof j.credits_remaining === "number") await setState("scrapecreators", { remaining: j.credits_remaining });
     for (const it of j.search_item_list ?? []) out.push(it.aweme_info ?? it);
     if (!j.has_more || !j.cursor) break;
     cursor = j.cursor;
@@ -129,15 +161,7 @@ export async function searchTikTok(query: string, country: string, pages = 2, al
 
 /** Looks up a single TikTok video by URL via ScrapeCreators (1 credit). */
 export async function tiktokVideoByUrl(url: string) {
-  const key = process.env.SCRAPECREATORS_API_KEY;
-  if (!key) throw new Error("SCRAPECREATORS_API_KEY missing");
-  const minCredits = Number(process.env.SC_MIN_CREDITS ?? "10");
-  const state = await getState<{ remaining: number }>("scrapecreators");
-  if (state && state.remaining <= minCredits) throw new Error("TikTok lookups are paused right now");
-  const r = await fetch(`https://api.scrapecreators.com/v2/tiktok/video?${new URLSearchParams({ url })}`, { headers: { "x-api-key": key } });
-  if (!r.ok) throw new Error(`ScrapeCreators ${r.status}`);
-  const j = await r.json();
-  if (typeof j.credits_remaining === "number") await setState("scrapecreators", { remaining: j.credits_remaining });
+  const j = await scFetch("/v2/tiktok/video", new URLSearchParams({ url }), "TikTok lookups are paused right now");
   if (!j.aweme_detail?.aweme_id) throw new Error("Video not found");
   return { video: fromSC(j.aweme_detail), costUsd: (j.credits_charged ?? 1) * SC_PRICE_PER_CREDIT, credits: j.credits_charged ?? 1 };
 }
