@@ -23,9 +23,9 @@ const LABEL_STYLE: Record<WinningProduct["label"], string> = {
 };
 
 /** Shopify products the Meta ads of a finished search link to, fetched once per query when the tab opens. */
-export default function ProductsTab({ token, query, country, paid, ready }: { token?: string; query?: string; country?: string; paid: boolean; ready: boolean }) {
+export default function ProductsTab({ token, query, country, runId, paid, ready }: { token?: string; query?: string; country?: string; runId?: number; paid: boolean; ready: boolean }) {
   const [state, setState] = useState<State | null>(null);
-  const key = query && country ? `${query}|${country}` : "";
+  const key = query && country ? `${query}|${country}|${runId ?? ""}` : "";
 
   useEffect(() => {
     if (!token || !paid || !ready || !key || state?.key === key) return;

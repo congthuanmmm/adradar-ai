@@ -351,7 +351,7 @@ export default function SearchPage() {
           ))}
           {loadingTab && Array.from({ length: 5 }).map((_, k) => <div key={k} className="aspect-[9/14] animate-pulse rounded-lg bg-zinc-100" />)}
         </div>
-        {tab === "products" && <ProductsTab token={session?.access_token} query={lastReq?.q} country={lastReq?.c} paid={isPaidPlan(me?.plan) || !!me?.admin} ready={!!run?.ended && !running} />}
+        {tab === "products" && <ProductsTab token={session?.access_token} query={lastReq?.q} country={lastReq?.c} runId={run?.started} paid={isPaidPlan(me?.plan) || !!me?.admin} ready={!!run?.ended && !running} />}
         {tab !== "products" && !loadingTab && !running && list.length === 0 && status.meta !== "idle" && !(tab === "tiktok_ads" && ttOffTopic) && (
           <p className="mt-8 text-center text-sm text-zinc-500">
             {tab === "tiktok_ads" && found.tiktok_ads === 0 ? "TikTok Creative Center lists only its top-performing ads, and none match this keyword. Try a broader term, e.g. the product category." : "No results for this tab."}
