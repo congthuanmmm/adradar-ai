@@ -25,6 +25,14 @@ const LABEL_STYLE: Record<WinningProduct["label"], string> = {
 /** Shopify products the Meta ads of a finished search link to, fetched once per query when the tab opens. */
 export default function ProductsTab({ token, query, country, runId, paid, ready }: { token?: string; query?: string; country?: string; runId?: number; paid: boolean; ready: boolean }) {
   const [state, setState] = useState<State | null>(null);
+  const [tracked, setTracked] = useState<Record<string, string>>({});
+  async function track(p: WinningProduct) {
+    if (!token) return;
+    setTracked((t) => ({ ...t, [p.url]: "…" }));
+    const r = await authFetch(token, "/api/tracks", { method: "POST", body: JSON.stringify({ url: p.url, title: p.title, image: p.image }) });
+    const j = await r.json().catch(() => ({}));
+    setTracked((t) => ({ ...t, [p.url]: r.ok || /Already/.test(j.error ?? "") ? "Tracking" : (j.error ?? "Could not track") }));
+  }
   const key = query && country ? `${query}|${country}|${runId ?? ""}` : "";
 
   useEffect(() => {
@@ -99,6 +107,14 @@ export default function ProductsTab({ token, query, country, runId, paid, ready 
                 <a href={p.url} target="_blank" rel="noreferrer" className="flex-1 rounded-md btn-grad px-2 py-1.5 text-center text-xs font-medium">Store page ↗</a>
                 <a href={p.libraryUrl} target="_blank" rel="noreferrer" className="rounded-md border border-zinc-300 px-2 py-1.5 text-xs">Ad ↗</a>
               </div>
+              {tracked[p.url] === "Tracking" ? (
+                <Link href="/app/tracker" className="rounded-md border border-cyan/40 bg-cyan/5 px-2 py-1.5 text-center text-xs">Tracking daily · open tracker</Link>
+              ) : (
+                <button type="button" onClick={() => track(p)} disabled={tracked[p.url] === "…"} className="rounded-md border border-zinc-300 px-2 py-1.5 text-xs disabled:opacity-50" title="Daily price and stock alerts">
+                  {tracked[p.url] === "…" ? "Adding…" : "Track price & stock"}
+                </button>
+              )}
+              {tracked[p.url] && !["…", "Tracking"].includes(tracked[p.url]) && <p role="alert" className="text-xs text-red-400">{tracked[p.url]}</p>}
             </div>
           </div>
         ))}

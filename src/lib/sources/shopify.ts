@@ -7,7 +7,7 @@ type RawProduct = {
   title?: string;
   fullyOutOfStock?: boolean;
   medias?: { type?: string; url?: string }[];
-  variants?: { price?: { current?: number; previous?: number; stockStatus?: string } }[];
+  variants?: { id?: string | number; title?: string; price?: { current?: number; previous?: number; stockStatus?: string } }[];
 };
 
 /** Public store data for Shopify product pages (Apify, residential proxy). Pages that are not Shopify come back empty. */
@@ -35,6 +35,12 @@ export async function fetchShopifyProducts(urls: string[]) {
       currency: r.source?.currency,
       inStock: !r.fullyOutOfStock,
       publishedAt: published ? new Date(published).toISOString() : undefined,
+      variants: (r.variants ?? []).slice(0, 100).map((v, i) => ({
+        id: String(v.id ?? i),
+        title: (v.title ?? "").slice(0, 80),
+        price: v.price?.current ?? 0,
+        inStock: !/out|sold/i.test(v.price?.stockStatus ?? ""),
+      })),
     });
   }
   return { products, costUsd };

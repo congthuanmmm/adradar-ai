@@ -4,7 +4,7 @@ import type { AdData } from "@/lib/types";
 export type ProductLink = { url: string; domain: string; handle: string; ads: number; variants: number; maxDays: number; active: boolean; libraryUrl: string };
 
 /** What the store page itself shows for a product (prices in cents). */
-export type StoreProduct = { url: string; title: string; image?: string; price: number; compareAt?: number; currency?: string; inStock: boolean; publishedAt?: string };
+export type StoreProduct = { url: string; title: string; image?: string; price: number; compareAt?: number; currency?: string; inStock: boolean; publishedAt?: string; variants?: { id: string; title: string; price: number; inStock: boolean }[] };
 
 /** One product, possibly sold by several stores, ranked by the ads pointing at it. */
 export type WinningProduct = {
