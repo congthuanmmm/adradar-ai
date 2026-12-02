@@ -64,3 +64,12 @@ test("the price range only uses stores listing in the lead store's currency", ()
   ], NOW);
   assert.deepEqual([p.minPrice, p.maxPrice, p.currency, p.stores.length], [3999, 3999, "USD", 2]);
 });
+
+test("an unpriced lead store falls back to a priced store's currency", () => {
+  const links = productLinks([ad("https://us.com/products/vac", { variantCount: 3 }), ad("https://uk.com/products/vac")]);
+  const [p] = rankProducts(links, [
+    { url: "https://us.com/products/vac", title: "Vac", price: 0, currency: "USD", inStock: true },
+    { url: "https://uk.com/products/vac", title: "Vac", price: 2500, currency: "GBP", inStock: true },
+  ], NOW);
+  assert.deepEqual([p.minPrice, p.maxPrice, p.currency], [2500, 2500, "GBP"]);
+});
