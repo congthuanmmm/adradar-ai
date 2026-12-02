@@ -2,12 +2,13 @@ import "server-only";
 import { createHash } from "crypto";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import type { AdData, Item, Platform, VideoData } from "@/lib/types";
+import type { WinningProduct } from "@/lib/products";
 import { DEMO_QUERIES, isDemoQuery } from "@/lib/demoQueries";
 
 // TikTok CDN image/video links expire after ~24h, so its results must be refetched sooner.
 const TTL_HOURS: Record<Platform, number> = { meta: 48, youtube: 48, tiktok: 20, reels: 20, facebook: 20, tiktok_ads: 20 };
 
-export const cacheKey = (platform: Platform, query: string, country: string) =>
+export const cacheKey = (platform: Platform | "shopify", query: string, country: string) =>
   createHash("sha256").update(`${platform}|${query.trim().toLowerCase()}|${country}`).digest("hex").slice(0, 32);
 
 export async function upsertItems(platform: Platform, list: (AdData | VideoData)[]): Promise<Item[]> {
@@ -74,4 +75,23 @@ export async function demoQueries(country: string, limit = 6) {
   const seen = new Map<string, Set<string>>();
   for (const r of data ?? []) (seen.get(r.query) ?? seen.set(r.query, new Set()).get(r.query)!).add(r.platform);
   return DEMO_QUERIES.filter((q) => (seen.get(q)?.size ?? 0) >= 4).slice(0, limit);
+}
+
+const PRODUCTS_TTL_HOURS = 48;
+
+/** Ranked Shopify products saved for a query; `stale` also returns expired ones. */
+export async function readProducts(query: string, country: string, stale = false) {
+  const { data } = await supabaseAdmin.from("search_cache").select("meta, expires_at, created_at").eq("key", cacheKey("shopify", query, country)).maybeSingle();
+  if (!data || (!stale && Date.parse(data.expires_at) < Date.now())) return null;
+  return { products: (data.meta?.products ?? []) as WinningProduct[], links: Number(data.meta?.links ?? 0), savedAt: data.created_at as string };
+}
+
+export async function writeProducts(query: string, country: string, products: WinningProduct[], links: number, costUsd: number) {
+  await supabaseAdmin.from("search_cache").upsert({
+    key: cacheKey("shopify", query, country),
+    platform: "shopify", query: query.trim().toLowerCase(), country,
+    item_ids: [], meta: { products, links }, cost_usd: costUsd,
+    created_at: new Date().toISOString(),
+    expires_at: new Date(Date.now() + PRODUCTS_TTL_HOURS * 3600_000).toISOString(),
+  });
 }
