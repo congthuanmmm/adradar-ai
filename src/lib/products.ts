@@ -72,6 +72,26 @@ export function productLinks(ads: AdData[], relevance: (ad: AdData) => number | 
 
 const cleanTitle = (t: string) => t.toLowerCase().replace(/\d+\s*%|\b(limited[- ]time|time[- ]limited|special|sale|now|off)\b/g, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 const LOG21 = Math.log2(21);
+/** Drop the emoji dropship stores stuff into titles. */
+export const plainTitle = (t: string) => t.replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu, "").replace(/\s{2,}/g, " ").trim() || t;
+const words = (t: string) => new Set(cleanTitle(t).split(" ").filter((w) => w.length > 1));
+/** Supplier photo file name, which dropship stores re-upload unchanged under their own CDN path. */
+const imageKey = (url?: string) => {
+  const name = url?.split("?")[0].split("/").pop()?.replace(/\.\w+$/, "").replace(/_\d+x\d*$/, "") ?? "";
+  return name.length >= 16 ? name.toLowerCase() : "";
+};
+
+/** Same product on two stores: same handle, same cleaned title, same supplier photo, or one title's words nearly all inside the other's. */
+export function sameProduct(a: { link: { handle: string }; product: StoreProduct }, b: { link: { handle: string }; product: StoreProduct }) {
+  if (a.link.handle === b.link.handle) return true;
+  const ta = cleanTitle(a.product.title), tb = cleanTitle(b.product.title);
+  if (ta && ta === tb) return true;
+  const ia = imageKey(a.product.image);
+  if (ia && ia === imageKey(b.product.image)) return true;
+  const [small, big] = [words(a.product.title), words(b.product.title)].sort((x, y) => x.size - y.size);
+  if (small.size < 4) return false;
+  return [...small].filter((w) => big.has(w)).length / small.size >= 0.85;
+}
 
 /** 0-100 from public signals only: longest-running ad, ad volume, how many stores copy the product, live ads, and a recent launch. */
 export function winScore(p: { maxDays: number; variants: number; stores: number; active: boolean; publishedAt?: string }, now = Date.now()) {
@@ -92,14 +112,18 @@ export function rankProducts(links: ProductLink[], found: StoreProduct[], now = 
     const p = productUrl(f.url);
     if (p) byUrl.set(p.url, f);
   }
-  const groups: { handle: string; title: string; members: { link: ProductLink; product: StoreProduct }[] }[] = [];
+  type Member = { link: ProductLink; product: StoreProduct };
+  let groups: { handle: string; members: Member[] }[] = [];
   for (const link of links) {
     const product = byUrl.get(link.url);
     if (!product) continue;
-    const title = cleanTitle(product.title);
-    const g = groups.find((x) => x.handle === link.handle || (title && x.title === title));
-    if (g) g.members.push({ link, product });
-    else groups.push({ handle: link.handle, title, members: [{ link, product }] });
+    const m = { link, product };
+    const hits = groups.filter((g) => g.members.some((x) => sameProduct(x, m)));
+    if (!hits.length) groups.push({ handle: link.handle, members: [m] });
+    else {
+      hits[0].members.push(m, ...hits.slice(1).flatMap((g) => g.members));
+      groups = groups.filter((g) => !hits.slice(1).includes(g));
+    }
   }
   return groups
     .map(({ handle, members }) => {
@@ -120,7 +144,7 @@ export function rankProducts(links: ProductLink[], found: StoreProduct[], now = 
       const score = winScore(stats, now);
       return {
         key: handle,
-        title: lead.product.title,
+        title: plainTitle(lead.product.title),
         image: lead.product.image ?? members.find((m) => m.product.image)?.product.image,
         url: lead.link.url,
         currency,

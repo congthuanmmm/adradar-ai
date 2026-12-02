@@ -73,3 +73,13 @@ test("an unpriced lead store falls back to a priced store's currency", () => {
   ], NOW);
   assert.deepEqual([p.minPrice, p.maxPrice, p.currency], [2500, 2500, "GBP"]);
 });
+
+test("the same dropship product on several stores is one card", async () => {
+  const { sameProduct } = await import("../src/lib/products.ts");
+  const m = (handle: string, title: string, image?: string) => ({ link: { handle }, product: { url: "", title, image, price: 1, inStock: true } });
+  const img = (shop: string) => `https://cdn.shopify.com/s/files/1/${shop}/files/1457587270921337-c3ae50fe-6874.jpg?v=1`;
+  assert.ok(sameProduct(m("a", "🚗 LIMITED-TIME 50% OFF! Cordless Car Vacuum", img("1")), m("b", "Mini duster", img("2"))));
+  assert.ok(sameProduct(m("a", "🚗💨 50% OFF NOW! High-Power Cordless Vacuum Cleaner Kit for Car – 10000Pa"), m("b", "High-Power Cordless Vacuum Cleaner Kit for Car")));
+  assert.ok(!sameProduct(m("a", "Cordless car vacuum 10000Pa suction lightweight"), m("b", "Car seat organizer with tablet holder")));
+  assert.ok(!sameProduct(m("a", "Car vacuum", "https://cdn/x/files/a.jpg"), m("b", "Cat brush", "https://cdn/y/files/a.jpg")));
+});

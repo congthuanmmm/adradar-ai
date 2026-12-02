@@ -33,6 +33,13 @@ export default function ProductsTab({ token, query, country, runId, paid, ready 
     const j = await r.json().catch(() => ({}));
     setTracked((t) => ({ ...t, [p.url]: r.ok || /Already/.test(j.error ?? "") ? "Tracking" : (j.error ?? "Could not track") }));
   }
+  useEffect(() => {
+    if (!token || !paid) return;
+    authFetch(token, "/api/tracks")
+      .then((r) => (r.ok ? r.json() : {}))
+      .then((j: { tracks?: { url: string }[] }) => setTracked((t) => ({ ...Object.fromEntries((j.tracks ?? []).map((x) => [x.url, "Tracking"])), ...t })))
+      .catch(() => {});
+  }, [token, paid]);
   const key = query && country ? `${query}|${country}|${runId ?? ""}` : "";
 
   useEffect(() => {

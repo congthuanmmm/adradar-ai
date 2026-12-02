@@ -68,7 +68,7 @@ export default function Tracker() {
       <main className="mx-auto max-w-5xl px-4 py-6 md:px-8 md:py-10">
         <h1 className="font-display text-[clamp(1.6rem,3vw,2.2rem)] font-bold tracking-tight">Product tracker</h1>
         <p className="mt-1 text-sm text-zinc-500">
-          We re-open each tracked Shopify product page every day and alert you here when it sells out, comes back in stock, changes price, or variants sell out. Stores don&apos;t publish sales numbers, so treat stock and price moves as signals, not sales data. No credits used.
+          We re-open each tracked Shopify product page every day and alert you here and by email when it sells out, comes back in stock, changes price, or variants sell out. Stores don&apos;t publish sales numbers, so treat stock and price moves as signals, not sales data. No credits used.
         </p>
         {max === 0 ? (
           <p className="mt-4 rounded-2xl border border-cyan/30 bg-cyan/5 p-4 text-sm text-zinc-600">
@@ -102,7 +102,7 @@ export default function Tracker() {
                       <a href={t.url} target="_blank" rel="noreferrer" className="line-clamp-2 font-medium hover:underline">{t.title}</a>
                       <button onClick={() => remove(t.id)} className="ml-auto shrink-0 text-xs text-zinc-400">Remove</button>
                     </div>
-                    <p className="text-xs text-zinc-500">{t.domain} · {t.last_checked_at ? `checked ${ago(t.last_checked_at)}` : "first check running…"}</p>
+                    <p className="text-xs text-zinc-500">{t.domain} · {max === 0 ? "paused, daily checks need a paid plan" : t.last_checked_at ? `checked ${ago(t.last_checked_at)}` : "first check running…"}</p>
                     {s && (
                       <div className="mt-2 flex flex-wrap gap-1 text-xs">
                         <span className="rounded bg-zinc-100 px-2 py-0.5 font-medium text-ink">{s.price ? money(s.price, s.currency) : "Price not listed"}</span>

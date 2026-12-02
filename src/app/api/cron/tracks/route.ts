@@ -3,7 +3,8 @@ import { cronAuthorized } from "@/lib/cron";
 import { trackLimit } from "@/lib/plan";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { overDailyCap } from "@/lib/spend";
-import { checkTracks, type TrackRow } from "@/lib/tracker";
+import { sendAlertEmail } from "@/lib/alert-email";
+import { checkTracks, type Notice, type TrackRow } from "@/lib/tracker";
 import { dueTracks } from "@/lib/tracking";
 
 export const runtime = "nodejs";
@@ -27,6 +28,7 @@ export async function GET(req: Request) {
   const limits = new Map((profiles ?? []).map((p) => [p.id, trackLimit(p.plan, isAdmin(p.email))]));
   const ids = dueTracks(meta, (uid) => limits.get(uid) ?? 0, new Date(Date.now() - 20 * 3600_000).toISOString(), 400);
   let checked = 0, missing = 0, failed = 0;
+  const notices: Notice[] = [];
   for (let i = 0; i < ids.length; i += BATCH) {
     if (Date.now() - started > 200_000 || (await overDailyCap())) break;
     const { data } = await supabaseAdmin.from("product_tracks").select("id, user_id, url, title, last_snapshot, history").in("id", ids.slice(i, i + BATCH));
@@ -34,9 +36,15 @@ export async function GET(req: Request) {
       const r = await checkTracks((data ?? []) as TrackRow[]);
       checked += r.checked;
       missing += r.missing;
+      notices.push(...r.notices);
     } catch {
       failed += data?.length ?? 0;
     }
   }
-  return json({ due: ids.length, checked, missing, failed });
+  const emails = new Map((profiles ?? []).map((p) => [p.id, p.email as string]));
+  let emailed = 0;
+  for (const uid of new Set(notices.map((n) => n.userId))) {
+    if (await sendAlertEmail(emails.get(uid) ?? "", notices.filter((n) => n.userId === uid))) emailed++;
+  }
+  return json({ due: ids.length, checked, missing, failed, emailed });
 }
