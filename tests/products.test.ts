@@ -51,3 +51,7 @@ test("the same product across stores is merged by handle or cleaned title and ra
   assert.equal(vac.label, "Strong signals");
   assert.equal(lamp.label, "Early");
 });
+
+test("a link with broken percent encoding is kept without throwing", () => {
+  assert.equal(productUrl("https://a.com/products/vac%E0")?.handle, "vac%e0");
+});

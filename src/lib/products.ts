@@ -42,7 +42,11 @@ export function productUrl(link?: string) {
   const handle = u.pathname.match(/\/products\/([^/?#]+)/)?.[1]?.toLowerCase();
   if (!handle || !/^https?:$/.test(u.protocol) || MARKETPLACES.test(u.hostname)) return null;
   const domain = u.hostname.replace(/^www\./, "").toLowerCase();
-  return { url: `https://${u.hostname.toLowerCase()}/products/${handle}`, domain, handle: decodeURIComponent(handle) };
+  let decoded = handle;
+  try {
+    decoded = decodeURIComponent(handle);
+  } catch {}
+  return { url: `https://${u.hostname.toLowerCase()}/products/${handle}`, domain, handle: decoded };
 }
 
 /** Product pages that relevant Meta ads link to, most-advertised first. Ads AI-scored as off-topic are skipped. */
