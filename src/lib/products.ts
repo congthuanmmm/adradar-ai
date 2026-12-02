@@ -73,7 +73,7 @@ export function productLinks(ads: AdData[], relevance: (ad: AdData) => number | 
 const cleanTitle = (t: string) => t.toLowerCase().replace(/\d+\s*%|\b(limited[- ]time|time[- ]limited|special|sale|now|off)\b/g, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 const LOG21 = Math.log2(21);
 /** Drop the emoji dropship stores stuff into titles. */
-export const plainTitle = (t: string) => t.replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu, "").replace(/\s{2,}/g, " ").trim() || t;
+export const plainTitle = (t: string) => t.replace(/[\p{Extended_Pictographic}\uFE0F\u200D]+/gu, " ").replace(/\s{2,}/g, " ").trim() || t;
 const words = (t: string) => new Set(cleanTitle(t).split(" ").filter((w) => w.length > 1));
 /** Supplier photo file name, which dropship stores re-upload unchanged under their own CDN path. */
 const imageKey = (url?: string) => {
@@ -81,16 +81,17 @@ const imageKey = (url?: string) => {
   return name.length >= 16 ? name.toLowerCase() : "";
 };
 
-/** Same product on two stores: same handle, same cleaned title, same supplier photo, or one title's words nearly all inside the other's. */
+/** Same product on two stores: same handle or cleaned title; otherwise most title words shared with no conflicting model numbers, which a shared supplier photo relaxes. */
 export function sameProduct(a: { link: { handle: string }; product: StoreProduct }, b: { link: { handle: string }; product: StoreProduct }) {
   if (a.link.handle === b.link.handle) return true;
   const ta = cleanTitle(a.product.title), tb = cleanTitle(b.product.title);
   if (ta && ta === tb) return true;
-  const ia = imageKey(a.product.image);
-  if (ia && ia === imageKey(b.product.image)) return true;
   const [small, big] = [words(a.product.title), words(b.product.title)].sort((x, y) => x.size - y.size);
-  if (small.size < 4) return false;
-  return [...small].filter((w) => big.has(w)).length / small.size >= 0.85;
+  if ([...small].some((w) => /\d/.test(w) && !big.has(w))) return false;
+  const overlap = small.size ? [...small].filter((w) => big.has(w)).length / small.size : 0;
+  const ia = imageKey(a.product.image);
+  if (ia && ia === imageKey(b.product.image)) return overlap >= 0.5;
+  return small.size >= 4 && overlap >= 0.85;
 }
 
 /** 0-100 from public signals only: longest-running ad, ad volume, how many stores copy the product, live ads, and a recent launch. */
