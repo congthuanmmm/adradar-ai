@@ -105,7 +105,7 @@ export function rankProducts(links: ProductLink[], found: StoreProduct[], now = 
     .map(({ handle, members }) => {
       const lead = [...members].sort((a, b) => b.link.variants - a.link.variants || b.link.maxDays - a.link.maxDays)[0];
       const top = members.reduce((a, m) => (m.link.maxDays > a.link.maxDays ? m : a), members[0]);
-      const prices = members.map((m) => m.product.price).filter((n) => n > 0);
+      const prices = members.filter((m) => m.product.currency === lead.product.currency).map((m) => m.product.price).filter((n) => n > 0);
       const published = members.map((m) => m.product.publishedAt).filter(Boolean).sort()[0];
       const stats = {
         ads: members.reduce((n, m) => n + m.link.ads, 0),

@@ -55,3 +55,12 @@ test("the same product across stores is merged by handle or cleaned title and ra
 test("a link with broken percent encoding is kept without throwing", () => {
   assert.equal(productUrl("https://a.com/products/vac%E0")?.handle, "vac%e0");
 });
+
+test("the price range only uses stores listing in the lead store's currency", () => {
+  const links = productLinks([ad("https://us.com/products/vac", { variantCount: 3 }), ad("https://uk.com/products/vac")]);
+  const [p] = rankProducts(links, [
+    { url: "https://us.com/products/vac", title: "Vac", price: 3999, currency: "USD", inStock: true },
+    { url: "https://uk.com/products/vac", title: "Vac", price: 2500, currency: "GBP", inStock: true },
+  ], NOW);
+  assert.deepEqual([p.minPrice, p.maxPrice, p.currency, p.stores.length], [3999, 3999, "USD", 2]);
+});
