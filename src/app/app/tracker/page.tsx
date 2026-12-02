@@ -24,12 +24,13 @@ export default function Tracker() {
   const [tracks, setTracks] = useState<Track[]>([]);
   const [alerts, setAlerts] = useState<Alert[]>([]);
   const [max, setMax] = useState<number | null>(null);
+  const [emails, setEmails] = useState(true);
   const [url, setUrl] = useState("");
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
   const load = useCallback(async (t: string) => {
     const j = await (await authFetch(t, "/api/tracks")).json();
-    setTracks(j.tracks ?? []); setAlerts(j.alerts ?? []); setMax(j.max ?? 0);
+    setTracks(j.tracks ?? []); setAlerts(j.alerts ?? []); setMax(j.max ?? 0); setEmails(j.emails !== false);
     return j;
   }, []);
   useEffect(() => {
@@ -83,6 +84,10 @@ export default function Tracker() {
             </form>
             <p className="mt-1 text-xs text-zinc-500">Or press Track on a product in the <Link href="/app?tab=products" className="underline">Shopify Products</Link> tab of a search.</p>
             {err && <p role="alert" className="mt-2 text-sm text-red-400">{err}</p>}
+            <label className="mt-3 flex items-center gap-2 text-sm text-zinc-600">
+              <input type="checkbox" checked={emails} onChange={(e) => { const on = e.target.checked; setEmails(on); if (session) authFetch(session.access_token, "/api/tracks", { method: "PATCH", body: JSON.stringify({ emails: on }) }); }} />
+              Email me a daily digest when something changes
+            </label>
           </>
         )}
 

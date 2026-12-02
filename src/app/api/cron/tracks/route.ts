@@ -24,7 +24,7 @@ export async function GET(req: Request) {
     if ((data?.length ?? 0) < PAGE) break;
   }
   const users = [...new Set(meta.map((r) => r.user_id))];
-  const { data: profiles } = users.length ? await supabaseAdmin.from("profiles").select("id, plan, email").in("id", users) : { data: [] };
+  const { data: profiles } = users.length ? await supabaseAdmin.from("profiles").select("id, plan, email, track_emails").in("id", users) : { data: [] };
   const limits = new Map((profiles ?? []).map((p) => [p.id, trackLimit(p.plan, isAdmin(p.email))]));
   const ids = dueTracks(meta, (uid) => limits.get(uid) ?? 0, new Date(Date.now() - 20 * 3600_000).toISOString(), 400);
   let checked = 0, missing = 0, failed = 0;
@@ -41,10 +41,10 @@ export async function GET(req: Request) {
       failed += data?.length ?? 0;
     }
   }
-  const emails = new Map((profiles ?? []).map((p) => [p.id, p.email as string]));
+  const emails = new Map((profiles ?? []).filter((p) => p.track_emails !== false).map((p) => [p.id, p.email as string]));
   let emailed = 0;
   for (const uid of new Set(notices.map((n) => n.userId))) {
-    if (await sendAlertEmail(emails.get(uid) ?? "", notices.filter((n) => n.userId === uid))) emailed++;
+    if (await sendAlertEmail(emails.get(uid) ?? "", uid, notices.filter((n) => n.userId === uid))) emailed++;
   }
   return json({ due: ids.length, checked, missing, failed, emailed });
 }

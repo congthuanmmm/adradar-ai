@@ -17,12 +17,13 @@ async function limitFor(user: { id: string; email?: string }) {
 export async function GET(req: Request) {
   const user = await getUser(req);
   if (!user) return json({ error: "Unauthorized" }, 401);
-  const [{ data: tracks }, { data: alerts }, max] = await Promise.all([
+  const [{ data: tracks }, { data: alerts }, max, { data: prof }] = await Promise.all([
     supabaseAdmin.from("product_tracks").select("id, url, domain, title, image, last_checked_at, last_snapshot, history, created_at").eq("user_id", user.id).order("created_at", { ascending: false }),
     supabaseAdmin.from("product_alerts").select("id, track_id, kind, title, created_at, read_at").eq("user_id", user.id).order("created_at", { ascending: false }).limit(50),
     limitFor(user),
+    supabaseAdmin.from("profiles").select("track_emails").eq("id", user.id).maybeSingle(),
   ]);
-  return json({ tracks: tracks ?? [], alerts: alerts ?? [], max, unread: (alerts ?? []).filter((a) => !a.read_at).length });
+  return json({ tracks: tracks ?? [], alerts: alerts ?? [], max, emails: prof?.track_emails !== false, unread: (alerts ?? []).filter((a) => !a.read_at).length });
 }
 
 export async function POST(req: Request) {
@@ -56,11 +57,15 @@ export async function DELETE(req: Request) {
   return json({ ok: true });
 }
 
-/** Mark the product alerts the user has seen as read. */
+/** Mark the product alerts the user has seen as read, or turn alert emails on/off. */
 export async function PATCH(req: Request) {
   const user = await getUser(req);
   if (!user) return json({ error: "Unauthorized" }, 401);
-  const { ids } = await req.json().catch(() => ({}));
+  const { ids, emails } = await req.json().catch(() => ({}));
+  if (typeof emails === "boolean") {
+    await supabaseAdmin.from("profiles").update({ track_emails: emails }).eq("id", user.id);
+    return json({ ok: true, emails });
+  }
   if (!Array.isArray(ids) || !ids.length) return json({ error: "ids required" }, 400);
   await supabaseAdmin.from("product_alerts").update({ read_at: new Date().toISOString() }).eq("user_id", user.id).in("id", ids.slice(0, 100).map(String)).is("read_at", null);
   return json({ ok: true });

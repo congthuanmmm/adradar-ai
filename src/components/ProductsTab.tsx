@@ -103,7 +103,7 @@ export default function ProductsTab({ token, query, country, runId, paid, ready 
               </div>
               <div className="flex flex-wrap gap-1 text-xs">
                 <span className="rounded bg-cyan/10 px-2 py-0.5 text-ink">{p.maxDays}d longest ad</span>
-                <span className="rounded bg-zinc-100 px-2 py-0.5">{p.ads} {p.ads === 1 ? "ad" : "ads"} · {p.variants} variants</span>
+                <span className="rounded bg-zinc-100 px-2 py-0.5">{p.ads} {p.ads === 1 ? "ad" : "ads"} · {p.variants} {p.variants === 1 ? "variant" : "variants"}</span>
                 {p.stores.length > 1 && <span className="rounded bg-zinc-100 px-2 py-0.5">{p.stores.length} stores</span>}
                 {p.active && <span className="rounded bg-zinc-100 px-2 py-0.5">Live ads</span>}
               </div>
