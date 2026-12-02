@@ -30,7 +30,7 @@ export async function POST(req: Request) {
   if (!user) return json({ error: "Sign in to track products" }, 401);
   const body = await req.json().catch(() => ({}));
   const raw = String(body.url ?? "").trim();
-  const link = productUrl(/^https?:\/\//i.test(raw) ? raw : /^[a-z0-9-]+(\.[a-z0-9-]+)+\//i.test(raw) ? `https://${raw}` : "");
+  const link = productUrl(/^https?:\/\//i.test(raw) ? raw : /^[\p{L}\p{N}-]+(\.[\p{L}\p{N}-]+)+\//u.test(raw) ? `https://${raw}` : "");
   if (!link) return json({ error: "Paste a store product link, like store.com/products/name" }, 400);
   const max = await limitFor(user);
   if (!max) return json({ error: "Product tracking is on paid plans", code: "PAID_ONLY" }, 402);

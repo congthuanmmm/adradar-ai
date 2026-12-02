@@ -111,4 +111,6 @@ test("links without https:// work, relative paths do not", async () => {
   assert.equal((await post({ url: "www.shop.com/products/mug" })).status, 200);
   assert.equal((state.inserted.at(-1) as { url: string }).url, "https://www.shop.com/products/mug");
   assert.equal((await post({ url: "/collections/all/products/mug" })).status, 400);
+  assert.equal((await post({ url: "bücher.de/products/mug" })).status, 200);
+  assert.equal((state.inserted.at(-1) as { url: string }).url, "https://xn--bcher-kva.de/products/mug");
 });
