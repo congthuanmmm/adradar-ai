@@ -48,7 +48,7 @@ test("paid plans need a finished search first", async () => {
 
 test("paid plans rank the product pages that relevant Meta ads link to, and cache them", async () => {
   state.plan = "pro";
-  state.meta = { items: [ad("a1", "https://shop.com/products/vac?v=2"), ad("a2", "https://off.com/products/x"), ad("a3", "https://shop.com/about")], meta: { scores: { a2: 5 } } };
+  state.meta = { savedAt: "m1", items: [ad("a1", "https://shop.com/products/vac?v=2"), ad("a2", "https://off.com/products/x"), ad("a3", "https://shop.com/about")], meta: { scores: { a2: 5 } } };
   const r = await call();
   const j = await r.json();
   assert.equal(r.status, 200);
@@ -59,11 +59,20 @@ test("paid plans rank the product pages that relevant Meta ads link to, and cach
 });
 
 test("saved products are returned without a new store fetch", async () => {
-  state.saved = { products: [], links: 0, savedAt: "2026-12-01T00:00:00Z" };
+  state.saved = { products: [], links: 0, savedAt: "2026-12-01T00:00:00Z", metaSavedAt: "m1" };
   const before = state.fetched.length;
   const r = await call();
   assert.equal((await r.json()).cached, true);
   assert.equal(state.fetched.length, before);
+  state.saved = null;
+});
+
+test("saved products built from older Meta results are rebuilt", async () => {
+  state.saved = { products: [], links: 0, savedAt: "2026-12-01T00:00:00Z", metaSavedAt: "m0" };
+  const before = state.fetched.length;
+  const r = await call();
+  assert.equal((await r.json()).cached, false);
+  assert.equal(state.fetched.length, before + 1);
   state.saved = null;
 });
 

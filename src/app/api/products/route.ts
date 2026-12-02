@@ -25,16 +25,15 @@ export async function POST(req: Request) {
   const { data: profile } = await supabaseAdmin.from("profiles").select("plan").eq("id", user.id).maybeSingle();
   if (!isPaidPlan(profile?.plan) && !isAdmin(user.email)) return json({ error: "Shopify products are on paid plans", code: "PAID_ONLY" }, 402);
 
-  const saved = await readProducts(query, country);
-  if (saved) return json({ ...saved, cached: true });
-
   const meta = await readCache("meta", query, country, true);
   if (!meta) return json({ error: "Run a search for this product first", code: "NO_SEARCH" }, 404);
+  const saved = await readProducts(query, country);
+  if (saved && saved.metaSavedAt === meta.savedAt) return json({ ...saved, cached: true });
   const scores = (meta.meta?.scores ?? {}) as Record<string, number>;
   const idOf = new Map(meta.items.map((i) => [i.data as AdData, i.id]));
   const links = productLinks(meta.items.map((i) => i.data as AdData), (ad) => scores[idOf.get(ad)!]);
   if (!links.length) {
-    await writeProducts(query, country, [], 0, 0);
+    await writeProducts(query, country, [], 0, 0, meta.savedAt);
     return json({ products: [], links: 0, cached: false });
   }
   if (await overDailyCap()) {
@@ -45,7 +44,7 @@ export async function POST(req: Request) {
     const { products, costUsd } = await fetchShopifyProducts(links.map((l) => l.url));
     await addSpend("apify-shopify", costUsd);
     const ranked = rankProducts(links, products);
-    await writeProducts(query, country, ranked, links.length, costUsd);
+    await writeProducts(query, country, ranked, links.length, costUsd, meta.savedAt);
     return json({ products: ranked, links: links.length, cached: false });
   } catch (e) {
     const msg = String((e as Error)?.message ?? e);

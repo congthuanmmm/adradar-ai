@@ -83,14 +83,15 @@ const PRODUCTS_TTL_HOURS = 48;
 export async function readProducts(query: string, country: string, stale = false) {
   const { data } = await supabaseAdmin.from("search_cache").select("meta, expires_at, created_at").eq("key", cacheKey("shopify", query, country)).maybeSingle();
   if (!data || (!stale && Date.parse(data.expires_at) < Date.now())) return null;
-  return { products: (data.meta?.products ?? []) as WinningProduct[], links: Number(data.meta?.links ?? 0), savedAt: data.created_at as string };
+  return { products: (data.meta?.products ?? []) as WinningProduct[], links: Number(data.meta?.links ?? 0), savedAt: data.created_at as string, metaSavedAt: data.meta?.metaSavedAt as string | undefined };
 }
 
-export async function writeProducts(query: string, country: string, products: WinningProduct[], links: number, costUsd: number) {
+/** `metaSavedAt` ties the ranking to the Meta results it was built from, so a fresher Meta search rebuilds it. */
+export async function writeProducts(query: string, country: string, products: WinningProduct[], links: number, costUsd: number, metaSavedAt: string) {
   await supabaseAdmin.from("search_cache").upsert({
     key: cacheKey("shopify", query, country),
     platform: "shopify", query: query.trim().toLowerCase(), country,
-    item_ids: [], meta: { products, links }, cost_usd: costUsd,
+    item_ids: [], meta: { products, links, metaSavedAt }, cost_usd: costUsd,
     created_at: new Date().toISOString(),
     expires_at: new Date(Date.now() + PRODUCTS_TTL_HOURS * 3600_000).toISOString(),
   });
