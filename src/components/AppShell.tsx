@@ -23,6 +23,7 @@ const I = {
   book: "M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2V5Zm0 16a2 2 0 0 1 2-2h14",
   library: "M4 4h4v16H4zM10 4h4v16h-4zM16 5l4 1-3 14-4-1z",
   shield: "M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z",
+  bag: "M5 8h14l-1 12H6L5 8Zm4 0V6a3 3 0 0 1 6 0v2",
 };
 
 type Item = { href: string; label: string; icon: keyof typeof I; tab?: string };
@@ -35,6 +36,7 @@ const GROUPS: { title: string; items: Item[] }[] = [
   { title: "Research", items: [
     { href: "/app/landing", label: "Landing pages", icon: "page" },
     { href: "/app/watchlist", label: "Watchlist", icon: "eye" },
+    { href: "/app/tracker", label: "Product tracker", icon: "bag" },
   ] },
   { title: "Library", items: [
     { href: "/app/library", label: "Library", icon: "library" },

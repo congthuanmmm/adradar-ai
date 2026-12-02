@@ -8,6 +8,7 @@ import ItemCard from "@/components/ItemCard";
 import SaveDialog from "@/components/SaveDialog";
 import WorkingNote from "@/components/WorkingNote";
 import AudienceBar from "@/components/AudienceBar";
+import ProductsTab from "@/components/ProductsTab";
 import { isPaidPlan } from "@/lib/plan";
 import SearchProgress, { type Step, type StepState } from "@/components/SearchProgress";
 import { authFetch } from "@/lib/hooks/useSession";
@@ -16,7 +17,8 @@ import { COUNTRIES, REELS_FALLBACK_DAYS, VIRAL_WINDOW_DAYS } from "@/lib/site";
 import type { AdData, Item, Platform, VideoData } from "@/lib/types";
 import { DEMO_QUERIES } from "@/lib/demoQueries";
 
-type Tab = "ads" | "viral" | "tiktok_ads";
+type ListTab = "ads" | "viral" | "tiktok_ads";
+type Tab = ListTab | "products";
 type Status = Record<Platform, "idle" | "loading" | "done" | "error">;
 
 export default function SearchPage() {
@@ -45,7 +47,7 @@ export default function SearchPage() {
   const [platformFilter, setPlatformFilter] = useState<"all" | "tiktok" | "youtube" | "reels" | "facebook">("all");
 
   useEffect(() => {
-    setTab(tabParam === "ads" || tabParam === "tiktok_ads" ? tabParam : "viral");
+    setTab(tabParam === "ads" || tabParam === "tiktok_ads" || tabParam === "products" ? tabParam : "viral");
   }, [tabParam]);
 
   useEffect(() => {
@@ -188,12 +190,12 @@ export default function SearchPage() {
   );
   const ttOffTopic = items.tiktok_ads.length > 0 && items.tiktok_ads.every((i) => i.relevance != null && i.relevance < 40 && !(i.data as VideoData).industry);
   const ttIndustry = items.tiktok_ads.map((i) => (i.data as VideoData).industry).find(Boolean);
-  const list = tab === "ads" ? ads : tab === "tiktok_ads" ? ttAds : viral;
+  const list = tab === "ads" ? ads : tab === "tiktok_ads" ? ttAds : tab === "viral" ? viral : [];
   const olderReels = items.reels.some((i) => Date.now() - new Date((i.data as VideoData).publishedAt).getTime() > VIRAL_WINDOW_DAYS * 86_400_000);
   const found = { ads: items.meta.length, tiktok_ads: items.tiktok_ads.length, viral: items.tiktok.length + items.youtube.length + items.reels.length + items.facebook.length };
   const shown = { ads: ads.length, tiktok_ads: ttAds.length, viral: viral.length };
-  const hidden = found[tab] - shown[tab];
-  const tabCount = (t: Tab) => (found[t] > shown[t] ? `${shown[t]} of ${found[t]}` : `${shown[t]}`);
+  const hidden = tab === "products" ? 0 : found[tab] - shown[tab];
+  const tabCount = (t: ListTab) => (found[t] > shown[t] ? `${shown[t]} of ${found[t]}` : `${shown[t]}`);
   const pages = useMemo(() => pagesRunningMap(items.meta.map((i) => i.data as AdData)), [items.meta]);
   const steps: Step[] = run
     ? [
@@ -208,7 +210,7 @@ export default function SearchPage() {
         { key: "ai", label: "AI relevance check", state: run.ai },
       ]
     : [];
-  const loadingTab = tab === "ads" ? status.meta === "loading" : tab === "tiktok_ads" ? status.tiktok_ads === "loading" : status.tiktok === "loading" || status.youtube === "loading" || status.reels === "loading" || status.facebook === "loading";
+  const loadingTab = tab === "products" ? false : tab === "ads" ? status.meta === "loading" : tab === "tiktok_ads" ? status.tiktok_ads === "loading" : status.tiktok === "loading" || status.youtube === "loading" || status.reels === "loading" || status.facebook === "loading";
 
   return (
     <>
@@ -302,9 +304,9 @@ export default function SearchPage() {
         )}
 
         <div className="mt-6 flex flex-wrap items-center gap-2 border-b border-zinc-200 text-sm">
-          {(["viral", "ads", "tiktok_ads"] as Tab[]).map((t) => (
+          {(["viral", "ads", "tiktok_ads", "products"] as Tab[]).map((t) => (
             <button key={t} onClick={() => (setTab(t), history.replaceState(null, "", `/app?tab=${t}`))} className={`-mb-px border-b-2 px-3 py-2 ${tab === t ? "border-ink font-medium" : "border-transparent text-zinc-500"}`}>
-              {t === "viral" ? `Viral Videos · 7 days (${tabCount(t)})` : t === "ads" ? `Meta Ads (${tabCount(t)})` : `TikTok Ads (${tabCount(t)})`}
+              {t === "viral" ? `Viral Videos · 7 days (${tabCount(t)})` : t === "ads" ? `Meta Ads (${tabCount(t)})` : t === "tiktok_ads" ? `TikTok Ads (${tabCount(t)})` : "Shopify Products"}
             </button>
           ))}
           <div className="ml-auto flex items-center gap-3 pb-2 text-xs text-zinc-600">
@@ -316,16 +318,16 @@ export default function SearchPage() {
                 <label><input type="checkbox" checked={hideSponsored} onChange={(e) => setHideSponsored(e.target.checked)} /> Organic only</label>
               </>
             )}
-            <label><input type="checkbox" checked={hideLow} onChange={(e) => setHideLow(e.target.checked)} /> Hide low relevance</label>
+            {tab !== "products" && <label><input type="checkbox" checked={hideLow} onChange={(e) => setHideLow(e.target.checked)} /> Hide low relevance</label>}
           </div>
         </div>
-        {Object.entries(errors).length > 0 && (
+        {Object.entries(errors).length > 0 && tab !== "products" && (
           <p className="mt-2 text-xs text-amber-400">{Object.entries(errors).map(([p, e]) => `${p}: ${e}`).join(" · ")}</p>
         )}
         {hidden > 0 && !running && !(tab === "tiktok_ads" && ttOffTopic) && (
           <p className="mt-2 text-xs text-zinc-600">
             {hidden} {tab === "viral" ? "videos" : "ads"} hidden{hideLow ? " (filters, or AI scored them as a different product or not in English)" : " by filters"}.{" "}
-            <button onClick={() => { setHideLow(false); if (tab === "viral") { setPlatformFilter("all"); setHideSponsored(false); } }} className="text-cyan underline">Show all {found[tab]}</button>
+            <button onClick={() => { setHideLow(false); if (tab === "viral") { setPlatformFilter("all"); setHideSponsored(false); } }} className="text-cyan underline">Show all {tab !== "products" && found[tab]}</button>
           </p>
         )}
         {tab === "tiktok_ads" && ttOffTopic && (
@@ -349,7 +351,8 @@ export default function SearchPage() {
           ))}
           {loadingTab && Array.from({ length: 5 }).map((_, k) => <div key={k} className="aspect-[9/14] animate-pulse rounded-lg bg-zinc-100" />)}
         </div>
-        {!loadingTab && !running && list.length === 0 && status.meta !== "idle" && !(tab === "tiktok_ads" && ttOffTopic) && (
+        {tab === "products" && <ProductsTab token={session?.access_token} query={lastReq?.q} country={lastReq?.c} runId={run?.started} paid={isPaidPlan(me?.plan) || !!me?.admin} ready={!!run?.ended && !running} />}
+        {tab !== "products" && !loadingTab && !running && list.length === 0 && status.meta !== "idle" && !(tab === "tiktok_ads" && ttOffTopic) && (
           <p className="mt-8 text-center text-sm text-zinc-500">
             {tab === "tiktok_ads" && found.tiktok_ads === 0 ? "TikTok Creative Center lists only its top-performing ads, and none match this keyword. Try a broader term, e.g. the product category." : "No results for this tab."}
           </p>

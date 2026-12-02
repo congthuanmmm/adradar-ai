@@ -16,6 +16,10 @@
       "schedule": "0 7 * * 1"
     },
     {
+      "path": "/api/cron/tracks",
+      "schedule": "0 8 * * *"
+    },
+    {
       "path": "/api/cron/trends?category=beauty",
       "schedule": "0 2 * * 0"
     },
