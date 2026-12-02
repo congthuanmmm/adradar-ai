@@ -34,7 +34,11 @@ export default function Tracker() {
   }, []);
   useEffect(() => {
     if (ready && !session) location.href = "/login?next=/app/tracker";
-    if (session) load(session.access_token).then((j) => j.unread && authFetch(session.access_token, "/api/tracks", { method: "PATCH" }));
+    if (!session) return;
+    load(session.access_token).then((j) => {
+      const ids = (j.alerts ?? []).filter((a: Alert) => !a.read_at).map((a: Alert) => a.id);
+      if (ids.length) authFetch(session.access_token, "/api/tracks", { method: "PATCH", body: JSON.stringify({ ids }) });
+    });
   }, [session, ready, load]);
   useEffect(() => {
     if (!session || !tracks.some((t) => !t.last_checked_at)) return;

@@ -56,10 +56,12 @@ export async function DELETE(req: Request) {
   return json({ ok: true });
 }
 
-/** Mark all product alerts read. */
+/** Mark the product alerts the user has seen as read. */
 export async function PATCH(req: Request) {
   const user = await getUser(req);
   if (!user) return json({ error: "Unauthorized" }, 401);
-  await supabaseAdmin.from("product_alerts").update({ read_at: new Date().toISOString() }).eq("user_id", user.id).is("read_at", null);
+  const { ids } = await req.json().catch(() => ({}));
+  if (!Array.isArray(ids) || !ids.length) return json({ error: "ids required" }, 400);
+  await supabaseAdmin.from("product_alerts").update({ read_at: new Date().toISOString() }).eq("user_id", user.id).in("id", ids.slice(0, 100).map(String)).is("read_at", null);
   return json({ ok: true });
 }
