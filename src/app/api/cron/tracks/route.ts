@@ -10,16 +10,22 @@ export const runtime = "nodejs";
 export const maxDuration = 300;
 
 const BATCH = 40;
+const PAGE = 1000;
 
 /** Daily: re-check tracked products not checked in the last 20h, within each account's current plan allowance. */
 export async function GET(req: Request) {
   if (!cronAuthorized(req)) return json({ error: "Unauthorized" }, 401);
   const started = Date.now();
-  const { data: meta } = await supabaseAdmin.from("product_tracks").select("id, user_id, created_at, last_checked_at").limit(20000);
-  const users = [...new Set((meta ?? []).map((r) => r.user_id))];
+  const meta: { id: string; user_id: string; created_at: string; last_checked_at: string | null }[] = [];
+  for (let from = 0; from < 50_000; from += PAGE) {
+    const { data } = await supabaseAdmin.from("product_tracks").select("id, user_id, created_at, last_checked_at").order("id").range(from, from + PAGE - 1);
+    meta.push(...(data ?? []));
+    if ((data?.length ?? 0) < PAGE) break;
+  }
+  const users = [...new Set(meta.map((r) => r.user_id))];
   const { data: profiles } = users.length ? await supabaseAdmin.from("profiles").select("id, plan, email").in("id", users) : { data: [] };
   const limits = new Map((profiles ?? []).map((p) => [p.id, trackLimit(p.plan, isAdmin(p.email))]));
-  const ids = dueTracks(meta ?? [], (uid) => limits.get(uid) ?? 0, new Date(Date.now() - 20 * 3600_000).toISOString(), 400);
+  const ids = dueTracks(meta, (uid) => limits.get(uid) ?? 0, new Date(Date.now() - 20 * 3600_000).toISOString(), 400);
   let checked = 0, missing = 0, failed = 0;
   for (let i = 0; i < ids.length; i += BATCH) {
     if (Date.now() - started > 200_000 || (await overDailyCap())) break;
