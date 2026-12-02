@@ -57,6 +57,7 @@ export default function Tracker() {
   }
   async function remove(id: string) {
     if (!session || !confirm("Stop tracking this product?")) return;
+    setErr("");
     await authFetch(session.access_token, `/api/tracks?id=${id}`, { method: "DELETE" });
     load(session.access_token);
   }
@@ -77,7 +78,7 @@ export default function Tracker() {
           <>
             <form onSubmit={add} className="mt-4 flex flex-wrap gap-2">
               <label htmlFor="track-url" className="sr-only">Store product link</label>
-              <input id="track-url" value={url} onChange={(e) => setUrl(e.target.value)} placeholder="Store product link, like store.com/products/name" className="min-w-64 flex-1 rounded-md border border-zinc-300 px-3 py-2" />
+              <input id="track-url" value={url} onChange={(e) => { setUrl(e.target.value); setErr(""); }} placeholder="Store product link, like store.com/products/name" className="min-w-64 flex-1 rounded-md border border-zinc-300 px-3 py-2" />
               <button disabled={busy || url.trim().length < 8 || full} className="rounded-md btn-grad px-5 py-2 font-medium disabled:opacity-50">{busy ? "Adding…" : `Track (${tracks.length}/${max ?? "…"})`}</button>
             </form>
             <p className="mt-1 text-xs text-zinc-500">Or press Track on a product in the <Link href="/app?tab=products" className="underline">Shopify Products</Link> tab of a search.</p>
