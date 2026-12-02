@@ -14,7 +14,7 @@ export async function checkTracks(rows: TrackRow[]) {
   await addSpend("apify-shopify-track", costUsd);
   let checked = 0, missing = 0;
   for (const row of rows) {
-    const p = matchProduct(row.url, products);
+    const p = matchProduct(row.url, products, urls);
     if (!p) {
       missing++;
       continue;

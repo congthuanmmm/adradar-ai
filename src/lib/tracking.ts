@@ -32,12 +32,16 @@ export function snapshotOf(p: StoreProduct, now = new Date()): TrackSnapshot {
   };
 }
 
-/** Finds the scraped record for a tracked URL: same handle, preferring the same store. */
-export function matchProduct(url: string, found: StoreProduct[]) {
+/** Finds the scraped record for a tracked URL: same store and handle. A store that redirects to another domain
+ * still matches, but only when no other URL in the batch has that handle. */
+export function matchProduct(url: string, found: StoreProduct[], batch: string[] = [url]) {
   const want = productUrl(url);
   if (!want) return undefined;
   const same = found.filter((p) => productUrl(p.url)?.handle === want.handle);
-  return same.find((p) => productUrl(p.url)?.domain === want.domain) ?? (same.length === 1 ? same[0] : undefined);
+  const exact = same.find((p) => productUrl(p.url)?.domain === want.domain);
+  if (exact) return exact;
+  const shared = new Set(batch.map((u) => productUrl(u)).filter((p) => p?.handle === want.handle).map((p) => p!.domain));
+  return same.length === 1 && shared.size === 1 ? same[0] : undefined;
 }
 
 /** Alerts for what changed since the last check; the first check records a baseline. */

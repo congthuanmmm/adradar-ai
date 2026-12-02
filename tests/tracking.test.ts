@@ -70,6 +70,9 @@ test("matching prefers the tracked store and survives query strings and www", ()
   const found = [product({ url: "https://other.com/products/vac" }), product({ url: "https://www.shop.com/products/vac?variant=1", title: "Mine" })];
   assert.equal(matchProduct("https://shop.com/products/vac", found as never)?.title, "Mine");
   assert.equal(matchProduct("https://shop.com/products/none", found as never), undefined);
+  const redirected = [product({ url: "https://shop-new.com/products/vac", title: "Moved" })];
+  assert.equal(matchProduct("https://shop.com/products/vac", redirected as never)?.title, "Moved");
+  assert.equal(matchProduct("https://shop.com/products/vac", redirected as never, ["https://shop.com/products/vac", "https://other.com/products/vac"]), undefined);
 });
 
 test("history keeps one point per day and caps at 60 days", () => {
