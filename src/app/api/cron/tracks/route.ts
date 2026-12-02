@@ -1,40 +1,36 @@
-import { json } from "@/lib/auth";
+import { isAdmin, json } from "@/lib/auth";
 import { cronAuthorized } from "@/lib/cron";
-import { isPaidPlan } from "@/lib/plan";
+import { trackLimit } from "@/lib/plan";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { overDailyCap } from "@/lib/spend";
 import { checkTracks, type TrackRow } from "@/lib/tracker";
+import { dueTracks } from "@/lib/tracking";
 
 export const runtime = "nodejs";
 export const maxDuration = 300;
 
 const BATCH = 40;
 
-/** Daily: re-check tracked products not checked in the last 20h, oldest first, for accounts still on a paid plan. */
+/** Daily: re-check tracked products not checked in the last 20h, within each account's current plan allowance. */
 export async function GET(req: Request) {
   if (!cronAuthorized(req)) return json({ error: "Unauthorized" }, 401);
   const started = Date.now();
-  const cutoff = new Date(Date.now() - 20 * 3600_000).toISOString();
-  const { data } = await supabaseAdmin
-    .from("product_tracks")
-    .select("id, user_id, url, title, last_snapshot, history")
-    .or(`last_checked_at.is.null,last_checked_at.lt.${cutoff}`)
-    .order("last_checked_at", { ascending: true, nullsFirst: true })
-    .limit(400);
-  const rows = (data ?? []) as TrackRow[];
-  const { data: profiles } = rows.length ? await supabaseAdmin.from("profiles").select("id, plan").in("id", [...new Set(rows.map((r) => r.user_id))]) : { data: [] };
-  const paid = new Set((profiles ?? []).filter((p) => isPaidPlan(p.plan)).map((p) => p.id));
-  const due = rows.filter((r) => paid.has(r.user_id));
+  const { data: meta } = await supabaseAdmin.from("product_tracks").select("id, user_id, created_at, last_checked_at").limit(20000);
+  const users = [...new Set((meta ?? []).map((r) => r.user_id))];
+  const { data: profiles } = users.length ? await supabaseAdmin.from("profiles").select("id, plan, email").in("id", users) : { data: [] };
+  const limits = new Map((profiles ?? []).map((p) => [p.id, trackLimit(p.plan, isAdmin(p.email))]));
+  const ids = dueTracks(meta ?? [], (uid) => limits.get(uid) ?? 0, new Date(Date.now() - 20 * 3600_000).toISOString(), 400);
   let checked = 0, missing = 0, failed = 0;
-  for (let i = 0; i < due.length; i += BATCH) {
+  for (let i = 0; i < ids.length; i += BATCH) {
     if (Date.now() - started > 200_000 || (await overDailyCap())) break;
+    const { data } = await supabaseAdmin.from("product_tracks").select("id, user_id, url, title, last_snapshot, history").in("id", ids.slice(i, i + BATCH));
     try {
-      const r = await checkTracks(due.slice(i, i + BATCH));
+      const r = await checkTracks((data ?? []) as TrackRow[]);
       checked += r.checked;
       missing += r.missing;
     } catch {
-      failed += Math.min(BATCH, due.length - i);
+      failed += data?.length ?? 0;
     }
   }
-  return json({ due: due.length, checked, missing, failed });
+  return json({ due: ids.length, checked, missing, failed });
 }

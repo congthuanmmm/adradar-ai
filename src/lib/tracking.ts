@@ -79,3 +79,17 @@ export function addPoint(history: TrackPoint[], s: TrackSnapshot): TrackPoint[] 
   const point = { d: s.checkedAt.slice(0, 10), price: s.price, inStock: s.inStock, variantsIn: s.variants.filter((v) => v.inStock).length, variants: s.variants.length };
   return [...history.filter((p) => p.d !== point.d), point].slice(-HISTORY_DAYS);
 }
+
+type TrackMeta = { id: string; user_id: string; created_at: string; last_checked_at: string | null };
+
+/** Tracks to re-check now: within each account's plan allowance (oldest tracks first), not checked since `cutoff`, least recently checked first. */
+export function dueTracks(rows: TrackMeta[], limitOf: (userId: string) => number, cutoff: string, max: number) {
+  const byUser = new Map<string, TrackMeta[]>();
+  for (const r of rows) byUser.set(r.user_id, [...(byUser.get(r.user_id) ?? []), r]);
+  const allowed = [...byUser].flatMap(([uid, rs]) => rs.sort((a, b) => a.created_at.localeCompare(b.created_at)).slice(0, limitOf(uid)));
+  return allowed
+    .filter((r) => !r.last_checked_at || r.last_checked_at < cutoff)
+    .sort((a, b) => (a.last_checked_at ?? "").localeCompare(b.last_checked_at ?? ""))
+    .slice(0, max)
+    .map((r) => r.id);
+}

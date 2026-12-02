@@ -83,3 +83,18 @@ test("history keeps one point per day and caps at 60 days", () => {
   const many = Array.from({ length: 70 }, (_, i) => ({ d: `2026-01-${i}`, price: 1, inStock: true, variantsIn: 1, variants: 1 }));
   assert.equal(addPoint(many, snap()).length, 60);
 });
+
+test("daily checks stay within each plan's allowance and skip lapsed accounts", async () => {
+  const { dueTracks } = await import("../src/lib/tracking.ts");
+  const row = (id: string, user_id: string, created_at: string, last_checked_at: string | null) => ({ id, user_id, created_at, last_checked_at });
+  const rows = [
+    row("p1", "paid", "2026-01-01", "2026-12-01T00:00"),
+    row("p2", "paid", "2026-01-02", null),
+    row("p3", "paid", "2026-01-03", null),
+    row("f1", "lapsed", "2026-01-01", null),
+    row("r1", "paid2", "2026-01-01", "2026-12-02T07:00"),
+  ];
+  const limits: Record<string, number> = { paid: 2, paid2: 10 };
+  assert.deepEqual(dueTracks(rows, (u) => limits[u] ?? 0, "2026-12-02T00:00", 10), ["p2", "p1"]);
+  assert.deepEqual(dueTracks(rows, (u) => limits[u] ?? 0, "2026-12-02T00:00", 1), ["p2"]);
+});
