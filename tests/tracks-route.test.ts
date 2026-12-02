@@ -105,3 +105,10 @@ test("daily checks raise change alerts and keep the last snapshot when a page fa
   assert.deepEqual(state.alerts.map((a) => (a as { kind: string }).kind), ["price_drop", "variants_sold_out"]);
   assert.equal(state.updates.length, 1);
 });
+
+test("links without https:// work, relative paths do not", async () => {
+  state.plan = "pro";
+  assert.equal((await post({ url: "www.shop.com/products/mug" })).status, 200);
+  assert.equal((state.inserted.at(-1) as { url: string }).url, "https://www.shop.com/products/mug");
+  assert.equal((await post({ url: "/collections/all/products/mug" })).status, 400);
+});
