@@ -83,7 +83,7 @@ export default function ProductsTab({ token, query, country, runId, paid, ready 
             <div className="flex flex-1 flex-col gap-2 p-3 text-sm">
               <p className="line-clamp-2 font-medium">{p.title}</p>
               <div className="text-xs text-zinc-600">
-                <b className="text-ink">{p.minPrice === p.maxPrice ? money(p.minPrice, p.currency) : `${money(p.minPrice, p.currency)}–${money(p.maxPrice, p.currency)}`}</b>
+                <b className="text-ink">{!p.maxPrice ? "Price not listed" : p.minPrice === p.maxPrice ? money(p.minPrice, p.currency) : `${money(p.minPrice, p.currency)}–${money(p.maxPrice, p.currency)}`}</b>
                 {p.compareAt && p.stores.length === 1 && <s className="ml-1 text-zinc-500">{money(p.compareAt, p.currency)}</s>}
               </div>
               <div className="flex flex-wrap gap-1 text-xs">
