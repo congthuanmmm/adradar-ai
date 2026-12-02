@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useState } from "react";
 import Header from "@/components/Header";
 import { authFetch, useSession } from "@/lib/hooks/useSession";
+import { parseTarget } from "@/lib/parse";
+import { trackSeo } from "@/lib/seoEvents";
 import { ago } from "@/components/format";
 
 type Snap = { active: number; pages: number; long: string[]; checkedAt: string; top: { id: string; page: string; days: number; variants: number; thumb?: string; body: string }[] };
@@ -17,29 +19,70 @@ export default function Watchlist() {
   const [target, setTarget] = useState("");
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
+  const [loaded, setLoaded] = useState(false);
+  const [fromLookup, setFromLookup] = useState(false);
+  const [notice, setNotice] = useState("");
   const load = useCallback(async (t: string) => {
-    const j = await (await authFetch(t, "/api/watchlist")).json();
-    setWatches(j.watches ?? []); setAlerts(j.alerts ?? []); setMax(j.max ?? 3);
+    const r = await authFetch(t, "/api/watchlist");
+    if (!r.ok) throw new Error("Could not load your Watchlist. Refresh to try again.");
+    const j = await r.json();
+    setWatches(j.watches ?? []);
+    setAlerts(j.alerts ?? []);
+    setMax(j.max ?? 3);
+    setLoaded(true);
     return j;
   }, []);
   useEffect(() => {
-    if (ready && !session) location.href = "/login?next=/app/watchlist";
-    if (session) load(session.access_token).then((j) => j.unread && authFetch(session.access_token, "/api/watchlist", { method: "PATCH" }));
+    const params = new URLSearchParams(location.search);
+    const proposed = params.get("target")?.trim().slice(0, 120) ?? "";
+    if (params.get("from") === "brand-ads-lookup" && parseTarget(proposed)) {
+      setTarget(proposed);
+      setFromLookup(true);
+    }
+  }, []);
+  useEffect(() => {
+    if (ready && !session) location.href = `/login?next=${encodeURIComponent(location.pathname + location.search)}`;
+    if (session) {
+      const token = session.access_token;
+      load(token)
+        .then((j) => j.unread && authFetch(token, "/api/watchlist", { method: "PATCH" }).catch(() => {}))
+        .catch(() => setErr("Could not load your Watchlist. Refresh to try again."));
+    }
   }, [session, ready, load]);
   useEffect(() => {
     if (!session || !watches.some((w) => !w.last_checked_at)) return;
-    const t = setInterval(() => load(session.access_token), 8000);
+    const t = setInterval(() => void load(session.access_token).catch(() => {}), 8000);
     return () => clearInterval(t);
   }, [session, watches, load]);
   async function add(e: React.FormEvent) {
     e.preventDefault();
-    if (!session) return;
-    setBusy(true); setErr("");
-    const r = await authFetch(session.access_token, "/api/watchlist", { method: "POST", body: JSON.stringify({ target }) });
-    const j = await r.json();
-    setBusy(false);
-    if (!r.ok) return setErr(j.error);
-    setTarget(""); load(session.access_token);
+    if (!session || busy || !loaded || watches.length >= max) return;
+    setBusy(true);
+    setErr("");
+    setNotice("");
+    try {
+      const r = await authFetch(session.access_token, "/api/watchlist", { method: "POST", body: JSON.stringify({ target }) });
+      const j = await r.json();
+      if (!r.ok) {
+        setErr(j.error ?? "Could not track this brand. Try again.");
+        return;
+      }
+      if (fromLookup) {
+        trackSeo("watchlist", "completed", "brand-ads-lookup", watches.length === 0);
+        setFromLookup(false);
+        window.history.replaceState(null, "", location.pathname);
+      }
+      setTarget("");
+      setNotice("Brand added to your Watchlist.");
+      setWatches((current) => current.some((watch) => watch.id === j.watch.id)
+        ? current
+        : [...current, { ...j.watch, last_checked_at: null }]);
+      await load(session.access_token).catch(() => {});
+    } catch {
+      setErr("Could not track this brand. Try again.");
+    } finally {
+      setBusy(false);
+    }
   }
   async function remove(id: string) {
     if (!session || !confirm("Stop tracking this brand?")) return;
@@ -52,11 +95,14 @@ export default function Watchlist() {
       <main className="mx-auto max-w-5xl px-4 py-6 md:px-8 md:py-10">
         <h1 className="font-display text-[clamp(1.6rem,3vw,2.2rem)] font-bold tracking-tight">Competitor watchlist</h1>
         <p className="mt-1 text-sm text-zinc-500">Track up to {max} brands. We check their Meta ads every week and alert you here when they launch a burst of new creatives or an ad passes 30 days running. Free, no credits used.</p>
+        {fromLookup && <p className="mt-4 text-sm text-zinc-600">Confirm the target from Brand Ads Lookup to start tracking it.</p>}
         <form onSubmit={add} className="mt-4 flex flex-wrap gap-2">
           <label htmlFor="watch-target" className="sr-only">Domain, Facebook Page or keyword</label>
           <input id="watch-target" value={target} onChange={(e) => setTarget(e.target.value)} placeholder="Domain (brand.com), Facebook Page ID/link, or keyword" className="min-w-64 flex-1 rounded-md border border-zinc-300 px-3 py-2" />
-          <button disabled={busy || target.trim().length < 2 || watches.length >= max} className="rounded-md btn-grad px-5 py-2 font-medium disabled:opacity-50">{busy ? "Adding…" : `Track (${watches.length}/${max})`}</button>
+          <button disabled={!loaded || busy || target.trim().length < 2 || watches.length >= max} className="rounded-md btn-grad px-5 py-2 font-medium disabled:opacity-50">{busy ? "Adding…" : `Track (${watches.length}/${max})`}</button>
         </form>
+        {loaded && watches.length >= max && <p className="mt-2 text-sm text-zinc-600">Your Watchlist is full. Remove a brand before tracking another.</p>}
+        {notice && <p role="status" className="mt-2 text-sm text-zinc-600">{notice}</p>}
         {err && <p role="alert" className="mt-2 text-sm text-red-400">{err}</p>}
 
         <div className="mt-6 grid gap-4 md:grid-cols-[minmax(0,1fr)_300px]">
@@ -93,7 +139,7 @@ export default function Watchlist() {
                 </section>
               );
             })}
-            {ready && watches.length === 0 && <p className="text-sm text-zinc-500">Nothing tracked yet. Add a competitor&apos;s store domain to start.</p>}
+            {loaded && watches.length === 0 && <p className="text-sm text-zinc-500">Nothing tracked yet. Add a competitor&apos;s store domain to start.</p>}
           </div>
           <aside>
             <h2 className="font-semibold">Alerts</h2>

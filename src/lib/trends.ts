@@ -14,7 +14,7 @@ import { PutObjectCommand } from "@aws-sdk/client-s3";
 import { BUCKET, bucketBytes, exists, HARD_CAP_BYTES, r2, r2Enabled } from "@/lib/r2";
 import { download } from "@/lib/download";
 
-const PER_PLATFORM = 10;
+export const TREND_SAMPLE_PER_PLATFORM = 10;
 const CROSSREF = 2;
 const AD_SAMPLE = 15;
 
@@ -29,7 +29,7 @@ async function platformVideos(q: string) {
   const errors: Record<string, string> = {};
   const videos = res.flatMap((r, i) => {
     if (r.status === "rejected") { errors[runs[i][0]] = String((r.reason as Error)?.message ?? r.reason).slice(0, 200); return []; }
-    return [...r.value].sort((a, b) => b.views - a.views).slice(0, PER_PLATFORM);
+    return [...r.value].sort((a, b) => b.views - a.views).slice(0, TREND_SAMPLE_PER_PLATFORM);
   });
   const ok = runs.map(([p]) => p).filter((p) => !errors[p]);
   return { videos, errors, ok };
@@ -116,9 +116,13 @@ async function backupThumbs(rows: { id: string; platform: string; data: { thumbn
 type Row = { id: string; category: string; platform: string; kind: "selling" | "channel"; views: number; product: string | null; data: Omit<TrendVideo, "id" | "category" | "platform" | "kind" | "views" | "product" | "ads">; ads: TrendAds | null; scanned_at: string };
 
 /** Anonymous visitors get the top FREE_TREND_PREVIEW per category; totals are always returned. */
-export async function loadTrends(full: boolean) {
-  const { data } = await supabaseAdmin.from("trend_videos").select("*").order("views", { ascending: false }).limit(1000);
-  const rows = (data ?? []) as Row[];
+export async function loadTrends(full: boolean, latestCategory?: string) {
+  const query = supabaseAdmin.from("trend_videos").select("*");
+  const { data } = await (latestCategory ? query.eq("category", latestCategory) : query).order("views", { ascending: false }).limit(1000);
+  const stored = (data ?? []) as Row[];
+  const scannedAt = stored.reduce((m, r) => (r.scanned_at > m ? r.scanned_at : m), "");
+  // A failed platform retains its old rows for the app, but a current scan report only shows its own sample.
+  const rows = latestCategory ? stored.filter((r) => r.scanned_at === scannedAt) : stored;
   const totals: Record<string, number> = {};
   const videos: TrendVideo[] = [];
   for (const r of rows) {
@@ -126,6 +130,5 @@ export async function loadTrends(full: boolean) {
     if (!full && totals[r.category] > FREE_TREND_PREVIEW) continue;
     videos.push({ id: r.id, category: r.category, platform: r.platform, kind: r.kind, views: r.views, product: r.product, ads: r.ads, ...r.data, thumbnail: r.data.thumbKey ? `/api/trends/thumb?k=${encodeURIComponent(r.data.thumbKey)}` : r.data.thumbnail });
   }
-  const scannedAt = rows.reduce((m, r) => (r.scanned_at > m ? r.scanned_at : m), "");
   return { videos, totals, scannedAt, full };
 }

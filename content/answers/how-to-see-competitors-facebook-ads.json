@@ -3,7 +3,7 @@
   "title": "How to see your competitors' Facebook ads",
   "description": "See any competitor's Facebook and Instagram ads in the Meta Ad Library: search by Page, set the country, read start dates and versions, and track changes weekly.",
   "answer": "To see a competitor's Facebook ads, open the Meta Ad Library, choose a country, set the category to All ads and search the competitor's Page name, then pick the Page from the suggestions. You will see every ad that Page is running now on Facebook, Instagram and other Meta technologies, with start dates and versions. The Page's Transparency section links to the same list.",
-  "updated": "2026-11-30",
+  "updated": "2026-12-02",
   "cover": {
     "src": "/content/answers/how-to-see-competitors-facebook-ads-cover.webp",
     "alt": "Illustration of a magnifying glass over a wall of social ad cards from several rival brands",
@@ -93,7 +93,8 @@
     {
       "heading": "How to see competitor ads faster",
       "paragraphs": [
-        "ViralOwl's Watchlist tracks up to three competitor brands by domain or Facebook Page, checks them weekly and alerts you when one launches three or more new ads since the last check or keeps an ad running past 30 days. Ad Search ranks running Meta ads by days running and variant count, and the free Brand Ads Lookup shows a brand's running Meta ads with Testing, Scaling and Evergreen labels, one lookup a day without an account."
+        "Enter a brand, domain or Facebook Page in Brand Ads Lookup and select the country you want to research. Check the advertiser name on the results before comparing days running and variant count. A single brand-name search can return several distinct Pages.",
+        "Choose Track this brand beside the Page you want to follow. After signing in, confirm the selected target in Watchlist. ViralOwl checks up to three tracked brands each week and alerts you when one launches three or more new ads since the last check or an ad passes 30 days running."
       ]
     }
   ],

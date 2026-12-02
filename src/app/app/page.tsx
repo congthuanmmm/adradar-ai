@@ -16,6 +16,7 @@ import { pagesRunningMap, viewsPerDay } from "@/lib/scaling";
 import { COUNTRIES, REELS_FALLBACK_DAYS, VIRAL_WINDOW_DAYS } from "@/lib/site";
 import type { AdData, Item, Platform, VideoData } from "@/lib/types";
 import { DEMO_QUERIES } from "@/lib/demoQueries";
+import { trackSeo } from "@/lib/seoEvents";
 
 type ListTab = "ads" | "viral" | "tiktok_ads";
 type Tab = ListTab | "products";
@@ -26,6 +27,7 @@ export default function SearchPage() {
   const { session, ready, me } = useMe(refresh);
   const params = useSearchParams();
   const tabParam = params.get("tab");
+  const fromBeautyTrends = params.get("source") === "beauty-trends";
   const [query, setQuery] = useState(() => params.get("q")?.slice(0, 120) ?? "");
   const [country, setCountry] = useState<string>(() => COUNTRIES.find((c) => c.code === params.get("country")?.toUpperCase())?.code ?? "US");
   const [tab, setTab] = useState<Tab>("viral");
@@ -36,6 +38,7 @@ export default function SearchPage() {
   const [err, setErr] = useState("");
   const [running, setRunning] = useState(false);
   const inFlight = useRef(false);
+  const trendsSearchRecorded = useRef(false);
   const [lastReq, setLastReq] = useState<{ q: string; c: string } | null>(null);
   const [run, setRun] = useState<{ started: number; ended: number | null; kw: StepState; ai: StepState; cached: Platform[] } | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
@@ -56,9 +59,9 @@ export default function SearchPage() {
   }, []);
   useEffect(() => {
     const q = new URLSearchParams(location.search).get("q");
-    if (ready && !session && q) void search(undefined, q.slice(0, 80));
+    if (ready && !session && q && !fromBeautyTrends) void search(undefined, q.slice(0, 80));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ready, session]);
+  }, [ready, session, fromBeautyTrends]);
 
   async function demoSearch(q: string, c: string) {
     const r = await fetch(`/api/search/demo?q=${encodeURIComponent(q)}&country=${encodeURIComponent(c)}`);
@@ -82,6 +85,13 @@ export default function SearchPage() {
     e?.preventDefault();
     const q = (override ?? query).trim();
     if (inFlight.current || q.length < 2) return;
+    if (fromBeautyTrends && !session) {
+      if (ready) {
+        const next = `/app?${new URLSearchParams({ q, country: c, source: "beauty-trends" })}`;
+        location.href = `/login?mode=signup&next=${encodeURIComponent(next)}`;
+      }
+      return;
+    }
     if (override) setQuery(override);
     if (c !== country) setCountry(c);
     inFlight.current = true;
@@ -116,6 +126,7 @@ export default function SearchPage() {
     const dec = new TextDecoder();
     let buf = "";
     const answered = new Set<string>();
+    let viralSourceAnswered = false;
     for (;;) {
       const { value, done } = await reader.read().catch(() => ({ value: undefined, done: true as const }));
       if (done) break;
@@ -132,6 +143,9 @@ export default function SearchPage() {
         }
         if (ev === "items" || ev === "error") answered.add(data.platform);
         if (ev === "items") {
+          if (["tiktok", "youtube", "reels", "facebook"].includes(data.platform) && (!data.paidOnly || data.items.length > 0)) {
+            viralSourceAnswered = true;
+          }
           setItems((s) => ({ ...s, [data.platform]: data.items }));
           setStatus((s) => ({ ...s, [data.platform]: "done" }));
           setRun((x) => x && (data.cached ? { ...x, cached: [...x.cached, data.platform] } : { ...x, ai: "loading" }));
@@ -148,6 +162,10 @@ export default function SearchPage() {
         } else if (ev === "done") {
           setRun((x) => x && { ...x, kw: "done", ai: "done", ended: Date.now() });
           setSearchId(data.searchId ?? null);
+          if (fromBeautyTrends && viralSourceAnswered && !trendsSearchRecorded.current) {
+            trendsSearchRecorded.current = true;
+            trackSeo("trends", "completed", "beauty-trends");
+          }
         }
       }
     }

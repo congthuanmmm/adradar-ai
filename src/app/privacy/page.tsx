@@ -33,10 +33,12 @@ const SECTIONS: LegalSection[] = [
       <ul>
         <li><strong>API keys and OAuth tokens.</strong> When you create an API key or connect an AI assistant with OAuth, we store a SHA-256 hash of the key or token, a short non-secret prefix, the connected app name, and when it was created, last used or revoked. We cannot recover a key from its hash.</li>
         <li><strong>Usage logs.</strong> Credit balances and totals, timestamps of searches, teardowns and analyses, and the cost of the third-party calls they required. Our hosting provider also keeps standard request logs (IP address, user agent, URL, status code) for security and debugging.</li>
+        <li><strong>Website usage events.</strong> For selected guides and tools, we record the page, broad referral category and step completed to understand how visitors use the Service.</li>
         <li><strong>Hashed IP address.</strong> To limit sign-ups, free-tool uses and contact messages per network, we store a salted one-way hash of your IP address, not the IP address itself.</li>
       </ul>
       <h3>Cookies and local storage</h3>
       <p>We do not use advertising cookies, cross-site tracking or third-party analytics cookies. To keep you signed in, our authentication library stores your session token in your browser&apos;s local storage. This is strictly necessary for the Service, so it does not require consent under the ePrivacy rules. You can clear it at any time by signing out or clearing site data in your browser.</p>
+      <p>Session storage keeps the guide or tool you came from and preserves your hook analysis when you choose to turn it into a brief in the same tab.</p>
       <h3>Public third-party content</h3>
       <p>The Service shows ads and videos that are already publicly available, such as ads in the Meta Ad Library and TikTok Creative Center and public TikTok, Instagram, Facebook and YouTube videos. These records may include the public name, handle or page of the advertiser or creator. We process this information to provide research features. See the <Link href="/terms#third-party-content">Terms of Service</Link> for how creators can ask us to remove cached media.</p>
     </>),

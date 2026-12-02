@@ -51,9 +51,10 @@ export async function POST(req: Request) {
   if ("error" in r) return json({ error: r.error }, r.status);
   const full = Boolean(await getUser(req));
   const a = r.data.analysis;
+  const preview = { ...a, improve: a.improve.slice(0, 1), rewrite_hooks: a.rewrite_hooks.slice(0, 1) };
   return json({
     stats: r.data.stats,
-    analysis: full ? a : { ...a, improve: [], rewrite_hooks: [] },
-    locked: full ? 0 : a.improve.length + a.rewrite_hooks.length,
+    analysis: full ? a : preview,
+    locked: full ? 0 : a.improve.length - preview.improve.length + a.rewrite_hooks.length - preview.rewrite_hooks.length,
   });
 }

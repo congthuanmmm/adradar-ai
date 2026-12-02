@@ -3,7 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Header from "@/components/Header";
+import SeoLanding from "@/components/content/SeoLanding";
 import { GROUPS, entries, entry, relatedEntries, type Group, type Img } from "@/lib/content";
+import { SEO_FLOWS } from "@/lib/seoEvents";
 
 export function Figure({ img, priority = false }: { img: Img; priority?: boolean }) {
   return (
@@ -37,6 +39,11 @@ export function EntryPage({ group, slug }: { group: Group; slug: string }) {
   if (!e) notFound();
   const url = `/${group}/${e.slug}`;
   const g = GROUPS[group];
+  const toolFlow = group === "answers" && SEO_FLOWS.watchlist.articles.some((article) => article === slug)
+    ? "watchlist"
+    : group === "guides" && SEO_FLOWS.brief.articles.some((article) => article === slug) ? "brief" : null;
+  const toolHref = toolFlow ? `/free-tools/${SEO_FLOWS[toolFlow].tool}?from=${slug}` : null;
+  const toolLabel = toolFlow === "watchlist" ? "Look up a brand’s ads" : "Analyze a video hook";
   const ld: object[] = [
     group === "glossary"
       ? { "@context": "https://schema.org", "@type": "DefinedTerm", name: e.title, description: e.answer, url: abs(url), inDefinedTermSet: abs("/glossary") }
@@ -49,6 +56,7 @@ export function EntryPage({ group, slug }: { group: Group; slug: string }) {
     <>
       <Header />
       <main className="mx-auto max-w-3xl px-4 py-14">
+        {toolFlow ? <SeoLanding flow={toolFlow} article={slug} /> : null}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(ld) }} />
         <nav aria-label="Breadcrumb" className="text-sm text-zinc-500">
           <Link href="/" className="hover:text-cyan">Home</Link> / <Link href={`/${group}`} className="hover:text-cyan">{g.label}</Link>
@@ -60,7 +68,9 @@ export function EntryPage({ group, slug }: { group: Group; slug: string }) {
         <article className="mt-10 space-y-10">
           {e.sections.map((s, i) => (
             <section key={s.heading}>
-              {i === Math.floor(e.sections.length / 2) && i > 0 ? <InlineCta /> : null}
+              {i === Math.floor(e.sections.length / 2) && i > 0 ? (
+                toolHref ? <Link href={toolHref} className="btn-grad mb-6 inline-block rounded-full px-5 py-2.5 font-semibold">{toolLabel}</Link> : <InlineCta />
+              ) : null}
               <h2 className="text-2xl font-semibold">{s.heading}</h2>
               {s.paragraphs?.map((p) => <p key={p} className="mt-3 text-lg leading-relaxed text-zinc-700">{p}</p>)}
               {s.bullets?.length ? <ul className="mt-3 list-disc space-y-2 pl-5 text-lg leading-relaxed text-zinc-700">{s.bullets.map((b) => <li key={b}>{b}</li>)}</ul> : null}
@@ -105,11 +115,13 @@ export function EntryPage({ group, slug }: { group: Group; slug: string }) {
             </section>
           ) : null}
         </article>
-        <div className="mt-14 rounded-2xl border border-white/10 bg-gradient-to-br from-cyan/10 via-violet/10 to-magenta/10 p-7">
+        {toolHref ? (
+          <Link href={toolHref} className="btn-grad mt-14 inline-block rounded-full px-5 py-2.5 font-semibold">{toolLabel}</Link>
+        ) : <div className="mt-14 rounded-2xl border border-white/10 bg-gradient-to-br from-cyan/10 via-violet/10 to-magenta/10 p-7">
           <h2 className="text-xl font-semibold">Try it on your product</h2>
           <p className="mt-1 text-zinc-600">3 free searches + 2 AI teardowns. No card required.</p>
           <Link href="/login?mode=signup&next=/app" className="btn-grad mt-4 inline-block rounded-full px-5 py-2.5 font-semibold">Start free →</Link>
-        </div>
+        </div>}
         {related.length ? (
           <div className="mt-12">
             <p className="eyebrow text-zinc-500">Related</p>

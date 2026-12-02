@@ -1,8 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { useEffect, useState, type FormEvent } from "react";
 import { ErrorBox, Unlock, useFreeTool } from "@/components/free/shared";
 import { fmt } from "@/components/format";
+import { HOOK_BRIEF_KEY, HOOK_BRIEF_PATH, type HookBriefSource } from "@/lib/hookBrief";
+import { trackSeo } from "@/lib/seoEvents";
 
 type Res = {
   stats: { platform: "tiktok" | "youtube"; title?: string; creator?: string; thumbnail?: string; views?: number; likes?: number; comments?: number; viewsPerDay?: number; engagementRate?: number };
@@ -13,15 +16,50 @@ type Res = {
 const grade = (s: number) => (s >= 80 ? ["Strong", "text-green-400"] : s >= 60 ? ["Good", "text-lime-600"] : s >= 40 ? ["Average", "text-amber-400"] : ["Weak", "text-red-400"]);
 
 export default function HookAnalyzer() {
+  const router = useRouter();
   const [url, setUrl] = useState("");
-  const { data, error, loading, run, signedIn } = useFreeTool<Res>("/api/free/hook-analyzer");
+  const [submittedUrl, setSubmittedUrl] = useState("");
+  const [briefError, setBriefError] = useState<string | null>(null);
+  const { data, error, loading, run, ready, signedIn } = useFreeTool<Res>("/api/free/hook-analyzer");
   const a = data?.analysis;
   const s = data?.stats;
   const [icon, color] = grade(a?.score ?? 0);
+
+  useEffect(() => {
+    if (data) trackSeo("brief", "result", "hook-analyzer");
+  }, [data]);
+
+  function analyze(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const video = url.trim();
+    if (loading || !video) return;
+    setSubmittedUrl(video);
+    setBriefError(null);
+    void run({ url: video });
+  }
+
+  function openBrief() {
+    if (!a || !submittedUrl) return;
+    const source: HookBriefSource = {
+      video: submittedUrl,
+      observation: a.improve[0] || a.why_it_works[0] || "",
+      opening: a.rewrite_hooks[0] || "",
+      visual: a.visual_hook,
+    };
+    try {
+      sessionStorage.setItem(HOOK_BRIEF_KEY, JSON.stringify(source));
+    } catch {
+      setBriefError("Allow browser storage to carry this analysis into your brief, then try again.");
+      return;
+    }
+    trackSeo("brief", "cta", "hook-analyzer");
+    router.push(signedIn ? HOOK_BRIEF_PATH : `/login?mode=signup&next=${encodeURIComponent(HOOK_BRIEF_PATH)}`);
+  }
+
   return (
     <div className="space-y-6">
-      <form onSubmit={(e) => (e.preventDefault(), run({ url }))} className="flex gap-2">
-        <input value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://www.tiktok.com/@creator/video/… or youtube.com/shorts/…" className="min-w-0 flex-1 rounded-md border border-zinc-300 px-3 py-2" />
+      <form onSubmit={analyze} className="flex gap-2">
+        <input aria-label="TikTok or YouTube Shorts video link" value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://www.tiktok.com/@creator/video/… or youtube.com/shorts/…" className="min-w-0 flex-1 rounded-md border border-zinc-300 px-3 py-2" />
         <button disabled={loading || !url.trim()} className="shrink-0 rounded-md btn-grad px-5 py-2 font-medium disabled:opacity-50">
           {loading ? "Analyzing…" : "Analyze hook"}
         </button>
@@ -68,10 +106,17 @@ export default function HookAnalyzer() {
           )}
           {a.rewrite_hooks.length > 0 && (
             <section>
-              <h2 className="mb-2 font-semibold">Rewritten hooks for your product</h2>
+              <h2 className="mb-2 font-semibold">Rewritten hooks</h2>
               <ul className="list-disc space-y-1 pl-5 text-sm text-zinc-700">{a.rewrite_hooks.map((w) => <li key={w}>&ldquo;{w}&rdquo;</li>)}</ul>
             </section>
           )}
+          <div className="rounded-lg border border-ink/15 bg-cyan/10 p-4 text-sm">
+            <p>Use this video’s opening and a rewritten hook to start an editable UGC brief.</p>
+            <button type="button" onClick={openBrief} disabled={!ready} className="mt-3 rounded-md btn-grad px-4 py-2 font-medium disabled:opacity-50">
+              Turn into a brief
+            </button>
+          </div>
+          <ErrorBox error={briefError} />
           <Unlock locked={data.locked} what="improvement tips & rewritten hooks" signedIn={signedIn} />
         </>
       )}

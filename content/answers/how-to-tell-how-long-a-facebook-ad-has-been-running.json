@@ -3,7 +3,7 @@
   "title": "How to tell how long a Facebook ad has been running",
   "description": "Find out how long any Facebook or Instagram ad has run: read the start date in the Meta Ad Library, calculate days running, check versions and avoid the common traps.",
   "answer": "To tell how long a Facebook ad has been running, find it in the Meta Ad Library and read the \"Started running on\" date on its card. Subtract that date from today to get days running. For commercial ads the library shows active ads, so the ad is still live. Long run time plus several versions is the strongest public sign that an ad is working.",
-  "updated": "2026-11-30",
+  "updated": "2026-12-02",
   "cover": {
     "src": "/content/answers/how-to-tell-how-long-a-facebook-ad-has-been-running-cover.webp",
     "alt": "Illustration of a social ad card with a calendar and an hourglass showing how long it has run",
@@ -107,7 +107,8 @@
     {
       "heading": "How to see days running faster",
       "paragraphs": [
-        "ViralOwl's Ad Search shows days running and variant count on every Meta ad and sorts by them. It labels ads Testing, Scaling or Evergreen with the thresholds above, and the Watchlist alerts you when a tracked brand's ad passes 30 days running."
+        "Use Brand Ads Lookup to check a Page or domain in the market you care about. The result cards show days running and public variant counts together. Open an ad in Meta Ad Library to check its original start date.",
+        "For example, review a 30-day ad with eight variants for changes in the opening, offer or format. The two counts help prioritize what to inspect. They do not reveal spend, conversion rate or profit. Choose Track this brand to follow the Page and get a Watchlist alert when a tracked ad passes 30 days running."
       ]
     }
   ],
