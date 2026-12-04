@@ -9,10 +9,16 @@ export const PLANS = {
 export type PlanKey = keyof typeof PLANS;
 export type BillingInterval = "month" | "year";
 
+const productionYearlyProducts = process.env.POLAR_SANDBOX === "true" ? undefined : {
+  starter: "f93744d8-30b7-4be4-b718-ec4893697cf4",
+  pro: "f11771d8-5a62-4647-be2d-48815d5c9ae9",
+  agency: "81ead3bd-d38f-4156-8faa-bd56e0278fea",
+};
+
 const yearlyProducts: Record<PlanKey, string | undefined> = {
-  starter: process.env.POLAR_STARTER_YEARLY_PRODUCT_ID,
-  pro: process.env.POLAR_PRO_YEARLY_PRODUCT_ID,
-  agency: process.env.POLAR_AGENCY_YEARLY_PRODUCT_ID,
+  starter: process.env.POLAR_STARTER_YEARLY_PRODUCT_ID ?? productionYearlyProducts?.starter,
+  pro: process.env.POLAR_PRO_YEARLY_PRODUCT_ID ?? productionYearlyProducts?.pro,
+  agency: process.env.POLAR_AGENCY_YEARLY_PRODUCT_ID ?? productionYearlyProducts?.agency,
 };
 
 const planKeys = Object.keys(PLANS) as PlanKey[];
