@@ -27,7 +27,7 @@ export async function searchYouTubeShorts(query: string, country: string) {
   const after = new Date(Date.now() - VIRAL_WINDOW_DAYS * 86400_000).toISOString();
   const p = new URLSearchParams({
     part: "snippet", q: query, type: "video", order: "viewCount", videoDuration: "short",
-    publishedAfter: after, maxResults: "30", relevanceLanguage: "en", key,
+    publishedAfter: after, maxResults: "50", relevanceLanguage: "en", key,
   });
   if (country !== "ALL") p.set("regionCode", country);
   const s = await fetch(`${API}/search?${p}`);
