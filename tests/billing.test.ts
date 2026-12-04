@@ -3,13 +3,22 @@ import { createHmac } from "node:crypto";
 import { registerHooks } from "node:module";
 import test from "node:test";
 
+const annualProducts = {
+  starter: "test-yearly-starter",
+  pro: "test-yearly-pro",
+  agency: "test-yearly-agency",
+};
+process.env.POLAR_STARTER_YEARLY_PRODUCT_ID = annualProducts.starter;
+process.env.POLAR_PRO_YEARLY_PRODUCT_ID = annualProducts.pro;
+process.env.POLAR_AGENCY_YEARLY_PRODUCT_ID = annualProducts.agency;
+
 const hook = registerHooks({
   resolve(specifier, context, nextResolve) {
     if (specifier === "server-only") return nextResolve("data:text/javascript,", context);
     return nextResolve(specifier, context);
   },
 });
-const { verifyWebhook, planForProduct, isPlanKey, PLANS } = await import("../src/lib/billing.ts");
+const { verifyWebhook, planForProduct, billingProduct, yearlyAvailable, isPlanKey, PLANS } = await import("../src/lib/billing.ts");
 hook.deregister();
 
 const secret = "polar_whs_test";
@@ -33,10 +42,17 @@ test("tampered body, wrong secret and stale timestamp fail", () => {
 });
 
 test("only ViralOwl products map to plans", () => {
-  assert.equal(planForProduct(PLANS.pro.product), "pro");
+  assert.deepEqual(planForProduct(PLANS.pro.product), { plan: "pro", interval: "month" });
   assert.equal(planForProduct("a8beee60-9345-457e-86fe-8481be31f81d"), null);
   assert.equal(isPlanKey("agency"), true);
   assert.equal(isPlanKey("toString"), false);
+});
+
+test("yearly checkout and webhooks identify the same tier and interval", () => {
+  assert.equal(yearlyAvailable(), true);
+  assert.equal(billingProduct("pro", "month"), PLANS.pro.product);
+  assert.equal(billingProduct("pro", "year"), annualProducts.pro);
+  assert.deepEqual(planForProduct(annualProducts.pro), { plan: "pro", interval: "year" });
 });
 
 test("whsec_ secrets also verify with the decoded Standard Webhooks key", () => {

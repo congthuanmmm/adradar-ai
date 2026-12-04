@@ -4,7 +4,8 @@ import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { useMe } from "@/components/Header";
-import { supabase } from "@/lib/supabase/client";
+import type { Session } from "@supabase/supabase-js";
+import AccountMenu from "@/components/AccountMenu";
 import { APP_NAME } from "@/lib/site";
 import { OwlMark } from "@/components/Logo";
 import { openBilling } from "@/components/PlanButton";
@@ -19,7 +20,7 @@ const I = {
   board: "M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z",
   spark: "M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6",
   team: "M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 10a7 7 0 0 1 14 0M17 3.5a4 4 0 0 1 0 7.5M22 21a7 7 0 0 0-4-6.3",
-  code: "m8 7-5 5 5 5M16 7l5 5-5 5",
+  settings: "M4 6h16M4 12h16M4 18h16M8 4v4m8 2v4m-6 2v4",
   book: "M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2V5Zm0 16a2 2 0 0 1 2-2h14",
   library: "M4 4h4v16H4zM10 4h4v16h-4zM16 5l4 1-3 14-4-1z",
   shield: "M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z",
@@ -45,7 +46,7 @@ const GROUPS: { title: string; items: Item[] }[] = [
   ] },
   { title: "Workspace", items: [
     { href: "/app/team", label: "Team", icon: "team" },
-    { href: "/app/settings", label: "API & MCP", icon: "code" },
+    { href: "/app/settings", label: "Settings", icon: "settings" },
     { href: "/developers", label: "Docs", icon: "book" },
   ] },
 ];
@@ -100,10 +101,8 @@ function NavLinks({ admin, onNavigate }: { admin: boolean; onNavigate?: () => vo
   );
 }
 
-function Credits({ me, token }: { me: ReturnType<typeof useMe>["me"]; token?: string }) {
-  const signedIn = !!token;
-  const signOut = () => supabase.auth.signOut().then(() => (location.href = "/"));
-  if (!signedIn)
+function Credits({ me, session }: { me: ReturnType<typeof useMe>["me"]; session: Session | null }) {
+  if (!session)
     return (
       <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-sm">
         <p className="text-zinc-600">New accounts get 3 searches and 2 AI teardowns free.</p>
@@ -118,14 +117,13 @@ function Credits({ me, token }: { me: ReturnType<typeof useMe>["me"]; token?: st
         <div><dt className="text-xs text-zinc-500">Searches</dt><dd className="font-display text-2xl font-bold">{me?.search_credits ?? "–"}</dd></div>
         <div><dt className="text-xs text-zinc-500">Teardowns</dt><dd className="font-display text-2xl font-bold">{me?.teardown_credits ?? "–"}</dd></div>
       </dl>
-      {isPaidPlan(me?.plan) && token ? (
-        <button type="button" onClick={() => openBilling(token)} className="mt-3 block w-full rounded-full border border-white/15 py-2 text-center font-medium capitalize hover:border-cyan/60">{me?.plan} plan · Billing</button>
+      {isPaidPlan(me?.plan) && me?.has_billing ? (
+        <button type="button" onClick={() => openBilling(session.access_token)} className="mt-3 block w-full rounded-full border border-white/15 py-2 text-center font-medium capitalize hover:border-cyan/60">{me?.plan} plan · Billing</button>
       ) : (
         <Link href="/pricing" className="btn-grad mt-3 block rounded-full py-2 text-center font-medium">Upgrade</Link>
       )}
       <div className="mt-3 flex items-center justify-between gap-2 border-t border-white/10 pt-3 text-xs text-zinc-500">
-        <span className="truncate" title={me?.email}>{me?.email}</span>
-        <button type="button" onClick={signOut} className="shrink-0 hover:text-ink">Sign out</button>
+        <div className="min-w-0 flex-1"><AccountMenu user={session.user} sidebar /></div>
       </div>
     </div>
   );
@@ -162,7 +160,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       <div className="flex-1 overflow-y-auto px-3 py-5 [scrollbar-color:rgba(255,255,255,0.15)_transparent] [scrollbar-width:thin]">
         <Suspense><NavLinks admin={!!me?.admin} onNavigate={() => setOpen(false)} /></Suspense>
       </div>
-      <div className="p-3">{ready && <Credits me={me} token={session?.access_token} />}</div>
+      <div className="p-3">{ready && <Credits me={me} session={session} />}</div>
     </>
   );
 

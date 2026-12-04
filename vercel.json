@@ -8,6 +8,10 @@
   },
   "crons": [
     {
+      "path": "/api/cron/billing-credits",
+      "schedule": "0 0 * * *"
+    },
+    {
       "path": "/api/cron/demo",
       "schedule": "0 6 * * *"
     },

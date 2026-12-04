@@ -2,18 +2,36 @@ import "server-only";
 import { createHmac, timingSafeEqual } from "node:crypto";
 
 export const PLANS = {
-  starter: { product: "17912879-cab0-452a-ac22-dc27646e36d4", searches: 150, teardowns: 40 },
-  pro: { product: "3e875336-7167-4baf-916b-55b39d85c23c", searches: 400, teardowns: 120 },
-  agency: { product: "4002bac0-49ac-4878-ad5f-0b8a89f6deab", searches: 1200, teardowns: 400 },
+  starter: { product: process.env.POLAR_STARTER_MONTHLY_PRODUCT_ID || "17912879-cab0-452a-ac22-dc27646e36d4", searches: 150, teardowns: 40 },
+  pro: { product: process.env.POLAR_PRO_MONTHLY_PRODUCT_ID || "3e875336-7167-4baf-916b-55b39d85c23c", searches: 400, teardowns: 120 },
+  agency: { product: process.env.POLAR_AGENCY_MONTHLY_PRODUCT_ID || "4002bac0-49ac-4878-ad5f-0b8a89f6deab", searches: 1200, teardowns: 400 },
 } as const;
 export type PlanKey = keyof typeof PLANS;
+export type BillingInterval = "month" | "year";
+
+const yearlyProducts: Record<PlanKey, string | undefined> = {
+  starter: process.env.POLAR_STARTER_YEARLY_PRODUCT_ID,
+  pro: process.env.POLAR_PRO_YEARLY_PRODUCT_ID,
+  agency: process.env.POLAR_AGENCY_YEARLY_PRODUCT_ID,
+};
+
+const planKeys = Object.keys(PLANS) as PlanKey[];
+export const yearlyAvailable = () => planKeys.every((key) => Boolean(yearlyProducts[key]));
+export const billingProduct = (plan: PlanKey, interval: BillingInterval) =>
+  interval === "year" ? yearlyProducts[plan] : PLANS[plan].product;
 
 export const isPlanKey = (p: unknown): p is PlanKey => typeof p === "string" && Object.hasOwn(PLANS, p);
-export const planForProduct = (id?: string | null) =>
-  (Object.keys(PLANS) as PlanKey[]).find((k) => PLANS[k].product === id) ?? null;
+export function planForProduct(id?: string | null) {
+  if (!id) return null;
+  const monthly = planKeys.find((plan) => PLANS[plan].product === id);
+  if (monthly) return { plan: monthly, interval: "month" as const };
+  const yearly = planKeys.find((plan) => yearlyProducts[plan] === id);
+  return yearly ? { plan: yearly, interval: "year" as const } : null;
+}
 
 export async function polar<T = Record<string, unknown>>(path: string, body: unknown): Promise<T> {
-  const r = await fetch(`https://api.polar.sh${path}`, {
+  const base = process.env.POLAR_SANDBOX === "true" ? "https://sandbox-api.polar.sh" : "https://api.polar.sh";
+  const r = await fetch(`${base}${path}`, {
     method: "POST",
     headers: {
       Authorization: `Bearer ${process.env.POLAR_ACCESS_TOKEN}`,

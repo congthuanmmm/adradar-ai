@@ -4,12 +4,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { authFetch, useSession } from "@/lib/hooks/useSession";
-import { supabase } from "@/lib/supabase/client";
+import AccountMenu, { signOut } from "@/components/AccountMenu";
 import { APP_NAME } from "@/lib/site";
 import { OwlMark } from "@/components/Logo";
 import { FREE_TOOL_LINKS, PRODUCT_LINKS, RESOURCE_LINKS, SOLUTION_LINKS, TOP_LINKS, type NavLink } from "@/lib/nav";
 
-type Me = { email: string; admin: boolean; plan?: string; search_credits: number; teardown_credits: number };
+type Me = { email: string; admin: boolean; plan?: string; billing_interval?: "month" | "year"; plan_renews_at?: string | null; plan_cancels?: boolean; credits_refresh_at?: string | null; has_billing?: boolean; search_credits: number; teardown_credits: number };
 
 export function useMe(refreshKey = 0) {
   const { session, ready } = useSession();
@@ -28,7 +28,7 @@ const APP_LINKS: [string, string][] = [
   ["/app/landing", "Landing pages"],
   ["/app/watchlist", "Watchlist"],
   ["/app/team", "Team"],
-  ["/app/settings", "API"],
+  ["/app/settings", "Settings"],
 ];
 
 const MENUS: { label: string; links: NavLink[]; all?: [string, string] }[] = [
@@ -118,7 +118,6 @@ export default function Header({ refreshKey = 0 }: { refreshKey?: number }) {
   }, [shell, refreshKey]);
 
   const muted = "text-zinc-600 transition-colors duration-150 hover:text-ink";
-  const signOut = () => supabase.auth.signOut().then(() => (location.href = "/"));
 
   if (shell) return null;
 
@@ -164,7 +163,7 @@ export default function Header({ refreshKey = 0 }: { refreshKey?: number }) {
             {session ? (
               <>
                 {!inApp && <Link href="/app" className="btn-grad hidden rounded-full px-4 py-1.5 font-medium sm:inline">Dashboard</Link>}
-                <button className={`hidden sm:inline ${muted}`} onClick={signOut}>Sign out</button>
+                <AccountMenu user={session.user} />
               </>
             ) : (
               <>
