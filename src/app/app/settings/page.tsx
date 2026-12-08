@@ -116,6 +116,10 @@ export default function Settings() {
             <p className="text-sm text-zinc-500">Manage Shopify products you track in ViralOwl.</p>
             <Link className={action} href="/app/tracker">Product Tracker</Link>
           </div>
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+            <p className="text-sm text-zinc-500">Earn 30% recurring by referring customers.</p>
+            <Link className={action} href="/app/affiliate">Affiliate program</Link>
+          </div>
           <h3 className="font-semibold">API &amp; MCP keys</h3>
           <p className="mt-1 text-sm text-zinc-500">Use ViralOwl from Claude, ChatGPT, Cursor or your own scripts. Calls use the same credits as the app. <Link href="/developers" className="text-cyan underline">Read the docs</Link></p>
           <form onSubmit={create} className="mt-4 flex flex-wrap gap-2">

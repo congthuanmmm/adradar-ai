@@ -1,6 +1,7 @@
 import { getUser, json } from "@/lib/auth";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { seedStarterWorkspace } from "@/lib/starter";
+import { attributeReferral, readRefCookie } from "@/lib/affiliates";
 
 export const runtime = "nodejs";
 
@@ -36,6 +37,7 @@ export async function POST(req: Request) {
     await supabaseAdmin.auth.admin.signOut(token, "others");
   } else {
     await seedStarterWorkspace(u.id).catch(() => {});
+    await attributeReferral(u.id, u.email, readRefCookie(req)).catch(() => {});
   }
   await supabaseAdmin.from("profiles").update({ oauth_setup_at: new Date().toISOString() }).eq("id", u.id);
   return json({ ok: true });

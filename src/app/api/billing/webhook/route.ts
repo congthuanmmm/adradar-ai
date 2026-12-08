@@ -1,4 +1,5 @@
 import { PLANS, planForProduct, verifyWebhook } from "@/lib/billing";
+import { clawback, recordCommission } from "@/lib/affiliates";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 
 export const runtime = "nodejs";
@@ -18,6 +19,10 @@ type Data = {
   customer_id?: string;
   customer?: { id?: string; external_id?: string | null };
   metadata?: { user_id?: string };
+  net_amount?: number;
+  currency?: string;
+  refunded_amount?: number;
+  refunded_tax_amount?: number;
 };
 
 export async function POST(req: Request) {
@@ -56,6 +61,9 @@ export async function POST(req: Request) {
       p_period_end: data.subscription?.current_period_end ?? null,
     });
     if (error) return done(500);
+    try { await recordCommission(userId, data, eventAt); } catch { return done(500); }
+  } else if (type === "order.refunded") {
+    try { await clawback(data); } catch { return done(500); }
   } else if ((type === "subscription.active" || type === "subscription.updated") && (data.status === "active" || data.status === "trialing")) {
     const fields = { plan_renews_at: data.current_period_end ?? null, plan_cancels: !!data.cancel_at_period_end };
     const update = supabaseAdmin
