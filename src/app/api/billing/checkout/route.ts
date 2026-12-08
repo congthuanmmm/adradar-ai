@@ -1,4 +1,5 @@
 import { getUser, json } from "@/lib/auth";
+import { readClickId } from "@/lib/affitor";
 import { billingProduct, isPlanKey, polar, yearlyAvailable } from "@/lib/billing";
 import { isPaidPlan } from "@/lib/plan";
 import { supabaseAdmin } from "@/lib/supabase/admin";
@@ -24,7 +25,7 @@ export async function POST(req: Request) {
       external_customer_id: user.id,
       success_url: `${origin}/app?checkout=success`,
       return_url: `${origin}/pricing?interval=${interval}`,
-      metadata: { user_id: user.id, plan },
+      metadata: { user_id: user.id, plan, ...(readClickId(req) && { affitor_click_id: readClickId(req) }) },
     };
     // Polar rejects addresses it can't deliver to; the customer then types one at checkout.
     const c = await polar<{ url: string }>("/v1/checkouts/", { ...body, customer_email: user.email }).catch(() =>

@@ -38,7 +38,7 @@ const SECTIONS: LegalSection[] = [
       </ul>
       <h3>Cookies and local storage</h3>
       <p>We do not use advertising cookies, cross-site tracking or third-party analytics cookies. To keep you signed in, our authentication library stores your session token in your browser&apos;s local storage. This is strictly necessary for the Service, so it does not require consent under the ePrivacy rules. You can clear it at any time by signing out or clearing site data in your browser.</p>
-      <p>If you arrive through a referral link (a URL with <code>?ref=</code>), we set a first-party cookie named <code>vo_ref</code> for 60 days. It holds only the referrer&apos;s code and is used to credit the referrer with a commission if you create an account and subscribe. It is not used for advertising or cross-site tracking. You can delete it in your browser at any time.</p>
+      <p>If you arrive through a partner referral link, our affiliate provider Affitor sets a first-party cookie named <code>affitor_click_id</code> in your browser. It identifies the partner who referred you so that partner can be credited with a commission if you create an account and subscribe. If you sign up or buy after that, we send Affitor your account ID, your email address and the order amount. It is not used for advertising or cross-site tracking, and you can delete it in your browser at any time.</p>
       <p>Session storage keeps the guide or tool you came from and preserves your hook analysis when you choose to turn it into a brief in the same tab.</p>
       <h3>Public third-party content</h3>
       <p>The Service shows ads and videos that are already publicly available, such as ads in the Meta Ad Library and TikTok Creative Center and public TikTok, Instagram, Facebook and YouTube videos. These records may include the public name, handle or page of the advertiser or creator. We process this information to provide research features. See the <Link href="/terms#third-party-content">Terms of Service</Link> for how creators can ask us to remove cached media.</p>
@@ -64,6 +64,7 @@ const SECTIONS: LegalSection[] = [
       <ul>
         <li>Hosting and infrastructure: Vercel (hosting), Supabase (database and authentication), Cloudflare R2 (media storage).</li>
         <li>Payments: Polar, our merchant of record, receives your email, billing details and payment information when you buy a plan. We do not see or store full card numbers.</li>
+        <li>Partner program: Affitor, our affiliate platform, receives the referral click, your account ID, email address and order amounts when you arrive through a partner link, so it can attribute and pay the partner commission.</li>
         <li>Email: Resend delivers account emails such as password resets and receives your email address.</li>
         <li>AI providers: Google (Vertex AI and the Gemini API), with OpenAI as a backup for text-only requests. They receive the public content and the prompts needed to produce a teardown, brief or analysis, not your password or API keys.</li>
         <li>Data providers: Apify, ScrapeCreators and the YouTube Data API receive search keywords, country and watchlist targets so they can return public ads and videos. They do not receive your email address.</li>

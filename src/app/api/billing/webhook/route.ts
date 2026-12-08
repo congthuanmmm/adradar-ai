@@ -1,5 +1,5 @@
 import { PLANS, planForProduct, verifyWebhook } from "@/lib/billing";
-import { clawback, recordCommission } from "@/lib/affiliates";
+import { affitorEnabled, trackRefund, trackSale } from "@/lib/affitor";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 
 export const runtime = "nodejs";
@@ -18,17 +18,27 @@ type Data = {
   cancel_at_period_end?: boolean;
   customer_id?: string;
   customer?: { id?: string; external_id?: string | null };
-  metadata?: { user_id?: string };
-  net_amount?: number;
+  metadata?: { user_id?: string; affitor_click_id?: string; reference_id?: string };
+  total_amount?: number;
+  tax_amount?: number;
   currency?: string;
-  refunded_amount?: number;
-  refunded_tax_amount?: number;
+  order_id?: string;
+  amount?: number;
 };
 
 export async function POST(req: Request) {
   const body = await req.text();
   if (!verifyWebhook(body, req.headers, process.env.POLAR_WEBHOOK_SECRET ?? "")) return done(403);
   const { type, data, timestamp } = JSON.parse(body) as { type: string; data: Data; timestamp?: string };
+  // Refunds carry no product or customer; only refunds of orders we recorded matter, and only for partner commissions.
+  if (type === "refund.created" || type === "refund.updated") {
+    if (!affitorEnabled() || !data.order_id || data.status !== "succeeded") return done();
+    const { data: order, error } = await supabaseAdmin.from("billing_orders").select("order_id").eq("order_id", data.order_id).maybeSingle();
+    if (error) return done(500);
+    if (!order) return done();
+    const result = await trackRefund({ id: data.id, status: data.status, order_id: data.order_id, amount: data.amount, tax_amount: data.tax_amount });
+    return result.retry ? done(500) : done();
+  }
   const product = planForProduct(data.product_id);
   // Checkout metadata is set server-side; it covers buyers Polar matched to an older customer without our external ID.
   const userId = data.customer?.external_id ?? data.metadata?.user_id;
@@ -61,9 +71,8 @@ export async function POST(req: Request) {
       p_period_end: data.subscription?.current_period_end ?? null,
     });
     if (error) return done(500);
-    try { await recordCommission(userId, data, eventAt); } catch { return done(500); }
-  } else if (type === "order.refunded") {
-    try { await clawback(data); } catch { return done(500); }
+    // A transient failure is retried by Polar; Affitor ignores an order id it already recorded.
+    if (affitorEnabled() && (await trackSale(userId, data)).retry) return done(500);
   } else if ((type === "subscription.active" || type === "subscription.updated") && (data.status === "active" || data.status === "trialing")) {
     const fields = { plan_renews_at: data.current_period_end ?? null, plan_cancels: !!data.cancel_at_period_end };
     const update = supabaseAdmin

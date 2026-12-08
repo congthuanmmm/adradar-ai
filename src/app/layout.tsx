@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import Footer from "@/components/Footer";
-import RefCapture from "@/components/RefCapture";
+import AffitorTracker from "@/components/AffitorTracker";
 import { APP_NAME, INDEXABLE, SITE_URL, TAGLINE } from "@/lib/site";
 import { ORG_LD, WEBSITE_LD, ldJson, ogImage } from "@/lib/seo";
 
@@ -38,7 +38,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <div className="blob bottom-[-15%] left-[30%] h-[480px] w-[480px] bg-magenta opacity-25 [animation-delay:-14s]" />
           <div className="grid" />
         </div>
-        <RefCapture />
+        <AffitorTracker programId={process.env.NEXT_PUBLIC_AFFITOR_PROGRAM_ID} />
         <div className="flex-1">{children}</div>
         <Footer />
       </body>

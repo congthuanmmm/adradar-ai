@@ -1,5 +1,5 @@
 import { isAdmin, json } from "@/lib/auth";
-import { attributeReferral, readRefCookie } from "@/lib/affiliates";
+import { readClickId, trackLead } from "@/lib/affitor";
 import { canonicalEmail, isDisposableEmail } from "@/lib/email";
 import { ipHash as hashIp } from "@/lib/ip";
 import { supabaseAdmin } from "@/lib/supabase/admin";
@@ -46,7 +46,7 @@ export async function POST(req: Request) {
   if (created.user) {
     if (trial) await supabaseAdmin.from("signup_emails").update({ user_id: created.user.id }).eq("canonical", canonical);
     await seedStarterWorkspace(created.user.id).catch(() => {});
-    await attributeReferral(created.user.id, mail, readRefCookie(req)).catch(() => {});
+    await trackLead(created.user.id, mail, readClickId(req));
   }
   return json({ ok: true, trial });
 }
