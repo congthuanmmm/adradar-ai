@@ -21,7 +21,7 @@ export default function PricingPlans({ showYearly, initialInterval }: { showYear
   return (
       <main className="mx-auto max-w-6xl px-4 py-12">
         <h1 className="text-center text-[clamp(2.5rem,5vw,4.5rem)] font-semibold leading-none text-ink">Simple plans that grow with your testing</h1>
-        <p className="mt-4 text-center text-zinc-600">Billed through Polar. Manage or cancel your subscription in billing.</p>
+        <p className="mt-4 text-center text-zinc-600">Prices in USD, excluding tax. VAT or sales tax for your country is added at checkout. Billed through Polar; manage or cancel anytime in billing.</p>
         {showYearly && (
           <div role="group" aria-label="Billing interval" className="mx-auto mt-7 flex w-fit items-center gap-1 rounded-full border border-white/15 bg-surface p-1">
             {(["month", "year"] as const).map((value) => (

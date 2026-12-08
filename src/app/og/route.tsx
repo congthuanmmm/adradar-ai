@@ -10,20 +10,8 @@ export function GET(req: Request) {
     (
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", padding: 72, background: "linear-gradient(135deg,#07070c 0%,#141030 55%,#0b2a2a 100%)", color: "#f4f4f8", fontFamily: "sans-serif" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-          <svg width="72" height="72" viewBox="0 0 64 64" fill="none">
-            <g stroke="#38e8d0" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M12 12 L22 21" />
-              <path d="M52 12 L42 21" />
-              <circle cx="21" cy="32" r="10" />
-            </g>
-            <g stroke="#7c6bff" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round">
-              <circle cx="43" cy="32" r="10" />
-              <path d="M48.5 39.5 L56 47" />
-            </g>
-            <path d="M28 46 H36 L32 52 Z" fill="#5aa9e8" />
-            <circle cx="21" cy="32" r="3.5" fill="#38e8d0" />
-            <circle cx="43" cy="32" r="3.5" fill="#7c6bff" />
-          </svg>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={new URL("/viralowl-256.png", req.url).href} width={72} height={72} alt="" />
           <div style={{ fontSize: 40, fontWeight: 700 }}>ViralOwl</div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
