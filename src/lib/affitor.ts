@@ -27,14 +27,19 @@ async function post(path: string, body: object): Promise<AffitorResult> {
       body: JSON.stringify(body),
       signal: AbortSignal.timeout(8000),
     });
+    if (!r.ok) console.warn(`[affitor] ${path} answered ${r.status}`);
     return { ok: r.ok, status: r.status, retry: r.status >= 500 || r.status === 429 };
   } catch {
+    console.warn(`[affitor] ${path} unreachable`);
     return { ok: false, status: 0, retry: true };
   }
 }
 
-export const trackLead = (userId: string, email: string | undefined, clickId: string | undefined) =>
-  clickId ? post("lead", { click_id: clickId, customer_key: userId, ...(email ? { email } : {}) }) : Promise.resolve({ ok: false, status: 0, retry: false });
+export function trackLead(userId: string, email: string | undefined, clickId: string | undefined) {
+  if (clickId) return post("lead", { click_id: clickId, customer_key: userId, ...(email ? { email } : {}) });
+  if (affitorEnabled()) console.info("[affitor] lead skipped: sign-up request carried no affitor_click_id cookie");
+  return Promise.resolve({ ok: false, status: 0, retry: false });
+}
 
 type Order = {
   id: string;
